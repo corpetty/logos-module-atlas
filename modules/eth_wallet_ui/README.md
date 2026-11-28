@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.0** (released 2026-09-28) · all: 0.1.0 |
+| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [eth_wallet_ui-v0.1.0](https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_ui-v0.1.0/eth_wallet_ui-0.1.0.lgx) · sha256 `e9410744fbe7bf27…` |
-| Source | [logos-co/logos-eth-wallet-ui@81f8676](https://github.com/logos-co/logos-eth-wallet-ui/tree/81f86760371fd038fcabbbe49d2728aa062eab59) |
-| Pinned by | logos-co/logos-modules-release@ecc846005308 submodules/logos-eth-wallet-ui (tag eth_wallet_ui-v0.1.0) |
-| Depends on | [`eth_wallet_backend`](../eth_wallet_backend/README.md) `~0.1.0`, [`tx_sender_module`](../tx_sender_module/README.md) `~0.1.0` |
+| Package | [eth_wallet_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_ui-v0.2.0/eth_wallet_ui-0.2.0.lgx) · sha256 `a0351be30cfbd26d…` |
+| Source | [logos-co/logos-eth-wallet-ui@6a43607](https://github.com/logos-co/logos-eth-wallet-ui/tree/6a436075feaf69da386e8223725aa42d4ac3b7e6) |
+| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-eth-wallet-ui (tag eth_wallet_ui-v0.2.0) |
+| Depends on | [`eth_wallet_backend`](../eth_wallet_backend/README.md) `~0.2.0`, [`tx_sender_module`](../tx_sender_module/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/eth_wallet_ui.rep`](https://github.com/logos-co/logos-eth-wallet-ui/blob/81f86760371fd038fcabbbe49d2728aa062eab59/src/eth_wallet_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/eth_wallet_ui.rep`](https://github.com/logos-co/logos-eth-wallet-ui/blob/6a436075feaf69da386e8223725aa42d4ac3b7e6/src/eth_wallet_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-eth-wallet-ui/blob/81f86760371fd038fcabbbe49d2728aa062eab59/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-eth-wallet-ui/blob/6a436075feaf69da386e8223725aa42d4ac3b7e6/README.md)
 
 ## API at a glance
 
@@ -40,8 +40,11 @@
 | `selectedAccount` | `selectedAccount: QString` | property (read-only) |
 | `accountLabelsJson` | `accountLabelsJson: QString` | property (read-only) |
 | `accountWalletsJson` | `accountWalletsJson: QString` | property (read-only) |
+| `accountRosterJson` | `accountRosterJson: QString` | property (read-only) |
+| `signerWalletsJson` | `signerWalletsJson: QString` | property (read-only) |
 | `contactsJson` | `contactsJson: QString` | property (read-only) |
 | `contactsError` | `contactsError: QString` | property (read-only) |
+| `contactsLocked` | `contactsLocked: bool` | property (read-only) |
 | `balancesJson` | `balancesJson: QString` | property (read-only) |
 | `balancesRoute` | `balancesRoute: QString` | property (read-only) |
 | `tokensJson` | `tokensJson: QString` | property (read-only) |
@@ -66,6 +69,7 @@
 | `intentSendJson` | `intentSendJson: QString` | property (read-only) |
 | `intentSendPricing` | `intentSendPricing: bool` | property (read-only) |
 | `refresh` | `refresh()` | slot |
+| `refreshAccounts` | `refreshAccounts()` | slot |
 | `selectAccount` | `selectAccount(QString address)` | slot |
 | `selectChain` | `selectChain(int chainId)` | slot |
 | `quote` | `quote(QString requestJson)` | slot |
@@ -83,13 +87,14 @@
 | `acceptIntentSend` | `acceptIntentSend()` | slot |
 | `declineIntentSend` | `declineIntentSend()` | slot |
 | `chooseTokenSort` | `chooseTokenSort(QString order)` | slot |
-| `saveContact` | `saveContact(QString address, QString name)` | slot |
+| `saveContact` | `saveContact(QString address, QString name) -> bool` | slot |
 | `forgetContact` | `forgetContact(QString address)` | slot |
 
 ## App-to-app intents
 
 - provides `{'intent': 'evm.transactions.send', 'params': [{'name': 'calls', 'type': 'array', 'required': True, 'description': 'The transactions to send, in order: [{ to, value?, data?, gasLimit?, label?, meta? }]'}, {'name': 'purpose', 'type': 'string', 'required': True, 'description': "What the human is told the bundle is for, in the requester's words"}, {'name': 'chainId', 'type': 'number', 'required': False, 'description': "Must be enabled and in the current device scope; absent uses the wallet's local Send-network selection"}, {'name': 'from', 'type': 'string', 'required': False, 'description': "One of the wallet's accounts; absent means the selected one"}, {'name': 'tier', 'type': 'string', 'required': False, 'description': 'slow, normal or fast; absent means normal'}]}`
 - uses `{'intent': 'evm.signing.approve', 'cardinality': 'single'}`
+- uses `{'intent': 'wallets.unlock', 'cardinality': 'single'}`
 - uses `{'intent': 'evm.accounts.manage', 'cardinality': 'single'}`
 - uses `{'intent': 'evm.rpc.configure', 'cardinality': 'single'}`
 - uses `{'intent': 'evm.verified_routing.operate', 'cardinality': 'single'}`
@@ -97,5 +102,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-eth-wallet-ui/81f86760371fd038fcabbbe49d2728aa062eab59#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install eth_wallet_ui --version 0.1.0`
+- Contract from source: `nix build 'github:logos-co/logos-eth-wallet-ui/6a436075feaf69da386e8223725aa42d4ac3b7e6#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install eth_wallet_ui --version 0.2.0`

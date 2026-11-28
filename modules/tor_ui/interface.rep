@@ -1,0 +1,21 @@
+// Extracted by logos-module-atlas from logos-co/logos-tor-ui@c1b65f365858:src/TorBackend.rep
+// https://github.com/logos-co/logos-tor-ui/blob/c1b65f365858f8ae1d0491755bdf701154a9aa5a/src/TorBackend.rep
+
+#include <QVariantMap>
+
+// Nothing secret crosses here: Tor needs no password. ci.yml checks that no PROP is named like one.
+class TorBackend
+{
+    PROP(QString state READONLY)       // connecting|ready|blocked|failed, unavailable, or "" before the first read
+    PROP(QString statusJson READONLY)  // status(), or the last statusChanged payload
+    PROP(QString usageJson READONLY)   // usage(); "" until read
+    PROP(QString logJson READONLY)     // log_tail()'s entries, a JSON array
+    PROP(QString settingsJson READONLY) // settings(): the SOCKS port; "" until read
+    PROP(QString lastError READONLY)
+    PROP(bool busy READONLY)           // a reconnect or a forget in flight
+
+    SLOT(void reconnect())
+    SLOT(void forgetData())
+    SLOT(void setSocks(bool enabled, QString address))
+    SLOT(void refresh())
+}

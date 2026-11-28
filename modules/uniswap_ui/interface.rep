@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-uniswap-ui@69caca706845:src/uniswap_ui.rep
-// https://github.com/logos-co/logos-uniswap-ui/blob/69caca706845475f19c78202e3f5426ef11a7d5c/src/uniswap_ui.rep
+// Extracted by logos-module-atlas from logos-co/logos-uniswap-ui@65f25180addc:src/uniswap_ui.rep
+// https://github.com/logos-co/logos-uniswap-ui/blob/65f25180addc51c5740b5f6bfde24b70d7c1a12c/src/uniswap_ui.rep
 
 // QtRO view contract for the Uniswap app.
 //
@@ -43,6 +43,12 @@ class UniswapUi
     PROP(QString selectedAccount="" READONLY)
     PROP(QString accountLabelsJson="{}" READONLY)
     PROP(QString accountWalletsJson="{}" READONLY)
+    // The signer manager's roster, EVM entries only: each account once, with the wallet it comes
+    // from and every signer holding it. What the account picker shows.
+    PROP(QString accountRosterJson="[]" READONLY)
+    // The signer manager's wallets by public name, `[{ seed, name, locked, kinds }]`: a locked
+    // one's accounts aren't in the roster until the person unlocks it in the Signer app.
+    PROP(QString signerWalletsJson="[]" READONLY)
 
     // The tokens this app shows on its UI-local selected chain: `[{ symbol, name, decimals, address?,
     // native?, source? }]`. EMPTY means "not read yet"; the previous network's symbols are

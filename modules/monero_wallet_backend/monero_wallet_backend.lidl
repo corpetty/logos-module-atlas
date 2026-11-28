@@ -1,5 +1,5 @@
 module monero_wallet_backend {
-  version "0.1.1"
+  version "0.2.0"
   depends []
 
   method configure(config_json: tstr) -> tstr description "Name who holds the two roles: `{ approvers?, custodians? }` → `{ ok, approvers, custodians }`.\nTOTAL — a role the document does not name is held by nobody — and in force at once, on a\nmodule serving the defaults (`monero_wallet_ui` holds both roles: Monero's password is a\nonce-per-session unlock, so the surface that spends is the surface that unlocks) since\nit loaded. A malformed document is refused and the roles in force stay.\n\nUNGATED, deliberately and for now — the same standing gap keystore_module documents: any\ncaller can name itself custodian. Protecting it is deferred, not refuted."
@@ -26,8 +26,11 @@ module monero_wallet_backend {
   method node_health() -> tstr description "The node module's health for the active network."
   method node_config() -> tstr description "The active network's node config, with the RPC password REDACTED to `hasPassword`.\nA wallet surface needs to know a password is set, never what it is."
   method local_node() -> tstr description "Whether monerod_module can serve the active network: `{ ok, available, rpcUrl?, status?, error? }`."
-  method set_node_config(config_json: tstr) -> tstr description "CUSTODIAN. Point the active network at a different daemon.\n`{ url, username?, password?, proxy?, proxyRequired?, trusted?, mode? }` — omitting `password`\nKEEPS the stored one; send `\"\"` to clear it. `mode` is `remote` unless it says `local`.\nRefused while a wallet is open, because wallet2 binds its daemon at init."
-  method prepare_send(send_json: tstr) -> tstr description "Build a transaction for review. `send_json`: `{ address, amountXmr | amount, priority?, accountIndex? }`.\n`{ ok, requestId }`; poll send_status for the preview. At most one send in flight."
+  method set_node_config(config_json: tstr) -> tstr description "CUSTODIAN. Point the active network at a different daemon.\n`{ url, onionUrl?, username?, password?, proxy?, trusted?, mode? }` — omitting `password`\nKEEPS the stored one; send `\"\"` to clear it. `mode` is `remote` unless it says `local`.\n`proxy` is which Tor: empty for the one that comes with Logos, else `socks5h://host:port`.\nRefused while a wallet is open, because wallet2 binds its daemon at init."
+  method tor_use() -> tstr description "The active network's \"Use Tor for\", from the node module: `{ ok, network, torUse:\nall|identifying|none, torUseChosen, existing }`."
+  method set_tor_use(mode: tstr) -> tstr description "CUSTODIAN. Store the user's choice for the active network; refused while a wallet is open."
+  method set_local_sends(via: tstr) -> tstr description "CUSTODIAN. With your own node, where the active network's payments go: `servers` (a public\nnode over Tor) or `node`. `{ ok, network, localSends, localSendsChosen,\nlocalSendsRecommended, sendNode? }`; refused while a wallet is open."
+  method prepare_send(send_json: tstr) -> tstr description "Build a transaction for review. `send_json`: `{ address, amountXmr | amount, priority?, accountIndex? }`.\n`{ ok, requestId }`; poll send_status for the preview. At most one send in flight.\n`{ ok: false, code: \"waiting_for_tor\" }` while the wallet has not moved to Tor yet."
   method send_status(request_id: tstr) -> tstr description "`{ ok, requestId, state: preparing|previewed|committing|sent|failed|cancelled, preview?, txids?, error? }`."
   method list_sends() -> tstr description "`{ ok, sends: [{ requestId, state }] }` — every request not yet acked away; what a headless\napprover polls to find previews awaiting a decision."
   method confirm_send(request_id: tstr) -> tstr description "APPROVER. Broadcast a previewed transaction. This governs BROADCAST — the engine already\nsigned when it built the preview."

@@ -1,0 +1,27 @@
+module keycard_shell_module {
+  version "0.2.0"
+  depends []
+
+  method signer_info() -> tstr
+  method signer_accounts() -> tstr
+  method sign(request_json: tstr) -> tstr
+  method sign_status(job: tstr) -> tstr
+  method sign_result(job: tstr) -> tstr
+  method cancel_sign(job: tstr) -> tstr
+  method unlock_key(request_json: tstr) -> tstr description "A seed's unlock key, for the signer manager alone: `{ seed, index }` → `{ ok, job }`; the\njob waits in `confirm_on_device` until the person confirms on a Shell holding the seed."
+  method unlock_key_status(job: tstr) -> tstr
+  method unlock_key_result(job: tstr) -> tstr description "`{ ok, job, key }`, once: the job forgets it."
+  method cancel_unlock_key(job: tstr) -> tstr
+  method devices() -> tstr description "The Shells connected now: `{ ok, devices: [{ serial, firmware?, database?, busy }] }`."
+  method wallet_groups() -> tstr
+  method rename_wallet(id: tstr, name: tstr) -> tstr
+  method forget_wallet(id: tstr) -> tstr
+  method add_accounts(params_json: tstr) -> tstr description "Export accounts from a connected Shell, each confirmed on it:\n`{ families | entries, chain?, account?, label?, serial?, preview?, fromPreview? }` → `{ ok, job }`."
+  method add_status(job: tstr) -> tstr description "An export's progress: `{ ok, job, state, accounts?, error? }`."
+  method remove_account(id: tstr) -> tstr description "Stop offering an account: `{ ok, removed }`. Nothing on the Shell changes."
+  method rename_account(id: tstr, name: tstr) -> tstr description "Rename a locally offered account; an empty name restores the default."
+
+  event signer_accounts_changed(count: int)
+  event signer_changed(state: tstr)
+  event sign_progress(job: tstr, state: tstr)
+}

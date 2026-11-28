@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-evm-fee-module@5bf49b768cf1:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-evm-fee-module/blob/5bf49b768cf178d2e8c58267f17822060f813fbf/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-evm-fee-module@f2065e787eeb:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-evm-fee-module/blob/f2065e787eebcd7fa49f6cf6ab1dc39457cba981/rust-lib/src/glue.rs
 
 pub trait FeeModule: Send + Sync + 'static {
     /// Slow/normal/fast suggestions for a chain, derived from `eth_feeHistory`.

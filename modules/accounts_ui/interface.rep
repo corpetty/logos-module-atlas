@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-accounts-ui@026565ee8358:src/AccountsBackend.rep
-// https://github.com/logos-co/logos-accounts-ui/blob/026565ee83587368ed07f64a6614bde2663f8869/src/AccountsBackend.rep
+// Extracted by logos-module-atlas from logos-co/logos-accounts-ui@07ec432af65b:src/AccountsBackend.rep
+// https://github.com/logos-co/logos-accounts-ui/blob/07ec432af65b02c74411a86b292f3c80520dccfd/src/AccountsBackend.rep
 
 // The QtRO view contract for the Accounts app.
 //
@@ -17,8 +17,9 @@
 // would be a second copy of the log with its own staleness. The log is bounded
 // at 128 KiB by the format, so the whole of it fits in one property.
 //
-// Secrets cross this contract deliberately: a password on four slots, and the
-// account's own secret on importAccount and accountExported. The view runs in
+// Secrets cross this contract deliberately: a password on four slots, the
+// account's own secret on importAccount and accountExported, and the relay's
+// token on chooseRelay and relayToken. The view runs in
 // the host process and this backend in the ui-host child the host spawns for
 // it, so each crosses the one local socket between them and no other. The
 // library the backend calls makes no IPC call, so none of it reaches the
@@ -26,8 +27,20 @@
 
 class AccountsBackend
 {
-    // Where publishing goes, for the store strip to name.
+    // Where publishing goes: what the store strip puts before the address.
     PROP(QString storeUrl="" READONLY)
+    // The store takes an account relay: the LEZ registry does, chat-store not.
+    PROP(bool relaySupported=false READONLY)
+    // The account relay publishes go through, as a libp2p TCP address ending
+    // in its peer id, /ip4/.../tcp/.../p2p/...; empty when none is set.
+    PROP(QString relay="" READONLY)
+    // The token that relay is sent as its credentials, kept with its address;
+    // empty for a relay that serves everyone.
+    PROP(QString relayToken="" READONLY)
+    // An account relay is configured, so publishing can be sponsored.
+    PROP(bool relayAvailable=false READONLY)
+    // The relay pays for the next publish, not the LEZ wallet.
+    PROP(bool sponsored=true READONLY)
     // One line of plain status: what the app is doing, or last did.
     PROP(QString statusText="Starting" READONLY)
     // Why the last read of the store failed; empty once one succeeds.
@@ -96,6 +109,12 @@ class AccountsBackend
     // Sign and send the staged entries as one update, with the key unlocked
     // or stored unsealed.
     SLOT(void publish())
+    // Who pays for the next publish: the relay, or the LEZ wallet.
+    SLOT(void useRelay(bool on))
+    // Publish through the relay at `multiaddr`, which ends in its peer id, or
+    // through none when it is empty, and remember it with `token`, sent as
+    // its credentials unless empty.
+    SLOT(void chooseRelay(QString multiaddr, QString token))
 
     SLOT(void dismissNotice())
 

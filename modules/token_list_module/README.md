@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.0** (released 2026-09-28) · all: 0.1.0 |
+| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [token_list_module-v0.1.0](https://github.com/logos-co/logos-modules-release/releases/download/token_list_module-v0.1.0/token_list_module-0.1.0.lgx) · sha256 `8a6bf6458e66c865…` |
-| Source | [logos-co/logos-evm-token-list-module@213e628](https://github.com/logos-co/logos-evm-token-list-module/tree/213e62853fe817bad02db8588b8be6ecd1e72211) |
-| Pinned by | logos-co/logos-modules-release@ecc846005308 submodules/logos-evm-token-list-module (tag token_list_module-v0.1.0) |
+| Package | [token_list_module-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/token_list_module-v0.2.0/token_list_module-0.2.0.lgx) · sha256 `0620ba5d2a9e7e1d…` |
+| Source | [logos-co/logos-evm-token-list-module@5750f54](https://github.com/logos-co/logos-evm-token-list-module/tree/5750f54c42bcdf836eb263af10e2898f9ef4714b) |
+| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-evm-token-list-module (tag token_list_module-v0.2.0) |
 | Depends on | — |
 | Required by | [`eth_wallet_backend`](../eth_wallet_backend/README.md), [`token_list_ui`](../token_list_ui/README.md), [`uniswap_backend`](../uniswap_backend/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`token_list_module.lidl`](token_list_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-token-list-module/blob/213e62853fe817bad02db8588b8be6ecd1e72211/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-token-list-module/blob/5750f54c42bcdf836eb263af10e2898f9ef4714b/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-token-list-module/blob/213e62853fe817bad02db8588b8be6ecd1e72211/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-evm-token-list-module/blob/213e62853fe817bad02db8588b8be6ecd1e72211/docs/specs.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-token-list-module/blob/5750f54c42bcdf836eb263af10e2898f9ef4714b/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-evm-token-list-module/blob/5750f54c42bcdf836eb263af10e2898f9ef4714b/docs/specs.md)
 
 ## API at a glance
 
@@ -53,5 +53,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["token_list_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-evm-token-list-module/213e62853fe817bad02db8588b8be6ecd1e72211#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install token_list_module --version 0.1.0`
+- Contract from source: `nix build 'github:logos-co/logos-evm-token-list-module/5750f54c42bcdf836eb263af10e2898f9ef4714b#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install token_list_module --version 0.2.0`

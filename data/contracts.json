@@ -6,6 +6,42 @@
     "ref": "github:logos-blockchain/lez-programs/543563af88b5638e308a981106fd821690227011?dir=modules/amm#lidl"
   },
   {
+    "name": "beacon_api_module",
+    "status": "ok",
+    "commit": "d0ac27ddbed65089a54e45a5c7b805891c4c0e47",
+    "ref": "github:logos-co/logos-evm-beacon-api-module/d0ac27ddbed65089a54e45a5c7b805891c4c0e47#lidl"
+  },
+  {
+    "name": "bitcoin_node_module",
+    "status": "ok",
+    "commit": "680bda0715d1da4377354e88aaee5933f292dc87",
+    "ref": "github:logos-co/logos-bitcoin-node-module/680bda0715d1da4377354e88aaee5933f292dc87#lidl"
+  },
+  {
+    "name": "bitcoin_wallet_backend",
+    "status": "ok",
+    "commit": "207aca3dcf4d51ddbbde990a3efb928cee517b23",
+    "ref": "github:logos-co/logos-bitcoin-wallet-backend/207aca3dcf4d51ddbbde990a3efb928cee517b23#lidl"
+  },
+  {
+    "name": "bitcoin_wallet_cli",
+    "status": "ok",
+    "commit": "568d3a5d3f6eaf5734a5f148b6fc5d85b8635484",
+    "ref": "github:logos-co/logos-bitcoin-wallet-cli/568d3a5d3f6eaf5734a5f148b6fc5d85b8635484#lidl"
+  },
+  {
+    "name": "bitcoin_wallet_core_module",
+    "status": "ok",
+    "commit": "e80fa5e2b29a91320627333ed7e563a08f442f10",
+    "ref": "github:logos-co/logos-bitcoin-wallet-core-module/e80fa5e2b29a91320627333ed7e563a08f442f10#lidl"
+  },
+  {
+    "name": "bitcoind_module",
+    "status": "ok",
+    "commit": "12f359e087bec3a2b113ea6396dbbe263e35bcb5",
+    "ref": "github:logos-co/logos-bitcoind-module/12f359e087bec3a2b113ea6396dbbe263e35bcb5#lidl"
+  },
+  {
     "name": "blockchain_module",
     "status": "ok",
     "commit": "1736432582948b2fb7759f135753faf8617f6411",
@@ -32,44 +68,56 @@
   {
     "name": "eth_rpc_module",
     "status": "ok",
-    "commit": "42cc465e0cbd748117a0af0cf983404348683335",
-    "ref": "github:logos-co/logos-evm-eth-rpc-module/42cc465e0cbd748117a0af0cf983404348683335#lidl"
+    "commit": "9590ff37ab4a93f579fb71a3de35cff9139633ac",
+    "ref": "github:logos-co/logos-evm-eth-rpc-module/9590ff37ab4a93f579fb71a3de35cff9139633ac#lidl"
   },
   {
     "name": "eth_wallet_backend",
     "status": "ok",
-    "commit": "2866409f045096e7f9eb8bc01841555b42e7a167",
-    "ref": "github:logos-co/logos-eth-wallet-backend/2866409f045096e7f9eb8bc01841555b42e7a167#lidl"
+    "commit": "23b6423b25f9b367e6eb709d6fc30e9e25a9496f",
+    "ref": "github:logos-co/logos-eth-wallet-backend/23b6423b25f9b367e6eb709d6fc30e9e25a9496f#lidl"
   },
   {
     "name": "evm_assets_module",
     "status": "ok",
-    "commit": "3235e6bfaa63c85f5857591da290bb1631ece183",
-    "ref": "github:logos-co/logos-evm-assets-module/3235e6bfaa63c85f5857591da290bb1631ece183#lidl"
+    "commit": "8d6a71c7a66fc906c8cf967c4c4ce2245da1dcec",
+    "ref": "github:logos-co/logos-evm-assets-module/8d6a71c7a66fc906c8cf967c4c4ce2245da1dcec#lidl"
   },
   {
     "name": "evm_keystore_cli",
     "status": "ok",
-    "commit": "47554a1725fd654f0e4a19a9fa520492e28e2b2d",
-    "ref": "github:logos-co/logos-evm-keystore-cli/47554a1725fd654f0e4a19a9fa520492e28e2b2d#lidl"
+    "commit": "c6db2ad320f6e14d938d63d5d3fe4977ec909ca5",
+    "ref": "github:logos-co/logos-evm-keystore-cli/c6db2ad320f6e14d938d63d5d3fe4977ec909ca5#lidl"
   },
   {
     "name": "evm_signer_cli",
     "status": "ok",
-    "commit": "861c2edafee23fd9322772d79c25a0ff5545e9e6",
-    "ref": "github:logos-co/logos-evm-signer-cli/861c2edafee23fd9322772d79c25a0ff5545e9e6#lidl"
+    "commit": "2cb46d8d2a8456afa01b26906ffb206d064e26ec",
+    "ref": "github:logos-co/logos-evm-signer-cli/2cb46d8d2a8456afa01b26906ffb206d064e26ec#lidl"
   },
   {
     "name": "fee_module",
     "status": "ok",
-    "commit": "5bf49b768cf178d2e8c58267f17822060f813fbf",
-    "ref": "github:logos-co/logos-evm-fee-module/5bf49b768cf178d2e8c58267f17822060f813fbf#lidl"
+    "commit": "f2065e787eebcd7fa49f6cf6ab1dc39457cba981",
+    "ref": "github:logos-co/logos-evm-fee-module/f2065e787eebcd7fa49f6cf6ab1dc39457cba981#lidl"
+  },
+  {
+    "name": "keycard_module",
+    "status": "ok",
+    "commit": "b7d385c4418ed23795316af297afd9f964d62e9b",
+    "ref": "github:logos-co/logos-keycard-module/b7d385c4418ed23795316af297afd9f964d62e9b#lidl"
+  },
+  {
+    "name": "keycard_shell_module",
+    "status": "ok",
+    "commit": "a6db30ea90751a8df0201274459d82112890ade9",
+    "ref": "github:logos-co/logos-keycard-shell-module/a6db30ea90751a8df0201274459d82112890ade9#lidl"
   },
   {
     "name": "keystore_module",
     "status": "ok",
-    "commit": "2318c679e2b7176967bd45052f3d64b2a8b06931",
-    "ref": "github:logos-co/logos-evm-keystore-module/2318c679e2b7176967bd45052f3d64b2a8b06931#lidl"
+    "commit": "de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3",
+    "ref": "github:logos-co/logos-evm-keystore-module/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3#lidl"
   },
   {
     "name": "lez_core",
@@ -116,32 +164,32 @@
   {
     "name": "monero_node_module",
     "status": "ok",
-    "commit": "787cff16dad4b077e4601415a706874bbf168458",
-    "ref": "github:logos-co/logos-monero-node-module/787cff16dad4b077e4601415a706874bbf168458#lidl"
+    "commit": "179c0a867b532841ce85c76861ba448b9b9eeb63",
+    "ref": "github:logos-co/logos-monero-node-module/179c0a867b532841ce85c76861ba448b9b9eeb63#lidl"
   },
   {
     "name": "monero_wallet_backend",
     "status": "ok",
-    "commit": "a17d0df6e7c89bb5a82ae196e7eb2f02599ae29a",
-    "ref": "github:logos-co/logos-monero-wallet-backend/a17d0df6e7c89bb5a82ae196e7eb2f02599ae29a#lidl"
+    "commit": "34f2c86decec60d93df230653d2957f8432e74ee",
+    "ref": "github:logos-co/logos-monero-wallet-backend/34f2c86decec60d93df230653d2957f8432e74ee#lidl"
   },
   {
     "name": "monero_wallet_cli",
     "status": "ok",
-    "commit": "fa4b388dd9d0dce63bb218cb5ea42f3fedf39369",
-    "ref": "github:logos-co/logos-monero-wallet-cli/fa4b388dd9d0dce63bb218cb5ea42f3fedf39369#lidl"
+    "commit": "f1ea8a4825a3bd28e15750d5af7739e1205b6a61",
+    "ref": "github:logos-co/logos-monero-wallet-cli/f1ea8a4825a3bd28e15750d5af7739e1205b6a61#lidl"
   },
   {
     "name": "monero_wallet_core_module",
     "status": "ok",
-    "commit": "c513e58d05a08abfdb789e82c94bab052f3eb7e5",
-    "ref": "github:logos-co/logos-monero-wallet-core-module/c513e58d05a08abfdb789e82c94bab052f3eb7e5#lidl"
+    "commit": "590f065f28716ff0a51ca2e0fbfde255b936e890",
+    "ref": "github:logos-co/logos-monero-wallet-core-module/590f065f28716ff0a51ca2e0fbfde255b936e890#lidl"
   },
   {
     "name": "monerod_module",
     "status": "ok",
-    "commit": "246ff75bb1253478516bb47b041c47638c268a7d",
-    "ref": "github:logos-co/logos-monerod-module/246ff75bb1253478516bb47b041c47638c268a7d#lidl"
+    "commit": "b921a3f9f000db15cdb37209de27f1e15e5a0639",
+    "ref": "github:logos-co/logos-monerod-module/b921a3f9f000db15cdb37209de27f1e15e5a0639#lidl"
   },
   {
     "name": "openmetrics",
@@ -168,6 +216,12 @@
     "ref": "github:logos-co/logos-package-manager-module/4c5fa074489f1977f57d6ae0b0538b379c4428d4#lidl"
   },
   {
+    "name": "signer_manager_module",
+    "status": "ok",
+    "commit": "152c96d185f4b31d11485e5b0dca4b6266615e57",
+    "ref": "github:logos-co/logos-signer-manager-module/152c96d185f4b31d11485e5b0dca4b6266615e57#lidl"
+  },
+  {
     "name": "storage_module",
     "status": "ok",
     "commit": "0108ad3785b0382b3f551b3edb8118c375fb60de",
@@ -176,8 +230,8 @@
   {
     "name": "token_list_module",
     "status": "ok",
-    "commit": "213e62853fe817bad02db8588b8be6ecd1e72211",
-    "ref": "github:logos-co/logos-evm-token-list-module/213e62853fe817bad02db8588b8be6ecd1e72211#lidl"
+    "commit": "5750f54c42bcdf836eb263af10e2898f9ef4714b",
+    "ref": "github:logos-co/logos-evm-token-list-module/5750f54c42bcdf836eb263af10e2898f9ef4714b#lidl"
   },
   {
     "name": "token_module",
@@ -186,27 +240,51 @@
     "ref": "github:logos-blockchain/lez-programs/543563af88b5638e308a981106fd821690227011?dir=modules/token#lidl"
   },
   {
+    "name": "tor_module",
+    "status": "ok",
+    "commit": "8a2ff25e6229293431293d31ed50b3f3bc1dfebc",
+    "ref": "github:logos-co/logos-tor-module/8a2ff25e6229293431293d31ed50b3f3bc1dfebc#lidl"
+  },
+  {
     "name": "tx_sender_module",
     "status": "ok",
-    "commit": "7cd2fead60a78ac9ac8a4337fd9f01e1ab5515e2",
-    "ref": "github:logos-co/logos-evm-tx-sender-module/7cd2fead60a78ac9ac8a4337fd9f01e1ab5515e2#lidl"
+    "commit": "f1754c3b13c7c580ee449116ba8982ca193e114d",
+    "ref": "github:logos-co/logos-evm-tx-sender-module/f1754c3b13c7c580ee449116ba8982ca193e114d#lidl"
   },
   {
     "name": "uniswap_backend",
     "status": "ok",
-    "commit": "b561baac2d32e7f9aa234c8529deb66eb344ec00",
-    "ref": "github:logos-co/logos-uniswap-backend/b561baac2d32e7f9aa234c8529deb66eb344ec00#lidl"
+    "commit": "d1cc6d15224192ae1bc96ba47bd0172c335fa3c0",
+    "ref": "github:logos-co/logos-uniswap-backend/d1cc6d15224192ae1bc96ba47bd0172c335fa3c0#lidl"
   },
   {
     "name": "uniswap_module",
     "status": "ok",
-    "commit": "cc677c301f45a00a1baac0358082df1fb271a650",
-    "ref": "github:logos-co/logos-evm-uniswap-module/cc677c301f45a00a1baac0358082df1fb271a650#lidl"
+    "commit": "2755021f53d38c192edffcd67877f5a4e90e2fe0",
+    "ref": "github:logos-co/logos-evm-uniswap-module/2755021f53d38c192edffcd67877f5a4e90e2fe0#lidl"
   },
   {
     "name": "verified_proxy_module",
     "status": "ok",
-    "commit": "68a3543192bc20cd2e42ed4c1533e4a9dd881eec",
-    "ref": "github:logos-co/logos-verified-proxy-module/68a3543192bc20cd2e42ed4c1533e4a9dd881eec#lidl"
+    "commit": "3c4dd15ffff83f3c85052de4752e37b07532556a",
+    "ref": "github:logos-co/logos-verified-proxy-module/3c4dd15ffff83f3c85052de4752e37b07532556a#lidl"
+  },
+  {
+    "name": "zcash_node_module",
+    "status": "ok",
+    "commit": "0e0d6b7c27177efc557944f222d800b954652565",
+    "ref": "github:logos-co/logos-zcash-node-module/0e0d6b7c27177efc557944f222d800b954652565#lidl"
+  },
+  {
+    "name": "zcash_wallet_backend",
+    "status": "ok",
+    "commit": "d49db93bf6c9379e0cad0b067e8dea930e621519",
+    "ref": "github:logos-co/logos-zcash-wallet-backend/d49db93bf6c9379e0cad0b067e8dea930e621519#lidl"
+  },
+  {
+    "name": "zcash_wallet_cli",
+    "status": "ok",
+    "commit": "c211533df4eefc812caf4d534399566f9bc6d12c",
+    "ref": "github:logos-co/logos-zcash-wallet-cli/c211533df4eefc812caf4d534399566f9bc6d12c#lidl"
   }
 ]

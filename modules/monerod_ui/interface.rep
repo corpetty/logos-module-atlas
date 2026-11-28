@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-monerod-ui@634637ddf8da:src/MonerodBackend.rep
-// https://github.com/logos-co/logos-monerod-ui/blob/634637ddf8daed02f13172bfa68dbde5bbcd9c0a/src/MonerodBackend.rep
+// Extracted by logos-module-atlas from logos-co/logos-monerod-ui@1068ae89efbb:src/MonerodBackend.rep
+// https://github.com/logos-co/logos-monerod-ui/blob/1068ae89efbb76a316cdac69cae9b3361fd75bf0/src/MonerodBackend.rep
 
 #include <QVariantMap>
 
@@ -17,5 +17,6 @@ class MonerodBackend
     SLOT(void saveConfig(QString configJson))
     SLOT(void start())
     SLOT(void stop())
+    SLOT(void restart())               // stop, then start the same network
     SLOT(void refresh())
 }

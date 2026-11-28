@@ -1,0 +1,20 @@
+module bitcoind_module {
+  version "0.2.1"
+  description "Runs a Bitcoin node (Bitcoin Core) in-process and serves the wallet Core's RPC over Logos IPC: per-network config, start, stop, flush, status, rpc and log tail. By default it sends its own transactions over the Tor that comes with Logos (private broadcast), while it syncs directly."
+  category "wallet"
+  depends []
+  optional_depends [tor_module]
+
+  method configure(network: tstr, config: {tstr: any}) -> result description "Merge `config` into the stored settings for `network` (mainnet|testnet4|signet|regtest).\nUnknown keys and wrong types are refused. `privateSends` (default true but on regtest)\nsends the node's own transactions over Logos' Tor when `proxy` is empty."
+  method getConfig(network: tstr) -> {tstr: any} description "Stored settings for `network`, with defaults filled in; empty for an unknown network."
+  method defaultConfig(network: tstr) -> {tstr: any} description "Default settings for `network`; empty for an unknown network."
+  method start(network: tstr) -> result description "Start the node for `network`. Returns once its thread is running. While it sends through\nLogos' Tor it follows Tor's SOCKS port, restarting on its own when the port moves."
+  method stop() -> result description "Write the cache (state \"flushing\"), then stop the node and wait for it to shut down."
+  method flush() -> result description "Write the node's UTXO cache to disk, keeping it in memory."
+  method status() -> {tstr: any} description "@code{.json}\n{ \"state\": \"stopped|starting|running|flushing|stopping|failed\", \"network\": string,\n\"version\": string, \"uptimeSecs\": number, \"lastError\": string, \"blocks\": number,\n\"headers\": number, \"verificationProgress\": number, \"initialSync\": bool,\n\"peersOut\": number, \"pruneHeight\": number, \"filterIndexHeight\": number,\n\"tipAgeSecs\": number, \"sizeOnDisk\": number, \"dbcacheMiB\": number,\n\"privateSends\": \"on|proxy|off|unavailable|waiting|restart|\", \"privateSendsReason\": string,\n\"privateSendsCarried\": number, \"privateSendsCarryIgnored\": number,\n\"privateSendsCarryError\": string, \"dataCorrupt\": bool }\n@endcode\nNever waits on the node: a thread samples it every second and this serves the last\nsample. Numbers are -1 until known. `privateSends` is what the running node does with its\nown transactions (\"\" while none runs): `waiting` while Tor's port is closed, `restart`\nwhile an automatic restart to Tor's new port is pending or under way. The reason says why\nfor unavailable, waiting and restart. The carry fields count the pending private\nbroadcasts the last automatic restart sent again, or found mined or spent, and say why\nany could not be. `dataCorrupt` is true when a start failed on a chain Core cannot read\n(lastError names a corrupted database or index); resetData() is the way out."
+  method rpc(method: tstr, paramsJson: tstr) -> tstr description "One call into Core's RPC table, in-process. `paramsJson` is a JSON array or object\n(\"\" for none). Returns Core's reply, {\"result\":...,\"error\":null} or\n{\"result\":null,\"error\":{\"code\":n,\"message\":s}}. Open to every caller, for the allowlisted\nmethods only; on regtest also generatetoaddress and generateblock."
+  method resetData(network: tstr) -> result description "Move `network`'s chain aside, so its next start syncs from scratch: the module's own\ndataDir for it, or Core's subdirectory for the network in a dataDir set by hand. Nothing is\ndeleted, and the settings stay. Refused while a node runs, and for mainnet in a dataDir set\nby hand. Returns {\"movedTo\": path}, \"\" when there was nothing to move."
+  method logTail(lines: int) -> tstr description "The last `lines` lines of the node's debug.log."
+
+  event bitcoindStateChanged(payloadJson: tstr) description "Emitted on every lifecycle transition and privateSends change, with the shape of status()."
+}

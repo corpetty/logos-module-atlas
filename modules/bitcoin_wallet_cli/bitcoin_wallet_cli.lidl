@@ -1,0 +1,47 @@
+module bitcoin_wallet_cli {
+  version "0.2.0"
+  depends []
+
+  method status() -> tstr description "`{ ok, enrolled, identity, custodians, rolesFile, awaiting, fix, beyondGap }`: whether the backend\nholds this module as a custodian, the sends awaiting approval, the exact fix when it doesn't, and\nthe open wallet's coins past its gap limit, `{ count, sat, btc, note }` (null without one)."
+  method caller_identity() -> tstr
+  method list_networks() -> tstr
+  method list_wallets() -> tstr
+  method wallet_status() -> tstr
+  method balances() -> tstr
+  method history(page: int) -> tstr
+  method receive_address() -> tstr
+  method fee_rates() -> tstr
+  method address_valid(text: tstr) -> tstr
+  method format_btc(sat: tstr) -> tstr
+  method parse_btc(btc: tstr) -> tstr
+  method sources() -> tstr
+  method source_health() -> tstr
+  method probe(params_json: tstr) -> tstr description "`{ network?, source }`: probes a source now (\"\" for every enabled server), with its certificate."
+  method exposure() -> tstr
+  method job_status(job_id: tstr) -> tstr
+  method send_status(request_id: tstr) -> tstr
+  method list_sends() -> tstr
+  method set_active_network(network: tstr) -> tstr description "Needs the custodian role, as do the methods down to rebroadcast."
+  method open_wallet(params_json: tstr) -> tstr description "`{ network?, group?, family?, birthday?, label?, gapLimit? }`. The reply adds `openHandle` and `next`:\nhow the person unlocks the wallet and allows the open with evm_signer_cli."
+  method close_wallet() -> tstr
+  method descriptors() -> tstr
+  method set_birthday(params_json: tstr) -> tstr description "`{ date: \"YYYY-MM-DD\" }` or `{ height }`: the open wallet scans again from there."
+  method set_gap_limit(params_json: tstr) -> tstr description "`{ gapLimit }`, 20 to 1000: the open wallet's gap limit; a raise scans again from the birthday."
+  method set_sources(list_json: tstr) -> tstr
+  method set_source(source_id: tstr, changes_json: tstr) -> tstr
+  method set_proxy(proxy: tstr) -> tstr
+  method clear_suspect(source_id: tstr) -> tstr
+  method set_own_peers(params_json: tstr) -> tstr description "`{ network, peers: [host[:port]] }`, at most 64; `[]` goes back to the curated list."
+  method peer_list(params_json: tstr) -> tstr description "`{ network? }`: the peer list, with `ownPeers`."
+  method rebroadcast(request_or_txid: tstr) -> tstr
+  method abandon_send(params_json: tstr) -> tstr description "`{ txid }` of a send in `unknown`: frees its coins; the reply's `note` says what that risks."
+  method request_send(request_json: tstr) -> tstr description "`{ recipients: [{ address, amountSat | amountBtc }], feeRate? | target?, sendMax? }`. A\n`prompt` event follows once the send awaits approval."
+  method send(address: tstr, amount_btc: tstr) -> tstr description "`send <address> str:<BTC>`: one recipient at the normal fee target."
+  method request_fee_bump(request_json: tstr) -> tstr description "`{ txid, feeRate }`: replace an unconfirmed send with a higher fee."
+  method cancel_send(request_id: tstr) -> tstr description "This module's own sends; a custodian's, any."
+  method show(request_id: tstr) -> tstr description "The backend's send_status plus `text`, the block a person reads."
+
+  event prompt(request_id: tstr, text: tstr) description "A send awaits approval; `text` names the approval handle and the signer command."
+  event settled(request_id: tstr, state: tstr) description "A send seen open reached sent, failed, cancelled or unknown, or left the list (gone)."
+  event queue_changed(count: int) description "How many sends await approval, when it changes."
+}

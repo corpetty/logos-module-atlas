@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-ui@b2e3c6a69775:src/monero_wallet_ui.rep
-// https://github.com/logos-co/logos-monero-wallet-ui/blob/b2e3c6a697751337bcc51a0965a23199ffee6730/src/monero_wallet_ui.rep
+// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-ui@c90c10293153:src/monero_wallet_ui.rep
+// https://github.com/logos-co/logos-monero-wallet-ui/blob/c90c10293153e33de183d76e1604e8cb86bb892e/src/monero_wallet_ui.rep
 
 // QtRO view contract for the Monero wallet — one app, the way every Monero wallet is one app:
 // balances, send, receive and activity, plus the wallet management (create · restore · open ·
@@ -45,8 +45,13 @@ class MoneroWalletUi
     // The BIP-21-style payment URI for the selection: monero:<address>[?tx_amount=...].
     PROP(QString receiveUri="" READONLY)
     // The active network's node, with the RPC password redacted to hasPassword:
-    // { url, username, hasPassword, proxy, proxyRequired, trusted, source, network, mode }
+    // { url, onionUrl, username, hasPassword, proxy, trusted, source, network, mode, own, reachThroughTor }
+    // proxy absent or "tor" = the Tor that comes with Logos, else your own socks5h://. own: a node
+    // you run, routed by its address; source "default": the node the node module picks.
     PROP(QString nodeConfigJson="{}" READONLY)
+    // "Use Tor for" for the active network: { torUse: all|identifying|none, torUseChosen,
+    // existing, network }. Empty from a backend that predates it.
+    PROP(QString torUseJson="" READONLY)
     // Whether monerod_module can serve the active network, read when the node sheet opens:
     // { available, rpcUrl, status: { state, network, height, targetHeight, ... }, error }
     PROP(QString localNodeJson="{}" READONLY)
@@ -82,6 +87,11 @@ class MoneroWalletUi
     // Point the active network at a different daemon. CUSTODIAN, and refused while a wallet is
     // open: wallet2 binds its daemon at init. Omit "password" to keep the stored one.
     SLOT(void saveNodeConfig(QString configJson))
+    // CUSTODIAN, refused while a wallet is open. "" when stored, else why not.
+    SLOT(QString setTorUse(QString mode))
+    // With your own node stored, where the active network's payments go: servers (a public node
+    // over Tor) or node. CUSTODIAN, refused while a wallet is open. "" when stored, else why not.
+    SLOT(QString setLocalSends(QString via))
     SLOT(void refreshLocalNode())
 
     // ---- receiving ----

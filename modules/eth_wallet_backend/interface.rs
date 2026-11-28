@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-eth-wallet-backend@2866409f0450:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-eth-wallet-backend/blob/2866409f045096e7f9eb8bc01841555b42e7a167/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-eth-wallet-backend@23b6423b25f9:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-eth-wallet-backend/blob/23b6423b25f9b367e6eb709d6fc30e9e25a9496f/rust-lib/src/glue.rs
 
 pub trait EthWalletBackendModule: Send + Sync + 'static {
     /// Enabled chains selected by the device scope, each carrying its current verdict.
@@ -75,15 +75,19 @@ pub trait EthWalletBackendModule: Send + Sync + 'static {
     ///
     /// Device-wide, and emits `token_sort_changed` on a move: the same rows come back in a
     /// new order on every network at once, so there is no chain to scope it to.
+    ///
+    /// Settings are sealed under the profile key: while every wallet is locked this answers
+    /// `{ ok: false, code: "locked", error }`, and the reads that order rows use `alpha`.
     fn set_token_sort(&self, order: String) -> String;
 
-    /// Accounts the keystore holds. Read-only: this module can never create, import or
-    /// export one — those are the custodian's, and reach the keystore only via `evm_keystore_ui`.
+    /// EVM addresses from the signer manager, which owns discovery and signer precedence.
+    /// Offered device accounts remain listed while disconnected, for balance/history reads.
+    /// Read-only: this module cannot create, import or export keys.
     fn list_accounts(&self) -> String;
 
     /// Account names, `{ ok, labels: { "<lowercase hex, no 0x>": "<name>" } }`, relayed from
-    /// the keystore verbatim. `keystore_module.get_labels` is ungated — a label is not a
-    /// secret — and this passthrough keeps a view's dependency list at exactly one module.
+    /// the keystore plus offered EVM device labels. A keystore label takes precedence.
+    /// Both inventories are ungated; this keeps a view's dependency list at one module.
     ///
     /// The keys are `vault_name` form and `list_accounts` answers EIP-55 checksummed
     /// addresses, so the two never match textually and a lookup must normalise.
@@ -100,12 +104,26 @@ pub trait EthWalletBackendModule: Send + Sync + 'static {
     /// rather than derived — both are ordinary, and an empty map is the normal state.
     fn get_account_wallets(&self) -> String;
 
+    /// Every EVM account once, with the wallet it comes from and every signer holding it, as
+    /// the signer manager's `roster()` gives it: `{ ok, accounts: [{ key, family, address,
+    /// path?, label?, labels?, wallet?: { fingerprint?, name? }, holders: [..] }] }`. What the
+    /// account picker shows; `list_accounts` stays the list of addresses this wallet reads.
+    fn account_roster(&self) -> String;
+
+    /// The signer manager's wallets, by their public names only: `{ ok, wallets: [{ seed, name,
+    /// locked, kinds }] }`. A locked wallet's accounts aren't in `account_roster` until the person
+    /// unlocks it in the Signer app; a view shows the account kit's locked banner from this.
+    fn signer_wallets(&self) -> String;
+
     /// The address book: `{ ok, contacts: [{ address, name }] }`, named rows first and then
     /// unnamed, each ordered by name and address so a picker can show them without sorting
     /// and the order does not move when an unrelated contact is added.
     ///
     /// These are COUNTERPARTIES and live here rather than in the keystore, which names
-    /// accounts it holds keys for. A contact carries no key material and is not a secret.
+    /// accounts it holds keys for. A contact carries no key material.
+    ///
+    /// The book is sealed under the profile key: while every wallet is locked the three
+    /// contact methods answer `{ ok: false, code: "locked", error }` and touch no file.
     fn list_contacts(&self) -> String;
 
     /// Add a contact, or rename one already there — an UPSERT, because a user who saves an

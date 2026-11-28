@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-evm-tx-sender-module@7cd2fead60a7:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-evm-tx-sender-module/blob/7cd2fead60a78ac9ac8a4337fd9f01e1ab5515e2/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-evm-tx-sender-module@f1754c3b13c7:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-evm-tx-sender-module/blob/f1754c3b13c7c580ee449116ba8982ca193e114d/rust-lib/src/glue.rs
 
 pub trait TxSenderModule: Send + Sync + 'static {
     /// Price a bundle of calls without doing anything: one `fee_module` bundle estimate,
@@ -29,11 +29,12 @@ pub trait TxSenderModule: Send + Sync + 'static {
     /// one line the signer shows as the requester's CLAIM, suffixed with the module that
     /// asked as the runtime attested it.
     ///
-    /// Reserves one nonce per call under the one ledger, asks `keystore_module` for ONE
+    /// Reserves one nonce per call under the one ledger, asks `signer_manager_module` for ONE
     /// approval over every call, and answers `{ ok, pending: true, requestId, handle }` —
     /// **never a transaction hash**. Nothing has been signed or broadcast. `handle` is the
-    /// keystore's name for the approval record, for pointing a signer at it. Drive the rest
-    /// with `send_status`.
+    /// signer manager's name for the approval record, for pointing a signer at it. Drive the rest
+    /// with `send_status`. Refused with `code: "locked"` while the account's wallet is locked, and
+    /// `code: "unavailable"` while its history isn't open for any other reason.
     fn send(&self, request_json: String) -> String;
 
     /// Advance a pending send and report where it got to. Poll this — there is no
@@ -54,7 +55,8 @@ pub trait TxSenderModule: Send + Sync + 'static {
     ///
     /// A reply carrying `blocked: true` is a send being HELD by the verified-proxy gate, not
     /// a failed one: `ok` stays true, the nonces stay reserved, and the next poll sends it
-    /// once the proxy is usable.
+    /// once the proxy is usable. `locked: true` holds it the same way until the account's history
+    /// opens, with `code` and `reason` saying why it isn't.
     fn send_status(&self, request_id: String) -> String;
 
     /// Withdraw a send that has not been approved yet, releasing its reserved nonces.
@@ -73,7 +75,9 @@ pub trait TxSenderModule: Send + Sync + 'static {
     /// `stalled`, `unresolved` and `verificationBlocked`; ether figures are decorated at 18
     /// places and gas prices in gwei. A row's `label`, `purpose`, `origin` and `meta` are the
     /// requester's own, returned verbatim — a token amount inside `meta` is the consumer's to
-    /// render. Sweeps due receipts first.
+    /// render. Sweeps due receipts first. `{ ok: false, code: "locked", address }` while the
+    /// account's wallet is locked: its history is sealed under a key the Signer app unlocks.
+    /// `code: "unavailable"` when the key wasn't given for another reason, which `error` says.
     fn history(&self, address: String, chain_id: i64) -> String;
 
     /// Poll receipts for this address's still-pending transactions, on each row's OWN chain,

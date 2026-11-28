@@ -1,0 +1,35 @@
+module keycard_module {
+  version "0.2.0"
+  depends []
+
+  method signer_info() -> tstr
+  method signer_accounts() -> tstr
+  method sign(request_json: tstr) -> tstr
+  method sign_status(job: tstr) -> tstr
+  method sign_result(job: tstr) -> tstr
+  method cancel_sign(job: tstr) -> tstr
+  method unlock_key(request_json: tstr) -> tstr description "A seed's unlock key, for the signer manager alone: `{ seed, index, secret }`, the secret\nbeing the card's PIN → `{ ok, job }`, once the PIN is checked."
+  method unlock_key_status(job: tstr) -> tstr
+  method unlock_key_result(job: tstr) -> tstr description "`{ ok, job, key }`, once: the job forgets it."
+  method cancel_unlock_key(job: tstr) -> tstr
+  method cards() -> tstr description "The readers holding a card, and what each card tells before its PIN:\n`{ ok, cards: [{ reader, version?, initialized?, keyUid?, secureChannel?, pinRetries?, taproot?, identity?, trustedByPerson?, paired, error?, untrusted? }] }`."
+  method readers() -> tstr description "Every connected reader, empty or not: `{ ok, readers: [{ reader, card }] }`."
+  method administer(params_json: tstr) -> tstr description "Physical card administration; see README for the strict action schema. Secrets are transient."
+  method card_groups() -> tstr description "Remembered cards with local names and their offered accounts: `{ ok, groups: [...] }`."
+  method account_previews(accounts_json: tstr) -> tstr description "Public account address previews, in input order; no card access or stored changes."
+  method rename_card(id: tstr, name: tstr) -> tstr description "Set a local card name (empty restores the default): `{ ok }`."
+  method forget_saved_card(id: tstr) -> tstr description "Forget a seed wallet (`seed:<keyUid>`, its cards may stay inserted), or an absent card: its\nlocal name, exclusive offers, pairing and trust."
+  method add_accounts(params_json: tstr) -> tstr description "Export accounts once the card's PIN opens it:\n`{ families | entries, chain?, account?, label?, reader?, pin, preview?, fromPreview? }` → `{ ok, job }`."
+  method add_status(job: tstr) -> tstr description "An export's progress: `{ ok, job, state, accounts?, error? }`."
+  method remove_account(id: tstr) -> tstr description "Stop offering an account: `{ ok, removed }`. Nothing on the card changes."
+  method rename_account(id: tstr, name: tstr) -> tstr description "Rename a locally offered account; an empty name restores the default."
+  method pair(params_json: tstr) -> tstr description "Pair a 3.x card for its secure channel: `{ reader?, pairingPassword }` → `{ ok }`."
+  method change_pin(params_json: tstr) -> tstr description "Change the PIN: `{ reader?, pin, newPin }` → `{ ok }`."
+  method unblock_pin(params_json: tstr) -> tstr description "Set a new PIN with the PUK: `{ reader?, puk, newPin }` → `{ ok }`."
+  method trust_card(params_json: tstr) -> tstr description "Trust a 4.0 card Keycard didn't sign, by the identity `cards` shows as `untrusted`:\n`{ reader?, identity }` → `{ ok }`."
+  method forget_card(identity: tstr) -> tstr description "Stop trusting such a card: `{ ok, removed }`."
+
+  event signer_accounts_changed(count: int)
+  event signer_changed(state: tstr)
+  event sign_progress(job: tstr, state: tstr)
+}

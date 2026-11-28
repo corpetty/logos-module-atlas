@@ -1,15 +1,15 @@
 module monerod_module {
-  version "0.1.1"
+  version "0.2.0"
   description "Runs a Monero node in-process: per-network config, start, stop, status and log tail."
   category "wallet"
   depends []
 
   method configure(network: tstr, config: {tstr: any}) -> result description "Merge `config` into the stored settings for `network` (mainnet|stagenet|testnet)."
-  method getConfig(network: tstr) -> {tstr: any} description "Stored settings for `network`, with defaults filled in."
+  method getConfig(network: tstr) -> {tstr: any} description "Stored settings for `network`, with defaults filled in. `txProxy` (bool): send this\nnode's own transactions only over Tor; true by default on mainnet, refused elsewhere."
   method defaultConfig(network: tstr) -> {tstr: any} description "Default settings for `network`."
-  method start(network: tstr) -> result description "Start the node for `network`. Returns once its thread is running."
+  method start(network: tstr) -> result description "Start the node for `network`. Returns once its thread is running. With `txProxy` on it\nalways starts with --tx-proxy: at tor_module's SOCKS port, or its default 127.0.0.1:9250.\nIt then follows that port: when tor_module reports another one, the node restarts there."
   method stop() -> result description "Stop the node and wait for it to shut down."
-  method status() -> {tstr: any} description "@code{.json}\n{ \"state\": \"stopped|starting|running|stopping|failed\", \"network\": string,\n\"rpcUrl\": string, \"uptimeSecs\": number, \"dataDir\": string, \"version\": string,\n\"lastError\": string, \"height\": number, \"targetHeight\": number,\n\"synchronized\": bool, \"peersOut\": number, \"peersIn\": number,\n\"databaseSize\": string, \"chainAgeSecs\": number, \"tipAgeSecs\": number }\n@endcode\nNever waits on the node: the chain fields come from its last get_info answer,\n`chainAgeSecs` old (-1 before the first). `tipAgeSecs` is how far the top block's\nown timestamp lags the clock (-1 until one is known): `synchronized` stays true\nwith no peers, so it is the only field separating a stalled chain from a current one."
+  method status() -> {tstr: any} description "@code{.json}\n{ \"state\": \"stopped|starting|running|stopping|failed\", \"network\": string,\n\"rpcUrl\": string, \"uptimeSecs\": number, \"dataDir\": string, \"version\": string,\n\"lastError\": string, \"height\": number, \"targetHeight\": number,\n\"synchronized\": bool, \"peersOut\": number, \"peersIn\": number,\n\"databaseSize\": string, \"chainAgeSecs\": number, \"tipAgeSecs\": number,\n\"txProxy\": \"on|off\", \"txProxySocks\": string, \"txProxyPeers\": number,\n\"txProxyWaiting\": bool, \"txProxyReason\": string, \"txProxyRestart\": bool }\n@endcode\nNever waits on the node: the chain fields come from its last get_info answer,\n`chainAgeSecs` old (-1 before the first). `tipAgeSecs` is how far the top block's\nown timestamp lags the clock (-1 until one is known): `synchronized` stays true\nwith no peers, so it is the only field separating a stalled chain from a current one.\n`txProxy` is \"on\" when the running node was started with --tx-proxy (\"off\" while stopped);\n`txProxyPeers`, its outbound Tor connections (-1 unknown); `txProxyWaiting`, true while its\npayments cannot leave, `txProxyReason` saying why; `txProxyRestart`, true while a restart\nonto the port Tor moved to is pending."
   method rpcEndpoint(network: tstr) -> tstr description "Loopback RPC URL the node serves for `network`."
   method logTail(lines: int) -> tstr description "The last `lines` lines of the running (or last run) node's log."
 

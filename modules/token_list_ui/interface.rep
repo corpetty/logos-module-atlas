@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-token-list-ui@7fc7ba66f3ab:src/token_list_ui.rep
-// https://github.com/logos-co/logos-token-list-ui/blob/7fc7ba66f3ab609e3d6d5b2ebf237593d493700b/src/token_list_ui.rep
+// Extracted by logos-module-atlas from logos-co/logos-token-list-ui@33d9563d186f:src/token_list_ui.rep
+// https://github.com/logos-co/logos-token-list-ui/blob/33d9563d186f2a1bf27b22c393b6d7fe03c04b3c/src/token_list_ui.rep
 
 // The QML-facing surface of token_list_module's configuration, catalogue and enabled set.
 //

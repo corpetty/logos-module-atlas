@@ -1,17 +1,19 @@
-// Extracted by logos-module-atlas from logos-co/logos-verified-proxy-module@68a3543192bc:src/verified_proxy_impl.h
-// https://github.com/logos-co/logos-verified-proxy-module/blob/68a3543192bc20cd2e42ed4c1533e4a9dd881eec/src/verified_proxy_impl.h
+// Extracted by logos-module-atlas from logos-co/logos-verified-proxy-module@3c4dd15ffff8:src/verified_proxy_impl.h
+// https://github.com/logos-co/logos-verified-proxy-module/blob/3c4dd15ffff83f3c85052de4752e37b07532556a/src/verified_proxy_impl.h
 
 #pragma once
 
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include <logos_json.h>
 #include <logos_module_context.h>
 #include <logos_result.h>
 
 struct ProxyConfig;
+class BeaconBridge;
 class ProxyRuntime;
 class RpcHttpServer;
 
@@ -40,9 +42,10 @@ public:
 
     /// Validate and store the proxy configuration. Synchronous; starts nothing.
     ///
-    /// Required: `trustedBlockRoot` (0x + 64 hex), `executionApiUrls` and
-    /// `beaconApiUrls` (arrays of http/https/ws/wss URLs). The provider must
-    /// support `eth_getProof`.
+    /// Required: `trustedBlockRoot` (0x + 64 hex) and `executionApiUrls`
+    /// (http/https/ws/wss URLs; the provider must support `eth_getProof`).
+    /// `beaconSource` is "module" (the providers enabled in beacon_api_module,
+    /// the default) or "urls" (`beaconApiUrls`).
     ///
     /// `network` is one of mainnet, sepolia, hoodi — enforced here, because an
     /// unrecognised value reaches a `quit()` inside the library and would take
@@ -54,7 +57,8 @@ public:
     ///   "network": "mainnet",
     ///   "trustedBlockRoot": "0x...",
     ///   "executionApiUrls": ["wss://..."],
-    ///   "beaconApiUrls": ["https://..."],
+    ///   "beaconSource": "module",
+    ///   "beaconApiUrls": ["https://..."],                       // "urls" only
     ///   "opExecutionApiUrls": [], "privateTxUrls": [], "archiveUrls": [],
     ///   "logLevel": "INFO", "logFormat": "Json",
     ///   "tuning": { "maxBlockWalk": 1000, "headerStoreLen": 256 },
@@ -138,6 +142,8 @@ public:
     ///   "sync": { "intervalMs": number, "lastSyncedAt": number,
     ///             "failures": number, "consecutiveFailures": number,
     ///             "lastError": string },
+    ///   "checkpoint": { "enabled": bool, "found": bool, "saves": number,
+    ///                   "savedAt": number, "lastError": string },  // cleared by a save
     ///   "counters": { "callsTotal": number, "callsFailed": number,
     ///                 "callsInFlight": number, "callsAdmitted": number,
     ///                 "leakedCalls": number, "heartbeatFailures": number,
@@ -534,5 +540,7 @@ private:
     std::unique_ptr<ProxyConfig> m_cfg;
     std::unique_ptr<ProxyRuntime> m_rt;
     std::unique_ptr<RpcHttpServer> m_http;
+    std::shared_ptr<BeaconBridge> m_beacon;
+    std::vector<std::string> m_beaconUrls;   // what the last successful start() used
     bool m_configured = false;
 };

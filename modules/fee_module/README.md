@@ -8,21 +8,21 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `blockchain` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.0** (released 2026-09-28) · all: 0.1.0 |
+| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [fee_module-v0.1.0](https://github.com/logos-co/logos-modules-release/releases/download/fee_module-v0.1.0/fee_module-0.1.0.lgx) · sha256 `f921dc481e65f630…` |
-| Source | [logos-co/logos-evm-fee-module@5bf49b7](https://github.com/logos-co/logos-evm-fee-module/tree/5bf49b768cf178d2e8c58267f17822060f813fbf) |
-| Pinned by | logos-co/logos-modules-release@ecc846005308 submodules/logos-evm-fee-module (tag fee_module-v0.1.0) |
-| Depends on | [`eth_rpc_module`](../eth_rpc_module/README.md) `~0.1.0` |
+| Package | [fee_module-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/fee_module-v0.2.0/fee_module-0.2.0.lgx) · sha256 `610e7205f14d2d13…` |
+| Source | [logos-co/logos-evm-fee-module@f2065e7](https://github.com/logos-co/logos-evm-fee-module/tree/f2065e787eebcd7fa49f6cf6ab1dc39457cba981) |
+| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-evm-fee-module (tag fee_module-v0.2.0) |
+| Depends on | [`eth_rpc_module`](../eth_rpc_module/README.md) `~0.2.0` |
 | Required by | [`eth_wallet_backend`](../eth_wallet_backend/README.md), [`tx_sender_module`](../tx_sender_module/README.md), [`uniswap_backend`](../uniswap_backend/README.md) |
 | Concurrency | `multi` |
 
 ## Read these first
 
 1. **Contract** — [`fee_module.lidl`](fee_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-fee-module/blob/5bf49b768cf178d2e8c58267f17822060f813fbf/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-fee-module/blob/f2065e787eebcd7fa49f6cf6ab1dc39457cba981/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-fee-module/blob/5bf49b768cf178d2e8c58267f17822060f813fbf/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-fee-module/blob/f2065e787eebcd7fa49f6cf6ab1dc39457cba981/README.md)
 
 ## API at a glance
 
@@ -35,5 +35,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["fee_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-evm-fee-module/5bf49b768cf178d2e8c58267f17822060f813fbf#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install fee_module --version 0.1.0`
+- Contract from source: `nix build 'github:logos-co/logos-evm-fee-module/f2065e787eebcd7fa49f6cf6ab1dc39457cba981#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install fee_module --version 0.2.0`

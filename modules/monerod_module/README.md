@@ -8,11 +8,11 @@
 | Type | `core` · interface `universal` · c++ |
 | Stack | [monero-wallet](../../stacks/monero-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.1** (released 2026-10-07) · all: 0.1.1, 0.1.0 |
+| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [monerod_module-v0.1.1](https://github.com/logos-co/logos-modules-release/releases/download/monerod_module-v0.1.1/monerod_module-0.1.1.lgx) · sha256 `547dfaefb3919c38…` |
-| Source | [logos-co/logos-monerod-module@246ff75](https://github.com/logos-co/logos-monerod-module/tree/246ff75bb1253478516bb47b041c47638c268a7d) |
-| Pinned by | logos-co/logos-modules-release@7eb9ac0f592b submodules/logos-monerod-module (tag monerod_module-v0.1.1) |
+| Package | [monerod_module-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/monerod_module-v0.2.0/monerod_module-0.2.0.lgx) · sha256 `8011990a17f703ef…` |
+| Source | [logos-co/logos-monerod-module@b921a3f](https://github.com/logos-co/logos-monerod-module/tree/b921a3f9f000db15cdb37209de27f1e15e5a0639) |
+| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-monerod-module (tag monerod_module-v0.2.0) |
 | Depends on | — |
 | Required by | [`monerod_ui`](../monerod_ui/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`monerod_module.lidl`](monerod_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/monerod_module_impl.h`](https://github.com/logos-co/logos-monerod-module/blob/246ff75bb1253478516bb47b041c47638c268a7d/src/monerod_module_impl.h). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/monerod_module_impl.h`](https://github.com/logos-co/logos-monerod-module/blob/b921a3f9f000db15cdb37209de27f1e15e5a0639/src/monerod_module_impl.h). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/monero-wallet.md](../../stacks/monero-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monerod-module/blob/246ff75bb1253478516bb47b041c47638c268a7d/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monerod-module/blob/b921a3f9f000db15cdb37209de27f1e15e5a0639/README.md)
 
 ## API at a glance
 
@@ -44,5 +44,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["monerod_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-monerod-module/246ff75bb1253478516bb47b041c47638c268a7d#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install monerod_module --version 0.1.1`
+- Contract from source: `nix build 'github:logos-co/logos-monerod-module/b921a3f9f000db15cdb37209de27f1e15e5a0639#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install monerod_module --version 0.2.0`

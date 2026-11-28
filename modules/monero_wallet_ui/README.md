@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [monero-wallet](../../stacks/monero-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.1** (released 2026-10-07) · all: 0.1.1, 0.1.0 |
+| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [monero_wallet_ui-v0.1.1](https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_ui-v0.1.1/monero_wallet_ui-0.1.1.lgx) · sha256 `30623f654ad32c7b…` |
-| Source | [logos-co/logos-monero-wallet-ui@b2e3c6a](https://github.com/logos-co/logos-monero-wallet-ui/tree/b2e3c6a697751337bcc51a0965a23199ffee6730) |
-| Pinned by | logos-co/logos-modules-release@7eb9ac0f592b submodules/logos-monero-wallet-ui (tag monero_wallet_ui-v0.1.1) |
-| Depends on | [`monero_wallet_backend`](../monero_wallet_backend/README.md) `~0.1.0`, [`monero_wallet_core_module`](../monero_wallet_core_module/README.md) `~0.1.0`, [`monero_node_module`](../monero_node_module/README.md) `~0.1.0` |
+| Package | [monero_wallet_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_ui-v0.2.0/monero_wallet_ui-0.2.0.lgx) · sha256 `07215f09a522ed69…` |
+| Source | [logos-co/logos-monero-wallet-ui@c90c102](https://github.com/logos-co/logos-monero-wallet-ui/tree/c90c10293153e33de183d76e1604e8cb86bb892e) |
+| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-monero-wallet-ui (tag monero_wallet_ui-v0.2.0) |
+| Depends on | [`monero_wallet_backend`](../monero_wallet_backend/README.md) `~0.2.0`, [`monero_wallet_core_module`](../monero_wallet_core_module/README.md) `~0.2.0`, [`monero_node_module`](../monero_node_module/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/monero_wallet_ui.rep`](https://github.com/logos-co/logos-monero-wallet-ui/blob/b2e3c6a697751337bcc51a0965a23199ffee6730/src/monero_wallet_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/monero_wallet_ui.rep`](https://github.com/logos-co/logos-monero-wallet-ui/blob/c90c10293153e33de183d76e1604e8cb86bb892e/src/monero_wallet_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/monero-wallet.md](../../stacks/monero-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/b2e3c6a697751337bcc51a0965a23199ffee6730/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/c90c10293153e33de183d76e1604e8cb86bb892e/README.md)
 
 ## API at a glance
 
@@ -39,6 +39,7 @@
 | `selectedSubaddress` | `selectedSubaddress: int` | property (read-only) |
 | `receiveUri` | `receiveUri: QString` | property (read-only) |
 | `nodeConfigJson` | `nodeConfigJson: QString` | property (read-only) |
+| `torUseJson` | `torUseJson: QString` | property (read-only) |
 | `localNodeJson` | `localNodeJson: QString` | property (read-only) |
 | `historyJson` | `historyJson: QString` | property (read-only) |
 | `pendingJobId` | `pendingJobId: QString` | property (read-only) |
@@ -59,6 +60,8 @@
 | `revealViewKey` | `revealViewKey(QString password) -> QString` | slot |
 | `closeWallet` | `closeWallet()` | slot |
 | `saveNodeConfig` | `saveNodeConfig(QString configJson)` | slot |
+| `setTorUse` | `setTorUse(QString mode) -> QString` | slot |
+| `setLocalSends` | `setLocalSends(QString via) -> QString` | slot |
 | `refreshLocalNode` | `refreshLocalNode()` | slot |
 | `createSubaddress` | `createSubaddress(QString label)` | slot |
 | `selectSubaddress` | `selectSubaddress(int index)` | slot |
@@ -76,8 +79,9 @@
 - provides `{'intent': 'monero.wallet.unlock', 'params': [{'name': 'wallet', 'type': 'string', 'required': True, 'description': "The backend registry's name for the wallet to open"}]}`
 - provides `{'intent': 'monero.accounts.manage', 'handoff': True}`
 - uses `{'intent': 'monero.node.configure', 'cardinality': 'single'}`
+- uses `{'intent': 'tor.manage', 'cardinality': 'single'}`
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-monero-wallet-ui/b2e3c6a697751337bcc51a0965a23199ffee6730#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install monero_wallet_ui --version 0.1.1`
+- Contract from source: `nix build 'github:logos-co/logos-monero-wallet-ui/c90c10293153e33de183d76e1604e8cb86bb892e#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install monero_wallet_ui --version 0.2.0`

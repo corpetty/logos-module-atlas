@@ -1,5 +1,5 @@
 module token_list_module {
-  version "0.1.0"
+  version "0.2.0"
   depends []
 
   method configure(config_json: tstr) -> bool description "Set configuration: `{ listUrls?, proxy?, proxyRequired?, refreshSecs?,\ntimeoutSecs?, useEmbeddedList? }`. Omitted keys keep their stored value.\nEmits `config_changed`, plus `tokens_updated` for any chain the new\nconfig re-serves (`useEmbeddedList` is the one that moves rows)."

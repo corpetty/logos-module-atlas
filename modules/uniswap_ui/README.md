@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.0** (released 2026-09-28) · all: 0.1.0 |
+| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [uniswap_ui-v0.1.0](https://github.com/logos-co/logos-modules-release/releases/download/uniswap_ui-v0.1.0/uniswap_ui-0.1.0.lgx) · sha256 `6a0f7da5f58b699c…` |
-| Source | [logos-co/logos-uniswap-ui@69caca7](https://github.com/logos-co/logos-uniswap-ui/tree/69caca706845475f19c78202e3f5426ef11a7d5c) |
-| Pinned by | logos-co/logos-modules-release@ecc846005308 submodules/logos-uniswap-ui (tag uniswap_ui-v0.1.0) |
-| Depends on | [`uniswap_backend`](../uniswap_backend/README.md) `~0.1.0` |
+| Package | [uniswap_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/uniswap_ui-v0.2.0/uniswap_ui-0.2.0.lgx) · sha256 `faaa28e3148774a8…` |
+| Source | [logos-co/logos-uniswap-ui@65f2518](https://github.com/logos-co/logos-uniswap-ui/tree/65f25180addc51c5740b5f6bfde24b70d7c1a12c) |
+| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-uniswap-ui (tag uniswap_ui-v0.2.0) |
+| Depends on | [`uniswap_backend`](../uniswap_backend/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/uniswap_ui.rep`](https://github.com/logos-co/logos-uniswap-ui/blob/69caca706845475f19c78202e3f5426ef11a7d5c/src/uniswap_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/uniswap_ui.rep`](https://github.com/logos-co/logos-uniswap-ui/blob/65f25180addc51c5740b5f6bfde24b70d7c1a12c/src/uniswap_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-uniswap-ui/blob/69caca706845475f19c78202e3f5426ef11a7d5c/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-uniswap-ui/blob/65f25180addc51c5740b5f6bfde24b70d7c1a12c/README.md)
 
 ## API at a glance
 
@@ -41,6 +41,8 @@
 | `selectedAccount` | `selectedAccount: QString` | property (read-only) |
 | `accountLabelsJson` | `accountLabelsJson: QString` | property (read-only) |
 | `accountWalletsJson` | `accountWalletsJson: QString` | property (read-only) |
+| `accountRosterJson` | `accountRosterJson: QString` | property (read-only) |
+| `signerWalletsJson` | `signerWalletsJson: QString` | property (read-only) |
 | `tokensJson` | `tokensJson: QString` | property (read-only) |
 | `balancesJson` | `balancesJson: QString` | property (read-only) |
 | `balancesRoute` | `balancesRoute: QString` | property (read-only) |
@@ -73,9 +75,10 @@
 
 - uses `{'intent': 'evm.signing.approve', 'cardinality': 'single'}`
 - uses `{'intent': 'evm.accounts.manage', 'cardinality': 'single'}`
+- uses `{'intent': 'wallets.unlock', 'cardinality': 'single'}`
 - uses `{'intent': 'evm.token_lists.configure', 'cardinality': 'single'}`
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-uniswap-ui/69caca706845475f19c78202e3f5426ef11a7d5c#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install uniswap_ui --version 0.1.0`
+- Contract from source: `nix build 'github:logos-co/logos-uniswap-ui/65f25180addc51c5740b5f6bfde24b70d7c1a12c#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install uniswap_ui --version 0.2.0`

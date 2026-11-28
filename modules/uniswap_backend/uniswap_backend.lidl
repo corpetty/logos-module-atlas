@@ -1,5 +1,5 @@
 module uniswap_backend {
-  version "0.1.0"
+  version "0.2.0"
   depends []
 
   method networks() -> tstr description "The chains a swap can happen on: eth_rpc's enabled, in-scope chains that uniswap_module\nholds a deployment for. `{ ok, scope, networks: [{ chainId, name, nativeSymbol,\nnativeDecimals, testnet, verifiedProxyMode }], unsupported: [chainId] }`; `unsupported`\nnames enabled chains Uniswap is not deployed on."
@@ -8,7 +8,7 @@ module uniswap_backend {
   method catalogue(chain_id: int, query: tstr, offset: int, limit: int) -> tstr description "The token picker: token_list's catalogue for `chain_id`, the native row first on the\nfirst page. `{ ok, chainId, total, offset, shown, hasMore, listed, tokens, listError? }`."
   method balances(chain_id: int, address: tstr, tokens_json: tstr) -> tstr description "Balances of `address` on `chain_id` for the native coin, every offered token and any\nextra token rows the caller names (the pair on screen, say). evm_assets' reply:\n`{ ok, chainId, address, tokenSort, balances, route }`."
   method fee_tiers(chain_id: int) -> tstr description "fee_module's tiers for `chain_id`, relayed verbatim."
-  method accounts() -> tstr description "The keystore's accounts, their names and the wallets they were derived under, in one\nreply: `{ ok, accounts, labels?, wallets? }`. Read-only: this module can never create,\nimport or sign."
+  method accounts() -> tstr description "Every EVM account any signer holds, from the signer manager's roster, device accounts\nincluded: `{ ok, accounts, roster?, labels?, wallets?, signerWallets? }`. `roster` is the\nentries as they are, each with every signer holding it, for the account picker. `labels`\nand `wallets` are the keystore's, kept for one release. `signerWallets` is the manager's\nwallets by public name (`seed`, `name`, `locked`, `kinds`): a locked one's accounts aren't\nin the roster until the person unlocks it in the Signer app. With no roster it is the\nkeystore's accounts, as before. Read-only: this module can never create, import or sign."
   method quote(request_json: tstr) -> tstr description "Price a swap without side effects. `request_json`: `{ chainId, from, tokenIn, tokenOut,\namountUnits | amountIn, decimalsIn?, decimalsOut?, symbolIn?, symbolOut?, slippageBps?,\ndeadlineMins?, tier?, recipient?, maxFeePerGas?, maxPriorityFeePerGas?, gasLimits?,\nnonce? }`; a token is an address, \"ETH\", or an offered symbol, and missing decimals are\nlooked up. The fee fields are the user's, in wei, relayed as given, `gasLimits` one per\ncall in build order. The reply is uniswap_module's `build_swap` with the display figures\nand `tx_sender_module`'s `prepare` under `fee`."
   method swap(request_json: tstr) -> tstr description "Build the swap afresh and ask the sender to make it: `{ ok, pending, requestId, handle,\nchainId, from, purpose, amountOutMin, deadline }`. Nothing is signed yet; poll\n`swap_status`."
   method swap_status(request_id: tstr) -> tstr description "Advance a swap and report where it got to: the sender's `send_status` and its `final`,\nread off `status` for a sender that predates it. Polling IS the broadcast. `final:\nfalse` means ask again, refusals included."
@@ -17,7 +17,7 @@ module uniswap_backend {
 
   event networks_changed(chain_id: int) description "A chain's record, its enabled switch, or the device scope moved (`-1`: every chain)."
   event tokens_changed(chain_id: int) description "The tokens offered on `chain_id`, or its native coin's metadata, moved."
-  event accounts_changed(count: int) description "The keystore's accounts moved. `count` is advisory; re-read `accounts`."
+  event accounts_changed(count: int) description "The keystore's or a signer's accounts moved, or a device was plugged in or out. `count`\nis advisory; re-read `accounts`."
   event swap_status_changed(request_id: tstr) description "A swap changed state."
   event swaps_changed(address: tstr) description "A recorded row for `address` changed; empty when the sender named only a hash."
 }

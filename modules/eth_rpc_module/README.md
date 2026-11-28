@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.0** (released 2026-09-28) · all: 0.1.0 |
+| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [eth_rpc_module-v0.1.0](https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_module-v0.1.0/eth_rpc_module-0.1.0.lgx) · sha256 `0d6300f5b314d8e0…` |
-| Source | [logos-co/logos-evm-eth-rpc-module@42cc465](https://github.com/logos-co/logos-evm-eth-rpc-module/tree/42cc465e0cbd748117a0af0cf983404348683335) |
-| Pinned by | logos-co/logos-modules-release@ecc846005308 submodules/logos-evm-eth-rpc-module (tag eth_rpc_module-v0.1.0) |
+| Package | [eth_rpc_module-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_module-v0.2.0/eth_rpc_module-0.2.0.lgx) · sha256 `859984056a6e4823…` |
+| Source | [logos-co/logos-evm-eth-rpc-module@9590ff3](https://github.com/logos-co/logos-evm-eth-rpc-module/tree/9590ff37ab4a93f579fb71a3de35cff9139633ac) |
+| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-evm-eth-rpc-module (tag eth_rpc_module-v0.2.0) |
 | Depends on | — |
 | Required by | [`eth_rpc_ui`](../eth_rpc_ui/README.md), [`eth_wallet_backend`](../eth_wallet_backend/README.md), [`evm_assets_module`](../evm_assets_module/README.md), [`fee_module`](../fee_module/README.md), [`tx_sender_module`](../tx_sender_module/README.md), [`uniswap_backend`](../uniswap_backend/README.md), [`uniswap_module`](../uniswap_module/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`eth_rpc_module.lidl`](eth_rpc_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-eth-rpc-module/blob/42cc465e0cbd748117a0af0cf983404348683335/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-eth-rpc-module/blob/9590ff37ab4a93f579fb71a3de35cff9139633ac/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-eth-rpc-module/blob/42cc465e0cbd748117a0af0cf983404348683335/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-evm-eth-rpc-module/blob/42cc465e0cbd748117a0af0cf983404348683335/docs/specs.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-eth-rpc-module/blob/9590ff37ab4a93f579fb71a3de35cff9139633ac/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-evm-eth-rpc-module/blob/9590ff37ab4a93f579fb71a3de35cff9139633ac/docs/specs.md)
 
 ## API at a glance
 
@@ -68,5 +68,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["eth_rpc_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-evm-eth-rpc-module/42cc465e0cbd748117a0af0cf983404348683335#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install eth_rpc_module --version 0.1.0`
+- Contract from source: `nix build 'github:logos-co/logos-evm-eth-rpc-module/9590ff37ab4a93f579fb71a3de35cff9139633ac#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install eth_rpc_module --version 0.2.0`

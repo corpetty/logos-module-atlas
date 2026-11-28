@@ -8,36 +8,42 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.0** (released 2026-09-28) · all: 0.1.0 |
+| Catalog version | **0.2.1** (released 2026-11-28) · all: 0.2.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [keystore_module-v0.1.0](https://github.com/logos-co/logos-modules-release/releases/download/keystore_module-v0.1.0/keystore_module-0.1.0.lgx) · sha256 `25e657ed66b495ef…` |
-| Source | [logos-co/logos-evm-keystore-module@2318c67](https://github.com/logos-co/logos-evm-keystore-module/tree/2318c679e2b7176967bd45052f3d64b2a8b06931) |
-| Pinned by | logos-co/logos-modules-release@ecc846005308 submodules/logos-evm-keystore-module (tag keystore_module-v0.1.0) |
+| Package | [keystore_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/keystore_module-v0.2.1/keystore_module-0.2.1.lgx) · sha256 `2a4dca90c3e910ae…` |
+| Source | [logos-co/logos-evm-keystore-module@de0b8a1](https://github.com/logos-co/logos-evm-keystore-module/tree/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3) |
+| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-evm-keystore-module (tag keystore_module-v0.2.1) |
 | Depends on | — |
-| Required by | [`eth_wallet_backend`](../eth_wallet_backend/README.md), [`evm_keystore_cli`](../evm_keystore_cli/README.md), [`evm_keystore_ui`](../evm_keystore_ui/README.md), [`evm_signer_cli`](../evm_signer_cli/README.md), [`evm_signer_ui`](../evm_signer_ui/README.md), [`tx_sender_module`](../tx_sender_module/README.md), [`uniswap_backend`](../uniswap_backend/README.md) |
+| Required by | [`eth_wallet_backend`](../eth_wallet_backend/README.md), [`evm_keystore_cli`](../evm_keystore_cli/README.md), [`evm_keystore_ui`](../evm_keystore_ui/README.md), [`signer_manager_module`](../signer_manager_module/README.md), [`uniswap_backend`](../uniswap_backend/README.md) |
 
 ## Read these first
 
 1. **Contract** — [`keystore_module.lidl`](keystore_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-keystore-module/blob/2318c679e2b7176967bd45052f3d64b2a8b06931/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-keystore-module/blob/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-keystore-module/blob/2318c679e2b7176967bd45052f3d64b2a8b06931/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-evm-keystore-module/blob/2318c679e2b7176967bd45052f3d64b2a8b06931/docs/specs.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-keystore-module/blob/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-evm-keystore-module/blob/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3/docs/specs.md)
 
 ## API at a glance
 
 | Method | Signature | Summary |
 |---|---|---|
-| `configure` | `configure(config_json: tstr) -> tstr` | Name who holds the two roles: `{ approver?, custodian? }` → `{ ok, approver, custodian }`. |
+| `configure` | `configure(config_json: tstr) -> tstr` | Name who holds the three roles: `{ approvers?, custodians?, managers? }` → `{ ok, approvers, custodians, managers }`. |
 | `create_mnemonic` | `create_mnemonic(words: int) -> tstr` | Generate a fresh BIP-39 mnemonic of `words` (12/15/18/21/24) — `{ ok, phrase }`. |
 | `import_mnemonic` | `import_mnemonic(params_json: tstr) -> tstr` | Derive + persist an account from a mnemonic, creating its derivation group. |
+| `import_seed_wallet` | `import_seed_wallet(params_json: tstr) -> tstr` | Add a wallet only after verifying its phrase belongs to sourceGroup. |
 | `derive_next_account` | `derive_next_account(params_json: tstr) -> tstr` | Add the next account of a derivation group, without the phrase. |
 | `derive_account_at` | `derive_account_at(params_json: tstr) -> tstr` | Add one account at a chosen index. |
 | `preview_addresses` | `preview_addresses(params_json: tstr) -> tstr` | Addresses a group would derive, without writing anything and without a network. |
+| `preview_mnemonic` | `preview_mnemonic(params_json: tstr) -> tstr` | Read-only recovery-source preview: phrase or keptPhrase + phrasePassword, passphrase?, sourceGroup?, family, chain, account?, from?, count?. |
 | `create_unrelated_account` | `create_unrelated_account(params_json: tstr) -> tstr` | The ONE way to obtain a random key — a key no recovery phrase covers. |
 | `forget_derivation` | `forget_derivation(params_json: tstr) -> tstr` | Stop keeping a group's derivation key. |
 | `remove_group` | `remove_group(params_json: tstr) -> tstr` | Remove a wallet's record and its name. |
-| `list_groups` | `list_groups() -> tstr` | Derivation groups, `{ ok, groups: [...] }`. |
+| `list_groups` | `list_groups() -> tstr` | Derivation groups, `{ ok, groups: [...], lockedWallets, lockedSeeds, addAgain }`. |
+| `restore_unlock_root` | `restore_unlock_root(params_json: tstr) -> tstr` | Add an older build's wallet again, so the signer manager can unlock it: `{ group, phrase ¦ keptPhrase + phrasePassword, passphrase?, password }` records its unlock root, `{ account, password }` an imported key's check… |
+| `set_wallet_name` | `set_wallet_name(params_json: tstr) -> tstr` | Name a wallet — every account file of one seed — `{ group, label, address?, password? }` → `{ ok }`, `group` being any file of it, priced as `set_group_label` prices a name. |
 | `list_derivation_keys` | `list_derivation_keys() -> tstr` | What the key directory holds: `{ ok, groups, staged, unexplained }`. |
+| `older_keystore` | `older_keystore() -> tstr` | What an older build left in the module's `keystore/` directory, which this build no longer reads (its own is `keystore/v2/`): `{ ok, accounts, keys, phrases, devices, documents, left }`. |
+| `move_older_keystore` | `move_older_keystore() -> tstr` | Move it in (Tier D). |
 | `get_provenance` | `get_provenance() -> tstr` | Where each account came from, `{ ok, accounts: { <address>: {...} } }`. |
 | `get_account_wallets` | `get_account_wallets() -> tstr` | Wallet ownership for account pickers, `{ ok, wallets: { <address>: { wallet, index? } } }`. |
 | `settle` | `settle() -> tstr` | Bring the keystore directory to a state the layout explains, and report both what it DID and what is left: `{ ok, swept, promoted, unexplained, links, staged, importStages }`. |
@@ -49,6 +55,10 @@
 | `has_address` | `has_address(address: tstr) -> bool` |  |
 | `delete_account` | `delete_account(address: tstr, password: tstr) -> bool` |  |
 | `change_password` | `change_password(address: tstr, old_password: tstr, new_password: tstr) -> tstr` | Re-encrypt a vault under a new password. |
+| `change_wallet_password` | `change_wallet_password(params_json: tstr) -> tstr` | Put every file of a wallet under one password: `{ seed, passwords: [old…], newPassword }` → `{ ok, changed, already, left: [{ kind, id, address? }] }`. |
+| `opens_wallet` | `opens_wallet(params_json: tstr) -> tstr` | Whether `password` opens any file of a wallet, which adding to it takes: `{ seed, password }` → `{ ok, opens }`. |
+| `delete_bitcoin_account` | `delete_bitcoin_account(params_json: tstr) -> tstr` | Remove a Bitcoin account, whose wallet file holds its only key here: `{ group, password }` → `{ ok, removed }`. |
+| `remove_wallet` | `remove_wallet(params_json: tstr) -> tstr` | Remove a wallet and every file of it here, then the Signer's record of it: `{ seed, password }` → `{ ok, seed, accounts, files }`. |
 | `set_label` | `set_label(address: tstr, label: tstr, password: tstr) -> tstr` | Name an account, or clear the name with an empty string. |
 | `get_labels` | `get_labels() -> tstr` | Account names, `{ ok, labels: { <address>: <name> } }`. |
 | `set_group_label` | `set_group_label(params_json: tstr) -> tstr` | Name a wallet, or clear the name with an empty string. |
@@ -62,6 +72,28 @@
 | `acknowledge` | `acknowledge(handle: tstr) -> tstr` | Claim a request for display. |
 | `approve` | `approve(handle: tstr, bundle_id: tstr, password: tstr) -> tstr` | The human said yes. |
 | `reject` | `reject(handle: tstr) -> bool` | The human said no. |
+| `signer_info` | `signer_info() -> tstr` | `{ ok, interface, kind, model, families, requestKinds, showsRequest, collects }`. |
+| `signer_accounts` | `signer_accounts() -> tstr` | Every account as public material, `{ ok, accounts }`. |
+| `sign` | `sign(request_json: tstr) -> tstr` | Sign the hashes the manager prepared, with the account's password or inside an unlock. |
+| `sign_status` | `sign_status(job: tstr) -> tstr` | `{ ok, job, state, code?, error? }`. |
+| `sign_result` | `sign_result(job: tstr) -> tstr` | `{ ok, job, signatures }`, repeatable until the job is swept. |
+| `cancel_sign` | `cancel_sign(job: tstr) -> tstr` | `{ ok, job }`. |
+| `unlock_key` | `unlock_key(request_json: tstr) -> tstr` | A seed's unlock key, for the signer manager to unlock the wallet's data: `{ seed, index, secret }`, the secret being the wallet's password → `{ ok, job }`, done at once. |
+| `unlock_key_status` | `unlock_key_status(job: tstr) -> tstr` | `{ ok, job, state, code?, error? }`. |
+| `unlock_key_result` | `unlock_key_result(job: tstr) -> tstr` | `{ ok, job, key }`, once: the job forgets it. |
+| `cancel_unlock_key` | `cancel_unlock_key(job: tstr) -> tstr` | `{ ok, job }`. |
+| `unlock` | `unlock(params_json: tstr) -> tstr` | Hold an account's key in memory until `ttlMs` passes or `count` requests are signed. |
+| `lock` | `lock(params_json: tstr) -> tstr` | `{ account? }` locks one account, `{}` every one → `{ ok, locked }`. |
+| `unlocked` | `unlocked() -> tstr` | `{ ok, unlocked: [{ account, expiresInMs, countLeft }] }`. |
+| `database_key` | `database_key(params_json: tstr) -> tstr` | A Bitcoin wallet's database key for an open request the keys app approved: `{ group, password? }` → `{ ok, group, databaseKey }`, from its unlock when no password. |
+| `device_database_key` | `device_database_key(params_json: tstr) -> tstr` | The database key of a Bitcoin wallet whose key is on a device, for an open the keys app approved. |
+| `device_wallets` | `device_wallets() -> tstr` | The device accounts with a database key here: `{ ok, wallets: [{ signer, account, createdMs }] }`. |
+| `forget_device_wallet` | `forget_device_wallet(params_json: tstr) -> tstr` | Forget a device account's database key: `{ signer, account }` → `{ ok, forgotten }`. |
+| `import_bitcoin` | `import_bitcoin(params_json: tstr) -> tstr` | A Bitcoin wallet from a phrase: `{ phrase, passphrase?, family, chain, account?, password, label?, keepPhrase?: { password } }`, or `{ keptPhrase, phrasePassword, … }` in place of `phrase` → `{ ok, group, family, chai… |
+| `show_phrase` | `show_phrase(params_json: tstr) -> tstr` | A kept phrase's words, for the keys app to show: `{ phrase, password }` → `{ ok, phrase, words }`. |
+| `forget_phrase` | `forget_phrase(params_json: tstr) -> tstr` | Remove a kept phrase, no password needed: `{ phrase }` → `{ ok, forgotten }`. |
+| `list_phrases` | `list_phrases() -> tstr` | Every kept phrase: `{ ok, phrases: [{ id, groups, staged }] }`. |
+| `account_descriptors` | `account_descriptors(params_json: tstr) -> tstr` | A Bitcoin wallet's descriptors, for the keys app to show: `{ group }` → `{ ok, group, external, internal }`. |
 | `caller_identity` | `caller_identity() -> tstr` | Observability: what this module currently sees as its caller. |
 
 | Event | Payload | Summary |
@@ -69,9 +101,12 @@
 | `accounts_changed` | `accounts_changed(count: int)` | Anything a reader shows about the accounts moved — the set itself, or the names and wallets it is displayed under. |
 | `approval_offered` | `approval_offered(handle: tstr)` | A new request is waiting. |
 | `approval_settled` | `approval_settled(handle: tstr, state: tstr)` | A request reached a terminal state. |
+| `signer_accounts_changed` | `signer_accounts_changed(count: int)` | The signer interface's account event, sent with every `accounts_changed`. |
+| `signer_changed` | `signer_changed(state: tstr)` | The signer interface's device event. |
+| `sign_progress` | `sign_progress(job: tstr, state: tstr)` | The signer interface's job event. |
 
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["keystore_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-evm-keystore-module/2318c679e2b7176967bd45052f3d64b2a8b06931#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install keystore_module --version 0.1.0`
+- Contract from source: `nix build 'github:logos-co/logos-evm-keystore-module/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install keystore_module --version 0.2.1`

@@ -1,0 +1,24 @@
+module zcash_node_module {
+  version "0.2.0"
+  depends []
+
+  method servers(network: tstr) -> tstr description "`{ ok, network, preset, servers: [{ id, url, operator, label, enabled, classes, source,\ndirect }], proxy, proxyRequired, localNode, chainSource, own, localSends,\nlocalSendsFor }`. localSendsFor: the sources localSends applies to; absent, `local` only."
+  method set_servers(network: tstr, list_json: tstr) -> tstr description "Replaces the list with a JSON array of servers (https only, unique ids, one\nenabled at least); the preset becomes `custom`. Regtest also takes\n`http://127.0.0.1:port`, and an empty list. Backend only."
+  method apply_preset(network: tstr, name: tstr) -> tstr description "`two-operators`, `single` or `custom`; regtest has none. Backend only."
+  method set_proxy(network: tstr, config_json: tstr) -> tstr description "`{ proxy, proxyRequired }`; the proxy is `tor` (the built-in Tor, the default), the\nuser's own as socks5h://host:port, or `direct` on regtest. Backend only."
+  method route_table(network: tstr) -> tstr description "`{ ok, network, proxy, proxyRequired, crossCheck, sync, details, taddr, broadcast,\nmempool, tip, direct, torUse, directFor }`, each class a list of `{ id, url, operator }`.\n`proxy` is what to dial through; `direct` the servers and `directFor` the classes that\ngo without it. Backend and wallet core."
+  method server_health(network: tstr) -> tstr description "`{ ok, network, overall, pending, servers: [{ id, reachable, rttMs, chain, branchId,\nheight, protocolVersion, lightwalletdVersion, vendor, suspect, lastError, checkedAt }],\ntor, torUse, torUseChosen, torUseMigrated }`; `tor` is the built-in Tor's `{ state,\nprogress, detail }` when the network uses it, else null."
+  method clear_suspect(network: tstr, server_id: tstr) -> tstr description "`{ ok, network, serverId, cleared }`. Backend only."
+  method local_node(network: tstr) -> tstr description "`{ ok, enabled, available, status?, error? }`: whether reads go to the local node, and\nwhether zebrad_module runs it for `network`; `status` is its status()."
+  method set_local_node(network: tstr, enabled: bool) -> tstr description "Reads from the local node over IPC, sends as set_local_sends says. `{ ok, network,\nlocalNode }`. Backend only."
+  method set_chain_source(network: tstr, source: tstr) -> tstr description "`public`, `local` or `own`: the server list, the local node, or the user's own server.\nOnly public servers follow Use Tor for. `{ ok, network, chainSource }`. Backend only."
+  method set_own_server(network: tstr, config_json: tstr) -> tstr description "`{ url, tor, label? }`: the user's own lightwalletd, which then takes every read, and the\nsends as set_local_sends says; an empty url forgets it. `{ ok, network, own, chainSource }`. Backend only."
+  method set_local_sends(network: tstr, via: tstr) -> tstr description "With the local node or the user's own server, `servers` (through them, always over Tor) or\n`node` (through the node or that server; no public server is contacted). `{ ok, network, localSends }`. Backend only."
+  method watch(network: tstr) -> tstr description "The network a wallet is open on, or \"\" for none: only its servers are checked, and only\nit keeps the built-in Tor asked. Until a backend calls this, every network is.\n`{ ok, watching }`. Backend only."
+  method tor_use(network: tstr) -> tstr description "`{ ok, network, torUse, torUseChosen, torUseMigrated }`: what goes through Tor on `network`."
+  method set_tor_use(network: tstr, mode: tstr) -> tstr description "`all`, `identifying` or `none` for `network`; refused while a wallet is open. Backend only."
+  method set_wallet_open(network: tstr, open: bool) -> tstr description "Whether a wallet is open on `network`, which locks torUse. Backend only."
+
+  event server_health_changed(network: tstr, payload: tstr) description "server_health()'s reply, when anything but round-trip times changed."
+  event routes_changed(network: tstr) description "route_table(network) would now answer differently."
+}

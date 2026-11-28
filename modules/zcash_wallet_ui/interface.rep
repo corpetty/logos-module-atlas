@@ -1,0 +1,131 @@
+// Extracted by logos-module-atlas from logos-co/logos-zcash-wallet-ui@908ba4ca7534:src/zcash_wallet_ui.rep
+// https://github.com/logos-co/logos-zcash-wallet-ui/blob/908ba4ca75340105c19906836aca126e81fc3c9e/src/zcash_wallet_ui.rep
+
+// Secrets (passwords, the recovery phrase, the viewing key) cross only as SLOT arguments and
+// SLOT return values: a PROP is cached and broadcast to every replica. ci.yml enforces it.
+// Every PROP is a JSON string; EMPTY means "not read yet", shown as an em-dash.
+class ZcashWalletUi
+{
+    PROP(QString lastError="" READONLY)
+    // A wallet job (open, create, restore, close, change password) is in flight.
+    PROP(bool busy=false READONLY)
+    PROP(QString pendingJobId="" READONLY)
+    PROP(QString pendingJobKind="" READONLY)
+    // { jobId, kind, state, error, name } of the last settled job; answers zcash.wallet.unlock.
+    PROP(QString lastJobJson="" READONLY)
+    // wallet_status(): { open, name?, network?, birthdayHeight? }
+    PROP(QString statusJson="{}" READONLY)
+    // sync_status().sync: { state, tip, birthday, fullyScanned, blocksScanned, lastError, ... }
+    PROP(QString syncJson="" READONLY)
+    // { networks, active }
+    PROP(QString networksJson="{}" READONLY)
+    // [{ name, network, birthdayHeight, createdAt }] on the active network.
+    PROP(QString walletsJson="[]" READONLY)
+    // balances() in zatoshis, plus ...Zec display strings and spendPool: the shielded balance
+    // Send spends (Ironwood + Sapling), with what is pending.
+    PROP(QString balancesJson="" READONLY)
+    // receive_info(): { unified, transparent }
+    PROP(QString receiveJson="" READONLY)
+    // QR module matrices { size, bits }, drawn by the view as rectangles.
+    PROP(QString shieldedQrJson="" READONLY)
+    PROP(QString transparentQrJson="" READONLY)
+    // servers() and server_health() of the node module, for the active network. servers()
+    // carries localNode: whether reads go to the local node.
+    PROP(QString serversJson="" READONLY)
+    PROP(QString serverHealthJson="" READONLY)
+    // local_node() plus the network it describes, read while the servers pane is on screen:
+    // { network, enabled, available, status?, error? }, status being zebrad_module's status().
+    PROP(QString localNodeJson="" READONLY)
+    // tor_use() for the active network: { torUse, torUseChosen, torUseMigrated, network }. "" until
+    // read, and from a backend too old to have it: the view then asks nothing.
+    PROP(QString torUseJson="" READONLY)
+    // history(page): { page, pageSize, rows }, amounts with ...Zec display strings.
+    PROP(QString historyJson="" READONLY)
+    PROP(int historyPage=0 READONLY)
+    // The send or shielding under review, "" when none, and send_status() for it.
+    PROP(QString sendRequestId="" READONLY)
+    PROP(QString sendStatusJson="{}" READONLY)
+    PROP(QString sendError="" READONLY)
+    // migration_status(): { active, status, migratable, migrated, transactions, mined, inFlight,
+    // paused, needsApproval, ... } with ...Zec strings; "" when not read.
+    PROP(QString migrationJson="" READONLY)
+    // prepare_migration()'s preview under review, with ...Zec strings; "" when none.
+    PROP(QString migrationPlanJson="" READONLY)
+    // The migration job in flight: plan, approve, pause, resume or cancel; "" when none.
+    PROP(QString migrationJobKind="" READONLY)
+    PROP(QString migrationError="" READONLY)
+
+    // refresh() keeps lastError; clearAndRefresh() is the user-initiated one.
+    SLOT(void refresh())
+    SLOT(void clearAndRefresh())
+
+    // ---- wallet management: the only SLOTs that take or return a secret ----
+    SLOT(void setActiveNetwork(QString network))
+    SLOT(void openWallet(QString name, QString password))
+    SLOT(void createWallet(QString name, QString password))
+    SLOT(void restoreWallet(QString name, QString password, QString phrase, int birthdayHeight))
+    SLOT(void changePassword(QString oldPassword, QString newPassword))
+    // Returned once for display; the view drops it. Never published, never logged.
+    SLOT(QString revealSeed(QString password))
+    SLOT(QString exportViewingKey(QString password))
+    SLOT(void closeWallet())
+
+    // ---- spending: request, review, approve with the password ----
+    // A recipient address with a ZEC amount, or a zcash: URI (amount and memo then come from it).
+    SLOT(void prepareSend(QString recipient, QString amountZec, QString memo, bool allowMixedPools))
+    // Shields everything at one transparent address, reviewed and approved like a send.
+    SLOT(void shieldAddress(QString address))
+    SLOT(void approveSend(QString password))
+    // Cancels a send still preparing or previewed; dismissSend clears a settled one locally.
+    SLOT(void cancelSend())
+    SLOT(void dismissSend())
+
+    // ---- the ZIP 318 migration: plan, review, approve with the password ----
+    SLOT(void planMigration())
+    // Every spendable Orchard note into the shielded balance in one transaction, the whole
+    // amount public; reviewed and approved like a send.
+    SLOT(void migrateNow())
+    // Signs exactly the plan on screen: its id and digest stay in the backend half.
+    SLOT(void approveMigration(QString password))
+    SLOT(void pauseMigration())
+    SLOT(void resumeMigration())
+    SLOT(void cancelMigration())
+    // Drops the plan under review, locally.
+    SLOT(void dismissMigrationPlan())
+
+    // ---- receiving, history and network ----
+    SLOT(void newAddress())
+    // address_valid(): { ok, valid, kind, shielded, receivers? } or { ok, valid: false, reason }.
+    SLOT(QString addressValid(QString text))
+    SLOT(void refreshHistory())
+    SLOT(void showHistoryPage(int page))
+
+    // ---- servers and privacy: refused while a wallet is open, applied when one opens ----
+    // Each returns "" or the refusal: the servers sheet is modal, so lastError would sit behind it.
+    // all, identifying or none: what goes through Tor, for the active network. Node's first Save sends it too.
+    SLOT(QString setTorUse(QString mode))
+    // Which Tor: "tor" (built in) or a socks5h://host:port; "direct" on regtest only.
+    SLOT(QString setProxy(QString proxy))
+    // A URL, or a bare host[:port], and an optional name. The node module normalizes the URL: a
+    // host on the user's network takes http and port 9067, any other https.
+    SLOT(QString addServer(QString address, QString name))
+    SLOT(QString removeServer(QString id))
+    SLOT(QString setServerEnabled(QString id, bool enabled))
+    // Off: the server is reached without Tor. https servers only: the user's own network never
+    // goes through Tor, and an onion service always does.
+    SLOT(QString setServerTor(QString id, bool tor))
+    // Reads from zebrad_module over Logos IPC; broadcasts stay on the servers.
+    SLOT(QString setLocalNode(bool enabled))
+    // Where the chain comes from: public, local (Zebra in Logos) or own (the address saved below).
+    SLOT(QString setChainSource(QString source))
+    // A lightwalletd the user runs, made the source; tor applies to an internet host only. "" forgets it.
+    SLOT(QString setOwnServer(QString address, bool tor))
+    // With the node in Logos: payments go through the servers (always over Tor) or the node.
+    SLOT(QString setLocalSends(QString via))
+    // two-operators (the servers picked for you) or custom (the list as it is, edited by hand).
+    SLOT(QString applyPreset(QString name))
+    // The servers sheet is open (renewed each minute) or closed. With no wallet open, the
+    // backend has servers checked only while it is.
+    SLOT(void watchServers(bool on))
+    SLOT(void refreshLocalNode())
+}

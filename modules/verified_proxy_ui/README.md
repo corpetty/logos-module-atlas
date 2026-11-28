@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.0** (released 2026-09-29) · all: 0.1.0 |
+| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [verified_proxy_ui-v0.1.0](https://github.com/logos-co/logos-modules-release/releases/download/verified_proxy_ui-v0.1.0/verified_proxy_ui-0.1.0.lgx) · sha256 `94546afb2df4cf40…` |
-| Source | [logos-co/logos-verified-proxy-ui@28d4cdd](https://github.com/logos-co/logos-verified-proxy-ui/tree/28d4cdd7cbbe7f6819739c687105c725ca492da1) |
-| Pinned by | logos-co/logos-modules-release@b504625323a0 submodules/logos-verified-proxy-ui (tag verified_proxy_ui-v0.1.0) |
-| Depends on | [`verified_proxy_module`](../verified_proxy_module/README.md) `~0.1.0` |
+| Package | [verified_proxy_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/verified_proxy_ui-v0.2.0/verified_proxy_ui-0.2.0.lgx) · sha256 `1ca182b42a0b80f1…` |
+| Source | [logos-co/logos-verified-proxy-ui@552125d](https://github.com/logos-co/logos-verified-proxy-ui/tree/552125d0ef645ceafd822ec505f20089d7f7b17b) |
+| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-verified-proxy-ui (tag verified_proxy_ui-v0.2.0) |
+| Depends on | [`verified_proxy_module`](../verified_proxy_module/README.md) `~0.2.0`, [`beacon_api_module`](../beacon_api_module/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/VerifiedProxyBackend.rep`](https://github.com/logos-co/logos-verified-proxy-ui/blob/28d4cdd7cbbe7f6819739c687105c725ca492da1/src/VerifiedProxyBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/VerifiedProxyBackend.rep`](https://github.com/logos-co/logos-verified-proxy-ui/blob/552125d0ef645ceafd822ec505f20089d7f7b17b/src/VerifiedProxyBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-verified-proxy-ui/blob/28d4cdd7cbbe7f6819739c687105c725ca492da1/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-verified-proxy-ui/blob/552125d0ef645ceafd822ec505f20089d7f7b17b/README.md)
 
 ## API at a glance
 
@@ -38,6 +38,7 @@
 | `stop` | `stop()` | slot |
 | `refreshStatus` | `refreshStatus()` | slot |
 | `fetchFinalizedRoot` | `fetchFinalizedRoot(QString beaconUrl)` | slot |
+| `fetchFinalizedRootFromModule` | `fetchFinalizedRootFromModule(int chainId)` | slot |
 | `callRpc` | `callRpc(QString method, QString paramsJson)` | slot |
 
 | Event | Payload | Summary |
@@ -56,5 +57,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-verified-proxy-ui/28d4cdd7cbbe7f6819739c687105c725ca492da1#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install verified_proxy_ui --version 0.1.0`
+- Contract from source: `nix build 'github:logos-co/logos-verified-proxy-ui/552125d0ef645ceafd822ec505f20089d7f7b17b#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install verified_proxy_ui --version 0.2.0`

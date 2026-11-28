@@ -1,0 +1,59 @@
+module zcash_wallet_backend {
+  version "0.2.0"
+  depends []
+
+  method configure(roles_json: tstr) -> tstr description "CUSTODIAN. Replaces both roles: `{ approvers?, custodians? }`. Total, and saved."
+  method caller_identity() -> tstr description "`{ ok, kind, identity, approvers, custodians }`: who this call came from."
+  method list_networks() -> tstr description "`{ ok, networks, active }`."
+  method set_active_network(network: tstr) -> tstr description "CUSTODIAN. Refused while a wallet is open."
+  method list_wallets() -> tstr description "`{ ok, wallets }` on the active network."
+  method create_wallet(name: tstr, password: tstr) -> tstr description "CUSTODIAN. Each returns `{ ok, jobId }`; poll job_status."
+  method restore_wallet(params_json: tstr) -> tstr description "`params_json`: `{ name, password, phrase, birthdayHeight }`."
+  method open_wallet(name: tstr, password: tstr) -> tstr
+  method change_password(old_password: tstr, new_password: tstr) -> tstr
+  method close_wallet() -> tstr description "Either role."
+  method job_status(job_id: tstr) -> tstr description "`{ ok, jobId, kind, state, result?, error? }`."
+  method reveal_seed(password: tstr) -> tstr description "CUSTODIAN. Passed to the engine, which checks the password."
+  method export_viewing_key(password: tstr) -> tstr
+  method wallet_status() -> tstr
+  method sync_status() -> tstr
+  method balances() -> tstr
+  method receive_info() -> tstr description "`{ ok, unified, transparent }`."
+  method new_address() -> tstr description "Either role. A new diversified shielded address."
+  method address_valid(text: tstr) -> tstr description "What kind of address `text` is on the active network, or why it is not one."
+  method history(page: int) -> tstr description "The engine's history page, newest first."
+  method servers() -> tstr description "The node module's view, for the active network."
+  method server_health() -> tstr
+  method apply_preset(name: tstr) -> tstr description "CUSTODIAN. Passed to the node module."
+  method set_proxy(config_json: tstr) -> tstr
+  method set_servers(list_json: tstr) -> tstr description "`[{ id, url, operator, label?, enabled?, classes? }]`; the preset becomes `custom`."
+  method clear_suspect(server_id: tstr) -> tstr
+  method watch_servers(on: bool) -> tstr description "CUSTODIAN. The app shows the servers (renewed within 3 minutes) or no longer. With no\nwallet open, the active network's servers are checked only while it does."
+  method set_local_node(enabled: bool) -> tstr description "CUSTODIAN. Reads from the local node (zebrad_module) over IPC; sends as set_local_sends says."
+  method set_chain_source(source: tstr) -> tstr description "CUSTODIAN. Where the active network's chain comes from: `public`, `local` or `own`."
+  method set_own_server(config_json: tstr) -> tstr description "CUSTODIAN. `{ url, tor, label? }`: the user's own server, which then takes every read, and\nthe sends as set_local_sends says; an empty url forgets it."
+  method set_local_sends(via: tstr) -> tstr description "CUSTODIAN. With your own node, in Logos or a server at an address, sends go through the\nservers over Tor (`servers`) or through your node, with no server contacted (`node`)."
+  method local_node() -> tstr description "`{ ok, enabled, available, status?, error? }` for the active network."
+  method set_tor_use(mode: tstr) -> tstr description "CUSTODIAN. What goes through Tor on the active network: `all`, `identifying` or `none`.\nRefused while a wallet is open or opening."
+  method tor_use() -> tstr description "The active network's `{ ok, network, torUse, torUseChosen, torUseMigrated }`, from the\nnode module."
+  method prepare_send(request_json: tstr) -> tstr description "Any named module. `request_json`: `{ recipients: [{ address, amount (zatoshis),\nmemo? }] }` or `{ uri }`, plus `allowMixedPools?`. `{ ok, requestId }`; one open\nsend per wallet."
+  method send_status(request_id: tstr) -> tstr description "`{ ok, requestId, state: preparing|previewed|signing|sent|failed|expired|cancelled|unknown,\nrequester, preview, result, error, ttlSecs }`."
+  method list_sends() -> tstr description "`{ ok, sends: [{ requestId, state, requester }] }`."
+  method approve_send(request_id: tstr, password: tstr) -> tstr description "APPROVER. Proves, signs and broadcasts a previewed send with the wallet password."
+  method cancel_send(request_id: tstr) -> tstr description "The requester or an approver, until approval."
+  method prepare_shielding(address: tstr) -> tstr description "Either role. Shields everything at one transparent address, or with an empty\naddress every address above the threshold, one transaction each; reviewed and\napproved through approve_send like a send. `{ ok, requestId }`."
+  method migration_status() -> tstr description "The Orchard-to-Ironwood run: status, counts, ZEC migrated, paused, needs approval."
+  method prepare_migration(choice: tstr) -> tstr description "Either role. `choice` \"private\" plans the ZIP 318 run for review: `{ ok, jobId }`, whose\nresult holds `{ planId, preview }` with the schedule, fees, expiry, the amounts made\npublic and a digest. \"now\" moves every spendable Orchard note into Ironwood in one\ntransaction, the whole amount public, reviewed and approved through approve_send like a\nsend: `{ ok, requestId }`."
+  method approve_migration(plan_id: tstr, digest: tstr, password: tstr) -> tstr description "APPROVER. Signs exactly the plan reviewed, checked by its digest. `{ ok, jobId }`."
+  method pause_migration() -> tstr description "Either role. `{ ok, jobId }`."
+  method resume_migration() -> tstr
+  method cancel_migration() -> tstr
+
+  event wallet_state_changed(payload: tstr)
+  event sync_progress(payload: tstr)
+  event balance_changed(payload: tstr)
+  event server_health_changed(payload: tstr)
+  event job_finished(job_id: tstr, state: tstr)
+  event send_status_changed(request_id: tstr, state: tstr)
+  event migration_changed(payload: tstr)
+}

@@ -1,0 +1,48 @@
+module zcash_wallet_cli {
+  version "0.2.0"
+  depends []
+
+  method caller_identity() -> tstr
+  method list_networks() -> tstr
+  method set_active_network(network: tstr) -> tstr
+  method list_wallets() -> tstr
+  method create_wallet(name: tstr, password: tstr) -> tstr
+  method restore_wallet(params_json: tstr) -> tstr description "`params_json`: `{ name, password, phrase, birthdayHeight }`, best passed as `@file`."
+  method open_wallet(name: tstr, password: tstr) -> tstr
+  method change_password(old_password: tstr, new_password: tstr) -> tstr
+  method close_wallet() -> tstr
+  method job_status(job_id: tstr) -> tstr
+  method reveal_seed(password: tstr) -> tstr
+  method export_viewing_key(password: tstr) -> tstr
+  method wallet_status() -> tstr
+  method sync_status() -> tstr
+  method balances() -> tstr
+  method receive_info() -> tstr
+  method address_new() -> tstr
+  method history(page: int) -> tstr
+  method address_valid(text: tstr) -> tstr
+  method servers() -> tstr
+  method server_health() -> tstr
+  method apply_preset(name: tstr) -> tstr
+  method set_proxy(config_json: tstr) -> tstr
+  method set_servers(list_json: tstr) -> tstr description "A JSON array of `{ id, url, operator, label?, enabled, classes? }`; needs the custodian role."
+  method clear_suspect(server_id: tstr) -> tstr
+  method set_local_node(enabled: bool) -> tstr description "Reads from the local node over IPC, broadcasts over Tor; needs the custodian role."
+  method local_node() -> tstr
+  method set_tor_use(mode: tstr) -> tstr description "What goes through Tor on every network: `all`, `identifying` or `none`. Needs the\ncustodian role, and no wallet open."
+  method tor_use() -> tstr
+  method prepare_send(request_json: tstr) -> tstr description "`request_json`: `{ recipients: [{ address, amount (zatoshis), memo? }] }` or `{ uri }`."
+  method send_status(request_id: tstr) -> tstr
+  method list_sends() -> tstr
+  method approve_send(request_id: tstr, password: tstr) -> tstr description "Needs the approver role; the password is best passed as `@file`."
+  method cancel_send(request_id: tstr) -> tstr
+  method prepare_shielding(address: tstr) -> tstr
+  method migration_status() -> tstr
+  method prepare_migration(choice: tstr) -> tstr description "`choice` is \"private\", the ZIP 318 run, or \"now\": every Orchard note in one\ntransaction, the whole amount public, then reviewed and approved like a send."
+  method approve_migration(plan_id: tstr, digest: tstr, password: tstr) -> tstr description "Needs the approver role; the password is best passed as `@file`."
+  method pause_migration() -> tstr
+  method resume_migration() -> tstr
+  method cancel_migration() -> tstr
+
+  event job_settled(job_id: tstr, state: tstr)
+}

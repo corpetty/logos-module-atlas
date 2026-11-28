@@ -8,25 +8,30 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [platform](../../stacks/platform.md) · category `general` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.3.0** (released 2026-09-28) · all: 0.3.0 |
+| Catalog version | **0.4.0** (released 2026-11-28) · all: 0.4.0, 0.3.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [accounts_ui-v0.3.0](https://github.com/logos-co/logos-modules-release/releases/download/accounts_ui-v0.3.0/accounts_ui-0.3.0.lgx) · sha256 `f5a5fecb0bb80e59…` |
-| Source | [logos-co/logos-accounts-ui@026565e](https://github.com/logos-co/logos-accounts-ui/tree/026565ee83587368ed07f64a6614bde2663f8869) |
-| Pinned by | logos-co/logos-modules-release@91ade4e2e946 submodules/logos-accounts-ui (tag accounts_ui-v0.3.0) |
-| Depends on | — |
+| Package | [accounts_ui-v0.4.0](https://github.com/logos-co/logos-modules-release/releases/download/accounts_ui-v0.4.0/accounts_ui-0.4.0.lgx) · sha256 `f5e475359e520894…` |
+| Source | [logos-co/logos-accounts-ui@07ec432](https://github.com/logos-co/logos-accounts-ui/tree/07ec432af65b02c74411a86b292f3c80520dccfd) |
+| Pinned by | logos-co/logos-modules-release@7c0bca3c6e1e submodules/logos-accounts-ui (tag accounts_ui-v0.4.0) |
+| Depends on | [`lez_core`](../lez_core/README.md), [`libp2p_module`](../libp2p_module/README.md) |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/AccountsBackend.rep`](https://github.com/logos-co/logos-accounts-ui/blob/026565ee83587368ed07f64a6614bde2663f8869/src/AccountsBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/AccountsBackend.rep`](https://github.com/logos-co/logos-accounts-ui/blob/07ec432af65b02c74411a86b292f3c80520dccfd/src/AccountsBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/platform.md](../../stacks/platform.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-accounts-ui/blob/026565ee83587368ed07f64a6614bde2663f8869/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-accounts-ui/blob/07ec432af65b02c74411a86b292f3c80520dccfd/README.md)
 
 ## API at a glance
 
 | Method | Signature | Summary |
 |---|---|---|
 | `storeUrl` | `storeUrl: QString` | property (read-only) |
+| `relaySupported` | `relaySupported: bool` | property (read-only) |
+| `relay` | `relay: QString` | property (read-only) |
+| `relayToken` | `relayToken: QString` | property (read-only) |
+| `relayAvailable` | `relayAvailable: bool` | property (read-only) |
+| `sponsored` | `sponsored: bool` | property (read-only) |
 | `statusText` | `statusText: QString` | property (read-only) |
 | `storeProblem` | `storeProblem: QString` | property (read-only) |
 | `vaultProblem` | `vaultProblem: QString` | property (read-only) |
@@ -52,6 +57,8 @@
 | `stageRevoke` | `stageRevoke(int index)` | slot |
 | `discardPending` | `discardPending()` | slot |
 | `publish` | `publish()` | slot |
+| `useRelay` | `useRelay(bool on)` | slot |
+| `chooseRelay` | `chooseRelay(QString multiaddr, QString token)` | slot |
 | `dismissNotice` | `dismissNotice()` | slot |
 
 | Event | Payload | Summary |
@@ -63,5 +70,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-accounts-ui/026565ee83587368ed07f64a6614bde2663f8869#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install accounts_ui --version 0.3.0`
+- Contract from source: `nix build 'github:logos-co/logos-accounts-ui/07ec432af65b02c74411a86b292f3c80520dccfd#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install accounts_ui --version 0.4.0`

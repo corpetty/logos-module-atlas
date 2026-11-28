@@ -8,21 +8,21 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.0** (released 2026-09-28) · all: 0.1.0 |
+| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [eth_wallet_backend-v0.1.0](https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_backend-v0.1.0/eth_wallet_backend-0.1.0.lgx) · sha256 `afe28c6cf449d20a…` |
-| Source | [logos-co/logos-eth-wallet-backend@2866409](https://github.com/logos-co/logos-eth-wallet-backend/tree/2866409f045096e7f9eb8bc01841555b42e7a167) |
-| Pinned by | logos-co/logos-modules-release@ecc846005308 submodules/logos-eth-wallet-backend (tag eth_wallet_backend-v0.1.0) |
-| Depends on | [`eth_rpc_module`](../eth_rpc_module/README.md) `~0.1.0`, [`fee_module`](../fee_module/README.md) `~0.1.0`, [`keystore_module`](../keystore_module/README.md) `~0.1.0`, [`token_list_module`](../token_list_module/README.md) `~0.1.0`, [`evm_assets_module`](../evm_assets_module/README.md) `~0.1.0`, [`tx_sender_module`](../tx_sender_module/README.md) `~0.1.0` |
+| Package | [eth_wallet_backend-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_backend-v0.2.0/eth_wallet_backend-0.2.0.lgx) · sha256 `0f353c4f4a150338…` |
+| Source | [logos-co/logos-eth-wallet-backend@23b6423](https://github.com/logos-co/logos-eth-wallet-backend/tree/23b6423b25f9b367e6eb709d6fc30e9e25a9496f) |
+| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-eth-wallet-backend (tag eth_wallet_backend-v0.2.0) |
+| Depends on | [`eth_rpc_module`](../eth_rpc_module/README.md) `~0.2.0`, [`fee_module`](../fee_module/README.md) `~0.2.0`, [`keystore_module`](../keystore_module/README.md) `~0.2.0`, [`token_list_module`](../token_list_module/README.md) `~0.2.0`, [`evm_assets_module`](../evm_assets_module/README.md) `~0.2.0`, [`tx_sender_module`](../tx_sender_module/README.md) `~0.2.0`, [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.0` |
 | Required by | [`eth_wallet_ui`](../eth_wallet_ui/README.md) |
 | Concurrency | `multi` |
 
 ## Read these first
 
 1. **Contract** — [`eth_wallet_backend.lidl`](eth_wallet_backend.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-eth-wallet-backend/blob/2866409f045096e7f9eb8bc01841555b42e7a167/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-eth-wallet-backend/blob/23b6423b25f9b367e6eb709d6fc30e9e25a9496f/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-eth-wallet-backend/blob/2866409f045096e7f9eb8bc01841555b42e7a167/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-eth-wallet-backend/blob/23b6423b25f9b367e6eb709d6fc30e9e25a9496f/README.md)
 
 ## API at a glance
 
@@ -36,9 +36,11 @@
 | `list_available_tokens` | `list_available_tokens(chain_id: int, query: tstr, offset: int, limit: int) -> tstr` | Every token that COULD be offered on `chain_id`: what the wallet offers now, plus everything `token_list_module` holds for that chain. |
 | `set_token_enabled` | `set_token_enabled(chain_id: int, address: tstr, enabled: bool) -> tstr` | Turn a token on or off for `chain_id`. |
 | `set_token_sort` | `set_token_sort(order: tstr) -> tstr` | The order `get_balances` returns its rows in — `alpha` or `balance`. |
-| `list_accounts` | `list_accounts() -> tstr` | Accounts the keystore holds. |
-| `get_account_labels` | `get_account_labels() -> tstr` | Account names, `{ ok, labels: { "<lowercase hex, no 0x>": "<name>" } }`, relayed from the keystore verbatim. |
+| `list_accounts` | `list_accounts() -> tstr` | EVM addresses from the signer manager, which owns discovery and signer precedence. |
+| `get_account_labels` | `get_account_labels() -> tstr` | Account names, `{ ok, labels: { "<lowercase hex, no 0x>": "<name>" } }`, relayed from the keystore plus offered EVM device labels. |
 | `get_account_wallets` | `get_account_wallets() -> tstr` | The WALLET each account was derived under, and where in it: `{ ok, wallets: { "<address>": { "wallet": "<name>", "index": <n> } } }`. |
+| `account_roster` | `account_roster() -> tstr` | Every EVM account once, with the wallet it comes from and every signer holding it, as the signer manager's `roster()` gives it: `{ ok, accounts: [{ key, family, address, path?, label?, labels?, wallet?: { fingerprint?… |
+| `signer_wallets` | `signer_wallets() -> tstr` | The signer manager's wallets, by their public names only: `{ ok, wallets: [{ seed, name, locked, kinds }] }`. |
 | `list_contacts` | `list_contacts() -> tstr` | The address book: `{ ok, contacts: [{ address, name }] }`, named rows first and then unnamed, each ordered by name and address so a picker can show them without sorting and the order does not move when an unrelated co… |
 | `save_contact` | `save_contact(address: tstr, name: tstr) -> tstr` | Add a contact, or rename one already there — an UPSERT, because a user who saves an address they already have meant to name it. |
 | `forget_contact` | `forget_contact(address: tstr) -> tstr` | Forget a contact. |
@@ -67,5 +69,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["eth_wallet_backend"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-eth-wallet-backend/2866409f045096e7f9eb8bc01841555b42e7a167#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install eth_wallet_backend --version 0.1.0`
+- Contract from source: `nix build 'github:logos-co/logos-eth-wallet-backend/23b6423b25f9b367e6eb709d6fc30e9e25a9496f#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install eth_wallet_backend --version 0.2.0`

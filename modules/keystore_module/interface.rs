@@ -1,15 +1,15 @@
-// Extracted by logos-module-atlas from logos-co/logos-evm-keystore-module@2318c679e2b7:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-evm-keystore-module/blob/2318c679e2b7176967bd45052f3d64b2a8b06931/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-evm-keystore-module@de0b8a11634c:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-evm-keystore-module/blob/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3/rust-lib/src/glue.rs
 
 /// The keystore module's IPC contract. Each non-defaulted method is a callable
 /// module method. Private keys never appear in any signature — only addresses,
 /// signed payloads, and (re-encrypted) keystore JSON cross the boundary.
 pub trait KeystoreModule: Send + 'static {
-    /// Name who holds the two roles: `{ approver?, custodian? }` → `{ ok, approver,
-    /// custodian }`. TOTAL — a role the document does not name is held by nobody — and it
-    /// takes effect at once, on a module that has been serving the built-in defaults
-    /// (`evm_signer_ui`, `evm_keystore_ui`) since it loaded. A malformed document is refused and
-    /// the roles in force are left untouched.
+    /// Name who holds the three roles: `{ approvers?, custodians?, managers? }` → `{ ok,
+    /// approvers, custodians, managers }`. TOTAL — a role the document does not name is held by
+    /// nobody — and it takes effect at once, on a module that has been serving the built-in
+    /// defaults (`evm_signer_ui`, `evm_keystore_ui`, `signer_manager_module`) since it loaded. A
+    /// malformed document is refused and the roles in force are left untouched.
     ///
     /// UNGATED, deliberately and for now: any caller can name itself custodian and then
     /// mutate the keystore. Protecting it is deferred, not refuted — see docs/specs.md.
@@ -23,6 +23,9 @@ pub trait KeystoreModule: Send + 'static {
     /// hardened BIP-44 account level. `storage` defaults to `"plain"` — keeping nothing —
     /// so the pre-HD call shape behaves exactly as it did.
     fn import_mnemonic(&mut self, params_json: String) -> String;
+
+    /// Add a wallet only after verifying its phrase belongs to sourceGroup.
+    fn import_seed_wallet(&mut self, params_json: String) -> String;
     /// Add the next account of a derivation group, without the phrase. params JSON:
     /// `{ group?, groupPassword, password, change? }` → `{ ok, address, path, group,
     /// index, origin }`. `group` may be omitted only when exactly one group can derive.
@@ -34,6 +37,9 @@ pub trait KeystoreModule: Send + 'static {
     /// params JSON: `{ group, groupPassword, change?, from?, count? }` →
     /// `{ ok, group, addresses: [{ index, path, address, present }] }`.
     fn preview_addresses(&mut self, params_json: String) -> String;
+    /// Read-only recovery-source preview: phrase or keptPhrase + phrasePassword,
+    /// passphrase?, sourceGroup?, family, chain, account?, from?, count?. Tier D.
+    fn preview_mnemonic(&mut self, params_json: String) -> String;
     /// The ONE way to obtain a random key — a key no recovery phrase covers. params JSON:
     /// `{ password, acknowledgeUnrecoverable }`; the refusal says what an unrelated account
     /// IS rather than that a flag is missing.
@@ -57,16 +63,34 @@ pub trait KeystoreModule: Send + 'static {
     /// writers that do, each keeping its own acknowledgement. Because "holds nothing" is the
     /// precondition, nothing signable is at stake and no password is asked for.
     fn remove_group(&mut self, params_json: String) -> String;
-    /// Derivation groups, `{ ok, groups: [...] }`. UNGATED, like `get_labels`: none of it
-    /// is a secret, and a wallet showing an account picker needs it. Includes STRANDED
-    /// groups — a derivation key on disk that no record names.
+    /// Derivation groups, `{ ok, groups: [...], lockedWallets, lockedSeeds, addAgain }`. UNGATED, like
+    /// `get_labels`: a wallet showing an account picker needs it. Includes STRANDED groups — a
+    /// derivation key on disk that no record names. A wallet locked in the Signer app is not
+    /// listed, only counted. Each group's `label` is its own name; `walletName` is its seed's,
+    /// and `walletDefaultName` the one the wallet goes by until someone names it. `addAgain`
+    /// names older builds' wallets the signer manager can't be asked for, `{ seed, needs:
+    /// "phrase" | "password", groups, accounts }`, and their files carry `needsPhrase`.
     fn list_groups(&mut self) -> String;
+    /// Add an older build's wallet again, so the signer manager can unlock it: `{ group, phrase |
+    /// keptPhrase + phrasePassword, passphrase?, password }` records its unlock root, `{ account,
+    /// password }` an imported key's check; then it is enrolled. → `{ ok, seed }`.
+    fn restore_unlock_root(&mut self, params_json: String) -> String;
+    /// Name a wallet — every account file of one seed — `{ group, label, address?, password? }`
+    /// → `{ ok }`, `group` being any file of it, priced as `set_group_label` prices a name. An
+    /// empty `label` clears it, and the signer manager gets the default name back.
+    fn set_wallet_name(&mut self, params_json: String) -> String;
     /// What the key directory holds: `{ ok, groups, staged, unexplained }`. UNGATED. Reads
     /// the directory ONLY, so a wallet whose bookkeeping is unreadable can still be named —
     /// and therefore still deleted with `forget_derivation`. `staged` are ids an interrupted
     /// import left a copy of; `unexplained` are paths the layout does not account for. That
     /// last list REPORTS; it no longer refuses anything.
     fn list_derivation_keys(&mut self) -> String;
+    /// What an older build left in the module's `keystore/` directory, which this build no longer
+    /// reads (its own is `keystore/v2/`): `{ ok, accounts, keys, phrases, devices, documents, left }`.
+    /// UNGATED: counts and file names. Nothing moves until `move_older_keystore`.
+    fn older_keystore(&mut self) -> String;
+    /// Move it in (Tier D). The same shape, of what moved; `left` is what stays there.
+    fn move_older_keystore(&mut self) -> String;
     /// Where each account came from, `{ ok, accounts: { <address>: {...} } }`. UNGATED.
     fn get_provenance(&mut self) -> String;
     /// Wallet ownership for account pickers,
@@ -100,6 +124,21 @@ pub trait KeystoreModule: Send + 'static {
     /// and renamed, so a failure cannot leave the account with no readable copy.
     /// `{ ok, address }`, or `{ ok: false }` if the old password is wrong.
     fn change_password(&mut self, address: String, old_password: String, new_password: String) -> String;
+    /// Put every file of a wallet under one password: `{ seed, passwords: [old…], newPassword }` →
+    /// `{ ok, changed, already, left: [{ kind, id, address? }] }`. Each file takes the first of
+    /// `passwords` that opens it; `left` lists those none opens, to ask for theirs and call again.
+    /// Tier D. Unlocks opened with an old password end.
+    fn change_wallet_password(&mut self, params_json: String) -> String;
+    /// Whether `password` opens any file of a wallet, which adding to it takes: `{ seed, password }`
+    /// → `{ ok, opens }`. Tier D.
+    fn opens_wallet(&mut self, params_json: String) -> String;
+    /// Remove a Bitcoin account, whose wallet file holds its only key here: `{ group, password }`
+    /// → `{ ok, removed }`. Tier D.
+    fn delete_bitcoin_account(&mut self, params_json: String) -> String;
+    /// Remove a wallet and every file of it here, then the Signer's record of it: `{ seed,
+    /// password }` → `{ ok, seed, accounts, files }`. Its password opens one of its files; an
+    /// empty one takes none. Tier D.
+    fn remove_wallet(&mut self, params_json: String) -> String;
     /// Name an account, or clear the name with an empty string. Tier D, plus the account's
     /// own vault password when a name is being SET: a label is what a wallet shows in place
     /// of an address, so writing one is a claim of custody and now has to prove it. Clearing
@@ -151,6 +190,66 @@ pub trait KeystoreModule: Send + 'static {
     fn approve(&mut self, handle: String, bundle_id: String, password: String) -> String;
     /// The human said no.
     fn reject(&mut self, handle: String) -> bool;
+
+    // ── logos.signer/1: the keystore as a signer ─────────────────────────
+    /// `{ ok, interface, kind, model, families, requestKinds, showsRequest, collects }`. UNGATED:
+    /// it describes this kind of signer, not any account.
+    fn signer_info(&mut self) -> String;
+    /// Every account as public material, `{ ok, accounts }`. The manager and the custodian only:
+    /// a Bitcoin wallet's xpub reveals its whole history.
+    fn signer_accounts(&mut self) -> String;
+    /// Sign the hashes the manager prepared, with the account's password or inside an unlock.
+    /// `{ account, kind: "hash", items, secret? }` → `{ ok, job }`. Tier M.
+    fn sign(&mut self, request_json: String) -> String;
+    /// `{ ok, job, state, code?, error? }`. Tier M.
+    fn sign_status(&mut self, job: String) -> String;
+    /// `{ ok, job, signatures }`, repeatable until the job is swept. Tier M.
+    fn sign_result(&mut self, job: String) -> String;
+    /// `{ ok, job }`. Tier M.
+    fn cancel_sign(&mut self, job: String) -> String;
+    /// A seed's unlock key, for the signer manager to unlock the wallet's data: `{ seed, index,
+    /// secret }`, the secret being the wallet's password → `{ ok, job }`, done at once. Tier M.
+    fn unlock_key(&mut self, request_json: String) -> String;
+    /// `{ ok, job, state, code?, error? }`. Tier M.
+    fn unlock_key_status(&mut self, job: String) -> String;
+    /// `{ ok, job, key }`, once: the job forgets it. Tier M.
+    fn unlock_key_result(&mut self, job: String) -> String;
+    /// `{ ok, job }`. Tier M.
+    fn cancel_unlock_key(&mut self, job: String) -> String;
+    /// Hold an account's key in memory until `ttlMs` passes or `count` requests are signed.
+    /// `{ account, password, ttlMs?, count? }` → `{ ok, account, expiresInMs, countLeft }`. Tier M:
+    /// the manager keeps which apps the unlock covers, so nothing else may reach it.
+    fn unlock(&mut self, params_json: String) -> String;
+    /// `{ account? }` locks one account, `{}` every one → `{ ok, locked }`. Tier M.
+    fn lock(&mut self, params_json: String) -> String;
+    /// `{ ok, unlocked: [{ account, expiresInMs, countLeft }] }`. The manager and the custodian.
+    fn unlocked(&mut self) -> String;
+    /// A Bitcoin wallet's database key for an open request the keys app approved:
+    /// `{ group, password? }` → `{ ok, group, databaseKey }`, from its unlock when no password. Tier M.
+    fn database_key(&mut self, params_json: String) -> String;
+    /// The database key of a Bitcoin wallet whose key is on a device, for an open the keys app
+    /// approved. The first open makes it under the password the person set: `{ signer, account,
+    /// password }` → `{ ok, signer, account, databaseKey, created }`. Tier M.
+    fn device_database_key(&mut self, params_json: String) -> String;
+    /// The device accounts with a database key here: `{ ok, wallets: [{ signer, account,
+    /// createdMs }] }`. The manager and the custodian.
+    fn device_wallets(&mut self) -> String;
+    /// Forget a device account's database key: `{ signer, account }` → `{ ok, forgotten }`. Tier D.
+    fn forget_device_wallet(&mut self, params_json: String) -> String;
+    /// A Bitcoin wallet from a phrase: `{ phrase, passphrase?, family, chain, account?, password,
+    /// label?, keepPhrase?: { password } }`, or `{ keptPhrase, phrasePassword, … }` in place of
+    /// `phrase` → `{ ok, group, family, chain, path, fingerprint, external, internal, phrase }`. Tier D.
+    fn import_bitcoin(&mut self, params_json: String) -> String;
+    /// A kept phrase's words, for the keys app to show: `{ phrase, password }` → `{ ok, phrase,
+    /// words }`. Tier D.
+    fn show_phrase(&mut self, params_json: String) -> String;
+    /// Remove a kept phrase, no password needed: `{ phrase }` → `{ ok, forgotten }`. Tier D.
+    fn forget_phrase(&mut self, params_json: String) -> String;
+    /// Every kept phrase: `{ ok, phrases: [{ id, groups, staged }] }`. Ungated: ids only.
+    fn list_phrases(&mut self) -> String;
+    /// A Bitcoin wallet's descriptors, for the keys app to show: `{ group }` → `{ ok, group,
+    /// external, internal }`. The custodian and the manager: an xpub shows the whole history.
+    fn account_descriptors(&mut self, params_json: String) -> String;
 
     /// Observability: what this module currently sees as its caller. Ungated
     /// and side-effect-free — identity cannot report its own absence.

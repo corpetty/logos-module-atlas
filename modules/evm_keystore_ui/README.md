@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.0** (released 2026-09-28) · all: 0.1.0 |
+| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [evm_keystore_ui-v0.1.0](https://github.com/logos-co/logos-modules-release/releases/download/evm_keystore_ui-v0.1.0/evm_keystore_ui-0.1.0.lgx) · sha256 `5fffc54187dcb11c…` |
-| Source | [logos-co/logos-evm-keystore-ui@4460518](https://github.com/logos-co/logos-evm-keystore-ui/tree/4460518b4b4081b90f9aad3e0bd677580dd37d6e) |
-| Pinned by | logos-co/logos-modules-release@ecc846005308 submodules/logos-evm-keystore-ui (tag evm_keystore_ui-v0.1.0) |
-| Depends on | [`keystore_module`](../keystore_module/README.md) `~0.1.0` |
+| Package | [evm_keystore_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/evm_keystore_ui-v0.2.0/evm_keystore_ui-0.2.0.lgx) · sha256 `d2b92c7b108491ab…` |
+| Source | [logos-co/logos-evm-keystore-ui@f192df8](https://github.com/logos-co/logos-evm-keystore-ui/tree/f192df8e9f06797dee865c9ca98c49ce7262cfce) |
+| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-evm-keystore-ui (tag evm_keystore_ui-v0.2.0) |
+| Depends on | [`keystore_module`](../keystore_module/README.md) `~0.2.0`, [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/evm_keystore_ui.rep`](https://github.com/logos-co/logos-evm-keystore-ui/blob/4460518b4b4081b90f9aad3e0bd677580dd37d6e/src/evm_keystore_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/evm_keystore_ui.rep`](https://github.com/logos-co/logos-evm-keystore-ui/blob/f192df8e9f06797dee865c9ca98c49ce7262cfce/src/evm_keystore_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-keystore-ui/blob/4460518b4b4081b90f9aad3e0bd677580dd37d6e/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-keystore-ui/blob/f192df8e9f06797dee865c9ca98c49ce7262cfce/README.md)
 
 ## API at a glance
 
@@ -32,17 +32,44 @@
 | `accountsJson` | `accountsJson: QString` | property (read-only) |
 | `labelsJson` | `labelsJson: QString` | property (read-only) |
 | `groupsJson` | `groupsJson: QString` | property (read-only) |
+| `lockedWallets` | `lockedWallets: int` | property (read-only) |
+| `lockedSeedsJson` | `lockedSeedsJson: QString` | property (read-only) |
+| `addAgainJson` | `addAgainJson: QString` | property (read-only) |
+| `emptyWalletsJson` | `emptyWalletsJson: QString` | property (read-only) |
+| `olderKeystoreJson` | `olderKeystoreJson: QString` | property (read-only) |
 | `provenanceJson` | `provenanceJson: QString` | property (read-only) |
 | `walletNamesJson` | `walletNamesJson: QString` | property (read-only) |
 | `readsJson` | `readsJson: QString` | property (read-only) |
 | `keyDirectoryJson` | `keyDirectoryJson: QString` | property (read-only) |
 | `identityJson` | `identityJson: QString` | property (read-only) |
 | `isCustodian` | `isCustodian: bool` | property (read-only) |
+| `phrasesJson` | `phrasesJson: QString` | property (read-only) |
+| `isManagerCustodian` | `isManagerCustodian: bool` | property (read-only) |
+| `accessJson` | `accessJson: QString` | property (read-only) |
+| `accessShownJson` | `accessShownJson: QString` | property (read-only) |
+| `openJson` | `openJson: QString` | property (read-only) |
+| `deviceAccountsJson` | `deviceAccountsJson: QString` | property (read-only) |
+| `deviceWalletsJson` | `deviceWalletsJson: QString` | property (read-only) |
+| `bitcoinRosterJson` | `bitcoinRosterJson: QString` | property (read-only) |
 | `refresh` | `refresh()` | slot |
+| `refreshAccess` | `refreshAccess()` | slot |
+| `showAccess` | `showAccess(QString handle) -> bool` | slot |
+| `approveAccess` | `approveAccess(QString handle, QString bundleId, QString group, QString password) -> bool` | slot |
+| `forgetDeviceWallet` | `forgetDeviceWallet(QString signer, QString account) -> bool` | slot |
+| `rejectAccess` | `rejectAccess(QString handle) -> bool` | slot |
+| `dismissAccess` | `dismissAccess()` | slot |
+| `closeWallet` | `closeWallet(QString module, QString group) -> bool` | slot |
 | `generateMnemonic` | `generateMnemonic(int words) -> QString` | slot |
-| `importMnemonic` | `importMnemonic(QString phrase, QString bip39Passphrase, QString accountPassword, QString groupPassword, bool derivable, QString groupLabel) -> bool` | slot |
+| `previewSource` | `previewSource(QString paramsJson) -> QString` | slot |
+| `saveAccounts` | `saveAccounts(QString paramsJson) -> QString` | slot |
+| `importMnemonic` | `importMnemonic(QString phrase, QString bip39Passphrase, QString accountPassword, QString groupPassword, bool derivable, QString groupLabel, QString keepPhrasePassword) -> bool` | slot |
+| `addSeedWallet` | `addSeedWallet(QString paramsJson) -> bool` | slot |
+| `restoreUnlockRoot` | `restoreUnlockRoot(QString paramsJson) -> bool` | slot |
+| `moveOlderKeystore` | `moveOlderKeystore() -> bool` | slot |
+| `importMnemonicFromKept` | `importMnemonicFromKept(QString phraseId, QString phrasePassword, QString bip39Passphrase, QString accountPassword, QString groupPassword, bool derivable, QString groupLabel) -> bool` | slot |
 | `importPrivateKey` | `importPrivateKey(QString privHex, QString accountPassword) -> bool` | slot |
 | `importVaultJson` | `importVaultJson(QString vaultJson, QString oldPassword, QString newPassword) -> bool` | slot |
+| `importVaultFile` | `importVaultFile(QString fileUrl, QString oldPassword, QString newPassword) -> bool` | slot |
 | `deriveNextAccount` | `deriveNextAccount(QString group, QString groupPassword, QString accountPassword) -> bool` | slot |
 | `deriveAccountAt` | `deriveAccountAt(QString group, QString groupPassword, QString accountPassword, int bip44Account, int change, int index) -> bool` | slot |
 | `previewAddresses` | `previewAddresses(QString group, QString groupPassword, int change, int from, int count) -> QString` | slot |
@@ -50,15 +77,26 @@
 | `exportVaultJson` | `exportVaultJson(QString address, QString password) -> QString` | slot |
 | `setLabel` | `setLabel(QString address, QString label, QString password) -> bool` | slot |
 | `setWalletName` | `setWalletName(QString group, QString name, QString address, QString password) -> bool` | slot |
+| `setSeedWalletName` | `setSeedWalletName(QString group, QString name, QString address, QString password) -> bool` | slot |
 | `removeWallet` | `removeWallet(QString group) -> bool` | slot |
+| `removeSeedWallet` | `removeSeedWallet(QString seed, QString password) -> bool` | slot |
 | `changePassword` | `changePassword(QString address, QString oldPassword, QString newPassword) -> bool` | slot |
+| `importBitcoin` | `importBitcoin(QString phrase, QString bip39Passphrase, QString family, QString chain, QString password, QString label, QString keepPhrasePassword) -> QString` | slot |
+| `importBitcoinFromKept` | `importBitcoinFromKept(QString phraseId, QString phrasePassword, QString bip39Passphrase, QString family, QString chain, QString password, QString label) -> QString` | slot |
+| `showPhrase` | `showPhrase(QString phraseId, QString password) -> QString` | slot |
+| `forgetPhrase` | `forgetPhrase(QString phraseId) -> bool` | slot |
+| `walletDescriptors` | `walletDescriptors(QString group) -> QString` | slot |
 | `deleteAccount` | `deleteAccount(QString address, QString password) -> bool` | slot |
+| `deleteBitcoinAccount` | `deleteBitcoinAccount(QString group, QString password) -> bool` | slot |
+| `changeWalletPassword` | `changeWalletPassword(QString seed, QString passwordsJson, QString newPassword) -> QString` | slot |
 
 ## App-to-app intents
 
 - provides `{'intent': 'evm.accounts.manage', 'handoff': True}`
+- provides `{'intent': 'keystore.accounts.open', 'params': [{'name': 'handle', 'type': 'string', 'required': True, 'description': "The signer manager's name for the open or unlock request to decide"}]}`
+- uses `{'intent': 'wallets.unlock', 'cardinality': 'single'}`
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-evm-keystore-ui/4460518b4b4081b90f9aad3e0bd677580dd37d6e#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install evm_keystore_ui --version 0.1.0`
+- Contract from source: `nix build 'github:logos-co/logos-evm-keystore-ui/f192df8e9f06797dee865c9ca98c49ce7262cfce#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install evm_keystore_ui --version 0.2.0`

@@ -1,0 +1,20 @@
+module beacon_api_module {
+  version "0.2.0"
+  depends []
+
+  method init_defaults() -> tstr description "Seed the built-in providers, per provider and only where absent; a default the user\nremoved is never re-added. Any consumer may call it, any number of times.\n`{ ok, applied, seeded: { \"<chainId>\": [id, ...] } }`."
+  method config_status() -> tstr description "No network I/O. `{ ok, state: unready|unconfigured|configured, chains: [...] }`."
+  method get_beacon_config(chain_id: int) -> tstr description "`{ ok, config: { providers, proxy?, proxyRequired, timeoutSecs } }`."
+  method set_beacon_config(chain_id: int, config_json: tstr) -> tstr description "Patch `proxy` / `proxyRequired` / `timeoutSecs`, and replace `providers` when given.\nOmitted keeps; `\"proxy\": null` clears. Creates the chain if absent."
+  method remove_beacon_config(chain_id: int) -> tstr
+  method list_providers(chain_id: int) -> tstr description "`{ ok, chainId, network, providers: [{ id, endpoint, enabled, source, https, health }] }`."
+  method add_provider(chain_id: int, provider_json: tstr) -> tstr description "`provider_json`: `{ endpoint, id?, enabled? }`. An omitted id is derived from the host."
+  method remove_provider(chain_id: int, provider_id: tstr) -> tstr
+  method set_provider_enabled(chain_id: int, provider_id: tstr, enabled: bool) -> tstr
+  method provider_health(chain_id: int, provider_id: tstr) -> tstr description "Live check of one provider: whether it serves the light-client API, with the\n`Eth-Consensus-Version` header the verified proxy needs, and its slot lag."
+  method lc_request(chain_id: int, endpoint: tstr, params_json: tstr, provider: tstr, deadline_ms: int) -> tstr description "One light-client request, named as libverifproxy's beacon transport names it:\n`getLightClientBootstrap` `{block_root}`, `getLightClientUpdatesByRange`\n`{start_period, count}`, `getLightClientOptimisticUpdate`, `getLightClientFinalityUpdate`.\n`provider` (may be empty) is tried first; the others follow on any failure.\n`deadline_ms` bounds the whole failover (0 = 30 s, capped at 600 s).\n`{ ok, provider, body, attempts }`; `body` is the provider's JSON text, verbatim."
+  method finalized_header(chain_id: int) -> tstr description "The finalized header from https providers only. A starting point to show a user, not a\ntrust anchor. `{ ok, root, slot, provider, endpoint }`."
+  method raw_get(chain_id: int, path: tstr, provider: tstr) -> tstr description "A GET under `/eth/v1/` or `/eth/v2/`, for diagnostics. `{ ok, provider, result }`."
+
+  event beacon_config_changed(chain_id: int) description "One chain's stored record was added, removed or altered. Re-read `get_beacon_config`."
+}

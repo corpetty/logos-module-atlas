@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-verified-proxy-ui@28d4cdd7cbbe:src/VerifiedProxyBackend.rep
-// https://github.com/logos-co/logos-verified-proxy-ui/blob/28d4cdd7cbbe7f6819739c687105c725ca492da1/src/VerifiedProxyBackend.rep
+// Extracted by logos-module-atlas from logos-co/logos-verified-proxy-ui@552125d0ef64:src/VerifiedProxyBackend.rep
+// https://github.com/logos-co/logos-verified-proxy-ui/blob/552125d0ef645ceafd822ec505f20089d7f7b17b/src/VerifiedProxyBackend.rep
 
 #include <QVariantMap>
 
@@ -64,6 +64,9 @@ class VerifiedProxyBackend
     // the view is refused outright ("sandboxed ui_qml modules may not use the
     // network"). A core module has no such restriction.
     SLOT(void fetchFinalizedRoot(QString beaconUrl))
+    // The same, from beacon_api_module's https providers for `chainId`: what
+    // the proxy uses when its beaconSource is "module".
+    SLOT(void fetchFinalizedRootFromModule(int chainId))
 
     // ── Calls ───────────────────────────────────────────────────────────
     // `paramsJson` is a JSON array, matching the module's rpc(method, params).

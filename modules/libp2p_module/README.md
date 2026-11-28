@@ -14,7 +14,7 @@
 | Source | [logos-co/logos-libp2p-module@49f7743](https://github.com/logos-co/logos-libp2p-module/tree/49f77430fbe6cc8dbb8eee2361670d7396565e5b) |
 | Pinned by | logos-co/logos-modules-release@43d3a421e658 submodules/logos-libp2p-module (tag libp2p_module-v1.1.0) |
 | Depends on | — |
-| Required by | — |
+| Required by | [`accounts_ui`](../accounts_ui/README.md) |
 
 ## Read these first
 

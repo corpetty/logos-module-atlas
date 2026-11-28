@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-evm-eth-rpc-module@42cc465e0cbd:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-evm-eth-rpc-module/blob/42cc465e0cbd748117a0af0cf983404348683335/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-evm-eth-rpc-module@9590ff37ab4a:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-evm-eth-rpc-module/blob/9590ff37ab4a93f579fb71a3de35cff9139633ac/rust-lib/src/glue.rs
 
 pub trait EthRpcModule: Send + Sync + 'static {
     /// Store config for a chain. `config_json`: `{ endpoint, proxy?, proxyRequired?, timeoutSecs? }`.

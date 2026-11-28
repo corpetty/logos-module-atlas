@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-uniswap-backend@b561baac2d32:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-uniswap-backend/blob/b561baac2d32e7f9aa234c8529deb66eb344ec00/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-uniswap-backend@d1cc6d152241:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-uniswap-backend/blob/d1cc6d15224192ae1bc96ba47bd0172c335fa3c0/rust-lib/src/glue.rs
 
 pub trait UniswapBackendModule: Send + Sync + 'static {
     /// The chains a swap can happen on: eth_rpc's enabled, in-scope chains that uniswap_module
@@ -29,9 +29,13 @@ pub trait UniswapBackendModule: Send + Sync + 'static {
     /// fee_module's tiers for `chain_id`, relayed verbatim.
     fn fee_tiers(&self, chain_id: i64) -> String;
 
-    /// The keystore's accounts, their names and the wallets they were derived under, in one
-    /// reply: `{ ok, accounts, labels?, wallets? }`. Read-only: this module can never create,
-    /// import or sign.
+    /// Every EVM account any signer holds, from the signer manager's roster, device accounts
+    /// included: `{ ok, accounts, roster?, labels?, wallets?, signerWallets? }`. `roster` is the
+    /// entries as they are, each with every signer holding it, for the account picker. `labels`
+    /// and `wallets` are the keystore's, kept for one release. `signerWallets` is the manager's
+    /// wallets by public name (`seed`, `name`, `locked`, `kinds`): a locked one's accounts aren't
+    /// in the roster until the person unlocks it in the Signer app. With no roster it is the
+    /// keystore's accounts, as before. Read-only: this module can never create, import or sign.
     fn accounts(&self) -> String;
 
     /// Price a swap without side effects. `request_json`: `{ chainId, from, tokenIn, tokenOut,

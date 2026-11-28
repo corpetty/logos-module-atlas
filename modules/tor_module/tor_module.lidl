@@ -1,0 +1,17 @@
+module tor_module {
+  version "0.2.0"
+  depends []
+
+  method status() -> tstr description "`{ ok, state, progress, detail, socks, since, joinMs }`. `state` is idle, connecting,\nready, blocked or failed; `progress` is the percent joined; `socks` is the SOCKS port,\n`socks5h://IP:PORT`, where it listens, else null (turned off); `since` is when the state\nbegan (unix ms); `joinMs` is how long the last start took to be ready. A module that\nasks starts Tor if it is idle, so it never reads idle itself, and counts as an app\nfollowing Tor for 90 s."
+  method request(spec: tstr, body: bstr) -> tstr description "Starts an HTTP request through Tor and answers `{ ok, request }` at once. `spec` is\n`{ method, url, headers: [[name, value]], http2, isolation, timeoutMs }` and `body` its\nbytes. https anywhere; plain http to onion services only. `http2` asks for HTTP/2 alone\n(gRPC). Requests with the same `isolation` share a circuit and a connection; with none\neach gets its own; no two modules ever share. Any module."
+  method response(request: tstr) -> tstr description "`{ ok, state: \"pending\" }`, then once `{ ok, state: \"done\", status, headers, trailers,\nbody (base64), http2 }` or `{ ok, state: \"failed\", error }`. The module that started\nthe request alone may ask."
+  method cancel(request: tstr) -> tstr description "`{ ok, cancelled }`. The module that started the request alone may cancel it."
+  method usage() -> tstr description "`{ ok, startedAt, sent, received, streams: { open, total }, files, memory,\napps: [{ module, seenAt, active, sent, received, requests }], socks: { sent, received } }`:\nbytes into Tor and out of it and the Tor streams opened since `startedAt`; each module's\nshare, and the SOCKS port's; Arti's files; this process's memory (null when unknown).\nThe Tor app only."
+  method settings() -> tstr description "`{ ok, socks: { enabled, address, listening, error } }`. The Tor app only."
+  method set_socks(enabled: bool, address: tstr) -> tstr description "Opens the SOCKS port for other programs at `address` (IP:PORT), or closes it, and\nsaves the choice; the same reply as settings(). The Tor app only."
+  method log_tail(lines: int) -> tstr description "`{ ok, entries: [{ at, level, target, message }] }`: Arti's last `lines` log entries,\nINFO and up, oldest first. The Tor app only."
+  method reconnect() -> tstr description "Stops Arti and starts it again; requests and SOCKS streams in flight end. `{ ok }` once\nit is joining again. Starts an idle Tor. The Tor app only."
+  method forget_data() -> tstr description "Reconnects with Arti's state and directory cache deleted in between: new entry\nguards, and the directory downloaded again (about 7 MB). The Tor app only."
+
+  event status_changed(payload: tstr) description "status()'s reply, when the state, the progress or the SOCKS port changed."
+}

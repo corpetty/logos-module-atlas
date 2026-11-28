@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.1** (released 2026-10-30) · all: 0.1.1, 0.1.0 |
+| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [eth_rpc_ui-v0.1.1](https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_ui-v0.1.1/eth_rpc_ui-0.1.1.lgx) · sha256 `f822d6b1dfe1b70e…` |
-| Source | [logos-co/logos-eth-rpc-ui@4be64d6](https://github.com/logos-co/logos-eth-rpc-ui/tree/4be64d6cab6a1a5715ab3f4f32a20ef933058c4b) |
-| Pinned by | logos-co/logos-modules-release@547dbbbb23a6 submodules/logos-eth-rpc-ui (tag eth_rpc_ui-v0.1.1) |
-| Depends on | [`eth_rpc_module`](../eth_rpc_module/README.md) `~0.1.0` |
+| Package | [eth_rpc_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_ui-v0.2.0/eth_rpc_ui-0.2.0.lgx) · sha256 `42423718c1ce947f…` |
+| Source | [logos-co/logos-eth-rpc-ui@37338ab](https://github.com/logos-co/logos-eth-rpc-ui/tree/37338abc43f3ed7ce6741a7b25c1546f9d13b684) |
+| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-eth-rpc-ui (tag eth_rpc_ui-v0.2.0) |
+| Depends on | [`eth_rpc_module`](../eth_rpc_module/README.md) `~0.2.0`, [`beacon_api_module`](../beacon_api_module/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/eth_rpc_ui.rep`](https://github.com/logos-co/logos-eth-rpc-ui/blob/4be64d6cab6a1a5715ab3f4f32a20ef933058c4b/src/eth_rpc_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/eth_rpc_ui.rep`](https://github.com/logos-co/logos-eth-rpc-ui/blob/37338abc43f3ed7ce6741a7b25c1546f9d13b684/src/eth_rpc_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-eth-rpc-ui/blob/4be64d6cab6a1a5715ab3f4f32a20ef933058c4b/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-eth-rpc-ui/blob/37338abc43f3ed7ce6741a7b25c1546f9d13b684/README.md)
 
 ## API at a glance
 
@@ -34,6 +34,8 @@
 | `selectedChainId` | `selectedChainId: int` | property (read-only) |
 | `verdictJson` | `verdictJson: QString` | property (read-only) |
 | `probeJson` | `probeJson: QString` | property (read-only) |
+| `beaconJson` | `beaconJson: QString` | property (read-only) |
+| `beaconProbeJson` | `beaconProbeJson: QString` | property (read-only) |
 | `refresh` | `refresh()` | slot |
 | `selectChain` | `selectChain(int chainId)` | slot |
 | `setEndpoint` | `setEndpoint(int chainId, QString url)` | slot |
@@ -44,6 +46,12 @@
 | `removeChain` | `removeChain(int chainId)` | slot |
 | `testEndpoint` | `testEndpoint(int chainId)` | slot |
 | `refreshVerdict` | `refreshVerdict()` | slot |
+| `refreshBeacon` | `refreshBeacon()` | slot |
+| `addBeaconProvider` | `addBeaconProvider(int chainId, QString endpoint, QString id)` | slot |
+| `setBeaconProviderEnabled` | `setBeaconProviderEnabled(int chainId, QString id, bool enabled)` | slot |
+| `removeBeaconProvider` | `removeBeaconProvider(int chainId, QString id)` | slot |
+| `testBeaconProvider` | `testBeaconProvider(int chainId, QString id)` | slot |
+| `setBeaconTransport` | `setBeaconTransport(int chainId, QString proxy, bool proxyRequired, int timeoutSecs)` | slot |
 
 ## App-to-app intents
 
@@ -52,5 +60,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-eth-rpc-ui/4be64d6cab6a1a5715ab3f4f32a20ef933058c4b#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install eth_rpc_ui --version 0.1.1`
+- Contract from source: `nix build 'github:logos-co/logos-eth-rpc-ui/37338abc43f3ed7ce6741a7b25c1546f9d13b684#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install eth_rpc_ui --version 0.2.0`

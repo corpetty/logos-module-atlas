@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.0** (released 2026-09-28) · all: 0.1.0 |
+| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [token_list_ui-v0.1.0](https://github.com/logos-co/logos-modules-release/releases/download/token_list_ui-v0.1.0/token_list_ui-0.1.0.lgx) · sha256 `df343e6ab519ff21…` |
-| Source | [logos-co/logos-token-list-ui@7fc7ba6](https://github.com/logos-co/logos-token-list-ui/tree/7fc7ba66f3ab609e3d6d5b2ebf237593d493700b) |
-| Pinned by | logos-co/logos-modules-release@ecc846005308 submodules/logos-token-list-ui (tag token_list_ui-v0.1.0) |
-| Depends on | [`token_list_module`](../token_list_module/README.md) `~0.1.0` |
+| Package | [token_list_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/token_list_ui-v0.2.0/token_list_ui-0.2.0.lgx) · sha256 `ce37bfb590d148a5…` |
+| Source | [logos-co/logos-token-list-ui@33d9563](https://github.com/logos-co/logos-token-list-ui/tree/33d9563d186f2a1bf27b22c393b6d7fe03c04b3c) |
+| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-token-list-ui (tag token_list_ui-v0.2.0) |
+| Depends on | [`token_list_module`](../token_list_module/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/token_list_ui.rep`](https://github.com/logos-co/logos-token-list-ui/blob/7fc7ba66f3ab609e3d6d5b2ebf237593d493700b/src/token_list_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/token_list_ui.rep`](https://github.com/logos-co/logos-token-list-ui/blob/33d9563d186f2a1bf27b22c393b6d7fe03c04b3c/src/token_list_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-token-list-ui/blob/7fc7ba66f3ab609e3d6d5b2ebf237593d493700b/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-token-list-ui/blob/33d9563d186f2a1bf27b22c393b6d7fe03c04b3c/README.md)
 
 ## API at a glance
 
@@ -54,5 +54,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-token-list-ui/7fc7ba66f3ab609e3d6d5b2ebf237593d493700b#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install token_list_ui --version 0.1.0`
+- Contract from source: `nix build 'github:logos-co/logos-token-list-ui/33d9563d186f2a1bf27b22c393b6d7fe03c04b3c#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install token_list_ui --version 0.2.0`

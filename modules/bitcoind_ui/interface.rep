@@ -1,0 +1,26 @@
+// Extracted by logos-module-atlas from logos-co/logos-bitcoind-ui@b2b036a4a1e1:src/BitcoindBackend.rep
+// https://github.com/logos-co/logos-bitcoind-ui/blob/b2b036a4a1e15118590b30b8cf5a13bff63371d5/src/BitcoindBackend.rep
+
+#include <QVariantMap>
+
+// No secret crosses here: the RPC cookie, when exposeRpc is on, stays in the node's data directory.
+class BitcoindBackend
+{
+    PROP(QString state READONLY)          // stopped|starting|running|flushing|stopping|failed|unavailable
+    PROP(QString network READONLY)        // the network the view shows and would start
+    PROP(QString networksJson READONLY)   // mainnet, testnet4, signet, regtest
+    PROP(QString statusJson READONLY)     // status(), or the last bitcoindStateChanged payload
+    PROP(QString configJson READONLY)     // getConfig(network); "" while a network switch loads
+    PROP(QString logText READONLY)
+    PROP(QString lastError READONLY)
+    PROP(bool busy READONLY)              // start or stop in flight
+    PROP(int stopSecs READONLY)           // seconds since stop() was asked, while it runs
+    PROP(QString movedTo READONLY)        // where the last resync() moved this network's old chain
+
+    SLOT(void selectNetwork(QString network))
+    SLOT(void saveConfig(QString configJson))
+    SLOT(void start())
+    SLOT(void stop())
+    SLOT(void resync())                   // move this network's chain aside, then start
+    SLOT(void refresh())
+}

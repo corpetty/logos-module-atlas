@@ -1,15 +1,35 @@
 module evm_signer_cli {
-  version "0.1.0"
+  version "0.2.1"
   depends []
 
   method status() -> tstr description "`{ ok, held, identity, approvers, custodians, rendered, pending_count, last_error, hint }`."
-  method list() -> tstr description "The keystore's queue summaries — never leg detail."
-  method show(handle: tstr) -> tstr description "Claim `handle` for display: the keystore's lines, verbatim, this signer's own\nreading of them, and the prompt text."
+  method list() -> tstr description "The signer manager's queue summaries — never leg detail."
+  method show(handle: tstr) -> tstr description "Claim `handle` for display: the manager's lines, verbatim, this signer's own\nreading of them, and the prompt text."
   method approve(handle: tstr, bundle_id: tstr, password: tstr) -> tstr description "The human said yes to the request on screen. `bundle_id` must be the value shown."
+  method confirm(handle: tstr, bundle_id: tstr) -> tstr description "Yes, with no secret: the account is unlocked for this request, or its device asks the\nperson itself. `{ ok, handle, signed_count }`, or `{ ok, handle, state: \"signing\" }`."
   method reject(handle: tstr) -> bool description "The human said no."
+  method unattended() -> tstr description "What was signed without being shown, inside an unlock the person granted that way:\n`{ ok, signed: [{ handle, requester, account, ageMs }] }`."
   method refresh() -> tstr description "Re-read the queue now, then answer as `status` does."
+  method choose_signer(handle: tstr, bundle_id: tstr, signer: tstr) -> tstr description "Pick the signer of a request whose account several hold: `{ ok }`."
+  method wallets() -> tstr description "The manager's wallets as the approver sees them: names, holders, ways in, passwords' names."
+  method unlock_wallet(params_json: tstr) -> tstr description "`{ seed, way, holder?, secret?, passwords? }`, the secrets from files (`@pin`); waits while\nthe holder works and answers its last step: `{ ok, state: done|needs_password|failed, handle? }`.\n`needs_password`: call again with `{ handle, passwords }`."
+  method unlock_progress(handle: tstr) -> tstr
+  method cancel_unlock(handle: tstr) -> bool
+  method lock_wallets(params_json: tstr) -> tstr description "`{ seeds? }`; every wallet for `{}`."
+  method set_rule(params_json: tstr) -> tstr description "A wallet's ways in: `{ seed, ways: [[factor]], holder?, secret?, passwords? }`."
+  method change_keys(params_json: tstr) -> tstr description "`{ seed, newIndex?, holder?, secret?, passwords? }`."
+  method set_names(params_json: tstr) -> tstr description "`{ seed, name?, privateName? }`."
+  method create_password(params_json: tstr) -> tstr description "`{ name, password }` → `{ ok, id }`."
+  method rename_password(params_json: tstr) -> tstr description "`{ id, name }`."
+  method change_password(params_json: tstr) -> tstr description "`{ id, old, new }`."
+  method remove_password(params_json: tstr) -> tstr description "`{ id }`."
+  method opens() -> tstr description "Opens waiting: `{ ok, requests: [{ handle, requester, kind, state, ageMs, seed }] }`."
+  method show_open(handle: tstr) -> tstr description "Claim one for display: `{ ok, handle, requester, bundle_id, lines, asked, seed }`."
+  method approve_open(handle: tstr, bundle_id: tstr, group: tstr) -> tstr description "Consent to the open on screen; its wallet must be unlocked (`code: locked` until then).\n`group` names the wallet for an open that let the person pick, else empty."
+  method reject_open(handle: tstr) -> bool
 
   event prompt(handle: tstr, text: tstr) description "A request is on screen. `text` is the whole block a human reads."
-  event settled(handle: tstr, state: tstr) description "`approved` | `rejected` from the keystore; `gone` when the poll finds it vanished."
+  event settled(handle: tstr, state: tstr) description "`approved` | `rejected` from the manager; `gone` when the poll finds it vanished."
   event queue_changed(count: int)
+  event unlocking(handle: tstr, state: tstr) description "An unlock's holder step moved: `device`, `needs_password`, `done` or `failed`."
 }

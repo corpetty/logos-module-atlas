@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-backend@a17d0df6e7c8:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-monero-wallet-backend/blob/a17d0df6e7c89bb5a82ae196e7eb2f02599ae29a/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-backend@34f2c86decec:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-monero-wallet-backend/blob/34f2c86decec60d93df230653d2957f8432e74ee/rust-lib/src/glue.rs
 
 pub trait MoneroWalletBackendModule: Send + Sync + 'static {
     /// Name who holds the two roles: `{ approvers?, custodians? }` → `{ ok, approvers, custodians }`.
@@ -63,13 +63,24 @@ pub trait MoneroWalletBackendModule: Send + Sync + 'static {
     /// Whether monerod_module can serve the active network: `{ ok, available, rpcUrl?, status?, error? }`.
     fn local_node(&self) -> String;
     /// CUSTODIAN. Point the active network at a different daemon.
-    /// `{ url, username?, password?, proxy?, proxyRequired?, trusted?, mode? }` — omitting `password`
+    /// `{ url, onionUrl?, username?, password?, proxy?, trusted?, mode? }` — omitting `password`
     /// KEEPS the stored one; send `""` to clear it. `mode` is `remote` unless it says `local`.
+    /// `proxy` is which Tor: empty for the one that comes with Logos, else `socks5h://host:port`.
     /// Refused while a wallet is open, because wallet2 binds its daemon at init.
     fn set_node_config(&self, config_json: String) -> String;
+    /// The active network's "Use Tor for", from the node module: `{ ok, network, torUse:
+    /// all|identifying|none, torUseChosen, existing }`.
+    fn tor_use(&self) -> String;
+    /// CUSTODIAN. Store the user's choice for the active network; refused while a wallet is open.
+    fn set_tor_use(&self, mode: String) -> String;
+    /// CUSTODIAN. With your own node, where the active network's payments go: `servers` (a public
+    /// node over Tor) or `node`. `{ ok, network, localSends, localSendsChosen,
+    /// localSendsRecommended, sendNode? }`; refused while a wallet is open.
+    fn set_local_sends(&self, via: String) -> String;
 
     /// Build a transaction for review. `send_json`: `{ address, amountXmr | amount, priority?, accountIndex? }`.
     /// `{ ok, requestId }`; poll send_status for the preview. At most one send in flight.
+    /// `{ ok: false, code: "waiting_for_tor" }` while the wallet has not moved to Tor yet.
     fn prepare_send(&self, send_json: String) -> String;
     /// `{ ok, requestId, state: preparing|previewed|committing|sent|failed|cancelled, preview?, txids?, error? }`.
     fn send_status(&self, request_id: String) -> String;
