@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [messaging](../../stacks/messaging.md) · category `chat` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.3.0** (released 2026-09-29) · all: 0.3.0, 0.2.2, 0.2.1, 0.2.0, 0.1.1 |
+| Catalog version | **0.4.0** (released 2026-11-28) · all: 0.4.0, 0.3.0, 0.2.2, 0.2.1, 0.2.0, 0.1.1 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [chat_ui-v0.3.0](https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.3.0/chat_ui-0.3.0.lgx) · sha256 `af3a8b4941073c42…` |
-| Source | [logos-co/logos-chat-ui@15c16ca](https://github.com/logos-co/logos-chat-ui/tree/15c16ca4ad48efe63993daa0765cac8ca9f7c36d) |
-| Pinned by | logos-co/logos-modules-release@3c9f01ceef9d submodules/logos-chat-ui (tag chat_ui-v0.3.0) |
-| Depends on | [`chat_module`](../chat_module/README.md) `>=0.3.0`, [`delivery_module`](../delivery_module/README.md) `>=0.3.0` |
+| Package | [chat_ui-v0.4.0](https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.4.0/chat_ui-0.4.0.lgx) · sha256 `57d989400e5a8200…` |
+| Source | [logos-co/logos-chat-ui@c7f928a](https://github.com/logos-co/logos-chat-ui/tree/c7f928a6250266b1a173bd116ea9a0c439326fd9) |
+| Pinned by | logos-co/logos-modules-release@635395f0c871 submodules/logos-chat-ui (tag chat_ui-v0.4.0) |
+| Depends on | [`chat_module`](../chat_module/README.md) `>=0.4.0`, [`delivery_module`](../delivery_module/README.md) `>=0.4.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/ChatBackend.rep`](https://github.com/logos-co/logos-chat-ui/blob/15c16ca4ad48efe63993daa0765cac8ca9f7c36d/src/ChatBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/ChatBackend.rep`](https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/src/ChatBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-chat-ui/blob/15c16ca4ad48efe63993daa0765cac8ca9f7c36d/README.md), [`docs/two-instance-exchange.md`](https://github.com/logos-co/logos-chat-ui/blob/15c16ca4ad48efe63993daa0765cac8ca9f7c36d/docs/two-instance-exchange.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/README.md), [`docs/two-instance-exchange.md`](https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/docs/two-instance-exchange.md)
 
 ## API at a glance
 
@@ -32,6 +32,9 @@
 | `myAddress` | `myAddress: QString` | property (read-only) |
 | `myLabel` | `myLabel: QString` | property (read-only) |
 | `myInitials` | `myInitials: QString` | property (read-only) |
+| `myAccountName` | `myAccountName: QString` | property (read-only) |
+| `myAccountNameSaving` | `myAccountNameSaving: bool` | property (read-only) |
+| `myAccountNameProblem` | `myAccountNameProblem: QString` | property (read-only) |
 | `currentConversationId` | `currentConversationId: QString` | property |
 | `loadedConversationId` | `loadedConversationId: QString` | property (read-only) |
 | `currentIsGroup` | `currentIsGroup: bool` | property (read-only) |
@@ -42,24 +45,31 @@
 | `memberCount` | `memberCount: int` | property (read-only) |
 | `pendingMemberCount` | `pendingMemberCount: int` | property (read-only) |
 | `currentPeerAddress` | `currentPeerAddress: QString` | property (read-only) |
+| `currentPeerLabel` | `currentPeerLabel: QString` | property (read-only) |
 | `currentHistoryOnly` | `currentHistoryOnly: bool` | property (read-only) |
+| `currentProtocol` | `currentProtocol: QString` | property (read-only) |
 | `logDir` | `logDir: QString` | property (read-only) |
 | `logRuns` | `logRuns: QVariantList` | property (read-only) |
 | `errors` | `errors: QVariantList` | property (read-only) |
+| `debugData` | `debugData: QVariantMap` | property (read-only) |
+| `debugDataShown` | `debugDataShown: bool` | property |
 | `createConversation` | `createConversation(QString peerAddress)` | slot |
 | `createGroupConversation` | `createGroupConversation(QString name, QString description)` | slot |
-| `addGroupMember` | `addGroupMember(QString conversationId, QString peerAddress)` | slot |
+| `addGroupMembers` | `addGroupMembers(QString conversationId, QStringList peerAddresses)` | slot |
 | `sendMessage` | `sendMessage(QString conversationId, QString content)` | slot |
 | `selectConversation` | `selectConversation(QString conversationId)` | slot |
+| `saveMyAccountName` | `saveMyAccountName(QString name)` | slot |
 | `refreshMembers` | `refreshMembers()` | slot |
 | `refreshSessionLogs` | `refreshSessionLogs()` | slot |
+| `refreshDebugData` | `refreshDebugData()` | slot |
 
 | Event | Payload | Summary |
 |---|---|---|
 | `sendFailed` | `sendFailed(QString conversationId, QString content)` | signal |
 | `error` | `error(QString message)` | signal |
+| `myAccountNameSaved` | `myAccountNameSaved()` | signal |
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-chat-ui/15c16ca4ad48efe63993daa0765cac8ca9f7c36d#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install chat_ui --version 0.3.0`
+- Contract from source: `nix build 'github:logos-co/logos-chat-ui/c7f928a6250266b1a173bd116ea9a0c439326fd9#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install chat_ui --version 0.4.0`

@@ -1,0 +1,18 @@
+module zebrad_module {
+  version "0.2.0"
+  description "Runs a Zcash node (Zebra) in-process and serves the wallet its lightwalletd service over Logos IPC: per-network config, start, stop, status, grpc and log tail."
+  category "wallet"
+  depends []
+
+  method configure(network: tstr, config: {tstr: any}) -> result description "Merge `config` into the stored settings for `network` (mainnet|testnet, and regtest\nonce `activationHeights` or regtest.json in the instance directory names its upgrades)."
+  method getConfig(network: tstr) -> {tstr: any} description "Stored settings for `network`, with defaults filled in."
+  method defaultConfig(network: tstr) -> {tstr: any} description "Default settings for `network`; empty for a network this instance does not run."
+  method start(network: tstr) -> result description "Start the node for `network`. Returns once its thread is running."
+  method stop() -> result description "Stop the node and wait for it to shut down."
+  method status() -> {tstr: any} description "@code{.json}\n{ \"state\": \"stopped|starting|running|stopping|failed\", \"network\": string,\n\"uptimeSecs\": number, \"cacheDir\": string, \"height\": number,\n\"finalizedHeight\": number, \"estimatedHeight\": number, \"peers\": number,\n\"rpcExposed\": {\"lightwalletd\": string, \"jsonRpc\": string, \"indexer\": string,\n\"health\": string}, \"lastStopMs\": number, \"version\": string, \"lastError\": string,\n\"syncPercent\": number, \"chainAgeSecs\": number }\n@endcode\nNever waits on the node: the fields are the library's last status sample, taken\nonce a second, `chainAgeSecs` old. Numbers are -1 until known; `syncPercent` is\nheight / estimatedHeight, capped at 100 (100 on regtest), or -1."
+  method grpc(path: tstr, bodyBase64: tstr) -> tstr description "One call into Zebra's lightwalletd CompactTxStreamer service, in memory.\n`path` is the full gRPC path; the body is gRPC-framed, base64. Returns\n{\"ok\":true,\"status\":n,\"message\":s,\"body\":base64} or {\"ok\":false,\"error\":s}."
+  method rpc(method: tstr, paramsJson: tstr) -> tstr description "One call into Zebra's JSON-RPC, in memory. `paramsJson` is a JSON array or object, or\n\"\" for none. Returns {\"result\":...,\"error\":null} or\n{\"result\":null,\"error\":{\"code\":n,\"message\":s}}."
+  method logTail(lines: int) -> tstr description "The last `lines` lines of the node's log."
+
+  event zebradStateChanged(payloadJson: tstr) description "Emitted on every lifecycle transition, with the shape of status()."
+}

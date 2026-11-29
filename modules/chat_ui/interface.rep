@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-chat-ui@15c16ca4ad48:src/ChatBackend.rep
-// https://github.com/logos-co/logos-chat-ui/blob/15c16ca4ad48efe63993daa0765cac8ca9f7c36d/src/ChatBackend.rep
+// Extracted by logos-module-atlas from logos-co/logos-chat-ui@c7f928a62502:src/ChatBackend.rep
+// https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/src/ChatBackend.rep
 
 class ChatBackend
 {
@@ -7,7 +7,10 @@ class ChatBackend
         Stopped = 0,
         Initialising = 1,
         Online = 2,
-        Error = 3
+        Error = 3,
+        // Delivery's node runs but has no peers for the moment. Actions still
+        // work: delivery keeps trying a send for a minute.
+        Offline = 4
     }
 
     PROP(ChatStatus chatStatus READONLY)
@@ -25,6 +28,14 @@ class ChatBackend
     // the two-letter form its avatar carries.
     PROP(QString myLabel READONLY)
     PROP(QString myInitials READONLY)
+    // The name this account set, from its log on the chat registry; empty while
+    // it has not been read and when it set none.
+    PROP(QString myAccountName READONLY)
+    // A name saveMyAccountName sent is on its way to the registry.
+    PROP(bool myAccountNameSaving READONLY)
+    // Why the chat module refused the last name saveMyAccountName sent; cleared
+    // when the next save starts.
+    PROP(QString myAccountNameProblem READONLY)
     PROP(QString currentConversationId)
     // The conversation whose messages and roster the models currently hold.
     // Empty while a selection is being loaded, so the view can tell a loaded
@@ -48,11 +59,16 @@ class ChatBackend
     // Members invited into the current group and awaiting its commit.
     PROP(int pendingMemberCount READONLY)
     // The other participant's address in the current direct conversation, empty
-    // for a group or while the roster is unknown.
+    // for a group or while the module has not learned it.
     PROP(QString currentPeerAddress READONLY)
+    // Short form of currentPeerAddress, on the same rule as a roster row's label.
+    PROP(QString currentPeerLabel READONLY)
     // The current conversation is from a previous session, kept for its
     // history only: it can be read, but not sent into or invited to.
     PROP(bool currentHistoryOnly READONLY)
+    // The protocol the current conversation runs, as the chat module names it
+    // ("DirectV1", "GroupV3"); empty while unknown.
+    PROP(QString currentProtocol READONLY)
     // The directory this run's logs are in — the chat module's instance
     // directory, which this view borrows for want of one of its own. Empty when
     // no log was opened, which is what leaves the view with none to offer.
@@ -66,19 +82,39 @@ class ChatBackend
     // Every failure this run reported, newest first, one map per entry: `when`,
     // `message`, and `count` for a message that repeated.
     PROP(QVariantList errors READONLY)
+    // What the current conversation reported about itself for debugging at its
+    // last read; empty until one, and again once the selection moves. `epoch`
+    // (-1 without one) and `epochFingerprint` are the group's. `members` holds
+    // one map per member, this account first: `label`, `signer`, `sync`,
+    // `epoch` (-1 until heard), `epochFingerprint` and `isSelf`. `counts` holds
+    // one map per sync state present, synced first: `sync` and `count`. `json`
+    // is the whole map the chat module returned, indented, and `readAt` the
+    // time of the read.
+    PROP(QVariantMap debugData READONLY)
+    // Setting it reads debugData; while it stays set, debugData is read again
+    // when the current conversation changes or reports a message or a roster
+    // change.
+    PROP(bool debugDataShown READWRITE)
 
     SLOT(void createConversation(QString peerAddress))
     SLOT(void createGroupConversation(QString name, QString description))
-    SLOT(void addGroupMember(QString conversationId, QString peerAddress))
+    SLOT(void addGroupMembers(QString conversationId, QStringList peerAddresses))
     SLOT(void sendMessage(QString conversationId, QString content))
     SLOT(void selectConversation(QString conversationId))
+    // Publishes `name` as this account's name: myAccountNameSaved follows once
+    // it is published, myAccountNameProblem once it is refused.
+    SLOT(void saveMyAccountName(QString name))
     SLOT(void refreshMembers())
     // Re-reads the log directory, both writers' runs. The files grow, rotate and
     // get pruned while the app runs, so the view asks for a fresh list when it is
     // about to show one rather than holding what the last read found.
     SLOT(void refreshSessionLogs())
+    // Reads the current conversation's debug data into debugData.
+    SLOT(void refreshDebugData())
 
     // A message the module refused, so the composer can offer the text back.
     SIGNAL(sendFailed(QString conversationId, QString content))
     SIGNAL(error(QString message))
+    // The name saveMyAccountName sent was published.
+    SIGNAL(myAccountNameSaved())
 }

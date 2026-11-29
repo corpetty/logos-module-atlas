@@ -122,7 +122,7 @@ repos and remain under their terms. Each one names its source repo and commit.
 ## Modules
 
 <!-- registry:start -->
-_Generated 2026-11-28 from Basecamp [0.3.2](https://github.com/logos-co/logos-basecamp/releases/tag/0.3.2) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-11-28T15:12)._
+_Generated 2026-11-29 from Basecamp [0.3.2](https://github.com/logos-co/logos-basecamp/releases/tag/0.3.2) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-11-29T12:26)._
 
 ### [Blockchain & LEZ](stacks/blockchain-lez.md)
 
@@ -179,14 +179,17 @@ _Generated 2026-11-28 from Basecamp [0.3.2](https://github.com/logos-co/logos-ba
 | [`zcash_node_module`](modules/zcash_node_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/zcash_node_module/zcash_node_module.lidl) | Zcash lightwalletd-protocol servers per network: presets, the proxy (the built-in Tor by default), a route table per call class, and live… |
 | [`zcash_wallet_backend`](modules/zcash_wallet_backend/README.md) | core | 0.2.0 | catalog | [lidl](modules/zcash_wallet_backend/zcash_wallet_backend.lidl) | Zcash wallet coordinator: roles, engine jobs, events, and server routes. Holds no key material. |
 | [`zcash_wallet_cli`](modules/zcash_wallet_cli/README.md) | core | 0.2.0 | catalog | [lidl](modules/zcash_wallet_cli/zcash_wallet_cli.lidl) | Headless Zcash wallet sessions for logosctl: relays to zcash_wallet_backend, takes secrets as @file arguments, and names the configure th… |
+| [`zcash_wallet_core_module`](modules/zcash_wallet_core_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/zcash_wallet_core_module/zcash_wallet_core_module.lidl) | Zcash wallet engine: librustzcash light client with keys sealed at rest, a SQLCipher database, and sync over Tor on a fixed download grid… |
 | [`zcash_wallet_ui`](modules/zcash_wallet_ui/README.md) | ui_qml | 0.2.0 | catalog | — | The Zcash wallet: shielded and transparent balances, sends reviewed and approved with the password, shielding one transparent address at … |
+| [`zebrad_module`](modules/zebrad_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/zebrad_module/zebrad_module.lidl) | Runs a Zcash node (Zebra) in-process and serves the wallet its lightwalletd service over Logos IPC: per-network config, start, stop, stat… |
+| [`zebrad_ui`](modules/zebrad_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Run and manage a local Zcash node (Zebra): sync progress, peers, settings, the ports it opens to other programs, and the node log. |
 
 ### [Messaging](stacks/messaging.md)
 
 | Module | Type | Version | Where | Contract | Description |
 |---|---|---|---|---|---|
-| [`chat_module`](modules/chat_module/README.md) | core | 0.3.0 | catalog | [lidl](modules/chat_module/chat_module.lidl) | Chat module for Logos |
-| [`chat_ui`](modules/chat_ui/README.md) | ui_qml | 0.3.0 | catalog | — | Chat App for Logos - Private messaging interface |
+| [`chat_module`](modules/chat_module/README.md) | core | 0.4.0 | catalog | [lidl](modules/chat_module/chat_module.lidl) | Chat module for Logos |
+| [`chat_ui`](modules/chat_ui/README.md) | ui_qml | 0.4.0 | catalog | — | Chat App for Logos - Private messaging interface |
 | [`delivery_demo`](modules/delivery_demo/README.md) | ui_qml | 0.3.0 | catalog | — | Educational UI demo for logos-delivery-module: subscribe to content topics, send and receive messages, see which delivery_module API call… |
 | [`delivery_module`](modules/delivery_module/README.md) | core | 0.3.3 | catalog | [lidl](modules/delivery_module/delivery_module.lidl) | Logos Delivery Module - High-level message-delivery API |
 | [`liblogos_lez_rln_module`](modules/liblogos_lez_rln_module/README.md) | core | 5.1.0 | catalog | [lidl](modules/liblogos_lez_rln_module/liblogos_lez_rln_module.lidl) | RLN registry provider (LEZ chain reads + registration/funding txs) |

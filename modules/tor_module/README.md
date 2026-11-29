@@ -14,7 +14,7 @@
 | Source | [logos-co/logos-tor-module@8a2ff25](https://github.com/logos-co/logos-tor-module/tree/8a2ff25e6229293431293d31ed50b3f3bc1dfebc) |
 | Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-tor-module (tag tor_module-v0.2.0) |
 | Depends on | — |
-| Required by | [`bitcoin_node_module`](../bitcoin_node_module/README.md), [`monero_node_module`](../monero_node_module/README.md), [`tor_ui`](../tor_ui/README.md), [`zcash_node_module`](../zcash_node_module/README.md) |
+| Required by | [`bitcoin_node_module`](../bitcoin_node_module/README.md), [`monero_node_module`](../monero_node_module/README.md), [`tor_ui`](../tor_ui/README.md), [`zcash_node_module`](../zcash_node_module/README.md), [`zcash_wallet_core_module`](../zcash_wallet_core_module/README.md) |
 | Concurrency | `single` |
 
 ## Read these first

@@ -13,7 +13,7 @@
 | Package | [zcash_wallet_backend-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_backend-v0.2.0/zcash_wallet_backend-0.2.0.lgx) · sha256 `18833d20ad279a87…` |
 | Source | [logos-co/logos-zcash-wallet-backend@d49db93](https://github.com/logos-co/logos-zcash-wallet-backend/tree/d49db93bf6c9379e0cad0b067e8dea930e621519) |
 | Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-zcash-wallet-backend (tag zcash_wallet_backend-v0.2.0) |
-| Depends on | `zcash_wallet_core_module` `~0.2.0`, [`zcash_node_module`](../zcash_node_module/README.md) `~0.2.0` |
+| Depends on | [`zcash_wallet_core_module`](../zcash_wallet_core_module/README.md) `~0.2.0`, [`zcash_node_module`](../zcash_node_module/README.md) `~0.2.0` |
 | Required by | [`zcash_wallet_cli`](../zcash_wallet_cli/README.md), [`zcash_wallet_ui`](../zcash_wallet_ui/README.md) |
 | Concurrency | `multi` |
 

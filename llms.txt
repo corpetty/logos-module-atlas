@@ -1,6 +1,6 @@
 # Logos Module Atlas
 
-> AI-readable registry of every Logos module available in Logos Basecamp 0.3.2 (latest release): 6 bundled in the app, 67 installable from its default catalog. Each module has a card, its canonical LIDL contract, and its annotated interface source, all pinned to the exact source commit that was released.
+> AI-readable registry of every Logos module available in Logos Basecamp 0.3.2 (latest release): 6 bundled in the app, 70 installable from its default catalog. Each module has a card, its canonical LIDL contract, and its annotated interface source, all pinned to the exact source commit that was released.
 
 Start with AGENTS.md for how to use this repo. registry.json is the machine-readable form of everything below.
 
@@ -104,13 +104,18 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zcash_wallet_backend/zcash_wallet_backend.lidl
 - [zcash_wallet_cli](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zcash_wallet_cli/README.md): core 0.2.0 — Headless Zcash wallet sessions for logosctl: relays to zcash_wallet_backend, takes secrets as @file arguments, and names the configure that admits it.
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zcash_wallet_cli/zcash_wallet_cli.lidl
+- [zcash_wallet_core_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zcash_wallet_core_module/README.md): core 0.2.0 — Zcash wallet engine: librustzcash light client with keys sealed at rest, a SQLCipher database, and sync over Tor on a fixed download grid: the Tor that comes with Logos over IPC (tor_module), or the user's own. Answers only zcash_wallet_backend.
+  - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zcash_wallet_core_module/zcash_wallet_core_module.lidl
 - [zcash_wallet_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zcash_wallet_ui/README.md): ui_qml 0.2.0 — The Zcash wallet: shielded and transparent balances, sends reviewed and approved with the password, shielding one transparent address at a time, receive addresses with a QR, history, and the wallet management (create, restore, open, close, change password, recovery phrase, viewing key, servers, proxy, and reading from a local node). Passwords and keys cross as SLOT arguments and return values only, never as properties.
+- [zebrad_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zebrad_module/README.md): core 0.2.0 — Runs a Zcash node (Zebra) in-process and serves the wallet its lightwalletd service over Logos IPC: per-network config, start, stop, status, grpc and log tail.
+  - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zebrad_module/zebrad_module.lidl
+- [zebrad_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zebrad_ui/README.md): ui_qml 0.2.0 — Run and manage a local Zcash node (Zebra): sync progress, peers, settings, the ports it opens to other programs, and the node log.
 
 ## Modules: Messaging
 
-- [chat_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/chat_module/README.md): core 0.3.0 — Chat module for Logos
+- [chat_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/chat_module/README.md): core 0.4.0 — Chat module for Logos
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/chat_module/chat_module.lidl
-- [chat_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/chat_ui/README.md): ui_qml 0.3.0 — Chat App for Logos - Private messaging interface
+- [chat_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/chat_ui/README.md): ui_qml 0.4.0 — Chat App for Logos - Private messaging interface
 - [delivery_demo](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/delivery_demo/README.md): ui_qml 0.3.0 — Educational UI demo for logos-delivery-module: subscribe to content topics, send and receive messages, see which delivery_module API calls back each interaction.
 - [delivery_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/delivery_module/README.md): core 0.3.3 — Logos Delivery Module - High-level message-delivery API
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/delivery_module/delivery_module.lidl

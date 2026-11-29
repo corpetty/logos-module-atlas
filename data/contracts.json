@@ -56,8 +56,8 @@
   {
     "name": "chat_module",
     "status": "ok",
-    "commit": "5053dd5062817f34a93055435781c1c448c7ce6c",
-    "ref": "github:logos-co/logos-chat-module/5053dd5062817f34a93055435781c1c448c7ce6c#lidl"
+    "commit": "2d1bb98a1876b614df6601fe6182e83b0da943da",
+    "ref": "github:logos-co/logos-chat-module/2d1bb98a1876b614df6601fe6182e83b0da943da#lidl"
   },
   {
     "name": "delivery_module",
@@ -286,5 +286,17 @@
     "status": "ok",
     "commit": "c211533df4eefc812caf4d534399566f9bc6d12c",
     "ref": "github:logos-co/logos-zcash-wallet-cli/c211533df4eefc812caf4d534399566f9bc6d12c#lidl"
+  },
+  {
+    "name": "zcash_wallet_core_module",
+    "status": "ok",
+    "commit": "75d8218d3d7778992bcd54eae42cef0961f55b98",
+    "ref": "github:logos-co/logos-zcash-wallet-core-module/75d8218d3d7778992bcd54eae42cef0961f55b98#lidl"
+  },
+  {
+    "name": "zebrad_module",
+    "status": "ok",
+    "commit": "ab43ad345ea9d89ceb08750f46621389262eb508",
+    "ref": "github:logos-co/logos-zebrad-module/ab43ad345ea9d89ceb08750f46621389262eb508#lidl"
   }
 ]

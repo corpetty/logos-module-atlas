@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T15:32:38+00:00",
+  "generatedAt": "2026-11-29T15:31:36+00:00",
   "scope": "Every module the latest Logos Basecamp release makes available: bundled in the app, or installable from its default catalog.",
   "basecamp": {
     "tag": "0.3.2",
@@ -18,8 +18,8 @@
       "name": "logos-modules-official",
       "displayName": "Logos Official",
       "indexUrl": "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json",
-      "indexGeneratedAt": "2026-11-28T15:12:38Z",
-      "packageCount": 67
+      "indexGeneratedAt": "2026-11-29T12:26:57Z",
+      "packageCount": 70
     }
   ],
   "stacks": {
@@ -11682,6 +11682,197 @@
       "notes": false
     },
     {
+      "name": "zcash_wallet_core_module",
+      "displayName": "Zcash Wallet Core",
+      "description": "Zcash wallet engine: librustzcash light client with keys sealed at rest, a SQLCipher database, and sync over Tor on a fixed download grid: the Tor that comes with Logos over IPC (tor_module), or the user's own. Answers only zcash_wallet_backend.",
+      "type": "core",
+      "interface": "cdylib",
+      "language": "rust",
+      "category": "wallet",
+      "stack": "evm-wallet",
+      "availability": {
+        "bundledInBasecamp": false,
+        "bundledVersion": null,
+        "inDefaultCatalog": true
+      },
+      "catalog": {
+        "repository": "Logos Official",
+        "catalogRepo": "logos-co/logos-modules-release",
+        "latest": "0.2.0",
+        "versions": [
+          "0.2.0"
+        ],
+        "releasedAt": "2026-11-28T15:13:09Z",
+        "publisherRef": "zcash_wallet_core_module-v0.2.0",
+        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_core_module-v0.2.0/zcash_wallet_core_module-0.2.0.lgx",
+        "sha256": "845a92e6b9db7af4633781ae9322144c821d0e13bd321a5ea84136759f98b959",
+        "size": 279284969,
+        "variants": [
+          "darwin-arm64",
+          "linux-amd64",
+          "linux-arm64",
+          "windows-x86_64"
+        ]
+      },
+      "source": {
+        "repo": "logos-co/logos-zcash-wallet-core-module",
+        "commit": "75d8218d3d7778992bcd54eae42cef0961f55b98",
+        "subdir": "",
+        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-zcash-wallet-core-module (tag zcash_wallet_core_module-v0.2.0)",
+        "url": "https://github.com/logos-co/logos-zcash-wallet-core-module/tree/75d8218d3d7778992bcd54eae42cef0961f55b98"
+      },
+      "dependencies": [
+        {
+          "name": "tor_module",
+          "version": "~0.2.0"
+        }
+      ],
+      "requiredBy": [
+        "zcash_wallet_backend"
+      ],
+      "concurrency": "multi",
+      "capabilities": [],
+      "provides": [],
+      "uses": [],
+      "card": "modules/zcash_wallet_core_module/README.md",
+      "interfaceSource": {
+        "file": "interface.rs",
+        "from": "rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/glue.rs",
+        "lang": "rs"
+      },
+      "docs": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/README.md"
+        }
+      ],
+      "qmlView": null,
+      "contract": {
+        "file": "zcash_wallet_core_module.lidl",
+        "builtFrom": "75d8218d3d7778992bcd54eae42cef0961f55b98",
+        "stale": false
+      },
+      "api": {
+        "methods": [
+          {
+            "name": "version",
+            "signature": "version() -> tstr",
+            "summary": "`{ ok, version, crates }`."
+          },
+          {
+            "name": "start_job",
+            "signature": "start_job(kind: tstr, params: tstr) -> tstr",
+            "summary": "Starts `create_wallet`, `restore_wallet`, `open_wallet`, `close_wallet`, `change_password`, `propose` (`{ send }`), `propose_shielding` (`{ address }`), `propose_migrate_now`, `sign_and_send` (`{ proposalId, password \u2026"
+          },
+          {
+            "name": "job_status",
+            "signature": "job_status(job_id: tstr, receipt: tstr) -> tstr",
+            "summary": "`{ ok, jobId, kind, state: queued|running|done|failed|cancelled, error }`."
+          },
+          {
+            "name": "job_result",
+            "signature": "job_result(job_id: tstr, receipt: tstr) -> tstr",
+            "summary": "`{ ok, result }` once done."
+          },
+          {
+            "name": "ack_job",
+            "signature": "ack_job(job_id: tstr, receipt: tstr) -> bool",
+            "summary": ""
+          },
+          {
+            "name": "cancel_job",
+            "signature": "cancel_job(job_id: tstr, receipt: tstr) -> bool",
+            "summary": ""
+          },
+          {
+            "name": "list_wallets",
+            "signature": "list_wallets(network: tstr) -> tstr",
+            "summary": "`{ ok, wallets: [{ name, network, accountUuid, birthdayHeight, createdAt }] }`."
+          },
+          {
+            "name": "wallet_status",
+            "signature": "wallet_status() -> tstr",
+            "summary": "`{ ok, open, name?, network?, accountUuid?, birthdayHeight? }`."
+          },
+          {
+            "name": "sync_status",
+            "signature": "sync_status() -> tstr",
+            "summary": "`{ ok, sync: { state, tip, fullyScanned, blocksFetched, blocksScanned, ... } }`."
+          },
+          {
+            "name": "balances",
+            "signature": "balances(account: tstr) -> tstr",
+            "summary": "Spendable, pending and total per pool, in zatoshis."
+          },
+          {
+            "name": "addresses",
+            "signature": "addresses(account: tstr) -> tstr",
+            "summary": "`{ ok, unified, transparent }`: the current shielded-only Unified Address and the current transparent address."
+          },
+          {
+            "name": "new_address",
+            "signature": "new_address(account: tstr) -> tstr",
+            "summary": "A new diversified shielded address."
+          },
+          {
+            "name": "address_valid",
+            "signature": "address_valid(text: tstr, network: tstr) -> tstr",
+            "summary": "`{ ok, valid, kind: unified|sapling|transparent|tex, shielded, receivers? }` or `{ ok, valid: false, reason }`."
+          },
+          {
+            "name": "history",
+            "signature": "history(account: tstr, page: int) -> tstr",
+            "summary": "`{ ok, page, pageSize, rows: [{ txid, kind: received|sent|shielded|migration, height, pending, expired, expiryHeight, time, delta, fee, pools, memos, to, amountMadePublic }] }`."
+          },
+          {
+            "name": "migration_status",
+            "signature": "migration_status() -> tstr",
+            "summary": "The Orchard-to-Ironwood run, if any: status, counts, ZEC migrated, paused, and whether it needs approval again."
+          },
+          {
+            "name": "reveal_seed",
+            "signature": "reveal_seed(password: tstr) -> tstr",
+            "summary": "The recovery phrase, once, after checking the password."
+          },
+          {
+            "name": "export_viewing_key",
+            "signature": "export_viewing_key(account: tstr, password: tstr) -> tstr",
+            "summary": "The account's Unified Full Viewing Key, after checking the password."
+          }
+        ],
+        "events": [
+          {
+            "name": "wallet_state_changed",
+            "signature": "wallet_state_changed(payload: tstr)",
+            "summary": "Opened or closed; payload is wallet_status()'s shape."
+          },
+          {
+            "name": "sync_progress",
+            "signature": "sync_progress(payload: tstr)",
+            "summary": "sync_status()'s `sync` object, at most once a second."
+          },
+          {
+            "name": "balance_changed",
+            "signature": "balance_changed(payload: tstr)",
+            "summary": "balances()'s shape, when it changes."
+          },
+          {
+            "name": "migration_changed",
+            "signature": "migration_changed(payload: tstr)",
+            "summary": "migration_status()'s shape, or `{ needsApproval }`, when the run moves."
+          },
+          {
+            "name": "job_finished",
+            "signature": "job_finished(job_id: tstr, state: tstr)",
+            "summary": ""
+          }
+        ]
+      },
+      "notes": false
+    },
+    {
       "name": "zcash_wallet_ui",
       "displayName": "Zcash Wallet",
       "description": "The Zcash wallet: shielded and transparent balances, sends reviewed and approved with the password, shielding one transparent address at a time, receive addresses with a QR, history, and the wallet management (create, restore, open, close, change password, recovery phrase, viewing key, servers, proxy, and reading from a local node). Passwords and keys cross as SLOT arguments and return values only, never as properties.",
@@ -12105,6 +12296,253 @@
       "notes": false
     },
     {
+      "name": "zebrad_module",
+      "displayName": "Zcash Zebra Node (local)",
+      "description": "Runs a Zcash node (Zebra) in-process and serves the wallet its lightwalletd service over Logos IPC: per-network config, start, stop, status, grpc and log tail.",
+      "type": "core",
+      "interface": "universal",
+      "language": "c++",
+      "category": "wallet",
+      "stack": "evm-wallet",
+      "availability": {
+        "bundledInBasecamp": false,
+        "bundledVersion": null,
+        "inDefaultCatalog": true
+      },
+      "catalog": {
+        "repository": "Logos Official",
+        "catalogRepo": "logos-co/logos-modules-release",
+        "latest": "0.2.0",
+        "versions": [
+          "0.2.0"
+        ],
+        "releasedAt": "2026-11-28T15:16:12Z",
+        "publisherRef": "zebrad_module-v0.2.0",
+        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/zebrad_module-v0.2.0/zebrad_module-0.2.0.lgx",
+        "sha256": "4336d3adff8cdfb85fb87c1b7c038c603165be4aedc033a1e7d5bc09901c28cd",
+        "size": 285867955,
+        "variants": [
+          "darwin-arm64",
+          "linux-amd64",
+          "linux-arm64",
+          "windows-x86_64"
+        ]
+      },
+      "source": {
+        "repo": "logos-co/logos-zebrad-module",
+        "commit": "ab43ad345ea9d89ceb08750f46621389262eb508",
+        "subdir": "",
+        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-zebrad-module (tag zebrad_module-v0.2.0)",
+        "url": "https://github.com/logos-co/logos-zebrad-module/tree/ab43ad345ea9d89ceb08750f46621389262eb508"
+      },
+      "dependencies": [],
+      "requiredBy": [
+        "zebrad_ui"
+      ],
+      "concurrency": "multi",
+      "capabilities": [],
+      "provides": [],
+      "uses": [],
+      "card": "modules/zebrad_module/README.md",
+      "interfaceSource": {
+        "file": "interface.h",
+        "from": "src/zebrad_module_impl.h",
+        "url": "https://github.com/logos-co/logos-zebrad-module/blob/ab43ad345ea9d89ceb08750f46621389262eb508/src/zebrad_module_impl.h",
+        "lang": "h"
+      },
+      "docs": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/logos-co/logos-zebrad-module/blob/ab43ad345ea9d89ceb08750f46621389262eb508/README.md"
+        }
+      ],
+      "qmlView": null,
+      "contract": {
+        "file": "zebrad_module.lidl",
+        "builtFrom": "ab43ad345ea9d89ceb08750f46621389262eb508",
+        "stale": false
+      },
+      "api": {
+        "methods": [
+          {
+            "name": "configure",
+            "signature": "configure(network: tstr, config: {tstr: any}) -> result",
+            "summary": "Merge `config` into the stored settings for `network` (mainnet|testnet, and regtest once `activationHeights` or regtest.json in the instance directory names its upgrades)."
+          },
+          {
+            "name": "getConfig",
+            "signature": "getConfig(network: tstr)",
+            "summary": ""
+          },
+          {
+            "name": "defaultConfig",
+            "signature": "defaultConfig(network: tstr)",
+            "summary": ""
+          },
+          {
+            "name": "start",
+            "signature": "start(network: tstr) -> result",
+            "summary": "Start the node for `network`."
+          },
+          {
+            "name": "stop",
+            "signature": "stop() -> result",
+            "summary": "Stop the node and wait for it to shut down."
+          },
+          {
+            "name": "status",
+            "signature": "status()",
+            "summary": ""
+          },
+          {
+            "name": "grpc",
+            "signature": "grpc(path: tstr, bodyBase64: tstr) -> tstr",
+            "summary": "One call into Zebra's lightwalletd CompactTxStreamer service, in memory."
+          },
+          {
+            "name": "rpc",
+            "signature": "rpc(method: tstr, paramsJson: tstr) -> tstr",
+            "summary": "One call into Zebra's JSON-RPC, in memory."
+          },
+          {
+            "name": "logTail",
+            "signature": "logTail(lines: int) -> tstr",
+            "summary": "The last `lines` lines of the node's log."
+          }
+        ],
+        "events": [
+          {
+            "name": "zebradStateChanged",
+            "signature": "zebradStateChanged(payloadJson: tstr)",
+            "summary": "Emitted on every lifecycle transition, with the shape of status()."
+          }
+        ]
+      },
+      "notes": false
+    },
+    {
+      "name": "zebrad_ui",
+      "displayName": "Zcash Zebra Node",
+      "description": "Run and manage a local Zcash node (Zebra): sync progress, peers, settings, the ports it opens to other programs, and the node log.",
+      "type": "ui_qml",
+      "interface": "universal",
+      "language": "qml+c++",
+      "category": "wallet",
+      "stack": "evm-wallet",
+      "availability": {
+        "bundledInBasecamp": false,
+        "bundledVersion": null,
+        "inDefaultCatalog": true
+      },
+      "catalog": {
+        "repository": "Logos Official",
+        "catalogRepo": "logos-co/logos-modules-release",
+        "latest": "0.2.0",
+        "versions": [
+          "0.2.0"
+        ],
+        "releasedAt": "2026-11-28T15:18:44Z",
+        "publisherRef": "zebrad_ui-v0.2.0",
+        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/zebrad_ui-v0.2.0/zebrad_ui-0.2.0.lgx",
+        "sha256": "71109c87d39700f5b581100dbf5ba19e433137f1bf9a44cbc70720967ff33846",
+        "size": 14683394,
+        "variants": [
+          "darwin-arm64",
+          "linux-amd64",
+          "linux-arm64",
+          "windows-x86_64"
+        ]
+      },
+      "source": {
+        "repo": "logos-co/logos-zebrad-ui",
+        "commit": "3b4f4e948b17065bd6576726cb71a18061e906e2",
+        "subdir": "",
+        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-zebrad-ui (tag zebrad_ui-v0.2.0)",
+        "url": "https://github.com/logos-co/logos-zebrad-ui/tree/3b4f4e948b17065bd6576726cb71a18061e906e2"
+      },
+      "dependencies": [
+        {
+          "name": "zebrad_module",
+          "version": "~0.2.0"
+        }
+      ],
+      "requiredBy": [],
+      "concurrency": null,
+      "capabilities": [],
+      "provides": [
+        {
+          "intent": "zcash.node.configure",
+          "params": [
+            {
+              "name": "network",
+              "type": "string",
+              "required": false,
+              "description": "mainnet or testnet; the node to show"
+            }
+          ],
+          "handoff": true
+        }
+      ],
+      "uses": [],
+      "card": "modules/zebrad_ui/README.md",
+      "interfaceSource": {
+        "file": "interface.rep",
+        "from": "src/ZebradBackend.rep",
+        "url": "https://github.com/logos-co/logos-zebrad-ui/blob/3b4f4e948b17065bd6576726cb71a18061e906e2/src/ZebradBackend.rep",
+        "lang": "rep"
+      },
+      "docs": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/logos-co/logos-zebrad-ui/blob/3b4f4e948b17065bd6576726cb71a18061e906e2/README.md"
+        }
+      ],
+      "qmlView": null,
+      "api": {
+        "methods": [
+          {
+            "name": "logText",
+            "signature": "logText: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "lastError",
+            "signature": "lastError: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "selectNetwork",
+            "signature": "selectNetwork(QString network)",
+            "summary": "slot"
+          },
+          {
+            "name": "saveConfig",
+            "signature": "saveConfig(QString configJson)",
+            "summary": "slot"
+          },
+          {
+            "name": "start",
+            "signature": "start()",
+            "summary": "slot"
+          },
+          {
+            "name": "stop",
+            "signature": "stop()",
+            "summary": "slot"
+          },
+          {
+            "name": "refresh",
+            "signature": "refresh()",
+            "summary": "slot"
+          }
+        ],
+        "events": []
+      },
+      "notes": false
+    },
+    {
       "name": "chat_module",
       "displayName": "Chat Module",
       "description": "Chat module for Logos",
@@ -12121,20 +12559,21 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.3.0",
+        "latest": "0.4.0",
         "versions": [
+          "0.4.0",
           "0.3.0",
           "0.2.2",
           "0.2.1",
           "0.2.0",
           "0.1.1"
         ],
-        "releasedAt": "2026-09-29T16:57:02Z",
-        "publisherRef": "chat_module-v0.3.0",
-        "catalogCommit": "3c9f01ceef9dace593afa56437fa3399587ce3c9",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.3.0/chat_module-0.3.0.lgx",
-        "sha256": "4bf1b4ce8067f6dbab48355ae62319ed3e70b56a24e38049ecf138d420324425",
-        "size": 60044138,
+        "releasedAt": "2026-11-28T21:15:08Z",
+        "publisherRef": "chat_module-v0.4.0",
+        "catalogCommit": "635395f0c871da3aef3f5a7a36928214d95611cc",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.0/chat_module-0.4.0.lgx",
+        "sha256": "d572864f7640792ccda4feb46d11f5e166bc39bfdc8c3301014478ebdea54241",
+        "size": 62153307,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -12144,15 +12583,15 @@
       },
       "source": {
         "repo": "logos-co/logos-chat-module",
-        "commit": "5053dd5062817f34a93055435781c1c448c7ce6c",
+        "commit": "2d1bb98a1876b614df6601fe6182e83b0da943da",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@3c9f01ceef9d submodules/logos-chat-module (tag chat_module-v0.3.0)",
-        "url": "https://github.com/logos-co/logos-chat-module/tree/5053dd5062817f34a93055435781c1c448c7ce6c"
+        "pinnedBy": "logos-co/logos-modules-release@635395f0c871 submodules/logos-chat-module (tag chat_module-v0.4.0)",
+        "url": "https://github.com/logos-co/logos-chat-module/tree/2d1bb98a1876b614df6601fe6182e83b0da943da"
       },
       "dependencies": [
         {
           "name": "delivery_module",
-          "version": ">=0.3.0"
+          "version": ">=0.4.0"
         }
       ],
       "requiredBy": [
@@ -12166,35 +12605,35 @@
       "interfaceSource": {
         "file": "interface.lidl",
         "from": "rust-lib/chat_module.lidl",
-        "url": "https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/chat_module.lidl",
+        "url": "https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/chat_module.lidl",
         "lang": "lidl"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/README.md"
+          "url": "https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/README.md"
         },
         {
           "path": "docs/index.rst",
-          "url": "https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/docs/index.rst"
+          "url": "https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/docs/index.rst"
         },
         {
           "path": "docs/pages/api_reference.rst",
-          "url": "https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/docs/pages/api_reference.rst"
+          "url": "https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/docs/pages/api_reference.rst"
         },
         {
           "path": "docs/pages/internal.rst",
-          "url": "https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/docs/pages/internal.rst"
+          "url": "https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/docs/pages/internal.rst"
         },
         {
           "path": "docs/pages/logging.md",
-          "url": "https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/docs/pages/logging.md"
+          "url": "https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/docs/pages/logging.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "chat_module.lidl",
-        "builtFrom": "5053dd5062817f34a93055435781c1c448c7ce6c",
+        "builtFrom": "2d1bb98a1876b614df6601fe6182e83b0da943da",
         "stale": false
       },
       "api": {
@@ -12220,18 +12659,18 @@
             "summary": ""
           },
           {
-            "name": "get_installation_name",
-            "signature": "get_installation_name() -> tstr",
-            "summary": ""
-          },
-          {
-            "name": "set_installation_name",
-            "signature": "set_installation_name(name: tstr) -> result",
-            "summary": ""
-          },
-          {
             "name": "get_address",
             "signature": "get_address() -> tstr",
+            "summary": ""
+          },
+          {
+            "name": "get_display_name",
+            "signature": "get_display_name(address: tstr) -> tstr",
+            "summary": ""
+          },
+          {
+            "name": "set_display_name",
+            "signature": "set_display_name(display_name: tstr) -> result",
             "summary": ""
           },
           {
@@ -12245,8 +12684,8 @@
             "summary": ""
           },
           {
-            "name": "add_group_member",
-            "signature": "add_group_member(convo_id: tstr, peer_address: tstr) -> result",
+            "name": "add_group_members",
+            "signature": "add_group_members(convo_id: tstr, peer_addresses: [tstr]) -> result",
             "summary": ""
           },
           {
@@ -12262,6 +12701,11 @@
           {
             "name": "list_group_members",
             "signature": "list_group_members(convo_id: tstr) -> [GroupMember]",
+            "summary": ""
+          },
+          {
+            "name": "get_debug_data",
+            "signature": "get_debug_data(convo_id: tstr) -> result",
             "summary": ""
           },
           {
@@ -12293,7 +12737,12 @@
           },
           {
             "name": "message_sent",
-            "signature": "message_sent(convo_id: tstr, content: tstr, timestamp_ms: int)",
+            "signature": "message_sent(convo_id: tstr, content: tstr, timestamp_ms: int, message_id: tstr)",
+            "summary": ""
+          },
+          {
+            "name": "message_delivered",
+            "signature": "message_delivered(convo_id: tstr, message_id: tstr)",
             "summary": ""
           },
           {
@@ -12320,6 +12769,11 @@
             "name": "delivery_state_changed",
             "signature": "delivery_state_changed(delivery_state: tstr, detail: tstr, delivery_adopted: bool)",
             "summary": ""
+          },
+          {
+            "name": "display_name_changed",
+            "signature": "display_name_changed(address: tstr, display_name: tstr)",
+            "summary": ""
           }
         ]
       },
@@ -12342,20 +12796,21 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.3.0",
+        "latest": "0.4.0",
         "versions": [
+          "0.4.0",
           "0.3.0",
           "0.2.2",
           "0.2.1",
           "0.2.0",
           "0.1.1"
         ],
-        "releasedAt": "2026-09-29T16:58:56Z",
-        "publisherRef": "chat_ui-v0.3.0",
-        "catalogCommit": "3c9f01ceef9dace593afa56437fa3399587ce3c9",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.3.0/chat_ui-0.3.0.lgx",
-        "sha256": "af3a8b4941073c427a01694e865a3fcc0aa6cbcf56ed3ed45afbb6e2c8c30c4d",
-        "size": 15760517,
+        "releasedAt": "2026-11-28T21:10:51Z",
+        "publisherRef": "chat_ui-v0.4.0",
+        "catalogCommit": "635395f0c871da3aef3f5a7a36928214d95611cc",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.4.0/chat_ui-0.4.0.lgx",
+        "sha256": "57d989400e5a8200774f9662dd244509326ca9a188d2397521befc5119a66f2f",
+        "size": 15996876,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -12365,19 +12820,19 @@
       },
       "source": {
         "repo": "logos-co/logos-chat-ui",
-        "commit": "15c16ca4ad48efe63993daa0765cac8ca9f7c36d",
+        "commit": "c7f928a6250266b1a173bd116ea9a0c439326fd9",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@3c9f01ceef9d submodules/logos-chat-ui (tag chat_ui-v0.3.0)",
-        "url": "https://github.com/logos-co/logos-chat-ui/tree/15c16ca4ad48efe63993daa0765cac8ca9f7c36d"
+        "pinnedBy": "logos-co/logos-modules-release@635395f0c871 submodules/logos-chat-ui (tag chat_ui-v0.4.0)",
+        "url": "https://github.com/logos-co/logos-chat-ui/tree/c7f928a6250266b1a173bd116ea9a0c439326fd9"
       },
       "dependencies": [
         {
           "name": "chat_module",
-          "version": ">=0.3.0"
+          "version": ">=0.4.0"
         },
         {
           "name": "delivery_module",
-          "version": ">=0.3.0"
+          "version": ">=0.4.0"
         }
       ],
       "requiredBy": [],
@@ -12389,17 +12844,17 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/ChatBackend.rep",
-        "url": "https://github.com/logos-co/logos-chat-ui/blob/15c16ca4ad48efe63993daa0765cac8ca9f7c36d/src/ChatBackend.rep",
+        "url": "https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/src/ChatBackend.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-chat-ui/blob/15c16ca4ad48efe63993daa0765cac8ca9f7c36d/README.md"
+          "url": "https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/README.md"
         },
         {
           "path": "docs/two-instance-exchange.md",
-          "url": "https://github.com/logos-co/logos-chat-ui/blob/15c16ca4ad48efe63993daa0765cac8ca9f7c36d/docs/two-instance-exchange.md"
+          "url": "https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/docs/two-instance-exchange.md"
         }
       ],
       "qmlView": null,
@@ -12433,6 +12888,21 @@
           {
             "name": "myInitials",
             "signature": "myInitials: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "myAccountName",
+            "signature": "myAccountName: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "myAccountNameSaving",
+            "signature": "myAccountNameSaving: bool",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "myAccountNameProblem",
+            "signature": "myAccountNameProblem: QString",
             "summary": "property (read-only)"
           },
           {
@@ -12486,8 +12956,18 @@
             "summary": "property (read-only)"
           },
           {
+            "name": "currentPeerLabel",
+            "signature": "currentPeerLabel: QString",
+            "summary": "property (read-only)"
+          },
+          {
             "name": "currentHistoryOnly",
             "signature": "currentHistoryOnly: bool",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "currentProtocol",
+            "signature": "currentProtocol: QString",
             "summary": "property (read-only)"
           },
           {
@@ -12506,6 +12986,16 @@
             "summary": "property (read-only)"
           },
           {
+            "name": "debugData",
+            "signature": "debugData: QVariantMap",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "debugDataShown",
+            "signature": "debugDataShown: bool",
+            "summary": "property"
+          },
+          {
             "name": "createConversation",
             "signature": "createConversation(QString peerAddress)",
             "summary": "slot"
@@ -12516,8 +13006,8 @@
             "summary": "slot"
           },
           {
-            "name": "addGroupMember",
-            "signature": "addGroupMember(QString conversationId, QString peerAddress)",
+            "name": "addGroupMembers",
+            "signature": "addGroupMembers(QString conversationId, QStringList peerAddresses)",
             "summary": "slot"
           },
           {
@@ -12531,6 +13021,11 @@
             "summary": "slot"
           },
           {
+            "name": "saveMyAccountName",
+            "signature": "saveMyAccountName(QString name)",
+            "summary": "slot"
+          },
+          {
             "name": "refreshMembers",
             "signature": "refreshMembers()",
             "summary": "slot"
@@ -12538,6 +13033,11 @@
           {
             "name": "refreshSessionLogs",
             "signature": "refreshSessionLogs()",
+            "summary": "slot"
+          },
+          {
+            "name": "refreshDebugData",
+            "signature": "refreshDebugData()",
             "summary": "slot"
           }
         ],
@@ -12550,6 +13050,11 @@
           {
             "name": "error",
             "signature": "error(QString message)",
+            "summary": "signal"
+          },
+          {
+            "name": "myAccountNameSaved",
+            "signature": "myAccountNameSaved()",
             "summary": "signal"
           }
         ]
@@ -15179,7 +15684,8 @@
         "bitcoin_node_module",
         "monero_node_module",
         "tor_ui",
-        "zcash_node_module"
+        "zcash_node_module",
+        "zcash_wallet_core_module"
       ],
       "concurrency": "single",
       "capabilities": [],

@@ -1,5 +1,5 @@
-; Extracted by logos-module-atlas from logos-co/logos-chat-module@5053dd506281:rust-lib/chat_module.lidl
-; https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/chat_module.lidl
+; Extracted by logos-module-atlas from logos-co/logos-chat-module@2d1bb98a1876:rust-lib/chat_module.lidl
+; https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/chat_module.lidl
 
 ; chat_module — e2e-encrypted chat over delivery_module. Contract consumed by
 ; the UI (logos-chat-ui) to generate its typed client.
@@ -13,7 +13,7 @@
 ;
 ; The record types below are the contract's source of truth for wire shapes.
 module chat_module {
-  version "0.3.0"
+  version "0.4.0"
   description "Chat module for Logos: e2e-encrypted conversations over delivery_module."
   category "chat"
   depends [delivery_module]
@@ -35,6 +35,15 @@ module chat_module {
     last_activity_ms: int
     ; "direct" (1:1) or "group". PrivateV1 and DirectV1 are both "direct".
     kind: tstr
+    ; The protocol the conversation runs, as the chat core names it, such as
+    ; "DirectV1" or "GroupV3". Absent when this installation has not recorded
+    ; it.
+    ? protocol: tstr
+    ; A direct conversation's other side: its account's address, as
+    ; create_conversation was given it or as its first message reported it.
+    ; Absent for a group, and for an invite whose first message has not arrived;
+    ; conversation_updated reports when it is learned.
+    ? peer: tstr
     ; A group's shared name, set at creation and identical for every member.
     ; Absent for direct conversations and unnamed groups; distinct from the
     ; local-only `nickname`.
@@ -59,13 +68,21 @@ module chat_module {
     timestamp_ms: int
     ; Sender's account address; unset on messages this installation sent.
     ? sender: tstr
+    ; The chat core's id for a message this installation sent, which
+    ; message_sent and message_delivered carry too. Unset on received messages.
+    ? message_id: tstr
+    ; True once another member received this message, which this installation
+    ; sent; false until then, and on received messages. In a group it turns
+    ; true with the first member who received it, not the last, and it says
+    ; nothing of whether anyone read it. Only GroupV3 reports it.
+    delivered: bool
   }
   type Status {
     ; How many conversations this installation currently holds.
     convo_count: int
     ; The delivery node's state, same vocabulary as the
-    ; delivery_state_changed event: "initialising", "online", "error" or
-    ; "stopped".
+    ; delivery_state_changed event: "initialising", "online", "offline",
+    ; "error" or "stopped".
     delivery_state: tstr
     ; A human-readable reason for that state, empty when there is none.
     detail: tstr
@@ -80,11 +97,12 @@ module chat_module {
   type GroupMember {
     ; The member's account address.
     address: tstr
-    ; True while the group has not committed this member's add, so it cannot
-    ; read the conversation yet. Only invites this instance sent are reported, so
-    ; a member another instance invited appears once the group commits it. The
-    ; flag clears when that commit lands; an invite the group never commits stays
-    ; pending for the life of the conversation.
+    ; True while this instance has not applied the commit adding this member,
+    ; so it cannot read the conversation yet. Only invites this instance sent are
+    ; reported, so a member another instance invited appears once this instance
+    ; applies the commit that adds them. The flag clears when this instance
+    ; applies its commit, about two minutes after the add; an invite whose commit
+    ; lost to another member's concurrent commit is dropped from the roster.
     pending: bool
   }
 
@@ -92,7 +110,9 @@ module chat_module {
   type ChatConfig {
     ; The delivery network to create delivery_module's node on. A node that
     ; already exists keeps its own, which Status.delivery_adopted reports. Empty
-    ; or absent means "logos.test".
+    ; or absent means "logos.test". Ignored when the module's environment sets
+    ; LOGOS_CHAT_DELIVERY_CONFIG_PATH, a JSON file whose object is passed to
+    ; delivery_module's createNode instead.
     ? delivery_preset: tstr
     ; How much of the chat core's own account of a run to log:
     ; "error" | "warn" | "info" | "debug" | "trace". Absent or unrecognised
@@ -113,23 +133,35 @@ module chat_module {
   ; own delivery_preset. The delivery node outlives shutdown(), so a new
   ; delivery_preset does not reach it.
   ;
+  ; The account is published to the contact registry at
+  ; https://devnet.chat-kc.logos.co, or at LOGOS_CHAT_CONTACT_REGISTRY_URL when
+  ; the module's environment sets it; init fails when that is unreachable.
+  ;
   ; Storage lives under the instance directory the host assigns; init fails when
   ; the host assigned none. Two instances therefore run side by side by giving
   ; each host its own session directory, and need no port coordination: the
   ; delivery node picks its own.
   ;
-  ; Conversations persist across restarts purely as history. Each init is a new
-  ; installation with a new address, so a conversation from a previous session
-  ; reads back with its messages and history_only set: it can be labelled and
-  ; deleted, but it cannot be sent into or invited to, and it has no roster,
-  ; until a member invites this installation back into the group.
-  ; Restoring such conversations is being worked on.
+  ; The first init makes this module's account and keeps its key in the
+  ; instance directory, and every later init runs as it, so the address and
+  ; the display name outlive a restart. The key is stored obfuscated, not
+  ; encrypted: whoever can read the instance directory can run as the account.
+  ;
+  ; Each init is a new installation of that account, which the account's log on
+  ; the chat registry endorses in place of the earlier ones, so a conversation
+  ; opened with the address after a restart reaches it. The log has room for
+  ; about 2,380 inits, fewer for each display name set; once it is full, init
+  ; fails. Conversations persist across restarts purely as history: one from a
+  ; previous session reads back with its messages and history_only set. It can
+  ; be labelled and deleted, but it cannot be sent into or invited to, and it
+  ; has no roster, until a member invites this installation back into the
+  ; group. Restoring such conversations is being worked on.
   method init(config: ChatConfig) -> result
   ; Stop the module: end the inbound worker, drop the chat client, and close its
   ; storage. Succeeds when the module was never initialised.
-  ; A later init() starts a fresh session from the persisted state. The
-  ; installation ends here: the next one has a new address, and this one's
-  ; conversations read back history_only.
+  ; A later init() starts a fresh session from the persisted state, as the same
+  ; account. The installation ends here: the next init's installation replaces
+  ; it, and this one's conversations read back history_only.
   method shutdown() -> result
   ; The file this module is writing its log to, in the instance directory the
   ; host assigned. Empty before init, and on a host that assigned none.
@@ -140,16 +172,30 @@ module chat_module {
   method health() -> bool
 
   ; --- identity ---
-  ; This installation's display name: the one set with set_installation_name,
-  ; or the chat core's own name for the installation when none was set.
-  method get_installation_name() -> tstr
-  ; Set this installation's display name; empty restores the default. Local to
-  ; this installation — it is not carried to peers.
-  method set_installation_name(name: tstr) -> result
-  ; The local installation address, shared out-of-band so a peer can open a
-  ; conversation with this installation via create_conversation. Empty before
-  ; init.
+  ; The address of this module's account, shared out-of-band so a peer can open
+  ; a conversation with it via create_conversation. It stays the same across
+  ; restarts. Empty before init.
   method get_address() -> tstr
+  ; The name the account at address presents itself under, from its log on the
+  ; chat registry. Empty before init, while the log has not been read, and for
+  ; an account that set none. Answers at once: a name not read in the last 30
+  ; minutes is read in the background, and display_name_changed reports it
+  ; when it differs. An account picks its own name, so show it beside
+  ; something it cannot pick, such as its address. For get_address it is the
+  ; name set_display_name last published, or the one init read, and is never
+  ; read from the registry.
+  method get_display_name(address: tstr) -> tstr
+  ; Publish display_name as this account's name, in its log on the chat
+  ; registry, and raise display_name_changed for get_address. The name is
+  ; public, and the log keeps every name the account has had. It is trimmed,
+  ; and the call fails when nothing visible is left, when it holds a line
+  ; break, a control character or a text-direction override, or when it is
+  ; over 64 bytes of UTF-8. Since an empty name fails, a name can be replaced
+  ; but not removed. Setting the name the account already has publishes nothing
+  ; and raises nothing. A peer that read the earlier name keeps showing it
+  ; until its copy is 30 minutes old and the name is asked for again. Fails
+  ; before init.
+  method set_display_name(display_name: tstr) -> result
 
   ; --- conversations & messages ---
   ; Open a 1:1 conversation with the peer at peer_address (their get_address).
@@ -157,16 +203,21 @@ module chat_module {
   ; Returns the new conversation's id.
   method create_conversation(peer_address: tstr) -> result
   ; Create a group conversation with this installation as its only member;
-  ; grow it with add_group_member. Every member sees the returned convo_id.
+  ; grow it with add_group_members. Every member sees the returned convo_id.
   ; name and desc are the group's shared metadata, visible to every member;
   ; both may be empty for an unnamed group.
   method create_group_conversation(name: tstr, desc: tstr) -> result
-  ; Invite every installation the account at peer_address endorses into an
-  ; existing group conversation. The invite is committed and delivered
-  ; asynchronously; the peer observes the conversation once its instance has
-  ; joined. Raises conversation_updated here, and members_changed once the
-  ; group commits the add. Fails on an unknown convo_id.
-  method add_group_member(convo_id: tstr, peer_address: tstr) -> result
+  ; Invite every installation the accounts at peer_addresses endorse into an
+  ; existing group conversation, in one commit. The add is committed at once and
+  ; applied, with the welcomes sent, about two minutes later, unless another
+  ; member's commit for the same epoch is applied instead, which drops the whole
+  ; add; each peer observes the conversation once its instance has joined.
+  ; Raises conversation_updated here, and members_changed once this instance
+  ; applies the add. Fails on an unknown convo_id, and while an earlier add here
+  ; is still to be applied. An address that is malformed or cannot be invited
+  ; fails the call and adds no one. An add naming no one, or only current
+  ; members, does nothing and succeeds.
+  method add_group_members(convo_id: tstr, peer_addresses: [tstr]) -> result
   ; Every conversation this installation holds, in no particular order — sort
   ; by last_activity_ms for a conversation list.
   method list_conversations() -> [Conversation]
@@ -175,10 +226,17 @@ module chat_module {
   ; conversation reports an empty list rather than failing.
   method get_messages(convo_id: tstr) -> [Message]
   ; The roster of a conversation, one GroupMember per element: committed members
-  ; first, then invites still awaiting the group's commit. A direct conversation
+  ; first, then invites this instance has not applied yet. A direct conversation
   ; reports both participants and never a pending one; an unknown conversation
   ; reports an empty roster.
   method list_group_members(convo_id: tstr) -> [GroupMember]
+  ; What a conversation reports about itself for debugging, as a JSON object.
+  ; The chat core picks the names and may change them without notice. A
+  ; GroupV3 group reports its epoch and epoch_fingerprint, and members, one
+  ; entry per member with its signer and sync state; this module adds the
+  ; account each member's signer acts for. Other conversations report an empty
+  ; object. Fails on an unknown or history_only convo_id.
+  method get_debug_data(convo_id: tstr) -> result
   ; Encrypt content and publish it to the conversation, then record it here and
   ; raise message_sent. Success means the message was handed to delivery_module,
   ; not that delivery sent it or that any peer received it. Fails on an unknown
@@ -204,7 +262,11 @@ module chat_module {
   ; sender: the sender's account address, which its account's log vouches for.
   event message_received(convo_id: tstr, content: tstr, timestamp_ms: int, sender: tstr)
   ; A message this installation sent was published and recorded.
-  event message_sent(convo_id: tstr, content: tstr, timestamp_ms: int)
+  ; message_id: the chat core's id for it, as get_messages reports it.
+  event message_sent(convo_id: tstr, content: tstr, timestamp_ms: int, message_id: tstr)
+  ; Another member received a message this installation sent, so get_messages
+  ; now reports it delivered. Raised once per message.
+  event message_delivered(convo_id: tstr, message_id: tstr)
   ; A conversation was opened — by a call here, or by a peer's invite arriving.
   ; is_outgoing tells the two apart.
   ; kind: "direct" (1:1) or "group", matching the Conversation record's field.
@@ -212,18 +274,25 @@ module chat_module {
   ; unnamed groups.
   event conversation_created(convo_id: tstr, is_outgoing: bool, peer_label: tstr, kind: tstr, name: tstr, desc: tstr)
   ; A conversation's local metadata changed here: a nickname was set, a member
-  ; was invited, or an invite back into a history_only conversation cleared
-  ; the flag. Re-read it with list_conversations.
+  ; was invited, a direct conversation's peer was learned, or an invite back
+  ; into a history_only conversation cleared the flag. Re-read it with
+  ; list_conversations.
   event conversation_updated(convo_id: tstr)
-  ; The group committed a roster change. Call list_group_members for the roster
-  ; it committed.
+  ; This instance applied a commit that changed the group's roster. Call
+  ; list_group_members for the roster it applied.
   event members_changed(convo_id: tstr)
   ; A conversation was deleted on this installation.
   event conversation_deleted(convo_id: tstr)
-  ; The delivery node's state changed: "initialising", "online", "error" or
-  ; "stopped", with detail carrying a human-readable reason where there is one.
-  ; Reaching "online" is how a caller learns init() has finished bringing the
-  ; network up. delivery_adopted is as in the Status record, and settled by the
-  ; time the state reaches "online".
+  ; The delivery node's state changed: "initialising", "online", "offline",
+  ; "error" or "stopped", with detail carrying a human-readable reason where
+  ; there is one. Reaching "online" is how a caller learns init() has finished
+  ; bringing the network up. "offline" follows it while delivery reports the
+  ; node Disconnected, as it does for a few seconds after a start: calls still
+  ; work, and delivery keeps trying a send for a minute. delivery_adopted is as
+  ; in the Status record, and settled by the time the state reaches "online".
   event delivery_state_changed(delivery_state: tstr, detail: tstr, delivery_adopted: bool)
+  ; A read of the log of the account at address found a display name other
+  ; than the one get_display_name reported, or set_display_name published a
+  ; new one for get_address. display_name is the new one.
+  event display_name_changed(address: tstr, display_name: tstr)
 }

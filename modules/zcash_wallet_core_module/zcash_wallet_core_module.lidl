@@ -1,0 +1,28 @@
+module zcash_wallet_core_module {
+  version "0.2.0"
+  depends []
+
+  method version() -> tstr description "`{ ok, version, crates }`."
+  method start_job(kind: tstr, params: tstr) -> tstr description "Starts `create_wallet`, `restore_wallet`, `open_wallet`, `close_wallet`,\n`change_password`, `propose` (`{ send }`), `propose_shielding` (`{ address }`),\n`propose_migrate_now`, `sign_and_send` (`{ proposalId, password }`), `plan_migration`,\n`sign_migration` (`{ planId, digest, password }`), `pause_migration`,\n`resume_migration` or `cancel_migration`. `params` is a JSON object. `{ ok, jobId, receipt }`."
+  method job_status(job_id: tstr, receipt: tstr) -> tstr description "`{ ok, jobId, kind, state: queued|running|done|failed|cancelled, error }`."
+  method job_result(job_id: tstr, receipt: tstr) -> tstr description "`{ ok, result }` once done."
+  method ack_job(job_id: tstr, receipt: tstr) -> bool
+  method cancel_job(job_id: tstr, receipt: tstr) -> bool
+  method list_wallets(network: tstr) -> tstr description "`{ ok, wallets: [{ name, network, accountUuid, birthdayHeight, createdAt }] }`."
+  method wallet_status() -> tstr description "`{ ok, open, name?, network?, accountUuid?, birthdayHeight? }`."
+  method sync_status() -> tstr description "`{ ok, sync: { state, tip, fullyScanned, blocksFetched, blocksScanned, ... } }`."
+  method balances(account: tstr) -> tstr description "Spendable, pending and total per pool, in zatoshis. `shielded` is Ironwood plus\nSapling; Orchard, spend-only after NU6.3, is `orchardToMigrate`."
+  method addresses(account: tstr) -> tstr description "`{ ok, unified, transparent }`: the current shielded-only Unified Address and\nthe current transparent address."
+  method new_address(account: tstr) -> tstr description "A new diversified shielded address."
+  method address_valid(text: tstr, network: tstr) -> tstr description "`{ ok, valid, kind: unified|sapling|transparent|tex, shielded, receivers? }` or\n`{ ok, valid: false, reason }`."
+  method history(account: tstr, page: int) -> tstr description "`{ ok, page, pageSize, rows: [{ txid, kind: received|sent|shielded|migration, height,\npending, expired, expiryHeight, time, delta, fee, pools, memos, to, amountMadePublic }] }`."
+  method migration_status() -> tstr description "The Orchard-to-Ironwood run, if any: status, counts, ZEC migrated, paused, and\nwhether it needs approval again."
+  method reveal_seed(password: tstr) -> tstr description "The recovery phrase, once, after checking the password."
+  method export_viewing_key(account: tstr, password: tstr) -> tstr description "The account's Unified Full Viewing Key, after checking the password."
+
+  event wallet_state_changed(payload: tstr) description "Opened or closed; payload is wallet_status()'s shape."
+  event sync_progress(payload: tstr) description "sync_status()'s `sync` object, at most once a second."
+  event balance_changed(payload: tstr) description "balances()'s shape, when it changes."
+  event migration_changed(payload: tstr) description "migration_status()'s shape, or `{ needsApproval }`, when the run moves."
+  event job_finished(job_id: tstr, state: tstr)
+}
