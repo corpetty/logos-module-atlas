@@ -1,6 +1,6 @@
 ---
 name: logos-module-atlas
-description: Look up official Logos modules (Logos Core / Basecamp) before calling, depending on, or reimplementing one — what exists, which stack it belongs to, its exact LIDL contract, who holds keys, how to call it from C++/Rust/Nim/QML, and which SDK generation must match. Use whenever a task touches a Logos module by name (keystore_module, tx_sender_module, monero_wallet_core_module, lez_core, delivery_module, chat_module, storage_module, package_manager, capability_module, …), a module's metadata.json dependencies, lp_* / LogosAPI calls between modules, .lidl contracts, or asks "is there a Logos module that does X".
+description: Look up official Logos modules (Logos Core / Basecamp) before calling, depending on, or reimplementing one — what exists, which stack it belongs to, its exact LIDL contract, who holds keys, how to call it from C++/Rust/Nim/QML, and which SDK generation must match. Use whenever a task touches a Logos module by name (keystore_module, signer_manager_module, tx_sender_module, bitcoin_wallet_backend, zcash_wallet_backend, monero_wallet_core_module, lez_core, delivery_module, chat_module, storage_module, package_manager, capability_module, …), a module's metadata.json dependencies, lp_* / LogosAPI calls between modules, .lidl contracts, or asks "is there a Logos module that does X".
 ---
 
 # Logos Module Atlas
@@ -45,8 +45,9 @@ shapes are documented. Read the stack docs and guides from the paths they return
    (the call pattern per language, `metadata.json` deps, events, caller identity,
    intents) and `guides/compatibility.md` (SDK/builder generation and package
    variant that must match Basecamp, or the module crashes or is rejected on load).
-5. **If it seems missing**, read `gaps.md` before saying so. Bitcoin and Zcash wallets,
-   for example, are on the v0.3 roadmap but not in the release.
+5. **If it seems missing**, read `gaps.md` before saying so. The standalone mix node and
+   the BTC↔LEZ atomic-swap desks, for example, are on the v0.3 roadmap but not in the
+   default catalog.
 
 ## Rules
 

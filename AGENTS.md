@@ -58,8 +58,8 @@ files directly.
    pinned commit.
 
 If a module you expected is missing, check `gaps.md` before concluding it doesn't
-exist. It records roadmap items, such as the Bitcoin and Zcash wallets, that are not
-in the release, and where any work on them lives.
+exist. It records roadmap items, such as the standalone mix node and the BTC↔LEZ
+atomic swaps, that are not in the release, and where any work on them lives.
 
 ## Layout
 

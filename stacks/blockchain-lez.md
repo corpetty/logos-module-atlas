@@ -1,11 +1,13 @@
 # Stack: Logos Blockchain (Bedrock L1) + Logos Execution Zone (LEZ L2)
 
-**Pinned at:** Basecamp 0.3.2 (`f2fae63`); amm_module 0.3.0 (`543563a`), amm_ui 0.3.0 (`543563a`), blockchain_module 0.3.4 (`b1eed59`), blockchain_ui 0.3.5 (`df4fea7`), lez_core 0.5.1 (`51a6fee`), lez_explorer_ui 1.2.3 (`72039dd`), lez_indexer_module 1.2.1 (`87463b1`), lez_wallet_ui 1.2.2 (`486379e`), logos_execution_zone 1.0.0 (`01ceef1`), oracle_module 0.1.0 (`543563a`), token_module 0.1.0 (`543563a`), token_ui 0.1.0 (`543563a`).
+**Pinned at:** Basecamp 0.3.2 (`f2fae63`); amm_module 0.3.0 (`543563a`), amm_ui 0.3.0 (`543563a`), blockchain_module 0.4.0 (`91967ec`), blockchain_ui 0.3.5 (`df4fea7`), lez_core 0.5.1 (`51a6fee`), lez_explorer_ui 1.2.3 (`72039dd`), lez_indexer_module 1.2.1 (`87463b1`), lez_wallet_ui 1.2.2 (`486379e`), logos_execution_zone 1.0.0 (`01ceef1`), oracle_module 0.1.0 (`543563a`), token_module 0.1.0 (`543563a`), token_ui 0.1.0 (`543563a`).
 
 Twelve catalog packages from the `logos-blockchain` org, as shipped in the default catalog
-`logos-co/logos-modules-release` (index 2026-11-04). Since the 2026-10-14 revision of this page
-the DEX moved to a new source and two new families arrived; `blockchain_module` 0.3.4 changed its
-contract and `lez_core` now has **two consumers with incompatible ranges** (see [The LEZ split](#the-lez-split-lez_core-043-vs-05x)).
+`logos-co/logos-modules-release` (index 2026-11-30T12:29:49Z). Since the 2026-11-04 revision of this page
+only `blockchain_module` moved: 0.3.6 and 0.3.7 (2026-11-24/25, a branch off 0.3.4) and 0.4.0 (2026-11-30, on the node's
+0.4.0) changed its contract again (see [§blockchain_module](#blockchain_module--bedrock-l1-node)), and `blockchain_ui` 0.3.5,
+which takes any `blockchain_module`, now resolves to 0.4.0. Every other package is unchanged, and `lez_core` still has
+**two consumers with incompatible ranges** (see [The LEZ split](#the-lez-split-lez_core-043-vs-05x)).
 Three independent chains of modules sit here; they share no process state and talk to different networks:
 
 1. **L1 node** — `blockchain_module` runs a full Bedrock node in-process; `blockchain_ui` drives it.
@@ -29,7 +31,7 @@ wrappers were followed to `logos-blockchain/lez-programs@543563a` (the AMM was `
 
 | module | type | role | holds keys? | depends on (manifest) | catalog version |
 |---|---|---|---|---|---|
-| `blockchain_module` | core | Bedrock L1 node + node wallet, PoW, channel deposits | **yes**: node `keystore.yaml` (ed25519 + zk) | — | 0.3.4 |
+| `blockchain_module` | core | Bedrock L1 node + node wallet, PoW, channel deposits | **yes**: node `keystore.yaml` (ed25519 + zk) | — | 0.4.0 |
 | `blockchain_ui` | ui_qml | node onboarding, dashboard, wallet, mining, rewards, LEZ channel deposit | no (drives the module; can copy the keystore) | `blockchain_module` (no range; was `>=0.3.0`) | 0.3.5 |
 | `lez_core` | core | LEZ wallet: accounts, transfers, generic/private txs, program deploy, bridge withdraw | **yes**: BIP39-derived key tree in `storage.json` | — | 0.5.1 |
 | `lez_wallet_ui` | ui_qml | LEZ wallet app (onboarding, accounts, 6 transfer rails, withdraw) | no (mnemonic shown once) | `lez_core >=0.5.1` | 1.2.2 |
@@ -85,7 +87,7 @@ from `lez_core`'s defaults, which still name `testnet.lez.logos.co`.
 
 ## The LEZ split: `lez_core` 0.4.3 vs 0.5.x
 
-**The catalog now ships two groups of LEZ modules whose `lez_core` ranges no single installed version satisfies.** Read from the manifests and the dependency gate; the runtime outcome is **unverified** (below).
+**The catalog now ships two groups of LEZ modules whose `lez_core` ranges no single installed version satisfies.** Read from the manifests and the dependency gate, and re-checked against the 2026-11-30T12:29:49Z index (no package or range in this section changed since 2026-11-04); the runtime outcome is **unverified** (below).
 
 | group | modules | declares `lez_core` | LEZ line it links |
 |---|---|---|---|
@@ -124,7 +126,7 @@ from `lez_core`'s defaults, which still name `testnet.lez.logos.co`.
   so a fresh `token_ui` or `amm_ui` wallet that nobody edits would talk to the new testnet. Whether those programs exist on
   `testnet.lez.logos.co` is **unverified**: only the legacy deployment is recorded.
 - **Upstream has moved on.** LEZ v0.3.2 (2026-10-29) states that `lez_core` 0.5.1 and `lez_wallet_ui` 1.2.2 "stay correct" against it, and v0.4.0-rc1 appeared the same day;
-  the catalog has no `lez_core` newer than 0.5.1.
+  the catalog (2026-11-30 index) still has no `lez_core` newer than 0.5.1.
 
 What to do: if you depend on `lez_core` yourself, choose a line and pin to it (`">=0.5.1"` for the wallet line, `"0.4.3"` to sit beside the DEX, token and oracle modules).
 An unversioned dependency lands on the newest, 0.5.1, and then cannot coexist with the programs group.
@@ -340,15 +342,45 @@ Treat it as superseded by `lez_core`; never declare a dependency on it.
 
 ## `blockchain_module` — Bedrock L1 node
 
-Repo `logos-blockchain/logos-blockchain-module@b1eed59`, wraps `logos-blockchain` ref `0.3.4` (0.3.2 wrapped `0.3.2`, 0.3.0 wrapped `0.3.0`; an intermediate commit pinned the node's `release/0.3.3`: [f4dc57b](https://github.com/logos-blockchain/logos-blockchain-module/commit/f4dc57b)).
-API = [src/logos_blockchain_module.h#L18-L303](https://github.com/logos-blockchain/logos-blockchain-module/blob/b1eed5994eb289d0021c15e183cd170601334603/src/logos_blockchain_module.h#L18-L303).
+Repo `logos-blockchain/logos-blockchain-module@91967ec` (branch `release/0.4.0`), wraps `logos-blockchain` ref `0.4.0`
+([flake.nix#L12](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/flake.nix#L12)); 0.3.4 wrapped `0.3.4`, 0.3.2 wrapped `0.3.2`, 0.3.0 wrapped `0.3.0`.
+API = [src/logos_blockchain_module.h#L18-L310](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/src/logos_blockchain_module.h#L18-L310).
 Every method except `collectOpenMetricsText()` (new in 0.3.2) returns LIDL `result` = `{"success": bool, "value": any, "error": str}`; JSON payloads
 are usually a JSON **string** inside `value`. The committed `blockchain_module.lidl` was stale at 0.3.2 (`version "0.0.999"`, missing
-`subscribe_to_*`, `merge_user_config`, `pow_configure`, `read_accounts`, `read_pow_config`). From 0.3.4 it lists the full surface
-([#121](https://github.com/logos-blockchain/logos-blockchain-module/commit/65c518e), [#130](https://github.com/logos-blockchain/logos-blockchain-module/commit/f4dc57b)) but
-still says `version "0.0.999"`; build `#lidl` for the contract with the real version. Those methods are not new in 0.3.4: the 0.3.2 header and the contract built from it already had them.
+`subscribe_to_*`, `merge_user_config`, `pow_configure`, `read_accounts`, `read_pow_config`). Since 0.3.4 it lists the full surface
+([#121](https://github.com/logos-blockchain/logos-blockchain-module/commit/65c518e), [#130](https://github.com/logos-blockchain/logos-blockchain-module/commit/f4dc57b)) and
+CI now fails when it is not regenerated ([#138](https://github.com/logos-blockchain/logos-blockchain-module/commit/b326524)), but at 0.4.0 it
+still says `version "0.0.999"`; build `#lidl` (or read `modules/blockchain_module/blockchain_module.lidl` here) for the contract with the real version.
 
-**0.3.4 broke the contract in a patch release** (the second after `lez_core` 0.5.1; the catalog has no 0.3.3). A range such as `~0.3.0` or `^0.3.2` admits it.
+**Release lines.** The catalog has 0.3.4 (2026-10-30), 0.3.6 (2026-11-24), 0.3.7 (2026-11-25) and 0.4.0 (2026-11-30); there is no 0.3.3 or 0.3.5.
+0.3.6 and 0.3.7 come from branch `release/0.3.7`, which forks from 0.3.4 (`b1eed59`), takes `show_config` and the optional blend note
+from `master` (below) and pins the node's `0.3.6` / `0.3.7`. 0.4.0 is `master` plus a version bump (branch `release/0.4.0`) and **does not contain 0.3.7's
+start change**: in 0.3.7 `start` returns after at most 10 s with `value` `"starting"` and finishes in the background, other calls answering
+"The node is starting." until the block streams are subscribed ([c4d41db](https://github.com/logos-blockchain/logos-blockchain-module/commit/c4d41db),
+[1736432](https://github.com/logos-blockchain/logos-blockchain-module/commit/1736432)); in 0.4.0 `start` blocks until the node is up and its
+streams are subscribed, as in 0.3.4 ([cpp#L675-L722](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/src/logos_blockchain_module.cpp#L675-L722)).
+Going from 0.3.7 to 0.4.0 therefore brings back the blocking `start` that 0.3.7 bounded to stay "well under the 20 s RPC timeout of logosctl" (its own comment).
+
+**The node's 0.4.0 is tagged but not released.** `logos-blockchain` has a `0.4.0` tag, but on 2026-11-30 its latest GitHub release is still
+0.3.7, and the 0.4.0-rc.5 release notes call the candidate an internal devnet build, point public-testnet users at the latest release and
+list other bootstrap peers than 0.3.7's ([releases](https://github.com/logos-blockchain/logos-blockchain/releases)). Whether `blockchain_module`
+0.4.0 joins the same public testnet as 0.3.7 is **unverified**.
+
+**0.4.0 changed the contract again** (compared with 0.3.4; [#131](https://github.com/logos-blockchain/logos-blockchain-module/commit/c4f52b9),
+[#132](https://github.com/logos-blockchain/logos-blockchain-module/commit/2aa7de0), [#134](https://github.com/logos-blockchain/logos-blockchain-module/commit/882694e)):
+
+| change | methods | in 0.3.6 / 0.3.7? |
+|---|---|---|
+| **new parameter** | `participate(config_path, output_dir, external_address, external_port: uint)`: `0` means none, above 65535 is refused ([cpp#L815-L832](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/src/logos_blockchain_module.cpp#L815-L832)) | no: three arguments |
+| **new method** | `show_config(config_path) -> result`: the config a node started from `config_path` would run with, as YAML, keystore merged in, secrets redacted; needs no running node ([h#L72-L75](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/src/logos_blockchain_module.h#L72-L75)) | yes |
+| **argument now optional** | `blend_join_as_core_node(locator, optional_service_note_id_hex)` (was `locked_note_id_hex`, required): empty lets the node pick the smallest unlocked note its blend ZK key holds that meets the minimum stake ([h#L178-L184](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/src/logos_blockchain_module.h#L178-L184)) | yes |
+| **payload shape** | `get_time_info()` now answers `{"genesis_time": "YYYY-MM-DDTHH:MM:SSZ", "current_slot", "current_epoch", "era_timings": {"<first epoch>": {"slot_duration_ms", "slots_per_epoch"}}}`; the `slot_duration_ms` and `genesis_time_unix_ms` keys are gone ([cpp#L1904-L1940](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/src/logos_blockchain_module.cpp#L1904-L1940)) | no: old shape |
+| **behaviour** | a second `generate_user_config` on the same instance keeps the keystore and writes another config beside the first (same node identity); 0.3.4 refused with "Keystore file exists" (the repo's config doc-test, changed in #134; not run here) | unverified |
+
+Code written for 0.3.x passes one argument too few to `participate` and reads `get_time_info` keys that no longer exist;
+`blockchain_ui` 0.3.5 reads those keys ([below](#blockchain_ui)). The breaking change before this one was 0.3.4, a patch release:
+
+**0.3.4 broke the contract in a patch release** (the second after `lez_core` 0.5.1). A range such as `~0.3.0` or `^0.3.2` admits it.
 The node moved to `logos-blockchain` 0.3.3+, where the keystore stands alone (the config no longer lists its keys)
 ([#130](https://github.com/logos-blockchain/logos-blockchain-module/commit/f4dc57b)):
 
@@ -360,17 +392,18 @@ The node moved to `logos-blockchain` 0.3.3+, where the keystore stands alone (th
 
 Code written for ≤0.3.2 calls methods that no longer exist and passes one argument too many to the four keystore calls.
 
-Flow:
+Flow (0.4.0):
 
 1. `generate_user_config(json_args)` → `value` = path written. Keys: `initial_peers: [multiaddr]`,
    `output`, `net_port`, `blend_port`, `http_addr`, `external_address`, `state_path`, `storage_path`,
    `logs_path`, `skip_ibd`, `log_filter`, `kms_file`, and `use_persistence_paths: true` (routes
    config/state/logs under the instance persistence dir) —
-   [cpp#L192-L295](https://github.com/logos-blockchain/logos-blockchain-module/blob/b1eed5994eb289d0021c15e183cd170601334603/src/logos_blockchain_module.cpp#L192-L295), [L594-L672](https://github.com/logos-blockchain/logos-blockchain-module/blob/b1eed5994eb289d0021c15e183cd170601334603/src/logos_blockchain_module.cpp#L594-L672). The peer list is not defaulted: `blockchain_ui` passes the `bootstrap_peers` from its own `metadata.json`.
+   [cpp#L193-L296](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/src/logos_blockchain_module.cpp#L193-L296), [L595-L673](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/src/logos_blockchain_module.cpp#L595-L673). The peer list is not defaulted: `blockchain_ui` passes the `bootstrap_peers` from its own `metadata.json`.
+   `show_config(config_path)` shows what a node would run with, without starting one.
 2. `start(config_path, deployment)` (empty `config_path` → env `LB_CONFIG_PATH`) starts the node and
-   subscribes all three streams ([cpp#L674-L721](https://github.com/logos-blockchain/logos-blockchain-module/blob/b1eed5994eb289d0021c15e183cd170601334603/src/logos_blockchain_module.cpp#L674-L721)). `stop()`, `does_state_exist()`, `purge_state()`.
+   subscribes all three streams, blocking until both are done ([cpp#L675-L722](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/src/logos_blockchain_module.cpp#L675-L722); 0.3.7 instead returns `"starting"` after 10 s, see above). `stop()`, `does_state_exist()`, `purge_state()`.
 3. Reads: `get_cryptarchia_info`, `get_block(header_id_hex)`, `get_blocks(from_slot, to_slot)`,
-   `get_transaction`, `get_block_events`, `get_time_info`, `get_network_info`, `get_chain_id`,
+   `get_transaction`, `get_block_events`, `get_time_info` (era-based shape since 0.4.0, see the table), `get_network_info`, `get_chain_id`,
    `get_channel_state(channel_id_hex)`, `blend_info`, `get_peer_id(config_path)`; and, new in 0.3.2,
    `collectOpenMetricsText()` → bare `tstr` (not a `result`): the running node's metrics as an OpenMetrics
    document, `""` when the node is not running or the read fails
@@ -386,9 +419,10 @@ Flow:
    `pow_claimable_rewards`, `pow_status`, static `pow_configure(config_path, json)`.
 7. Keystore (static, file-level): `generate_key(keystore, "ed25519"|"zk", title)`,
    `add_key(keystore, type, key_hex, title)`, `remove_key(keystore, title)` (the config path was dropped in 0.3.4),
-   `read_accounts(config_path)` (`""` = the running node's config), `read_pow_config(config_path)`; `participate(config_path, output_dir, external_address)`.
+   `read_accounts(config_path)` (`""` = the running node's config), `read_pow_config(config_path)`; `participate(config_path, output_dir, external_address, external_port)`.
+8. Blend: `blend_join_as_core_node(locator, optional_service_note_id_hex)` (`""` = let the node pick the note).
 
-Events ([h#L265-L282](https://github.com/logos-blockchain/logos-blockchain-module/blob/b1eed5994eb289d0021c15e183cd170601334603/src/logos_blockchain_module.h#L265-L282)):
+Events ([h#L272-L289](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/src/logos_blockchain_module.h#L272-L289)):
 `newBlock(blockJson)`, `processedBlock(eventJson)` (same schema as HTTP `/cryptarchia/blocks/stream`),
 `libBlock(blockInfoJson)`. A literal `null` payload means the stream ended; call `subscribe_to_*`
 again (not from inside the event handler — the node runtime panics). Blocks missed while down are
@@ -398,13 +432,17 @@ Trust: the node's wallet signs with keys from `keystore.yaml` next to the user c
 (`blockchain_ui` locates and backs it up, [BlockchainBackend.cpp#L1412-L1435](https://github.com/logos-blockchain/logos-blockchain-ui/blob/df4fea7d4f351a5359321688d9bcf85155f14f10/src/BlockchainBackend.cpp#L1412-L1435)).
 `wallet_transfer_funds`, `channel_deposit*`, `pow_claim`, `add_key`/`remove_key` are ungated —
 any module that can call `blockchain_module` can move node funds or rewrite a keystore at a path it
-names. (`add_key`/`remove_key` are now keyed by the keystore path alone.) The node also serves an HTTP API at `http_addr` (`localhost:8080` in `blockchain_ui`'s
+names. (`add_key`/`remove_key` are now keyed by the keystore path alone.) `show_config` redacts secrets, but it reads any config path it is given.
+The node also serves an HTTP API at `http_addr` (`localhost:8080` in `blockchain_ui`'s
 README); that is what `lez_indexer_module` reads.
 
-A Rust client crate (`rust-client/`, `BlockchainModuleClient`) and a Zone SDK backend
-(`zone-sdk/`, `NodeModuleClient`) for consumers live in the same repo. 0.3.2 added a `mock` flake
-output (`LOGOS_BLOCKCHAIN_MOCK=1`) that swaps the node for a simulated chain while config and key helpers stay real
-([mock/README.md](https://github.com/logos-blockchain/logos-blockchain-module/blob/b1eed5994eb289d0021c15e183cd170601334603/mock/README.md)).
+A Rust client crate (`rust-client/`, `BlockchainModuleClient`) lives in the same repo; since 0.4.0 it is regenerated from the contract and
+CI-checked, with a typed layer that decodes replies into the node's own types
+([rust-client/README.md](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/rust-client/README.md)).
+The Zone SDK backend (`zone-sdk/`, `NodeModuleClient`) that 0.3.4 carried has moved to
+[logos-blockchain/logos-zone-sdk](https://github.com/logos-blockchain/logos-zone-sdk) ([#136](https://github.com/logos-blockchain/logos-blockchain-module/commit/1ba3e83)).
+0.3.2 added a `mock` flake output (`LOGOS_BLOCKCHAIN_MOCK=1`) that swaps the node for a simulated chain while config and key helpers stay real
+([mock/README.md](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/mock/README.md)); 0.4.0's mock follows the new time and blend shapes.
 
 ## `blockchain_ui`
 
@@ -415,7 +453,16 @@ the Basecamp-as-standalone-host module builder ([#97](https://github.com/logos-b
 `ConfigUpgraded` state are gone because the 0.3.3+ module no longer has `migrate_user_config` / `merge_user_config`; a stale config now offers a fresh start instead
 ([#104](https://github.com/logos-blockchain/logos-blockchain-ui/commit/46e37ea)).
 Its manifest dependency is now the bare `"blockchain_module"`, with no range (it was `>=0.3.0`;
-[metadata.json#L11](https://github.com/logos-blockchain/logos-blockchain-ui/blob/df4fea7d4f351a5359321688d9bcf85155f14f10/metadata.json#L11)), so a Package Manager install resolves the newest `blockchain_module`.
+[metadata.json#L11](https://github.com/logos-blockchain/logos-blockchain-ui/blob/df4fea7d4f351a5359321688d9bcf85155f14f10/metadata.json#L11)), so a Package Manager install resolves the newest `blockchain_module`:
+since 2026-11-30 that is 0.4.0, not the 0.3.4 the UI was built against ([flake.nix#L15](https://github.com/logos-blockchain/logos-blockchain-ui/blob/df4fea7d4f351a5359321688d9bcf85155f14f10/flake.nix#L15)).
+**Against 0.4.0 its time display degrades.** The UI calls neither `participate` nor `blend_join_as_core_node`, but its mining, rewards and dashboard
+views read `slot_duration_ms` and `genesis_time_unix_ms` from `get_time_info`
+([MiningView.qml#L93-L96](https://github.com/logos-blockchain/logos-blockchain-ui/blob/df4fea7d4f351a5359321688d9bcf85155f14f10/src/qml/views/MiningView.qml#L93-L96),
+[LeaderRewardsView.qml#L144-L147](https://github.com/logos-blockchain/logos-blockchain-ui/blob/df4fea7d4f351a5359321688d9bcf85155f14f10/src/qml/views/LeaderRewardsView.qml#L144-L147),
+[NodeStatusMonitor.qml#L268](https://github.com/logos-blockchain/logos-blockchain-ui/blob/df4fea7d4f351a5359321688d9bcf85155f14f10/src/qml/controls/NodeStatusMonitor.qml#L268)),
+keys 0.4.0 no longer sends. Both fall back to 0, so a claim row shows no date and counts finality in slots instead of time
+([ClaimDelegate.qml#L28-L48](https://github.com/logos-blockchain/logos-blockchain-ui/blob/df4fea7d4f351a5359321688d9bcf85155f14f10/src/qml/controls/ClaimDelegate.qml#L28-L48)),
+and the dashboard shows no genesis date. Read from the source, not run (**unverified**). 0.3.7 still sends the old keys; no newer `blockchain_ui` exists upstream yet.
 **`metadata.json` now ships `"bootstrap_peers": []` and `"lez_channel_id": ""`**
 ([metadata.json#L12-L13](https://github.com/logos-blockchain/logos-blockchain-ui/blob/df4fea7d4f351a5359321688d9bcf85155f14f10/metadata.json#L12-L13)). 0.3.1 and 0.3.2 carried 4 testnet multiaddrs and `0303…03`
 (0.3.0 shipped `0101…01`), but those were set only on the 0.3.x release branch: 0.3.5 was cut from `main`, where both are empty (the 0.3.1 release commit says the peers and the range were "carried over from release/0.3.0", [6418e33](https://github.com/logos-blockchain/logos-blockchain-ui/commit/6418e33)), so they were lost.
@@ -549,6 +596,9 @@ What it calls: `lez_core` for `account_id_from_base58`, `get_account_public`, `l
   Whether Basecamp installs both, refuses one, or replaces one is **unverified**; see [The LEZ split](#the-lez-split-lez_core-043-vs-05x).
 - **Patch releases that break.** `blockchain_module` 0.3.4 removed four methods and dropped path parameters from four more
   ([section](#blockchain_module--bedrock-l1-node)), and `lez_core` 0.5.1 changed `create_new`/`open`/`send_generic_*` before it. Do not trust a patch-level range to be compatible.
+- **`blockchain_module` 0.4.0 breaks again, and is not a superset of 0.3.7.** It adds a `participate` argument and reshapes `get_time_info`;
+  0.3.7's bounded `start` is not in it. `blockchain_ui` 0.3.5 declares no range, so it now gets 0.4.0 and loses its slot-to-time display
+  ([blockchain_ui](#blockchain_ui)). Pin `blockchain_module` exactly if you depend on it.
 - **Which channel is LEZ testnet?** Three values appear, and in Basecamp 0.3.2 the UIs disagreed. `blockchain_ui` 0.3.1 and 0.3.2 shipped `lez_channel_id` `0303…03` (0.3.1 moved from `0101…01` in a
   release titled "Release 0.3.1 with testnet LEZ channel id",
   [6418e33](https://github.com/logos-blockchain/logos-blockchain-ui/commit/6418e3376d55d3263869717622f719d9b6f15f65)), but **0.3.5 ships none**: `"lez_channel_id": ""` and no bootstrap peers

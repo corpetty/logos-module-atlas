@@ -1,11 +1,13 @@
 {
   "stacks": {
-    "evm-wallet":     { "title": "EVM wallet",          "summary": "Ethereum/EVM accounts, signing, fees, RPC, tokens, swaps — one keystore, one tx sender, human approval in a signer UI." },
+    "evm-wallet":     { "title": "EVM wallet & signers", "summary": "Ethereum/EVM fees, RPC, tokens, swaps and one tx sender, plus the signing layer the Bitcoin wallet shares: one keystore, a keyless signer manager, Keycard signers, human approval in the signer app." },
+    "bitcoin-wallet": { "title": "Bitcoin wallet",      "summary": "BDK watch-only engine signing through the signer manager, a backend coordinator, Kyoto/Electrum/bitcoind sources over Tor, and an in-process Bitcoin Core node." },
+    "zcash-wallet":   { "title": "Zcash wallet",        "summary": "librustzcash light client with its own sealed keys, a backend coordinator, lightwalletd servers over Tor, and an in-process Zebra node." },
     "monero-wallet":  { "title": "Monero wallet",       "summary": "wallet2 (monero_c) in-process, a backend coordinator, remote or in-process monerod." },
     "blockchain-lez": { "title": "Blockchain & LEZ",    "summary": "Logos blockchain node, the Logos Execution Zone (LEZ) client/wallet, indexer, explorer and AMM." },
     "messaging":      { "title": "Messaging",           "summary": "Delivery (Waku-style) node, e2e chat, libp2p, and RLN membership/proofs." },
     "storage":        { "title": "Storage",             "summary": "Logos Storage node: upload, download, manifests." },
-    "platform":       { "title": "Platform",            "summary": "What Basecamp ships itself: package manager & downloader, capability (permissions), module lifecycle state, metrics, accounts." }
+    "platform":       { "title": "Platform",            "summary": "What Basecamp ships itself: package manager & downloader, capability (permissions), module lifecycle state, metrics, accounts; plus the shared Tor (Arti) the wallets route through." }
   },
   "modules": {
     "keystore_module": "evm-wallet", "evm_signer_ui": "evm-wallet", "evm_signer_cli": "evm-wallet",
@@ -14,7 +16,16 @@
     "verified_proxy_module": "evm-wallet", "verified_proxy_ui": "evm-wallet", "token_list_module": "evm-wallet",
     "token_list_ui": "evm-wallet", "evm_assets_module": "evm-wallet", "uniswap_module": "evm-wallet",
     "uniswap_backend": "evm-wallet", "uniswap_ui": "evm-wallet", "eth_wallet_backend": "evm-wallet",
-    "eth_wallet_ui": "evm-wallet",
+    "eth_wallet_ui": "evm-wallet", "beacon_api_module": "evm-wallet", "signer_manager_module": "evm-wallet",
+    "keycard_module": "evm-wallet", "keycard_shell_module": "evm-wallet", "keycard_ui": "evm-wallet",
+
+    "bitcoin_wallet_core_module": "bitcoin-wallet", "bitcoin_wallet_backend": "bitcoin-wallet",
+    "bitcoin_node_module": "bitcoin-wallet", "bitcoind_module": "bitcoin-wallet", "bitcoind_ui": "bitcoin-wallet",
+    "bitcoin_wallet_ui": "bitcoin-wallet", "bitcoin_wallet_cli": "bitcoin-wallet",
+
+    "zcash_wallet_core_module": "zcash-wallet", "zcash_wallet_backend": "zcash-wallet",
+    "zcash_node_module": "zcash-wallet", "zebrad_module": "zcash-wallet", "zebrad_ui": "zcash-wallet",
+    "zcash_wallet_ui": "zcash-wallet", "zcash_wallet_cli": "zcash-wallet",
 
     "monero_wallet_core_module": "monero-wallet", "monero_wallet_backend": "monero-wallet",
     "monero_node_module": "monero-wallet", "monerod_module": "monero-wallet", "monerod_ui": "monero-wallet",
@@ -32,11 +43,12 @@
 
     "package_manager": "platform", "package_downloader": "platform", "capability_module": "platform",
     "modules_state": "platform", "modules_state_module": "platform", "package_manager_ui": "platform",
-    "openmetrics": "platform", "accounts_ui": "platform", "json_rpc_bridge": "platform"
+    "openmetrics": "platform", "accounts_ui": "platform", "json_rpc_bridge": "platform",
+    "tor_module": "platform", "tor_ui": "platform"
   },
   "byCategory": {
     "wallet": "evm-wallet", "blockchain": "blockchain-lez", "amm": "blockchain-lez", "explorer": "blockchain-lez",
     "chat": "messaging", "messaging": "messaging", "protocol": "messaging",
-    "storage": "storage", "monitoring": "platform", "general": "platform"
+    "storage": "storage", "monitoring": "platform", "general": "platform", "network": "platform"
   }
 }

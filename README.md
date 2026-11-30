@@ -79,9 +79,9 @@ AGENTS.md            how an AI agent should use this repo (start here)
 registry.json        every module, machine-readable
 llms.txt             index of everything by raw URL
 modules/<name>/      README.md card · <name>.lidl contract · interface.* source · NOTES.md
-stacks/              EVM wallet, Monero wallet, blockchain & LEZ, messaging, storage, platform, key custody
+stacks/              EVM wallet & signers, Bitcoin, Zcash and Monero wallets, blockchain & LEZ, messaging, storage, platform, key custody
 guides/              calling official modules from your own module; SDK/variant compatibility
-gaps.md              roadmap items not in the release (e.g. Bitcoin, Zcash)
+gaps.md              roadmap items vs. the release (e.g. mix, atomic swaps)
 scripts/             build_registry.py, fetch_contracts.py, refresh.sh · check_mod.mjs, check_drift.py, issue.sh (CI checks and reports)
 hooks/               the Claude Code mod: register.js (events, tools, /atlas pane) · atlas.js (logic)
 tests/               the mod's tests, for `claude plugin test`

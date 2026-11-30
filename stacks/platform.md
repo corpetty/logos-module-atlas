@@ -1,10 +1,11 @@
-# Stack: Platform modules (bundled in Basecamp 0.3.2) + catalog utilities
+# Stack: Platform modules (bundled in Basecamp 0.3.2) + catalog utilities + shared Tor
 
-**Pinned at:** Basecamp 0.3.2 (`f2fae63`); accounts_ui 0.3.0 (`026565e`), capability_module 1.0.0 (`1a1b8b5`), modules_state 0.1.0 (`c70da49`), openmetrics 0.1.2 (`802012a`), package_downloader 1.0.0 (`7b0ca8b`), package_manager 1.0.0 (`4c5fa07`), package_manager_ui 1.0.0 (`8b67bf0`).
+**Pinned at:** Basecamp 0.3.2 (`f2fae63`); accounts_ui 0.4.0 (`07ec432`), capability_module 1.0.0 (`1a1b8b5`), modules_state 0.1.0 (`c70da49`), openmetrics 0.1.2 (`802012a`), package_downloader 1.0.0 (`7b0ca8b`), package_manager 1.0.0 (`4c5fa07`), package_manager_ui 1.0.0 (`8b67bf0`), tor_module 0.2.0 (`8a2ff25`), tor_ui 0.2.0 (`c1b65f3`).
 
 What every Logos module runs next to. Basecamp 0.3.2 (tag `0.3.2` = `f2fae63`, 2026-10-06) bakes six
-modules into the app image; this doc covers five of them plus three catalog utilities. The sixth
-bundled module, `storage_module` (v3.0.2, also in the catalog), is covered in `stacks/storage.md`.
+modules into the app image; this doc covers five of them, three catalog utilities, and the shared
+Tor the wallets route through (two catalog packages). The sixth bundled module,
+`storage_module` (also in the catalog), is covered in `stacks/storage.md`.
 
 - **package_manager** installs/uninstalls `.lgx` files locally and scans what is installed.
 - **package_downloader** federates catalogs (`logos-repo.json` → `index.json`), resolves
@@ -16,10 +17,15 @@ bundled module, `storage_module` (v3.0.2, also in the catalog), is covered in `s
 - **package_manager_ui** is the "Package Manager" app; it provides the `packages.show` /
   `packages.install` intents.
 - Catalog utilities: **openmetrics** (Prometheus scrape endpoint), **accounts_ui** (AccountLog
-  identity app with its own key vault), **json_rpc_bridge** (submodule only — not published).
+  identity app with its own key vault, publishing to an account registry on LEZ, optionally through
+  an account relay), **json_rpc_bridge** (submodule only — not published).
+- Shared Tor (catalog, **not bundled**): **tor_module** runs Arti, the Tor Project's Rust Tor,
+  in-process for every module that wants Tor; **tor_ui** is the "Tor" app that manages it. See
+  [Shared Tor](#shared-tor-tor_module-and-tor_ui).
 
-Revs: bundled modules from Basecamp's 0.3.2 `flake.lock`; catalog modules from `registry.json`
-(it matches the 2026-10-14 default-catalog index). Libraries followed, as Basecamp 0.3.2 locks them:
+Revs: bundled modules from Basecamp's 0.3.2 `flake.lock`; catalog modules from `registry.json`.
+accounts_ui, tor_module and tor_ui were read at their pins against the 2026-11-30 index (all three
+published 2026-11-28); the rest of this doc matches the 2026-10-14 index. Libraries followed, as Basecamp 0.3.2 locks them:
 `logos-package-downloader@a539fbb` (lgpd, inside `package_downloader`),
 `logos-package-manager@4771a64` (lgpm, inside liblogos and `package_manager`),
 `logos-liblogos@00f19ef`, `logos-protocol@9d59f5d` (liblogos's).
@@ -34,8 +40,10 @@ Revs: bundled modules from Basecamp's 0.3.2 `flake.lock`; catalog modules from `
 | `modules_state` | core (`concurrency: single`) | lifecycle registry + `module_state_changed` | no | — | 0.1.0, bundled `logos-modules-state-module@c70da49` |
 | `package_manager_ui` | ui_qml | Package Manager app | no | `package_manager`, `package_downloader` | 1.0.0, bundled `logos-package-manager-ui@8b67bf0` |
 | `openmetrics` | core | OpenMetrics `/metrics` HTTP endpoint scraping listed modules | no | interface dep `metrics_source` | catalog 0.1.2 (`openmetrics-module@802012a`) |
-| `accounts_ui` | ui_qml | create/import/observe Logos accounts, publish AccountLogs | **yes**: scrypt-sealed vault, one file per account | — | catalog 0.3.0 (`logos-accounts-ui@026565e`) |
+| `accounts_ui` | ui_qml | create/import/observe Logos accounts, publish AccountLogs to the LEZ account registry, directly or through an account relay | **yes**: scrypt-sealed vault, one file per account; the relay token in a 0600 settings file | `lez_core`, `libp2p_module` (unversioned) | catalog 0.4.0 (`logos-accounts-ui@07ec432`) |
 | `json_rpc_bridge` | core | JSON-RPC 2.0 over HTTP/WS into chosen modules | no (optional bearer secret) | — | **not in index**; submodule `logos-json-rpc-bridge@c8135ec` (metadata 0.1.0) |
+| `tor_module` | core (rust cdylib, `concurrency: single`) | Arti in-process: HTTP(S) requests over IPC per caller, SOCKS port on loopback | no (Arti's guard state and directory cache only) | — | catalog 0.2.0 (`logos-tor-module@8a2ff25`) |
+| `tor_ui` | ui_qml | the Tor app: status, apps using Tor, traffic, Reconnect, Forget Tor's data, SOCKS port, log; provides `tor.manage` (handoff) | no | `tor_module ~0.2.0` | catalog 0.2.0 (`logos-tor-ui@c1b65f3`) |
 
 Bundled list: [flake.nix#L221-L240](https://github.com/logos-co/logos-basecamp/blob/f2fae630737bc56ef8c4bb33ce92ae365ba8abb9/flake.nix#L221-L240)
 (dev builds use the `installDev` bundler, release builds `installPortable`).
@@ -217,7 +225,8 @@ refused ([module_manager.cpp#L466-L504](https://github.com/logos-co/logos-liblog
 **Ungated, high-impact methods** reachable by any loaded module under the default:
 `package_manager.installPlugin` (installs code), `uninstallPackage`, `setSignaturePolicy("none")`,
 `addTrustedKey`, `setUser*Directory`; `package_downloader.addRepository`, `setDownloadSource`.
-The gated `request*` flow is a UI convention, not a security boundary.
+The gated `request*` flow is a UI convention, not a security boundary. `tor_module` is the
+exception among these modules: it checks its caller itself (see [Shared Tor](#shared-tor-tor_module-and-tor_ui)).
 
 **App-to-app intents** are a separate, Basecamp-owned mechanism for `ui_qml` apps
 (`provides` / `uses` in `metadata.json`; see the Basecamp repo's `docs/app-to-app-intents.md`). A
@@ -374,11 +383,49 @@ It calls `package_downloader.start()` once both modules are connected, before it
 It only scrapes modules named in `start`; no discovery. The HTTP daemon is started without a bind
 address, i.e. on all interfaces, unauthenticated ([openmetrics_impl.cpp#L94-L98](https://github.com/logos-co/openmetrics-module/blob/802012aabbc63e24755251e0b1419769dda68715/src/openmetrics_impl.cpp#L94-L98)).
 
-**accounts_ui**: a `ui_qml` app with its Rust core (`logos_account_core`) linked into the UI
-plugin; no core module, no `provides`, so other modules cannot call it. Keys live in
-`module_data/accounts_ui/vault`, one scrypt-sealed file per account (`LOGOS_ACCOUNTS_VAULT_DIR`
-overrides). Publishes AccountLogs over HTTP to `https://devnet.chat-kc.logos.co/v1/account/{address}`
-([store.rs#L22](https://github.com/logos-co/logos-accounts-ui/blob/026565ee83587368ed07f64a6614bde2663f8869/rust-core/src/store.rs#L22); `LOGOS_ACCOUNTS_STORE_URL` overrides, `memory` = in-process). Published logs are permanent.
+**accounts_ui** (0.4.0, published 2026-11-28): a `ui_qml` app with its Rust core
+(`logos_account_core`) linked into the UI plugin; no core module, no `provides`, so other modules
+cannot call it. Keys live in `module_data/accounts_ui/vault`, one scrypt-sealed file per account
+(`LOGOS_ACCOUNTS_VAULT_DIR` overrides).
+- **Where logs go (changed in 0.4.0).** AccountLogs now live in the account registry program on the
+  Logos Execution Zone ([account-registry-lez](https://github.com/logos-messaging/account-registry-lez),
+  client `v0.4.0`), one log per address, read from the LEZ sequencer `https://testnet.lez.logos.co`
+  and verified before display; the default registry program is
+  `CHqXMsqG3sgrwzN5Ago1e8AZSR7NKA4kpwk3dZeJPs6A` on LEZ v0.4
+  ([store.rs#L34-L39](https://github.com/logos-co/logos-accounts-ui/blob/07ec432af65b02c74411a86b292f3c80520dccfd/rust-core/src/store.rs#L34-L39)).
+  `LOGOS_ACCOUNTS_SEQUENCER_URL` / `LOGOS_ACCOUNTS_REGISTRY_PROGRAM` override, `memory` selects an
+  in-process store, and `LOGOS_ACCOUNTS_STORE_URL` still publishes to chat-store's `/v1/account`
+  (0.3.0's only store) instead. The registry accepts a log only where it extends the one it holds,
+  caps one at 32 KiB, and a published log is permanent.
+- **Who pays.** A publish is an LEZ `Append` transaction with a fee. Either an **account relay**
+  publishes and pays (the default when one is set), or the app submits it through `lez_core`
+  (`send_generic_public_transaction`), paying from the first public account in the LEZ wallet that
+  holds the 80,000,000 units a write reserves, or from `LOGOS_ACCOUNTS_LEZ_PAYER` /
+  `LOGOS_ACCOUNTS_LEZ_PAYER_KEY` ([AccountsBackend.cpp#L317-L373](https://github.com/logos-co/logos-accounts-ui/blob/07ec432af65b02c74411a86b292f3c80520dccfd/src/AccountsBackend.cpp#L317-L373)).
+  The README says the catalog's LEZ Wallet module still speaks LEZ v0.3, which a v0.4 sequencer
+  refuses, so until it moves the wallet path does not work against the public testnet; use a
+  relay or the payer key (upstream's statement, not tested here).
+- **Account relay (new).** The relay is a libp2p peer reached through `libp2p_module`:
+  accounts_ui starts its own TCP node on `127.0.0.1` (or reuses one another module made) and sends
+  each submission with `protocolRequest` on `/logos/accounts/relay/1.0.0`, 15 s timeout, adding
+  `auth: {kind: "token", payload}` when a token is set
+  ([#L247-L316](https://github.com/logos-co/logos-accounts-ui/blob/07ec432af65b02c74411a86b292f3c80520dccfd/src/AccountsBackend.cpp#L247-L316),
+  [#L768-L779](https://github.com/logos-co/logos-accounts-ui/blob/07ec432af65b02c74411a86b292f3c80520dccfd/src/AccountsBackend.cpp#L768-L779)).
+  The relay's multiaddr (ending in its peer id) and token are saved in
+  `module_data/accounts_ui/vault-settings.ini`, chmod 0600; `LOGOS_ACCOUNTS_RELAY` /
+  `LOGOS_ACCOUNTS_RELAY_TOKEN` fill them in until one is saved
+  ([#L737-L766](https://github.com/logos-co/logos-accounts-ui/blob/07ec432af65b02c74411a86b292f3c80520dccfd/src/AccountsBackend.cpp#L737-L766)).
+- **Backend `.rep` additions** ([AccountsBackend.rep#L14-L40](https://github.com/logos-co/logos-accounts-ui/blob/07ec432af65b02c74411a86b292f3c80520dccfd/src/AccountsBackend.rep#L14-L40),
+  [#L109-L114](https://github.com/logos-co/logos-accounts-ui/blob/07ec432af65b02c74411a86b292f3c80520dccfd/src/AccountsBackend.rep#L109-L114)):
+  PROPs `relaySupported` (the LEZ registry takes a relay; chat-store does not), `relay`,
+  `relayToken`, `relayAvailable`, `sponsored` (default true: the relay pays for the next publish);
+  SLOTs `useRelay(bool on)` and `chooseRelay(QString multiaddr, QString token)`. `storeUrl` now
+  names the sequencer. The relay token is a **PROP**, so it is cached in the view's replica; the
+  `.rep` header says it crosses only the one local socket between the host's view and its
+  `ui-host` backend, like the password SLOTs.
+- **Dependencies (new).** `metadata.json` declares `"dependencies": ["lez_core", "libp2p_module"]`,
+  bare and unversioned, so installing Accounts pulls both and opening it loads both; 0.3.0 had none.
+  It ships no `windows-x86_64` variant.
 
 **json_rpc_bridge**: start-time config `{http: {host: 127.0.0.1 (non-loopback refused), port: 8645,
 allowed_origins}, auth: {mode: none|bearer}, expose: {modules: [...]}}`; JSON-RPC `rpc.call`,
@@ -387,6 +434,95 @@ with the bridge's own authority (README: "a confused deputy by construction"). R
 succeeded on 2026-09-10 and 09-17 (the latter re-pointed tag `json_rpc_bridge-v0.1.0`), but that
 release and tag no longer exist and the index has no entry. Not installable from the catalog;
 reason unverified.
+
+---
+
+## Shared Tor: `tor_module` and `tor_ui`
+
+`tor_module` 0.2.0 and `tor_ui` 0.2.0 (both published 2026-11-28) are **catalog packages, not
+bundled** in Basecamp 0.3.2. They give every module one Tor, so no user runs Tor themselves and no
+wallet ships its own: `tor_module` runs [Arti](https://gitlab.torproject.org/tpo/core/arti) inside
+its own module process ([README](https://github.com/logos-co/logos-tor-module/blob/8a2ff25e6229293431293d31ed50b3f3bc1dfebc/README.md#L1-L8)).
+A wallet module that declares it gets it installed and loaded with it; `tor_ui` is installed only
+on its own (no module depends on it), and the wallets reach it with the `tor.manage` intent.
+
+**What `tor_module` offers** (contract: [`tor_module.lidl`](../modules/tor_module/tor_module.lidl)):
+- **HTTP over IPC, per caller.** `request(spec, body)` → `{ok, request}` at once, then poll
+  `response(request)` until `done` (`status, headers, trailers, body` base64, `http2`) or `failed`;
+  `cancel(request)`. `spec` is `{method, url, headers: [[name, value]], http2, isolation, timeoutMs}`.
+  https anywhere, plain http to onion services only, nothing on this computer or its network; TLS
+  checked against the Mozilla roots; HTTP/2-only on request (gRPC, with trailers); a failing exit is
+  retried on a fresh circuit, three tries in all. Limits: 64 requests in flight per module, 8 MB
+  request body, 64 MB response, timeouts 1 s to 10 min (60 s default)
+  ([README L10-L51](https://github.com/logos-co/logos-tor-module/blob/8a2ff25e6229293431293d31ed50b3f3bc1dfebc/README.md#L10-L51)).
+  The module is `concurrency: "single"` and you poll rather than wait, so a reply reaches its caller
+  alone; a `multi` module's results would travel as events every connected module sees.
+- **No shared circuits between modules.** Requests with the same `isolation` key may share a
+  circuit (and an HTTP/2 connection); with none, each gets its own; two modules never share one,
+  whatever keys they pick.
+- **A SOCKS port on loopback** for connections that are not HTTP (Bitcoin peers, Electrum, Monero's
+  wallet2, monerod's `--tx-proxy`) and for programs outside Logos: on by default at
+  `127.0.0.1:9250` (clear of a system Tor's 9050 and Tor Browser's 9150), or a free loopback port
+  when 9250 is taken, as by another Logos profile's Tor. SOCKS4, 4a and 5, `CONNECT` only, names
+  resolved at the exit. Circuits follow the SOCKS credentials (like `IsolateSOCKSAuth`); streams
+  without credentials may share. **No authentication**: any program on this computer can use it.
+  The user can turn it off, or move it, in the Tor app; `status().socks` is then `null`, and a wallet
+  set to the built-in Tor fails closed rather than going direct
+  ([README L84-L110](https://github.com/logos-co/logos-tor-module/blob/8a2ff25e6229293431293d31ed50b3f3bc1dfebc/README.md#L84-L110)).
+- **Status.** `status()` → `{ok, state: idle|connecting|ready|blocked|failed, progress, detail,
+  socks, since, joinMs, blockage}`; event `status_changed(payload)` carries the same reply when the
+  state, progress or SOCKS port changes. **Tor starts when an app needs it**: loaded, it reads
+  `idle` and connects nowhere; a request, a SOCKS client, or a `status()` call from another module
+  starts the join, and it then runs until unloaded. A module that asks counts as "following Tor"
+  for 90 s and is listed in the Tor app
+  ([README L53-L82](https://github.com/logos-co/logos-tor-module/blob/8a2ff25e6229293431293d31ed50b3f3bc1dfebc/README.md#L53-L82)).
+- **Cost** (upstream, macOS release build): first join about 14 s and 6.7 MB down; later joins
+  under 1 s; 40–80 MB of memory; about 40 MB of directory cache.
+
+**Gating** ([gate.rs](https://github.com/logos-co/logos-tor-module/blob/8a2ff25e6229293431293d31ed50b3f3bc1dfebc/rust-lib/src/gate.rs#L1-L42),
+[glue.rs#L115-L192](https://github.com/logos-co/logos-tor-module/blob/8a2ff25e6229293431293d31ed50b3f3bc1dfebc/rust-lib/src/glue.rs#L115-L192)):
+
+| methods | admits |
+|---|---|
+| `status` | anyone; a named module's call (other than `tor_ui`) also starts an idle Tor and marks it as following |
+| `request`, `response`, `cancel` | any **named** module; `response`/`cancel` only for the module that started that request; the host anchor (`logosctl call`) only if `callers.json` says `allowHost` |
+| `usage`, `settings`, `set_socks`, `log_tail`, `reconnect`, `forget_data` | **`tor_ui` only**; other callers get `not authorized` |
+
+`callers.json` in the module's instance dir, `{"modules": [...], "allowHost": true}`, admits more,
+for tests; absent or malformed, only the defaults. So no module can turn the SOCKS port off or read
+another module's traffic figures, but nothing stops a co-loaded module, or any local program, from
+using the SOCKS port.
+
+**Who uses it** (registry `requiredBy`, plus modules that call it by name without declaring it):
+
+| module | how | declared? |
+|---|---|---|
+| `monero_node_module` | reads `status().socks`; its own RPC calls and wallet2's (through the core) go over the SOCKS port; the Tor app lists it as the Monero wallet | yes, `~0.2.0` |
+| `monerod_module` | `status()` + `status_changed` to set and follow `--tx-proxy` (mainnet `txProxy`) | **no**: called by name, falls back to `127.0.0.1:9250` |
+| `bitcoin_node_module` | SOCKS port for Kyoto peers and Electrum servers | yes |
+| `bitcoind_module` | follows the SOCKS port for its own transactions (private broadcast) | **no**: called by name |
+| `zcash_wallet_core_module` | IPC `request`s: each lightwalletd gRPC call is one HTTP/2 request | yes |
+| `zcash_node_module` | IPC `request`s for its servers' live health | yes |
+| `tor_ui` | the management calls above | yes, `~0.2.0` |
+
+`beacon_api_module` does not use it: it takes a `socks5h://` proxy of its own configuring
+("Tor-ready"), which could be pointed at this port (inferred). `monero_wallet_ui`,
+`zcash_wallet_ui` and `bitcoin_wallet_ui` raise `tor.manage` from their "Manage Tor…" buttons.
+
+**`tor_ui`** (the "Tor" app, [README](https://github.com/logos-co/logos-tor-ui/blob/c1b65f365858f8ae1d0491755bdf701154a9aa5a/README.md#L13-L48)):
+status in Arti's words (Idle, Connecting with progress, Ready, Blocked, Failed) and how long the last
+join took, with **Reconnect** (Start on an idle Tor; same SOCKS port); **Apps using Tor**, the modules
+that asked in the last 90 s and what each received (SOCKS traffic is counted together, not per app);
+**Since Tor started**: bytes, connections, Tor's files on disk, memory; the privacy text ("what Tor
+hides, and what it doesn't", and a pointer to Tor Browser's bridges for a blocked user, as the app
+has no bridges yet); **Advanced**: the SOCKS port switch and address (both directions behind a
+warning), **Forget Tor's data** behind a confirmation, and the in-memory log. It polls `status()`,
+`usage()`, `settings()` and `log_tail()` every 2 s. Its `.rep` holds no secret
+([interface.rep](../modules/tor_ui/interface.rep)). It provides `tor.manage` (handoff, no params).
+
+**Persistence:** `settings.json` (the SOCKS choice) and `arti/` (guard state and directory cache,
+readable by the user alone) in `tor_module`'s instance dir; the log is in memory only (500 entries),
+with addresses scrubbed by Arti.
 
 ---
 
@@ -410,6 +546,10 @@ reason unverified.
 - **CLIs without a runtime**: `lgpd list|search|info|download` (catalog), `lgpm --modules-dir …
   install --file x.lgx | list | deps | dependents` (local).
 - **Raw catalog**: `curl -sL https://github.com/logos-co/logos-modules-release/releases/download/index/index.json`.
+- **Tor**: declare `tor_module` and read `status().socks` for the SOCKS port (never assume 9250), or
+  use `request`/`response` for HTTP(S); subscribe to `status_changed` with a `status()` poll as the
+  backstop. `logosctl call tor_module status` answers the host anchor without starting Tor (from
+  reading `glue.rs`; not run); `request` from the CLI needs `allowHost` in `callers.json`.
 
 ## Config & persistence
 
@@ -420,7 +560,8 @@ reason unverified.
 | capability_module | nothing (tokens + restrictions in memory, re-registered each boot) | — |
 | modules_state | nothing (rebuilt from the host snapshot) | — |
 | openmetrics | nothing; config passed to `start` | — |
-| accounts_ui | vault files | `module_data/accounts_ui/vault` |
+| accounts_ui | vault files; relay address + token (0600) | `module_data/accounts_ui/vault`, `module_data/accounts_ui/vault-settings.ini` |
+| tor_module | SOCKS choice; Arti state + directory cache | `<instance>/settings.json`, `<instance>/arti/` |
 
 ## Gotchas & open questions
 
@@ -450,3 +591,12 @@ reason unverified.
   access-policy examples) is not in the default catalog.
 - The catalog is mutable history: a release built while a submodule pointer was wrong stays in the
   index (e.g. `logos_execution_zone` 1.0.0, see `stacks/blockchain-lez.md`).
+- **Tor is a catalog package with undeclared callers.** `monerod_module` and `bitcoind_module`
+  call `tor_module` by name without listing it, so neither installs it, and under
+  `--access-policy enforce` those calls would be refused (they then fall back to the default
+  port `127.0.0.1:9250`; inferred from their sources, not run). The modules that do declare it
+  (`monero_node_module`, `bitcoin_node_module`, `zcash_wallet_core_module`, `zcash_node_module`)
+  pull it in, but not `tor_ui`, so a wallet's "Manage Tor…" answers `unavailable` until the user
+  installs the Tor app.
+- Tor's SOCKS port is unauthenticated by design and on by default; turning it off in `tor_ui`
+  stops the Bitcoin and Monero wallets' Tor routes (fail-closed), not the Zcash ones, which use IPC.
