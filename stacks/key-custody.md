@@ -16,7 +16,7 @@ key-management backend of another module (the motivating case is Muster).
 | Ethereum / EVM | [`keystore_module`](../modules/keystore_module/README.md) (scrypt vaults, BIP39/32 HD, secp256k1), or a Keycard through [`keycard_module`](../modules/keycard_module/README.md) / [`keycard_shell_module`](../modules/keycard_shell_module/README.md). The keyless [`signer_manager_module`](../modules/signer_manager_module/README.md) routes every request to the account's signer | [`tx_sender_module`](../modules/tx_sender_module/README.md) for transactions; `signer_manager_module.request_approval` for messages, EIP-712 and digests | [`evm_signer_ui`](../modules/evm_signer_ui/README.md) (intent `evm.signing.approve`; `wallets.unlock` for a locked wallet) | [`evm_signer_cli`](../modules/evm_signer_cli/README.md) + an operator | catalog, 0.2.x |
 | Bitcoin | The same `keystore_module` or Keycard signers, through the same `signer_manager_module`. The wallet core only ever holds descriptors (xpubs) | [`bitcoin_wallet_backend`](../modules/bitcoin_wallet_backend/README.md) (`request_send` → `send_status`) | `evm_signer_ui` (intent `evm.signing.approve {handle: approvalHandle}`) | `evm_signer_cli` + an operator; [`bitcoin_wallet_cli`](../modules/bitcoin_wallet_cli/README.md) emits a prompt per send | catalog, 0.2.x (2026-11-28) |
 | Monero | [`monero_wallet_core_module`](../modules/monero_wallet_core_module/README.md): wallet2 via monero_c | [`monero_wallet_backend`](../modules/monero_wallet_backend/README.md) (`prepare_send` → `confirm_send`) | [`monero_wallet_ui`](../modules/monero_wallet_ui/README.md) (default approver; no "review this send" intent) | [`monero_wallet_cli`](../modules/monero_wallet_cli/README.md) | catalog, 0.2.0 |
-| Zcash | [`zcash_wallet_core_module`](../modules/zcash_wallet_core_module/README.md): librustzcash; recovery phrase and database key sealed under the wallet password | [`zcash_wallet_backend`](../modules/zcash_wallet_backend/README.md) (`prepare_send` → `approve_send`) | [`zcash_wallet_ui`](../modules/zcash_wallet_ui/README.md) (default approver; reviews any module's pending send, no intent needed) | [`zcash_wallet_cli`](../modules/zcash_wallet_cli/README.md), password as an `@file` | catalog, 0.2.0 (2026-11-28) |
+| Zcash | [`zcash_wallet_core_module`](../modules/zcash_wallet_core_module/README.md): librustzcash; recovery phrase and database key sealed under the wallet password | [`zcash_wallet_backend`](../modules/zcash_wallet_backend/README.md) (`prepare_send` → `approve_send`) | [`zcash_wallet_ui`](../modules/zcash_wallet_ui/README.md) (default approver; when running with a wallet open, reviews another module's pending send, no intent needed) | [`zcash_wallet_cli`](../modules/zcash_wallet_cli/README.md), password as an `@file` | catalog, 0.2.0 (2026-11-28) |
 | LEZ | [`lez_core`](../modules/lez_core/README.md): BIP39 key tree, **stored unencrypted** (`password` ignored upstream, in 0.5.x and in the legacy 0.4.3) | `lez_core` directly. One wallet per process, shared by every caller, including the DEX, token and oracle modules, which only sign through it | **none**: no consent step; every spending method is ungated | n/a | catalog |
 
 ## Two custody models
@@ -27,7 +27,7 @@ The four wallets now come in two shapes. Learn which one you are calling.
   through `keycard_module` / `keycard_shell_module`). `signer_manager_module` holds no keys: it takes
   signature requests from wallet modules, shows them in the Signer app (`evm_signer_ui`), has the
   account's signer sign, and verifies the result. A wallet is unlocked once per session in the Signer
-  app and stays locked after every restart. The Bitcoin wallet core asks the manager to open a wallet
+  app and is locked again after every restart, unless its rule makes it always unlocked. The Bitcoin wallet core asks the manager to open a wallet
   and gets descriptors back, never keys. One account can be held by several signers.
 - **A wallet that holds its own keys (Monero and Zcash).** One engine module holds the seed and
   signs; a backend coordinator gates it by role; the wallet password travels to the engine as a plain
@@ -37,13 +37,15 @@ The four wallets now come in two shapes. Learn which one you are calling.
 
 All four wallet stacks follow the same pattern.
 
-1. **One module holds secrets, and nothing hands them out.** The keystore never returns a private
-   key; a Keycard never lets its key leave the card; the Bitcoin core gets only descriptors. The
+1. **One module holds secrets, and nothing hands out a raw key.** The keystore returns no raw private
+   key (a custodian with the password can export encrypted keystore JSON or read a kept phrase); a
+   Keycard never lets its key leave the card; the Bitcoin core gets only descriptors. The
    Monero core never returns the spend key and reveals the seed or view key only on a password
    re-check. The Zcash core reveals the phrase or viewing key only to the custodian.
 2. **Roles, not ACLs.** A coordinator gates its methods by role:
-   - a *custodian* creates, imports, exports and deletes (and, on Bitcoin and Zcash, opens wallets
-     and changes sources);
+   - a *custodian* manages wallets: on EVM it creates, imports, exports and deletes accounts (the
+     keys app); on Monero and Zcash it creates, restores, opens and reveals; on Bitcoin, whose keys
+     are made in the keys app, it opens wallets and sets the network and sources;
    - an *approver* answers pending requests;
    - any *named module* may ask;
    - reads are open to anyone.
@@ -59,8 +61,9 @@ All four wallet stacks follow the same pattern.
    | `zcash_wallet_backend` | the custodian | yes, `roles.json` |
    | `monero_wallet_backend` | anyone (upstream calls it "deferred, not refuted") | in memory; a persistent `roles.json` is also read |
 
-   On EVM an operator who wants headless approval must `configure` **both** the manager and the
-   keystore. On Bitcoin and Zcash a missing `roles.json` means the defaults and an unreadable one
+   On EVM, headless approval needs only the manager's `configure` (name `evm_signer_cli` as an
+   approver); the keystore's `configure` is needed only to enrol `evm_keystore_cli` as custodian. Both
+   reset on restart. On Bitcoin and Zcash a missing `roles.json` means the defaults and an unreadable one
    means nobody holds a role; to enrol a headless custodian, write `roles.json` and reload the module.
 3. **The runtime attests the caller, not the arguments.**
    `logos_rust_sdk::current_caller()` gives one of
@@ -87,12 +90,12 @@ All four wallet stacks follow the same pattern.
 |---|---|---|---|---|
 | When signing happens | When the person approves in the Signer app, or **unseen** inside an account unlock granted with `confirm: false` | After approval in the Signer app. The manager checks the PSBT (change path, fee) first; the core checks the signed transaction is the one it built before broadcasting | When the preview is **built**. Review gates the broadcast, not the signature | At `approve_send`: the proposal is built without keys; approval unseals, proves, signs and broadcasts |
 | Who sees the password | Typed into the Signer app; passes through the signer manager to the keystore. A Keycard PIN passes through `keycard_module` to the card. The approver learns only a count | Same as EVM | Passed as a plain argument UI → backend → core. Anyone acting as custodian handles it | Passed as a plain argument UI → backend → core (zeroized, never cached) |
-| Can a third party trigger a human review? | Yes: `evm.signing.approve {handle}` opens the Signer | Yes: `evm.signing.approve {handle: approvalHandle}` from `send_status`. The Signer shows the wallet core as requester; only the Bitcoin wallet app shows "Requested by <module>" | **No.** The GUI follows only the sends it started. A third party's `prepare_send` sits unseen until it expires (120 s) and blocks the single global send slot | Yes, without an intent: a running `zcash_wallet_ui` adopts any pending send and shows "Requested by <module>". If the GUI isn't running, the preview expires unseen after 120 s |
+| Can a third party trigger a human review? | Yes: `evm.signing.approve {handle}` opens the Signer | Yes: `evm.signing.approve {handle: approvalHandle}` from `send_status`. The Signer shows the wallet core as requester (inferred); only the Bitcoin wallet app shows "Requested by <module>" | **No.** The GUI follows only the sends it started. A third party's `prepare_send` sits unseen until it expires (120 s) and blocks the single global send slot | Yes, without an intent: a running `zcash_wallet_ui` with a wallet open and no send of its own on screen adopts it and shows "Requested by <module>". Otherwise the preview can expire unseen after 120 s |
 | Can a third party create or open wallets? | No (custodian only). Hand off with `evm.accounts.manage` | No: opening is custodian-only and the wallet app offers no intent for it; `wallets.unlock` only unlocks | No (custodian only). Unlock hand-off: `monero.wallet.unlock {wallet}` | No (custodian only). Unlock hand-off: `zcash.wallet.unlock {wallet}` |
 | Fresh receive address per request | Not without the custodian role | Yes: `receive_address()` is ungated, but after 20 unused addresses it returns the same one (`fresh: false`) | Yes: `create_subaddress` is ungated | Needs a role: `new_address()` is custodian-or-approver |
-| Incoming-payment signal | Not in scope (no indexer; `tx_sender` history covers only its own sends) | No event; poll `history`, whose rows carry no address. With the default sources unconfirmed payments are invisible | No event. Poll `history()` and match the subaddress | No event; poll `history`, whose rows carry no address. Match by memo or amount |
+| Incoming-payment signal | Not in scope (no indexer; `tx_sender` history covers only its own sends) | No event; poll `history`, whose receive rows don't name the receiving address. With the default sources unconfirmed payments are invisible | No event. Poll `history()` and match the subaddress | No event; poll `history`, whose receive rows don't name the receiving address. Match by memo or amount |
 | Concurrency limits | 4 pending approvals per requester, 16 in all | One open send per wallet; every Bitcoin send counts against the core's 4 approvals in the manager | One open wallet per instance and one send in flight globally | One open wallet per instance and one send open at a time |
-| Expiry | 60 s if no signer claims it; no deadline once claimed | 60 s unclaimed; once claimed none on the person (the core gives up after 6 h) | Preview expires after 120 s | Preview expires after 120 s |
+| Expiry | 60 s if no approver (the Signer app) claims it; no deadline once claimed | 60 s unclaimed; once claimed none on the person (the core gives up after 6 h) | Preview expires after 120 s | Preview expires after 120 s |
 
 ## LEZ is different: no custody boundary at all
 
@@ -131,15 +134,19 @@ other loaded modules**:
     password, bypassing the signer manager's `apps` and `confirm` checks.
   - A custodian can grant an unlock with `confirm: false`; requests it covers are signed without
     being shown, announced only by `signed_without_asking` and listed by `unattended_signatures()`.
-    The shipped GUIs never grant one; `evm_keystore_cli` can. Every Bitcoin send's requester is the
-    wallet core, so such an unlock for `bitcoin_wallet_core_module` would cover sends any module asked for.
-  - An approver can approve covered requests with no password, and can consent to opening a
-    Bitcoin wallet and so obtain its descriptors.
-  - `keycard_module.sign` is not limited to the manager, its card-management methods are ungated,
-    and its factory reset needs no PIN.
+    The shipped GUIs never grant one (per evm-wallet.md; bitcoin-wallet.md leaves the keys app open);
+    `evm_keystore_cli` can. Every Bitcoin send's requester is the wallet core, so such an unlock for
+    `bitcoin_wallet_core_module` would cover sends any module asked for (inferred; whether one can be
+    granted for a Bitcoin account is unverified).
+  - An approver can approve covered requests with no password. Per the contract (not exercised), it
+    can also consent to opening an *unlocked* Bitcoin wallet, which hands the requesting module,
+    possibly itself, the wallet's descriptors.
+  - `keycard_module.sign` (with a PIN) is not limited to the manager and its card-management methods
+    are ungated. Its `administer` call, which includes a factory reset that needs no PIN, admits only
+    `keycard_ui` or the host anchor.
   - Nothing services `keystore_module.request_approval` any more: a caller still using it waits
     for nothing. Use the manager's.
-- **Bitcoin:** several core job kinds are open to any module: `open_wallet` (which closes the open
+- **Bitcoin:** several core job kinds are open to any module (from reading the code, not exercised): `open_wallet` (which closes the open
   wallet first), `close_wallet`, `build_send` / `bump_fee` (which lock coins persistently; cancelling
   is backend-only) and `rebroadcast`. `bitcoind_module` checks no caller: anyone can change its
   settings (including the proxy and private broadcast), start or stop it, or use its allowlisted
@@ -151,7 +158,7 @@ other loaded modules**:
 - **Monero** (all still true in 0.2.0): while a wallet is open, the core's
   `startJob("create_transaction")` / `startJob("commit_transaction", {txHandle})` take no password
   and no approval; the only new refusal, `waiting_for_tor`, is a privacy guard, not an
-  authorization. `txHandle`s are sequential (`tx1`, `tx2`, …). Anyone can `cancel_send`.
+  authorization. `txHandle`s are sequential (`tx1`, `tx2`, …). Any named module can `cancel_send`.
   `monero_node_module.get_node_config` (and `effective_node`) return the daemon RPC password
   unredacted, and `set_node_config` bypasses the backend's custodian gate except while a wallet is
   open on that network; it can now also point "Tor" traffic at another SOCKS proxy or force a direct
@@ -199,9 +206,10 @@ stand in for the user's own confirmation.
 - **Monero receive:** `create_subaddress` per request, then poll `history()` and match
   on `account` + `subaddrIndex`.
 - **Zcash payment:** have `muster_ui` raise `zcash.wallet.unlock {wallet}`, then call
-  `zcash_wallet_backend.prepare_send` and poll `send_status`. A running `zcash_wallet_ui` shows the
-  send as "Requested by <your module>" and the user approves with the password, so Muster never sees
-  it. Becoming approver instead needs the custodian to `configure` you, and the password then passes
+  `zcash_wallet_backend.prepare_send` and poll `send_status`. A running `zcash_wallet_ui` with the
+  wallet open and no send of its own on screen shows the send as "Requested by <your module>" and the
+  user approves with the password, so Muster never sees it. If the GUI isn't running, the preview
+  expires after 120 s. Becoming approver instead needs the custodian to `configure` you, and the password then passes
   through your UI.
 - **Zcash receive:** `receive_info()` is open to anyone, but a fresh address needs a role, and
   history rows don't name the address: ask the payer for a memo (a ZIP 321 URI) or a unique amount.

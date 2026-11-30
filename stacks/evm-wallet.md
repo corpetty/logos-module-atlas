@@ -352,7 +352,8 @@ policy by default, so any loaded module can call any other [bc-main-policy].
    [sm-tiers]. Naming itself approver reveals every request through `acknowledge`, lets it
    `reject`, lock wallets, and **approve with an empty password any request a `confirm: true`
    unlock covers**. Without an unlock it still cannot sign: the password or PIN is the signer's
-   check, a Shell asks its own person, and `approve` returns only `signed_count`. An approver also
+   check, a Shell asks its own person, and `approve` returns only `signed_count`. Per the contract
+   (`approve_access`; not exercised, see [bitcoin-wallet.md](bitcoin-wallet.md)), an approver also
    consents to Bitcoin wallet opens without a password once the wallet is unlocked, which hands
    the requesting module (possibly itself) the wallet's descriptors. Naming itself custodian lets
    it decide opens and unlocks, though `unlock` still needs the account's password. Emptying

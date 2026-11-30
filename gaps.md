@@ -37,12 +37,14 @@ The [dev catalog](https://github.com/logos-co/logos-modules-dev) (15 packages, i
   darwin-arm64, linux-amd64, linux-arm64 and windows-x86_64. [§ Bitcoin](#bitcoin), [§ Zcash](#zcash)
 - **The EVM and Monero wallets moved to 0.2.x** in the same PR. EVM signing now goes through the new
   keyless `signer_manager_module`, which the Bitcoin wallet shares; `keystore_module` 0.2.1 also holds
-  Bitcoin wallets. `beacon_api_module` 0.2.0 joined the EVM stack via
-  [#139](https://github.com/logos-co/logos-modules-release/pull/139) (2026-11-27).
+  Bitcoin wallets. `beacon_api_module` 0.2.0 joined the EVM stack: added in
+  [#139](https://github.com/logos-co/logos-modules-release/pull/139) (merged 2026-11-27), first
+  published 2026-11-28.
   See [stacks/evm-wallet.md](stacks/evm-wallet.md) and [stacks/key-custody.md](stacks/key-custody.md).
 - **Mix:** `delivery_module` 0.4.0 was unpublished on 2026-11-04. The catalog's 0.3.3 is the same
-  code. Chat 0.4.0 (2026-11-28) requires `delivery_module` 0.4.0 or later, so **the latest Chat cannot
-  be installed from the default catalog**, and it still does not opt into mix. [§ Mix](#mix)
+  code. Chat 0.4.0 (2026-11-28) requires `delivery_module` 0.4.0 or later, so **the latest Chat will
+  not load from the default catalog** (what Package Manager does on install is unverified), and it
+  still does not opt into mix. [§ Mix](#mix)
 - **RFP-003:** M2, the ZEC↔LEZ leg, was accepted on 2026-11-24. Gateway's swap desks are at 0.4.1
   (BTC, ZEC and now XMR against LEZ) in a catalog that moved to `gateway-fm`. [§ Bitcoin](#bitcoin)
 - **LEZ:** `lez_core` 0.8.0 (LEZ v0.4.1) was merged into logos-modules-release on 2026-11-30
@@ -53,7 +55,7 @@ The [dev catalog](https://github.com/logos-co/logos-modules-dev) (15 packages, i
 
 | Roadmap item | Status in 0.3.2 catalog | Where the work lives | Evidence |
 |---|---|---|---|
-| Chat, Delivery, LEZ, LEZ Indexer, Blockchain, Storage (modules) | Shipped. **Chat 0.4.0 is not installable from the default catalog**: it needs a `delivery_module` the catalog no longer has (the older Chat 0.3.0 is) | `chat_module` 0.4.0, `delivery_module` 0.3.3, `lez_core` 0.5.1 + `logos_execution_zone` 1.0.0, `lez_indexer_module` 1.2.1, `blockchain_module` 0.4.0, `storage_module` 3.0.2 (bundled; the catalog has 3.1.0-rc1) | Catalog index 2026-11-30. [§ Mix](#mix) |
+| Chat, Delivery, LEZ, LEZ Indexer, Blockchain, Storage (modules) | Shipped. **Chat 0.4.0 will not load from the default catalog**: it needs a `delivery_module` the catalog no longer has (the older Chat 0.3.0 works) | `chat_module` 0.4.0, `delivery_module` 0.3.3, `lez_core` 0.5.1 + `logos_execution_zone` 1.0.0, `lez_indexer_module` 1.2.1, `blockchain_module` 0.4.0, `storage_module` 3.0.2 (bundled; the catalog has 3.1.0-rc1) | Catalog index 2026-11-30. [§ Mix](#mix) |
 | RLN Membership | Shipped. Proof validation is still off | `liblogos_rln_module` 0.12.0, `liblogos_lez_rln_module` 5.1.0 | [§ RLN Membership](#rln-membership) |
 | Service Discovery | **Partial**: inside `libp2p_module`, opt-in, not a standalone package | [logos-libp2p-module](https://github.com/logos-co/logos-libp2p-module), [logos-delivery-module](https://github.com/logos-co/logos-delivery-module) | [§ Service Discovery](#service-discovery) |
 | Mix | **Partial**: `delivery_module` 0.3.3 (the code of the unpublished 0.4.0) ships mix routing and its presets mount mix, but Chat does not opt in. The standalone mix-node module is in no catalog | [logos-delivery-module](https://github.com/logos-co/logos-delivery-module), [logos-libp2p-mix-rln](https://github.com/logos-co/logos-libp2p-mix-rln) | [§ Mix](#mix) |
@@ -65,7 +67,7 @@ The [dev catalog](https://github.com/logos-co/logos-modules-dev) (15 packages, i
 | LEZ program: Token | **Shipped, for the legacy LEZ line**: `token_module` 0.1.0, `token_ui` 0.1.0. They need the legacy `lez_core`, which `lez_wallet_ui` 1.2.2 rules out. The programs are recorded only on the legacy testnet | lez-programs `lez-v0.2.x` (`543563a`), via [logos-token-module](https://github.com/logos-blockchain/logos-token-module) and [logos-token-ui-module](https://github.com/logos-blockchain/logos-token-ui-module) | [§ Token](#token-lez-program) |
 | LEZ program: DEX / App: DEX | Shipped, for the legacy LEZ line | `amm_module` 0.3.0, `amm_ui` 0.3.0 ("Logos DEX App"), with the same legacy `lez_core` pin as Token | Catalog. [§ Token](#token-lez-program) |
 | LEZ program: Oracle | **Module shipped, no app**: `oracle_module` 0.1.0, legacy LEZ line. RFP-019 M1, which asks for that module, is not accepted | lez-programs `twap_oracle`, via [logos-twap-oracle-module](https://github.com/logos-blockchain/logos-twap-oracle-module); [logos_oracle_network](https://github.com/logos-co/logos_oracle_network) | [§ Oracle](#oracle) |
-| Apps: Blockchain Dashboard, LEZ Wallet, LEZ Explorer, Chat, Storage | Shipped (Chat's latest not installable; see the first row) | `blockchain_ui` 0.3.5, `lez_wallet_ui` 1.2.2, `lez_explorer_ui` 1.2.3, `chat_ui` 0.4.0, `storage_ui` 3.1.0-rc1 | Catalog. Release notes say Chat uses mix through Delivery; the source does not show that ([§ Mix](#mix)) |
+| Apps: Blockchain Dashboard, LEZ Wallet, LEZ Explorer, Chat, Storage | Shipped (Chat's latest will not load; see the first row) | `blockchain_ui` 0.3.5, `lez_wallet_ui` 1.2.2, `lez_explorer_ui` 1.2.3, `chat_ui` 0.4.0, `storage_ui` 3.1.0-rc1 | Catalog. Release notes say Chat uses mix through Delivery; the source does not show that ([§ Mix](#mix)) |
 
 ## Bitcoin
 
@@ -84,13 +86,15 @@ and [stacks/key-custody.md](stacks/key-custody.md). What the release does and do
     [`bdk_wallet` 3.2.1, `bdk_electrum` 0.24.1, `bdk_kyoto` 0.19.0 (vendored, patched) and `bdk_bitcoind_rpc` 0.22.1](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/rust-lib/Cargo.toml#L17-L24).
     Networks are mainnet (the default), testnet4, signet and regtest.
   - `bitcoin_node_module` holds the sources per network (Kyoto peers, Electrum servers, a Bitcoin Core
-    node in Logos or over RPC) and routes each through Tor, by default the `tor_module` that comes with
-    Logos, failing closed. Its
+    node in Logos or over RPC) and routes servers through Tor, by default the `tor_module` that comes
+    with Logos, failing closed; under the default "Use Tor for" setting (`identifying`), Kyoto's
+    headers and filters come directly from clearnet peers. Its
     [README](https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0/README.md#kyotos-peers)
-    says the peer lists are compiled in, covered by the package signature rather than signed
-    themselves, and still "provisional".
-  - `bitcoind_module` runs Bitcoin Core in-process and by default broadcasts the wallet's own
-    transactions over Tor while syncing directly.
+    says the peer lists are compiled in, covered by the package's signature rather than signed
+    themselves (the catalog's index entry for 0.2.0 carries no signature), and still "provisional".
+  - `bitcoind_module` runs Bitcoin Core in-process. By default it syncs directly and broadcasts the
+    node's own transactions over Tor, provided Tor's SOCKS port is up when it starts; otherwise it
+    broadcasts the ordinary way.
 - **Signer stack, in the catalog:** `signer_manager_module` 0.2.1 (keyless: shows each request in the
   signer app and has the account's signer sign), `keycard_module`, `keycard_shell_module` and
   `keycard_ui` 0.2.0. `keystore_module` 0.2.1 now holds Bitcoin wallets as well as EVM accounts
@@ -163,8 +167,10 @@ works: [stacks/zcash-wallet.md](stacks/zcash-wallet.md).
     Unlike Bitcoin it does **not** use the signer manager or the keystore: it keeps its own recovery
     phrase and database key, sealed under the wallet password, and the password reaches it as a plain
     argument, as on Monero ([stacks/key-custody.md](stacks/key-custody.md)).
-  - It syncs over Tor: by default the `tor_module` that comes with Logos, over IPC, or the user's own
-    `socks5h` proxy. With no proxy it refuses the route.
+  - Lookups, sends and health checks go over Tor: by default the `tor_module` that comes with Logos,
+    over IPC, or the user's own `socks5h` proxy. Under the default "Use Tor for" setting
+    (`identifying`), block downloads and tip polls go direct. A route that needs a proxy when none is
+    set is refused.
   - `zebrad_module` runs Zebra in-process and serves the wallet a lightwalletd service.
 - **RFP-003 M2, the ZEC↔LEZ leg** ([rfp#122](https://github.com/logos-co/rfp/issues/122)): submitted
   on 2026-11-12 and ["accepted at v0.3.6"](https://github.com/logos-co/rfp/issues/122#issuecomment-7136329275)
@@ -206,7 +212,7 @@ and off by default.
 ## Mix
 
 **Partial.** `delivery_module` 0.3.3 ships mix routing, and both network presets mount mix, but
-Chat's sends do not use it. The newest Chat cannot be installed from the default catalog at all.
+Chat's sends do not use it. The newest Chat will not load from the default catalog at all.
 
 - **0.4.0 is gone; 0.3.3 is the same code.** `delivery_module` 0.4.0 (2026-10-14) shipped
   [logos-delivery-module#148](https://github.com/logos-co/logos-delivery-module/pull/148), which
@@ -229,11 +235,12 @@ Chat's sends do not use it. The newest Chat cannot be installed from the default
   at `37b4b80`, the logos-delivery revision the module locks. That revision includes
   [logos-delivery#4282](https://github.com/logos-messaging/logos-delivery/pull/4282), which is now in
   logos-delivery's v0.40.0 (2026-11-13) and v0.41.0 (2026-11-27) releases.
-- **Chat 0.4.0 cannot be installed from the default catalog.** `chat_module` 0.4.0 and `chat_ui` 0.4.0
+- **Chat 0.4.0 will not load from the default catalog.** `chat_module` 0.4.0 and `chat_ui` 0.4.0
   (2026-11-28) declare `delivery_module >=0.4.0` in the index, and the newest `delivery_module` there is
   0.3.3. liblogos's dependency gate refuses to load a module whose installed dependency is outside its
-  declared range ([guides/compatibility.md](guides/compatibility.md), rule 7). Chat 0.3.0
-  (`delivery_module >=0.3.0`) is still installable. Forcing Chat 0.4.0 onto 0.3.3 would not work
+  declared range ([guides/compatibility.md](guides/compatibility.md), rule 7); what Package Manager
+  does when asked to install them (refuse, or install and fail to load) is unverified. Chat 0.3.0
+  (`delivery_module >=0.3.0`) still works. Forcing Chat 0.4.0 onto 0.3.3 would not work
   either: it is built against a newer Delivery whose `send` and events carry a message hash. Upstream
   Delivery's next line (`v0.4.0-rc.5`) needs an RLN package the default catalog doesn't have. Also,
   `delivery_module` 0.3.3 has no windows-x86_64 build, so the default catalog offers no messaging on
