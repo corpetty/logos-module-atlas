@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T14:38:20+00:00",
+  "generatedAt": "2026-11-30T19:05:47+00:00",
   "scope": "Every module the latest Logos Basecamp release makes available: bundled in the app, or installable from its default catalog.",
   "basecamp": {
     "tag": "0.3.2",
@@ -18,7 +18,7 @@
       "name": "logos-modules-official",
       "displayName": "Logos Official",
       "indexUrl": "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json",
-      "indexGeneratedAt": "2026-11-30T12:29:49Z",
+      "indexGeneratedAt": "2026-11-30T18:27:58Z",
       "packageCount": 70
     }
   ],
@@ -17183,8 +17183,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "3.1.0-rc1",
+        "latest": "3.1.0-rc2",
         "versions": [
+          "3.1.0-rc2",
           "3.1.0-rc1",
           "3.0.2",
           "3.0.1",
@@ -17199,12 +17200,12 @@
           "1.1.0",
           "1.0.0"
         ],
-        "releasedAt": "2026-11-27T11:16:57Z",
-        "publisherRef": "storage_module-v3.1.0-rc1",
-        "catalogCommit": "7ab0214e653d8340206cf10dccc585fb6ee9f073",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.0-rc1/storage_module-3.1.0-rc1.lgx",
-        "sha256": "5c0216040d173d04006909e51abc12385c4c324c4938c23941de82e88c568854",
-        "size": 55021515,
+        "releasedAt": "2026-11-30T17:28:26Z",
+        "publisherRef": "storage_module-v3.1.0-rc2",
+        "catalogCommit": "2dad59882df6468cc303c26ce99361ddd62970e2",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.0-rc2/storage_module-3.1.0-rc2.lgx",
+        "sha256": "bf8fad132f87782cc51e02651af67ec49b4c7b33cabad733f2fac84257660464",
+        "size": 55011974,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -17214,10 +17215,10 @@
       },
       "source": {
         "repo": "logos-co/logos-storage-module",
-        "commit": "0108ad3785b0382b3f551b3edb8118c375fb60de",
+        "commit": "4b39b1f51269aa8ea3fafb11c9c341cd939ae869",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@7ab0214e653d submodules/logos-storage-module (tag storage_module-v3.1.0-rc1)",
-        "url": "https://github.com/logos-co/logos-storage-module/tree/0108ad3785b0382b3f551b3edb8118c375fb60de"
+        "pinnedBy": "logos-co/logos-modules-release@2dad59882df6 submodules/logos-storage-module (tag storage_module-v3.1.0-rc2)",
+        "url": "https://github.com/logos-co/logos-storage-module/tree/4b39b1f51269aa8ea3fafb11c9c341cd939ae869"
       },
       "dependencies": [],
       "requiredBy": [
@@ -17231,35 +17232,35 @@
       "interfaceSource": {
         "file": "interface.h",
         "from": "src/storage_module_plugin.h",
-        "url": "https://github.com/logos-co/logos-storage-module/blob/0108ad3785b0382b3f551b3edb8118c375fb60de/src/storage_module_plugin.h",
+        "url": "https://github.com/logos-co/logos-storage-module/blob/4b39b1f51269aa8ea3fafb11c9c341cd939ae869/src/storage_module_plugin.h",
         "lang": "h"
       },
       "docs": [
         {
           "path": "CLAUDE.md",
-          "url": "https://github.com/logos-co/logos-storage-module/blob/0108ad3785b0382b3f551b3edb8118c375fb60de/CLAUDE.md"
+          "url": "https://github.com/logos-co/logos-storage-module/blob/4b39b1f51269aa8ea3fafb11c9c341cd939ae869/CLAUDE.md"
         },
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-storage-module/blob/0108ad3785b0382b3f551b3edb8118c375fb60de/README.md"
+          "url": "https://github.com/logos-co/logos-storage-module/blob/4b39b1f51269aa8ea3fafb11c9c341cd939ae869/README.md"
         },
         {
           "path": "docs/api_reference.rst",
-          "url": "https://github.com/logos-co/logos-storage-module/blob/0108ad3785b0382b3f551b3edb8118c375fb60de/docs/api_reference.rst"
+          "url": "https://github.com/logos-co/logos-storage-module/blob/4b39b1f51269aa8ea3fafb11c9c341cd939ae869/docs/api_reference.rst"
         },
         {
           "path": "docs/index.rst",
-          "url": "https://github.com/logos-co/logos-storage-module/blob/0108ad3785b0382b3f551b3edb8118c375fb60de/docs/index.rst"
+          "url": "https://github.com/logos-co/logos-storage-module/blob/4b39b1f51269aa8ea3fafb11c9c341cd939ae869/docs/index.rst"
         },
         {
           "path": "docs/logoscore-overview/logoscore.md",
-          "url": "https://github.com/logos-co/logos-storage-module/blob/0108ad3785b0382b3f551b3edb8118c375fb60de/docs/logoscore-overview/logoscore.md"
+          "url": "https://github.com/logos-co/logos-storage-module/blob/4b39b1f51269aa8ea3fafb11c9c341cd939ae869/docs/logoscore-overview/logoscore.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "storage_module.lidl",
-        "builtFrom": "0108ad3785b0382b3f551b3edb8118c375fb60de",
+        "builtFrom": "4b39b1f51269aa8ea3fafb11c9c341cd939ae869",
         "stale": false
       },
       "api": {
@@ -17415,8 +17416,8 @@
             "summary": "Share a dataset CID under a name."
           },
           {
-            "name": "nameUnpublish",
-            "signature": "nameUnpublish(label: tstr) -> result",
+            "name": "nameStopPublishing",
+            "signature": "nameStopPublishing(label: tstr) -> result",
             "summary": "Delete the name record of the label locally: the node stops advertising it."
           },
           {
@@ -17552,8 +17553,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "3.1.0-rc1",
+        "latest": "3.1.0-rc2",
         "versions": [
+          "3.1.0-rc2",
           "3.1.0-rc1",
           "3.0.2",
           "3.0.0",
@@ -17566,12 +17568,12 @@
           "2.0.0",
           "1.0.0"
         ],
-        "releasedAt": "2026-11-27T11:08:13Z",
-        "publisherRef": "storage_ui-v3.1.0-rc1",
-        "catalogCommit": "7ab0214e653d8340206cf10dccc585fb6ee9f073",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.1.0-rc1/storage_ui-3.1.0-rc1.lgx",
-        "sha256": "91dd7bd853f35a2e6a80b4158179609ea0eea49983c3afec77bebd0ef13e5721",
-        "size": 23671225,
+        "releasedAt": "2026-11-30T16:39:42Z",
+        "publisherRef": "storage_ui-v3.1.0-rc2",
+        "catalogCommit": "7477dd6f97bf209a2864797ebc78e8b835d484bc",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.1.0-rc2/storage_ui-3.1.0-rc2.lgx",
+        "sha256": "bf9e1413a81e224a78db4354ec55acaf6e785ce6c5f57a3ec609b3926d184310",
+        "size": 23685407,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -17581,10 +17583,10 @@
       },
       "source": {
         "repo": "logos-co/logos-storage-ui",
-        "commit": "aa82e918277a7e9f0541e28ca71d052288f4ebdc",
+        "commit": "d79e0336d063d3241cd38a3078b881cc2817a815",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@7ab0214e653d submodules/logos-storage-ui (tag storage_ui-v3.1.0-rc1)",
-        "url": "https://github.com/logos-co/logos-storage-ui/tree/aa82e918277a7e9f0541e28ca71d052288f4ebdc"
+        "pinnedBy": "logos-co/logos-modules-release@7477dd6f97bf submodules/logos-storage-ui (tag storage_ui-v3.1.0-rc2)",
+        "url": "https://github.com/logos-co/logos-storage-ui/tree/d79e0336d063d3241cd38a3078b881cc2817a815"
       },
       "dependencies": [
         {
@@ -17601,21 +17603,21 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/StorageBackend.rep",
-        "url": "https://github.com/logos-co/logos-storage-ui/blob/aa82e918277a7e9f0541e28ca71d052288f4ebdc/src/StorageBackend.rep",
+        "url": "https://github.com/logos-co/logos-storage-ui/blob/d79e0336d063d3241cd38a3078b881cc2817a815/src/StorageBackend.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "CLAUDE.md",
-          "url": "https://github.com/logos-co/logos-storage-ui/blob/aa82e918277a7e9f0541e28ca71d052288f4ebdc/CLAUDE.md"
+          "url": "https://github.com/logos-co/logos-storage-ui/blob/d79e0336d063d3241cd38a3078b881cc2817a815/CLAUDE.md"
         },
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-storage-ui/blob/aa82e918277a7e9f0541e28ca71d052288f4ebdc/README.md"
+          "url": "https://github.com/logos-co/logos-storage-ui/blob/d79e0336d063d3241cd38a3078b881cc2817a815/README.md"
         },
         {
           "path": "docs/ui-guide.md",
-          "url": "https://github.com/logos-co/logos-storage-ui/blob/aa82e918277a7e9f0541e28ca71d052288f4ebdc/docs/ui-guide.md"
+          "url": "https://github.com/logos-co/logos-storage-ui/blob/d79e0336d063d3241cd38a3078b881cc2817a815/docs/ui-guide.md"
         }
       ],
       "qmlView": null,
@@ -17709,6 +17711,11 @@
           {
             "name": "remove",
             "signature": "remove(QString cid)",
+            "summary": "slot"
+          },
+          {
+            "name": "deleteFile",
+            "signature": "deleteFile(QString filePath)",
             "summary": "slot"
           },
           {
@@ -17876,6 +17883,11 @@
           {
             "name": "removeStarted",
             "signature": "removeStarted(QString cid)",
+            "summary": "signal"
+          },
+          {
+            "name": "removeCompleted",
+            "signature": "removeCompleted(QString cid)",
             "summary": "signal"
           },
           {

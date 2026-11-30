@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-storage-ui@aa82e918277a:src/StorageBackend.rep
-// https://github.com/logos-co/logos-storage-ui/blob/aa82e918277a7e9f0541e28ca71d052288f4ebdc/src/StorageBackend.rep
+// Extracted by logos-module-atlas from logos-co/logos-storage-ui@d79e0336d063:src/StorageBackend.rep
+// https://github.com/logos-co/logos-storage-ui/blob/d79e0336d063d3241cd38a3078b881cc2817a815/src/StorageBackend.rep
 
 #include <QVariantList>
 #include <QUrl>
@@ -42,6 +42,7 @@ class StorageBackend
     SLOT(void downloadManifests())
     SLOT(void exists(QString cid))
     SLOT(void remove(QString cid))
+    SLOT(void deleteFile(QString filePath))
     SLOT(void fetch(QString cid))
 
     // Names
@@ -102,6 +103,7 @@ class StorageBackend
 
     // Remove
     SIGNAL(removeStarted(QString cid))
+    SIGNAL(removeCompleted(QString cid))
     SIGNAL(removeFailed(QString cid, QString error))
 
     // Names

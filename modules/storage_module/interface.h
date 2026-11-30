@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-storage-module@0108ad3785b0:src/storage_module_plugin.h
-// https://github.com/logos-co/logos-storage-module/blob/0108ad3785b0382b3f551b3edb8118c375fb60de/src/storage_module_plugin.h
+// Extracted by logos-module-atlas from logos-co/logos-storage-module@4b39b1f51269:src/storage_module_plugin.h
+// https://github.com/logos-co/logos-storage-module/blob/4b39b1f51269aa8ea3fafb11c9c341cd939ae869/src/storage_module_plugin.h
 
 #pragma once
 
@@ -12,6 +12,7 @@
 #include <mutex>
 #include <optional>
 #include <string>
+#include <thread>
 #include <vector>
 
 // No extern "C" here: the header has its own, and it pulls in the C runtime.
@@ -64,10 +65,7 @@ class StorageModuleImpl : public LogosModuleContext {
     ///     "net-privkey": "key",
     ///     "bootstrap-node": [],
     ///     "network": "logos.test",
-    ///     "dht-mix-proxy": [],
     ///     "mix-enabled": false,
-    ///     "mix-pool": "",
-    ///     "mix-pool-json": "",
     ///     "max-peers": 160,
     ///     "num-threads": 0,
     ///     "agent-string": "Logos Storage",
@@ -434,7 +432,7 @@ class StorageModuleImpl : public LogosModuleContext {
     /// Delete the name record of the label locally: the node stops advertising it.
     /// The name record stays in the DHT until it expires.
     /// This method is synchronous: its result says if the delete succeeded.
-    StdLogosResult nameUnpublish(const std::string& label);
+    StdLogosResult nameStopPublishing(const std::string& label);
 
     /// Read the name record of the name key in the DHT and advertise it again,
     /// unchanged, in the background. Any node can refresh any name.
@@ -681,7 +679,9 @@ class StorageModuleImpl : public LogosModuleContext {
     /// Stop the node and destroy the context before the host
     /// tears the module down.
     ///
-    /// The method is synchronous.
+    /// The method is asynchronous: it calls unloadFinished() once the
+    /// unload ends. When the stop or the destroy fails, it logs the error
+    /// and calls it too.
     LogosShutdown aboutToUnload() override;
 
   private:
@@ -692,7 +692,10 @@ class StorageModuleImpl : public LogosModuleContext {
     std::atomic<bool> nodeRunning{false};
     std::atomic<bool> nodeBusy{false};
 
+    std::thread unloadThread;
+
     StdLogosResult destroyContext();
+    void unload();
 
     /// The configuration saved by init(): in the persistence directory, or in
     /// `~/.logos_storage` when a version before 5 saved it.
