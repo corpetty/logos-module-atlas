@@ -1,5 +1,5 @@
-; Extracted by logos-module-atlas from logos-blockchain/logos-blockchain-module@173643258294:blockchain_module.lidl
-; https://github.com/logos-blockchain/logos-blockchain-module/blob/1736432582948b2fb7759f135753faf8617f6411/blockchain_module.lidl
+; Extracted by logos-module-atlas from logos-blockchain/logos-blockchain-module@91967ec1ab99:blockchain_module.lidl
+; https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/blockchain_module.lidl
 
 module blockchain_module {
   version "0.0.999"
@@ -15,7 +15,7 @@ module blockchain_module {
   method does_state_exist() -> result
   method purge_state() -> result
   method generate_user_config(json_args: tstr) -> result
-  method participate(config_path: tstr, output_dir: tstr, external_address: tstr) -> result
+  method participate(config_path: tstr, output_dir: tstr, external_address: tstr, external_port: uint) -> result
   method show_config(config_path: tstr) -> result
   method generate_key(keystore_path: tstr, key_type: tstr, key_title: tstr) -> result
   method add_key(keystore_path: tstr, key_type: tstr, key_hex: tstr, key_title: tstr) -> result

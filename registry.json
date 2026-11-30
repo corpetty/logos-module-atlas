@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T15:31:36+00:00",
+  "generatedAt": "2026-11-30T14:38:20+00:00",
   "scope": "Every module the latest Logos Basecamp release makes available: bundled in the app, or installable from its default catalog.",
   "basecamp": {
     "tag": "0.3.2",
@@ -18,7 +18,7 @@
       "name": "logos-modules-official",
       "displayName": "Logos Official",
       "indexUrl": "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json",
-      "indexGeneratedAt": "2026-11-29T12:26:57Z",
+      "indexGeneratedAt": "2026-11-30T12:29:49Z",
       "packageCount": 70
     }
   ],
@@ -582,8 +582,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.3.7",
+        "latest": "0.4.0",
         "versions": [
+          "0.4.0",
           "0.3.7",
           "0.3.6",
           "0.3.4",
@@ -599,12 +600,12 @@
           "0.1.3-rc.13",
           "0.0.999"
         ],
-        "releasedAt": "2026-11-25T15:07:03Z",
-        "publisherRef": "blockchain_module-v0.3.7",
-        "catalogCommit": "81ea8e373544cec138583a906bd9e1ef3faeabb5",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_module-v0.3.7/blockchain_module-0.3.7.lgx",
-        "sha256": "41d1c252a91b3fb53e9f70e76c7f727ae994ffcdfa2a265a00feff236d7ba97d",
-        "size": 145434415,
+        "releasedAt": "2026-11-30T11:50:39Z",
+        "publisherRef": "blockchain_module-v0.4.0",
+        "catalogCommit": "6acc1323276f33569c4bfd1563df68e50f9276d7",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_module-v0.4.0/blockchain_module-0.4.0.lgx",
+        "sha256": "e10d8cca1a11cd5e3886c9d7ca44a00d5f2aafd2a3c490509607901571d1aa5b",
+        "size": 151083040,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -613,10 +614,10 @@
       },
       "source": {
         "repo": "logos-blockchain/logos-blockchain-module",
-        "commit": "1736432582948b2fb7759f135753faf8617f6411",
+        "commit": "91967ec1ab9954e839fa539a7eb3dd9ad3fa3457",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@81ea8e373544 submodules/logos-blockchain-module (tag blockchain_module-v0.3.7)",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-module/tree/1736432582948b2fb7759f135753faf8617f6411"
+        "pinnedBy": "logos-co/logos-modules-release@6acc1323276f submodules/logos-blockchain-module (tag blockchain_module-v0.4.0)",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-module/tree/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457"
       },
       "dependencies": [],
       "requiredBy": [
@@ -630,19 +631,19 @@
       "interfaceSource": {
         "file": "interface.lidl",
         "from": "blockchain_module.lidl",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/1736432582948b2fb7759f135753faf8617f6411/blockchain_module.lidl",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/blockchain_module.lidl",
         "lang": "lidl"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/1736432582948b2fb7759f135753faf8617f6411/README.md"
+          "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "blockchain_module.lidl",
-        "builtFrom": "1736432582948b2fb7759f135753faf8617f6411",
+        "builtFrom": "91967ec1ab9954e839fa539a7eb3dd9ad3fa3457",
         "stale": false
       },
       "api": {
@@ -689,7 +690,7 @@
           },
           {
             "name": "participate",
-            "signature": "participate(config_path: tstr, output_dir: tstr, external_address: tstr) -> result",
+            "signature": "participate(config_path: tstr, output_dir: tstr, external_address: tstr, external_port: uint) -> result",
             "summary": ""
           },
           {

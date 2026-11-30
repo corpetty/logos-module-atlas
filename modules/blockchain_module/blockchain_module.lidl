@@ -1,5 +1,5 @@
 module blockchain_module {
-  version "0.3.7"
+  version "0.4.0"
   description "Logos blockchain node for logos-core"
   category "blockchain"
   depends []
@@ -12,7 +12,7 @@ module blockchain_module {
   method does_state_exist() -> result
   method purge_state() -> result
   method generate_user_config(json_args: tstr) -> result
-  method participate(config_path: tstr, output_dir: tstr, external_address: tstr) -> result
+  method participate(config_path: tstr, output_dir: tstr, external_address: tstr, external_port: uint) -> result
   method show_config(config_path: tstr) -> result
   method generate_key(keystore_path: tstr, key_type: tstr, key_title: tstr) -> result
   method add_key(keystore_path: tstr, key_type: tstr, key_hex: tstr, key_title: tstr) -> result
