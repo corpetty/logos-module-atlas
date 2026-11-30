@@ -1,7 +1,7 @@
 // Tests for the atlas mod, run with `claude plugin test` from the repository root. They read
 // a small fixture atlas through stubs, so they don't depend on the daily registry refresh.
 import { expect, mock, test } from 'claude-code/testing'
-import { checkCalls, checkMetadata, findCalls, parseLidl, satisfies } from '../hooks/atlas.js'
+import { checkCalls, checkMetadata, findCalls, mentionContext, parseLidl, satisfies } from '../hooks/atlas.js'
 
 const KEYSTORE_LIDL = String.raw`module keystore_module {
   version "0.1.0"
@@ -215,6 +215,13 @@ test('a prompt that names a module carries its context once per conversation', a
 
 // ---------------------------------------------------------------------------
 // Edit checks
+
+test('every wallet stack points at key custody, and other stacks do not', async () => {
+  for (const stack of ['evm-wallet', 'bitcoin-wallet', 'zcash-wallet', 'monero-wallet', 'blockchain-lez']) {
+    expect(mentionContext([{ ...keystore, stack }], REGISTRY, '/atlas', false)).toContain('/atlas/stacks/key-custody.md')
+  }
+  expect(mentionContext([{ ...keystore, stack: 'storage' }], REGISTRY, '/atlas', false)).not.toContain('key-custody.md')
+})
 
 test('an edit that calls an undeclared method is refused once, then goes through with a warning', async ($, on) => {
   on('tool.call', () => ({ result: 'written' }))

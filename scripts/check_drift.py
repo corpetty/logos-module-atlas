@@ -28,9 +28,12 @@ ROOT = Path(__file__).resolve().parent.parent
 RELEASE = re.compile(r"Basecamp\s+\**`?(\d+\.\d+\.\d+)`?\**(?:\s*\(\[?`?([0-9a-f]{7,40}))?")
 # The paragraph that pins versions
 PIN_HEAD = re.compile(r"Pinned at|Verified against", re.I)
-# A pinned version, with an optional commit that may name its repo:
-# "keystore_module 0.1.0 (`2318c67`)", "liblogos_lez_rln_module 4.2.1 (logos-rln-modules `eb02da8`)"
-PIN_VERSION = re.compile(r"\b([a-z][a-z0-9_]*)`?\s+`?(\d+\.\d+\.\d+)`?(?:\s*\((?:[\w.-]+\s+)?`([0-9a-f]{7,40})`\))?")
+# A pinned version, with an optional pre-release and an optional commit that may name its repo:
+# "keystore_module 0.1.0 (`2318c67`)", "liblogos_lez_rln_module 4.2.1 (logos-rln-modules `eb02da8`)",
+# "storage_ui 3.1.0-rc1 (`aa82e91`)"
+PIN_VERSION = re.compile(
+    r"\b([a-z][a-z0-9_]*)`?\s+`?(\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?)`?(?:\s*\((?:[\w.-]+\s+)?`([0-9a-f]{7,40})`\))?"
+)
 # A pinned commit alone: "capability_module `1a1b8b5a`"
 PIN_COMMIT = re.compile(r"\b([a-z][a-z0-9_]*)\s+`([0-9a-f]{7,40})`")
 

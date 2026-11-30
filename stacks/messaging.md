@@ -1,12 +1,14 @@
 # Messaging stack
 
-**Pinned at:** delivery_module 0.4.0 (`1e1fb56`), chat_module 0.3.0 (`5053dd5`), chat_ui 0.3.0
-(`15c16ca`), delivery_demo 0.3.0 (`8625dba`), libp2p_module 1.1.0 (`49f7743`),
-liblogos_rln_module 0.12.0 + liblogos_lez_rln_module 5.1.0 (logos-rln-modules `d9f8b3d`).
+**Pinned at:** delivery_module 0.3.3 (`1d995bd`), chat_module 0.4.0 (`2d1bb98`), chat_ui 0.4.0
+(`c7f928a`), delivery_demo 0.3.0 (`8625dba`), libp2p_module 1.1.0 (`49f7743`),
+liblogos_rln_module 0.12.0 + liblogos_lez_rln_module 5.1.0 (logos-rln-modules `d9f8b3d`); Basecamp 0.3.2 (`f2fae63`).
 
-Scope: Logos Basecamp 0.3.2 (2026-10-06) default catalog `logos-co/logos-modules-release`. All
-source facts below were read at the commits pinned in `data/catalog-pins.tsv`; links are
-commit-pinned. "Unverified" = read in code/docs but not exercised at runtime.
+Scope: Logos Basecamp 0.3.2 default catalog `logos-co/logos-modules-release`, re-verified against the
+index of 2026-11-30T12:29:49Z. All source facts below were read at the commits the registry pins; links are
+commit-pinned. "Unverified" = read in code/docs but not exercised at runtime. **Read
+[Catalog state](#catalog-state-delivery-040-withdrawn-chat-040-not-installable) first**: the newest chat
+cannot be installed from the default catalog.
 
 ## Summary
 
@@ -22,20 +24,54 @@ The two RLN modules supply rate-limit proofs: the `logos.test` preset turns RLN 
 `logos.test` node needs both RLN modules installed, and a funded, active membership to *send*
 (since delivery 0.3.1 a node without one still starts and receives).
 
+## Catalog state: delivery 0.4.0 withdrawn, chat 0.4.0 not installable
+
+As of the 2026-11-30T12:29:49Z index:
+
+- **`delivery_module`'s newest version is 0.3.3, and it is the mix-routing code.** 0.4.0 (tag `v0.4.0`, `1e1fb56`: native Mix
+  routing [#148](https://github.com/logos-co/logos-delivery-module/pull/148) and `logos.test` on the LEZ v0.3.1 registry
+  [#160](https://github.com/logos-co/logos-delivery-module/pull/160)) entered the catalog on 2026-10-14 (catalog
+  [#117](https://github.com/logos-co/logos-modules-release/pull/117), merged 20:42Z). Under two hours later catalog
+  [#118](https://github.com/logos-co/logos-modules-release/pull/118) moved the pointer to `1d995bd`, "Same code as v0.4.0; only
+  `metadata.json` changes version", to publish a 0.3.3 package for `logos.test` (Jenkins `DELIVERY_VERSION=0.3.3`), with 0.4.0 "to be
+  unpublished afterwards". The module repo says the same: [#166](https://github.com/logos-co/logos-delivery-module/pull/166)
+  re-released the v0.4.0 code as 0.3.3 and [#167](https://github.com/logos-co/logos-delivery-module/pull/167) calls v0.4.0 "withdrawn".
+  `git diff 1e1fb56 1d995bd` touches only `metadata.json`, so everything this page says about Mix, `manage-backend` and the new
+  `logos.test` registry holds for 0.3.3. A first unpublish run on 2026-10-14 was given `v0.4.0` and matched nothing (it looked for
+  tag `delivery_module-vv0.4.0`); the release and tag `delivery_module-v0.4.0` were deleted on 2026-11-04 at 20:37Z
+  ([run 41908271628](https://github.com/logos-co/logos-modules-release/actions/runs/41908271628), which ended "cancelled" after
+  the deletion). The 2026-11-04T12:26Z index still listed 0.4.0; the 2026-11-05T12:28Z index did not. The `v0.4.0` tag is gone
+  from `logos-delivery-module` too. Published reasons stop at the 0.3.3 package for the `logos.test` fleet; why the version
+  had to go down rather than stay 0.4.0 is not stated (**unverified**).
+- **`chat_module` 0.4.0 and `chat_ui` 0.4.0 (both 2026-11-28) declare `delivery_module >=0.4.0`**, which no catalog version
+  satisfies, so under liblogos' dependency gate neither loads from the default catalog. What Basecamp's Package Manager does when
+  asked to install them (refuse, or install and then fail to load) is **unverified**. The newest chat that installs is
+  `chat_module` 0.3.0 + `chat_ui` 0.3.0 (`>=0.3.0`, met by 0.3.3).
+- **Forcing chat 0.4.0 onto 0.3.3 would not work either.** It is built against `logos-delivery-module` master `b0575d3`
+  (metadata version 0.4.0, between v0.4.0-rc.2 and rc.3; [flake.nix#L16](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/flake.nix#L16)
+  follows master), the new 0.4.0 line, where `send` returns the message hash, `messageSent`, `messagePropagated` and `messageError`
+  carry that hash instead of a request id (`messageError` gains a kind, `messageQueued` is gone), and the node-info ids are renamed
+  ([chat #110](https://github.com/logos-co/logos-chat-module/commit/c23ba27); [plugin.h at b0575d3](https://github.com/logos-co/logos-delivery-module/blob/b0575d33935ed97354c4dd95878111f057110ad4/src/delivery_module_plugin.h)).
+  0.3.3 still answers with request ids, so chat 0.4.0 could not match send outcomes (read from source, not run: **unverified**).
+- **The next delivery 0.4.0 is not in the catalog.** Upstream is at `v0.4.0-rc.5` (tagged 2026-11-30T13:59Z, after the index), which
+  makes `rln_module` a required dependency ([#219](https://github.com/logos-co/logos-delivery-module/pull/219)); the catalog has no
+  `rln_module`, only `liblogos_rln_module` and `liblogos_lez_rln_module`.
+
 ## Modules
 
 | module | type / interface | role | depends on (metadata.json) | catalog version | pinned source |
 |---|---|---|---|---|---|
-| [`delivery_module`](../modules/delivery_module/README.md) | core / universal (C++ header codegen) | message transport node (relay/filter/lightpush/store, reliable channels, native Mix) | none; **optional** `libp2p_module`, `liblogos_rln_module` (both unversioned) | 0.4.0 | logos-delivery-module `1e1fb56` (tag v0.4.0) |
-| [`chat_module`](../modules/chat_module/README.md) | core / cdylib (Rust, LIDL) | e2e chat (DirectV1, GroupV2) over delivery | `delivery_module >=0.3.0` | 0.3.0 | logos-chat-module `5053dd5` (v0.3.0) |
-| [`chat_ui`](../modules/chat_ui/README.md) | ui_qml (C++ backend + QML, .rep) | Chat app UI | `chat_module >=0.3.0`, `delivery_module >=0.3.0` | 0.3.0 | logos-chat-ui `15c16ca` (v0.3.0) |
+| [`delivery_module`](../modules/delivery_module/README.md) | core / universal (C++ header codegen) | message transport node (relay/filter/lightpush/store, reliable channels, native Mix) | none; **optional** `libp2p_module`, `liblogos_rln_module` (both unversioned) | 0.3.3 (0.4.0 withdrawn) | logos-delivery-module `1d995bd` (tag v0.3.3; the withdrawn v0.4.0 `1e1fb56` plus a version bump) |
+| [`chat_module`](../modules/chat_module/README.md) | core / cdylib (Rust, LIDL) | e2e chat (DirectV1, GroupV3 since 0.4.0) over delivery | `delivery_module >=0.4.0` (**unmet in the catalog**; 0.3.0 had `>=0.3.0`) | 0.4.0 | logos-chat-module `2d1bb98` (v0.4.0) |
+| [`chat_ui`](../modules/chat_ui/README.md) | ui_qml (C++ backend + QML, .rep) | Chat app UI | `chat_module >=0.4.0`, `delivery_module >=0.4.0` (**unmet**; 0.3.0 had `>=0.3.0`) | 0.4.0 | logos-chat-ui `c7f928a` (v0.4.0) |
 | [`delivery_demo`](../modules/delivery_demo/README.md) | ui_qml | educational playground for every delivery call | `delivery_module`, `liblogos_rln_module` | 0.3.0 | logos-delivery-demo `8625dbab` (v0.3.0) |
 | [`libp2p_module`](../modules/libp2p_module/README.md) | core / universal | nim-libp2p node: peers, streams, gossipsub, kad DHT, service discovery | none | 1.1.0 | logos-libp2p-module `49f7743` (v1.1.0) |
 | [`liblogos_rln_module`](../modules/liblogos_rln_module/README.md) | core / cdylib (Rust, zerokit) | RLN membership mgmt + proof gen/verify, encrypted keystore | `liblogos_lez_rln_module` | 0.12.0 | logos-rln-modules `d9f8b3d` (`logos-rln-module/`) |
 | [`liblogos_lez_rln_module`](../modules/liblogos_lez_rln_module/README.md) | core / cdylib (Rust, LEZ wallet) | RLN registry provider: LEZ chain reads, Register tx, own wallet | none | 5.1.0 | logos-rln-modules `d9f8b3d` (`logos-lez-rln-module/`) |
 
-Platforms (catalog `main`): `libp2p_module` and `liblogos_lez_rln_module` ship **no
-windows-x86_64** build; the other five do. None of these is bundled in Basecamp 0.3.2; all
+Platforms (2026-11-30 index): `delivery_module` 0.3.3, `libp2p_module` and `liblogos_lez_rln_module` ship **no
+windows-x86_64** build; the other four do. Since everything here except `libp2p_module` and the RLN pair needs
+`delivery_module`, the catalog offers no working messaging on Windows. None of these is bundled in Basecamp 0.3.2; all
 come from the catalog.
 
 ## Dependency / call direction
@@ -65,13 +101,13 @@ host, regardless of which module made the call.
 ### Lifecycle (one node per host)
 
 Contract: `createNode` exactly once per context, `start` before messaging, `stop` before
-shutdown ([plugin.h L29-L49](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.h#L29-L49)).
+shutdown ([plugin.h L29-L49](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/delivery_module_plugin.h#L29-L49)).
 
 | call | returns | completion |
 |---|---|---|
-| `createNode(cfg: tstr) -> result` | sync; waits up to 30 s for the library callback | second call fails `"Context already initialized"` ([cpp L647-L654](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.cpp#L647-L654)) |
+| `createNode(cfg: tstr) -> result` | sync; waits up to 30 s for the library callback | second call fails `"Context already initialized"` ([cpp L647-L654](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/delivery_module_plugin.cpp#L647-L654)) |
 | `start() -> result` | once dispatched | event `nodeStarted(success, message, ts)`; a failed start auto-stops the half-up node |
-| `stop() -> result` | once dispatched | event `nodeStopped(success, message, ts)`; also stops the RLN backend unless the preset sets `manage-backend: false` (0.4.0) |
+| `stop() -> result` | once dispatched | event `nodeStopped(success, message, ts)`; also stops the RLN backend unless the preset sets `manage-backend: false` (0.3.3; first shipped as 0.4.0) |
 | `getNodeInfo(id)` | sync | ids: `Version`, `Metrics`, `MyMultiaddresses`, `MyENR`, `MyPeerId`, `IsRunning` (`"true"`/`"false"`) — fails `"Context not initialized"` before any `createNode` |
 | `getConnectionStatus()` | sync | `Disconnected` / `PartiallyConnected` / `Connected`; event only fires on transitions |
 
@@ -83,7 +119,7 @@ modules opened.
 
 ### Publish / subscribe / receive (Messaging API — the stable layer)
 
-Signatures from the generated contract (`nix build github:logos-co/logos-delivery-module/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f#lidl`):
+Signatures from the generated contract (`nix build github:logos-co/logos-delivery-module/1d995bda3128e13f21ed17e0f925f4c04d2bd117#lidl`):
 
 ```
 method send(contentTopic: tstr, payload: bstr) -> result        ; value = requestId
@@ -95,20 +131,20 @@ event  messageError(requestId: tstr, messageHash: tstr, error: tstr, timestamp: 
 ```
 
 - `send` base64-wraps the bytes into `{contentTopic, payload, ephemeral:false}` for
-  `logosdelivery_ctx_send` ([cpp L945-L976](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.cpp#L945-L976)).
+  `logosdelivery_ctx_send` ([cpp L945-L976](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/delivery_module_plugin.cpp#L945-L976)).
   Outcome is async: `messageQueued` (RLN budget spent, still pending) → `messagePropagated` →
   `messageSent` (validated, terminal success) or `messageError`. Correlate by `requestId`.
 - `subscribe` fails until the node is started (chat queues topics until then —
-  [inbound.rs L151-L168](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/src/inbound.rs#L151-L168)).
+  [inbound.rs L354-L364](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/inbound.rs#L354-L364)).
 - `messageReceived.payload` is raw bytes; `source` is `"live"` or `"history"` (Store backfill at
   startup / after a gap, on by default). Upstream dedupe is in-memory for minutes only: **dedupe
-  by `messageHash` yourself** ([plugin.h L444-L457](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.h#L444-L457)).
+  by `messageHash` yourself** ([plugin.h L444-L457](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/delivery_module_plugin.h#L444-L457)).
 - `messageReceived.timestamp` is the message's own timestamp; all other events carry local
-  emission time; both int64 ns since epoch ([api_reference.rst L23-L29](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/docs/pages/api_reference.rst#L23-L29)).
-- A relay (`Core`) node sees the whole shard: chat observes `messageReceived` for topics it never
-  subscribed to and filters by its topic prefix ([inbound.rs L99-L123](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/src/inbound.rs#L99-L123)). **Always filter on `contentTopic`.**
+  emission time; both int64 ns since epoch ([api_reference.rst L23-L29](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/api_reference.rst#L23-L29)).
+- `messageReceived` is host-wide: chat observes it for topics it never subscribed to (other modules' topics on the shared node;
+  chat 0.3.0's comment also said a relay node passes on the whole shard) and filters by its topic prefix ([inbound.rs L195-L209](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/inbound.rs#L195-L209)). **Always filter on `contentTopic`.**
 - Content topic format: LIP-23 `/{app}/{version}/{name}/{encoding}`; chat uses
-  `/logos-chat/1/<delivery_address>/proto` ([delivery.rs L13-L20](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/src/delivery.rs#L13-L20)).
+  `/logos-chat/1/<delivery_address>/proto` ([delivery.rs L27-L34](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/delivery.rs#L27-L34)).
   Max message size on both fleets: 150 KiB.
 
 ### Reliable channels, Store, metrics, RLN surface
@@ -117,34 +153,34 @@ event  messageError(requestId: tstr, messageHash: tstr, error: tstr, timestamp: 
   / `channelSend(channelId, payload: bstr)` → requestId / `channelClose(channelId)`. Events
   `channelMessageReceived(channelId, senderId, payload, ts)`, `channelMessageSent(channelId,
   requestId, ts)`, `channelMessageError(channelId, requestId, error, ts)`. SDS state persists;
-  re-create with the same id restores it ([plugin.h L220-L270](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.h#L220-L270)).
+  re-create with the same id restores it ([plugin.h L220-L270](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/delivery_module_plugin.h#L220-L270)).
   Both peers must `channelCreate` the same `channelId`.
 - `storeQuery(jsonQuery, peerAddr, timeoutMs)` — kernel API, explicitly unstable; query keys
   `requestId, includeData, paginationForward` (required) + `contentTopics, timeStart/End (ns),
-  messageHashes, paginationCursor, paginationLimit` ([plugin.h L182-L218](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.h#L182-L218)).
-- **Native Mix (0.4.0, [#148](https://github.com/logos-co/logos-delivery-module/pull/148))**:
+  messageHashes, paginationCursor, paginationLimit` ([plugin.h L182-L218](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/delivery_module_plugin.h#L182-L218)).
+- **Native Mix (0.3.3, first shipped as the withdrawn 0.4.0; [#148](https://github.com/logos-co/logos-delivery-module/pull/148))**:
   `anonymityLevel: "Required"` routes application `send()` through Mix, with no direct-send
   fallback when Mix is unavailable; set `mix-rln-registry-id`, `mix-rln-identifier-hex`,
   `mix-rln-metadata-topic` for the shared Mix proof provider, and all Mix peers must use
   compatible scopes, epochs and proof encoding. New methods `getLocalMixPeerRecord() -> result`
   (this node's Mix record) and `addMixPeer(recordJson: tstr) -> result` (install another
   participant's), both failing `"Context not initialized"` before `createNode`
-  ([cpp L1373-L1384](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.cpp#L1373-L1384)); the README says a created
+  ([cpp L1373-L1384](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/delivery_module_plugin.cpp#L1373-L1384)); the README says a created
   node with Mix enabled is required (**unverified** at runtime). The Mix exit must offer Lightpush
   and connect to Relay. Mix calls `liblogos_rln_module` through the bridge, so shared Mix needs
   Relay RLN enabled before startup and uses a separate RLN scope from Relay
-  ([README L136-L166](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/README.md#L136-L166)). The two methods' generated `description` is the
+  ([README L136-L166](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/README.md#L136-L166)). The two methods' generated `description` is the
   copy-pasted `getNodeInfo` doc, so ignore it.
 - `collectOpenMetricsText() -> tstr` (Prometheus text for the `openmetrics` module); `getAvailableConfigs()`.
 - `rlnState()` → `{state: Disabled|Initializing|Ready|Failed, message, registryId?, rlnIdentifier?, epochSizeSec?}`;
   event `rlnStateChanged(state, message, ts)`. `rlnRespond(reqId, resultJson)`,
   `rlnBridgeEnable()` and the four `dispatchRln*RequestEvent`s are plumbing; the in-process
-  bridge answers them on RLN presets ([plugin.h L338-L403](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.h#L338-L403)).
+  bridge answers them on RLN presets ([plugin.h L338-L403](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/delivery_module_plugin.h#L338-L403)).
 
 ### Configuration & presets
 
 `createNode` JSON passes through verbatim to logos-delivery (`parseLogosDeliveryConf`).
-App-developer shape ([plugin.h L65-L136](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.h#L65-L136)):
+App-developer shape ([plugin.h L65-L136](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/delivery_module_plugin.h#L65-L136)):
 
 ```json
 { "mode": "Core", "preset": "logos.test",
@@ -154,7 +190,7 @@ App-developer shape ([plugin.h L65-L136](https://github.com/logos-co/logos-deliv
 - Top level may only hold `entryLayer, mode, preset, kernelConf, messagingOverrides,
   channelsOverrides` (case-insensitive). **Any other top-level key flips to the legacy flat
   parser**, whose fixed port defaults collide between instances; the layered shape gets
-  OS-assigned ports ([cpp L551-L564](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.cpp#L551-L564)).
+  OS-assigned ports ([cpp L551-L564](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/delivery_module_plugin.cpp#L551-L564)).
 - `entryLayer`: `kernel` | `messaging` | `channels` (default). Kernel-only nodes reject
   `send`/`subscribe`/`channel*`.
 - `mode`: `Core` (relay) | `Edge` (light node).
@@ -165,79 +201,111 @@ App-developer shape ([plugin.h L65-L136](https://github.com/logos-co/logos-deliv
   `cluster-id`, `backfillEnabled` (true), `backfillRequestTimeoutSeconds` (10),
   `pluginKadDiscovery`, `kad-bootstrap-node`, `localStoragePath`.
 
-| preset | cluster | RLN | notes ([networks.md L26-L38](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/docs/pages/networks.md#L26-L38)) |
+| preset | cluster | RLN | notes ([networks.md L26-L38](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/networks.md#L26-L38)) |
 |---|---|---|---|
-| `logos.test` | 2 | **on**: registry `logos:testnet:fd322d32…b971` (deployment `testnet-v03-z3`, LEZ v0.3.1; **new in 0.4.0**), 600 s epochs, proofs attached, validation **off** | stable testnet fleet; default in chat |
+| `logos.test` | 2 | **on**: registry `logos:testnet:fd322d32…b971` (deployment `testnet-v03-z3`, LEZ v0.3.1; **new in 0.3.3**, first shipped as 0.4.0), 600 s epochs, proofs attached, validation **off** | stable testnet fleet; default in chat |
 | `logos.dev` | 3 | off | bleeding-edge fleet, may break |
 | `twn`, `status.prod`, `""` | – | off | accepted preset names |
 
 Both fleets: auto-sharding (8 shards), mix routing, discv5, Kademlia discovery on (networks.md unchanged since 0.3.2). RLN is not a
 caller setting: it comes from the preset table in
-[rln_presets.cpp L40-L62](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/rln_presets.cpp#L40-L62);
+[rln_presets.cpp L40-L62](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/rln_presets.cpp#L40-L62);
 override via `LOGOS_DELIVERY_RLN_PRESETS=<json file>` (exact preset spellings only, typos are
-fatal; 0.4.0 adds a boolean `manage-backend`, default true, which when false leaves RLN backend start/stop to the host — [README L136-L166](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/README.md#L136-L166)). RLN identifier is application-wide `sha256("rln/logos-delivery/v0.0.1")` =
+fatal; 0.3.3 (as 0.4.0 before it) adds a boolean `manage-backend`, default true, which when false leaves RLN backend start/stop to the host — [README L136-L166](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/README.md#L136-L166)). RLN identifier is application-wide `sha256("rln/logos-delivery/v0.0.1")` =
 `5e269b6a…b977`. Bring-up: `createNode` installs the RLN plugin, then a background thread starts
 `liblogos_rln_module` with `{"registries":[registryId],"epoch_size_sec":600}`; if `start` fails,
 `rlnState` goes to `Failed` with the RLN module's error. **Changed in 0.3.1**
 ([#158](https://github.com/logos-co/logos-delivery-module/pull/158)): the library's
 `get_membership_state` check at startup no longer blocks `start`; a node without an
 `active`/`grace_period` membership logs a notice, starts, subscribes and relays, and only its
-sends fail ([rln.md L24-L88](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/docs/pages/rln.md#L24-L88)).
+sends fail ([rln.md L24-L88](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/rln.md#L24-L88)).
 With rate limiting on (`rate-limit-enabled`), each send asks `get_epoch_quota` and is queued
 (`messageQueued`) while `remaining` is 0.
-**Changed in 0.4.0** ([#160](https://github.com/logos-co/logos-delivery-module/pull/160)): `logos.test` moved to a new registry on the LEZ v0.3.1 testnet (sequencer `https://testnet.lez.logos.co/`); the old registry `logos:testnet:841312e9…c893` is no longer used, a membership registered there does not carry over (`get_membership_state` reports `unknown`), and sends fail until the node holds a membership in the new one ([rln.md L24-L88](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/docs/pages/rln.md#L24-L88)). `enableValidation` is still false ([rln_presets.cpp L40-L62](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/rln_presets.cpp#L40-L62)).
+**Changed in 0.3.3** (first shipped as 0.4.0; [#160](https://github.com/logos-co/logos-delivery-module/pull/160)): `logos.test` moved to a new registry on the LEZ v0.3.1 testnet (sequencer `https://testnet.lez.logos.co/`); the old registry `logos:testnet:841312e9…c893` is no longer used, a membership registered there does not carry over (`get_membership_state` reports `unknown`), and sends fail until the node holds a membership in the new one ([rln.md L24-L88](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/rln.md#L24-L88)). `enableValidation` is still false ([rln_presets.cpp L40-L62](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/rln_presets.cpp#L40-L62)).
 `pluginKadDiscovery: true` requires `libp2p_module` installed (without it `start` fails and the
-node is stopped — [run-node.md L370-L372](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/docs/pages/run-node.md#L370-L372)). Since 0.3.2 **every** DHT bootstrap peer is handed to
+node is stopped — [run-node.md L370-L372](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/run-node.md#L370-L372)). Since 0.3.2 **every** DHT bootstrap peer is handed to
 libp2p (0.3.0 passed only the first); libp2p dials them inside its `start`, whose fixed 10 s call
 deadline a slow set can outlast — it carries on and is not reissued; `LD_DISCO_TRACE=<file>` traces the plugin boundary
-([architecture.md L52-L70](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/docs/pages/architecture.md#L52-L70)).
+([architecture.md L52-L70](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/architecture.md#L52-L70)).
 
 ### Persistence
 
 Node state defaults to `<instance persistence path>/data` (injected as `localStoragePath` unless
-the config names one) — [cpp L591-L645](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.cpp#L591-L645).
+the config names one) — [cpp L591-L645](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/delivery_module_plugin.cpp#L591-L645).
 Reliable-channel state persists there. Run multiple local instances with separate session dirs
 (`--user-dir` for the standalone app, `--config-dir` for logoscore/logosctl).
 
 ## chat_module and chat_ui
 
-Contract: [`rust-lib/chat_module.lidl`](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/chat_module.lidl).
+Contract: [`rust-lib/chat_module.lidl`](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/chat_module.lidl) (0.4.0; `modules/chat_module/chat_module.lidl` here).
+**0.4.0 does not load from the default catalog** ([Catalog state](#catalog-state-delivery-040-withdrawn-chat-040-not-installable));
+the table describes 0.4.0, and [What changed in 0.4.0](#what-changed-in-chat-040) lists what differs from the installable 0.3.0.
 
 | flow | call(s) |
 |---|---|
-| init | `init(config: ChatConfig{ ?delivery_preset (default "logos.test"), ?log_level }) -> result`. Returns before the network is up; readiness = event `delivery_state_changed` reaching `"online"`. Subscribe to events **before** `init`. Re-`init` while initialised is a no-op; `shutdown()` first to reconfigure ([lidl L88-L124](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/chat_module.lidl#L88-L124)) |
-| identity | `get_address() -> tstr` (share out-of-band), `get/set_installation_name` |
-| create conversation | `create_conversation(peer_address) -> result` (convo_id); `create_group_conversation(name, desc)`; `add_group_member(convo_id, peer_address)` (commit takes ~60 s+ on devnet) |
-| send | `send_message(convo_id, content: tstr) -> result` — success = handed to delivery, not delivered |
-| read | `list_conversations() -> [Conversation]`, `get_messages(convo_id) -> [Message]` (newest 500 reloaded), `list_group_members`, `status() -> Status` |
+| init | `init(config: ChatConfig{ ?delivery_preset (default "logos.test"), ?log_level }) -> result`. Returns before the network is up; readiness = event `delivery_state_changed` reaching `"online"`. Subscribe to events **before** `init`. Re-`init` while initialised is a no-op; `shutdown()` first to reconfigure ([lidl L119-L156](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/chat_module.lidl#L119-L156)) |
+| identity | `get_address() -> tstr` (the account's address, stable across restarts since 0.4.0; share out-of-band), `get_display_name(address) -> tstr`, `set_display_name(display_name) -> result` (public, in the account's log on the registry; ≤ 64 bytes UTF-8, cannot be cleared) |
+| create conversation | `create_conversation(peer_address) -> result` (convo_id); `create_group_conversation(name, desc)` (a GroupV3 group); `add_group_members(convo_id, peer_addresses: [tstr])` (one commit, applied ~2 min later; a second add from this installation fails until then) |
+| send | `send_message(convo_id, content: tstr) -> result` — success = handed to delivery, not delivered; `message_delivered` follows once another member received it (GroupV3 only) |
+| read | `list_conversations() -> [Conversation]` (now with `protocol`, `peer`), `get_messages(convo_id) -> [Message]` (newest 500 reloaded; `message_id`, `delivered`), `list_group_members`, `get_debug_data(convo_id) -> result`, `status() -> Status` |
 | local mgmt | `set_conversation_nickname`, `delete_conversation`, `get_log_path`, `health` |
 
-Events ([lidl L199-L225](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/chat_module.lidl#L199-L225)):
+Events ([lidl L257-L294](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/chat_module.lidl#L257-L294)):
 `message_received(convo_id, content, timestamp_ms, sender)`, `message_sent(convo_id, content,
-timestamp_ms)`, `conversation_created(convo_id, is_outgoing, peer_label, kind, name, desc)`,
+timestamp_ms, message_id)`, `message_delivered(convo_id, message_id)`, `conversation_created(convo_id, is_outgoing, peer_label, kind, name, desc)`,
 `conversation_updated(convo_id)`, `members_changed(convo_id)`, `conversation_deleted(convo_id)`,
-`delivery_state_changed(delivery_state: initialising|online|error|stopped, detail, delivery_adopted)`.
+`delivery_state_changed(delivery_state: initialising|online|offline|error|stopped, detail, delivery_adopted)`,
+`display_name_changed(address, display_name)`.
 
-How chat drives delivery ([actions.rs L222-L315](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/src/actions.rs#L222-L315)):
-`createNode({"mode":"Core","preset":<p>,"messagingOverrides":{"logLevel":"ERROR"}})`; if refused,
+How chat drives delivery ([actions.rs L422-L510](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/actions.rs#L422-L510)):
+`createNode({"mode":"Core","preset":<p>,"messagingOverrides":{"logLevel":"ERROR"}})`, or, when the module's environment sets
+`LOGOS_CHAT_DELIVERY_CONFIG_PATH`, that file's JSON object verbatim ([L377-L399](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/actions.rs#L377-L399)); if refused,
 probe `getNodeInfo("Version")` — an answer means another module owns the node, so it **adopts**
-it (`delivery_adopted=true`, keeps that node's preset) — then `start()`. It marks itself
-`online` when `start()` is accepted (not on `nodeStarted`) and maps later
-`connectionStateChanged` (`Connected|PartiallyConnected` → online, else error). It never stops
-the node. It subscribes `messageReceived` + `connectionStateChanged` before starting
-([actions.rs L163-L179](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/src/actions.rs#L163-L179)).
+it (`delivery_adopted=true`, keeps that node's preset) — then `start()`. Since 0.4.0 it marks itself
+`online` on delivery's `nodeStarted`, not when `start()` is accepted ([L1000-L1019](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/actions.rs#L1000-L1019)), and maps later
+`connectionStateChanged`: `Connected|PartiallyConnected` → online, `Disconnected` → **offline** (new; calls still work), anything else → error
+([inbound.rs L445-L453](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/inbound.rs#L445-L453)). It never stops
+the node. It subscribes `messageReceived`, `nodeStarted`, `messagePropagated`, `messageError` and `connectionStateChanged` before starting
+([actions.rs L210-L240](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/actions.rs#L210-L240)), and matches each send's outcome by the **message hash** `send` returns,
+which only the new delivery 0.4.0 line does.
 
 Persistence/identity: `chat.db` (SQLCipher, WAL) in the instance persistence path, keyed from the
-path itself — obfuscated, not protected ([persistence.rs L1-L21](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/src/persistence.rs#L1-L21)).
-libchat identity/MLS state is **in-memory only** (`LIBCHAT_PERSISTENCE_ENABLED = false`,
-[module.rs L40-L49](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/src/module.rs#L40-L49)):
-every `init` is a new account/address; old conversations reload `history_only`. Accounts and key
-packages go to a hardcoded HTTPS registry `https://devnet.chat-kc.logos.co`
-([actions.rs L24-L29](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/src/actions.rs#L24-L29)).
+path itself — obfuscated, not protected ([persistence.rs L1-L21](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/persistence.rs#L1-L21)). Since 0.4.0 it also
+keeps the seed of the **account key**, so the address and display name survive a restart, and whoever can read the instance directory can
+run as the account. Each `init` is still a new *installation* of that account, which the account's log on the registry endorses in place of
+the earlier ones (room for about 2,380 inits, fewer for each display name set; then `init` fails); libchat's MLS state stays
+**in-memory only** (`LIBCHAT_PERSISTENCE_ENABLED = false`, [module.rs L44-L52](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/module.rs#L44-L52)), so old
+conversations reload `history_only`. Accounts, key packages and account logs go to `https://devnet.chat-kc.logos.co`, or to
+`LOGOS_CHAT_CONTACT_REGISTRY_URL` when set ([actions.rs L32-L43](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/actions.rs#L32-L43)); `init` fails when that is unreachable.
 `init` fails if the host assigned no persistence path.
 
-`chat_ui` calls only `chat_module` (init with preset `logos.test`, [ChatBackend.cpp L178-L220](https://github.com/logos-co/logos-chat-ui/blob/15c16ca4ad48efe63993daa0765cac8ca9f7c36d/src/ChatBackend.cpp#L178-L220));
-its `delivery_module` dependency appears to exist only so the host installs/loads it.
+`chat_ui` calls only `chat_module` (init with preset `logos.test`, or `LOGOS_CHAT_DELIVERY_PRESET` when set,
+[ChatBackend.cpp L29-L40](https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/src/ChatBackend.cpp#L29-L40), [L258-L271](https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/src/ChatBackend.cpp#L258-L271));
+its `delivery_module` dependency appears to exist only so the host installs/loads it. Its 0.4.0 backend contract
+([ChatBackend.rep](https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/src/ChatBackend.rep)) adds an `Offline` status, the account's name (`myAccountName`, `saveMyAccountName`),
+`addGroupMembers(conversationId, peerAddresses)` in place of `addGroupMember`, the current conversation's `currentProtocol` and
+`currentPeerLabel`, and a developer-tools panel over `get_debug_data` (`debugData`, `debugDataShown`, `refreshDebugData`).
+
+### What changed in chat 0.4.0
+
+From the 0.3.0 pins (`5053dd5`, `15c16ca`) to 0.4.0 (`2d1bb98`, `c7f928a`), read from the commits and the contract diff:
+
+- **Breaking, contract:** `add_group_member(convo_id, peer_address)` became `add_group_members(convo_id, peer_addresses: [tstr])`
+  ([#113](https://github.com/logos-co/logos-chat-module/commit/c508f0d)); `get_installation_name` / `set_installation_name` were removed
+  ([#105](https://github.com/logos-co/logos-chat-module/commit/f11d55e)); `message_sent` gained `message_id`.
+- **New:** GroupV3 groups instead of GroupV2 ([#100](https://github.com/logos-co/logos-chat-module/commit/b53abd6)); `get_display_name`,
+  `set_display_name` and `display_name_changed` ([#107](https://github.com/logos-co/logos-chat-module/commit/28a38d9),
+  [#109](https://github.com/logos-co/logos-chat-module/commit/8386227)); `message_delivered` and `Message.delivered` / `message_id`,
+  `Conversation.protocol` ([#104](https://github.com/logos-co/logos-chat-module/commit/dee11bb)); `Conversation.peer`; `get_debug_data`
+  ([#101](https://github.com/logos-co/logos-chat-module/commit/de43db4)); the `offline` delivery state; the two environment overrides
+  ([#115](https://github.com/logos-co/logos-chat-module/commit/bb0bf0d)).
+- **Behaviour:** the account persists across restarts ([#109](https://github.com/logos-co/logos-chat-module/commit/8386227));
+  `online` waits for `nodeStarted` ([#91](https://github.com/logos-co/logos-chat-module/commit/0ef339e)); account logs are cached for
+  30 minutes, so a revoked installation can pass for up to 30 minutes ([#117](https://github.com/logos-co/logos-chat-module/commit/b7d51fb)).
+- **Delivery:** built on the new delivery 0.4.0 line (Store fetch via `StoreNodes`, hash-keyed send outcomes;
+  [#110](https://github.com/logos-co/logos-chat-module/commit/c23ba27), [#118](https://github.com/logos-co/logos-chat-module/commit/0e51889),
+  [#119](https://github.com/logos-co/logos-chat-module/commit/2d1bb98)), hence `delivery_module >=0.4.0`. #118 also says that line takes
+  RLN from `rln_module`, `rln_lez_module` and `membership_allocation_client_module`, none of which the catalog has.
 
 ## delivery_demo
 
@@ -296,12 +364,13 @@ LEZ v0.3 zone, deployment `testnet-v03-z3`, sequencer `https://testnet.lez.logos
 `http://209.38.241.182:3240/`, `testnet-z1`)
 ([networks.json L20-L32](https://github.com/logos-co/logos-rln-modules/blob/d9f8b3d5ff93f6fd6fb363f5689098c07e81ac47/logos-lez-rln-module/rust-lib/networks.json#L20-L32)).
 Funding for `logos.test`: ≥ 200 000 000 native LEZ testnet to the payer; membership active ~1–3
-min later; rate limit 100 per 600 s epoch ([run-node.md L121-L150](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/docs/pages/run-node.md#L121-L155)).
+min later; rate limit 100 per 600 s epoch ([run-node.md L121-L150](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/run-node.md#L121-L155)).
 
 ## Using delivery_module from another module
 
 1. **Declare the dependency.** `metadata.json`: `"dependencies": ["delivery_module"]` (or
-   `[{ "name": "delivery_module", "version": ">=0.3.0" }]` as chat does). On a `logos.test`
+   `[{ "name": "delivery_module", "version": ">=0.3.0" }]` as chat 0.3.0 does; a range like chat 0.4.0's `>=0.4.0`
+   matches nothing in the catalog today, see [Catalog state](#catalog-state-delivery-040-withdrawn-chat-040-not-installable)). On a `logos.test`
    deployment also list (or ensure install of) `liblogos_rln_module`; delivery only lists it as
    optional. Optional dependencies that are *installed* are loaded with their dependent
    (measured on Basecamp 0.3.2 / logosctl 0.3.0: after `package install libp2p_module`,
@@ -323,14 +392,15 @@ min later; rate limit 100 per 600 s epoch ([run-node.md L121-L150](https://githu
      `content_topic`, `payload`, `source`). Calls: `create_node_async`, `start_async`,
      `subscribe_async`, `send_async(&topic, &bytes, cb)`, `get_node_info_async`. The client's
      `Ok` only means the call arrived — unwrap the `{success,value,error}` envelope yourself
-     ([delivery.rs L22-L45](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/src/delivery.rs#L22-L45)).
+     ([delivery.rs L36-L59](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/delivery.rs#L36-L59)).
    - Nim (`logos-nim-sdk`): not covered by any source read here — unverified; generate from the same LIDL.
 4. **Adopt-or-create the node.** `createNode(layered cfg)`; on failure probe
    `getNodeInfo("Version")` (or `"IsRunning"`) — success means the node exists (someone else's
    preset wins); then `start()` and wait for `nodeStarted(success=true)` or read
    `getNodeInfo("IsRunning")`/`getConnectionStatus()`. Do not call `stop()` on a node you share.
 5. **Subscribe your topics after start**, publish with `send(topic, bytes)`, keep a map
-   `requestId → your message` for `messageSent`/`messageError`/`messageQueued`.
+   `requestId → your message` for `messageSent`/`messageError`/`messageQueued` (0.3.3; the coming 0.4.0 line returns and keys
+   events by the message hash instead and drops `messageQueued`, so code written for one will not match outcomes on the other).
 6. **Receive defensively:** filter `contentTopic` by your prefix, dedupe on `messageHash` (bounded
    LRU like chat's 10 000), expect `source:"history"` replays after restarts.
 7. **Threading:** events arrive on the SDK dispatch thread and calls are `DirectConnection`;
@@ -345,38 +415,45 @@ min later; rate limit 100 per 600 s epoch ([run-node.md L121-L150](https://githu
 - `createNode` is first-caller-wins for the whole host; `chat_module` defaults to `logos.test`,
   so whatever loads first decides the network for Muster too. `Status.delivery_adopted` /
   `delivery_adopted` events tell you chat joined someone else's node.
+- **Installing chat from the default catalog gets you 0.3.0 at best.** 0.4.0 needs `delivery_module >=0.4.0`, which
+  the catalog lacks ([Catalog state](#catalog-state-delivery-040-withdrawn-chat-040-not-installable)). Code written against the 0.4.0
+  contract (`add_group_members`, `get_display_name`, `message_delivered`, …) gets bare `null` over `lp_*` from a 0.3.0 module.
 - **RLN on `logos.test` changed at v0.3.0 final** (`e8f48b7`, PR #149). `chat_module` 0.3.0 is
   built against `v0.3.0-rc.3` ([flake L16](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/flake.nix#L16)),
   where `logos.test` had RLN off, and its doctests install only delivery+chat. With catalog
-  delivery 0.4.0 (rln.md: the membership gate no longer blocks `start`), a
+  delivery 0.3.3 (rln.md: the membership gate no longer blocks `start`), a
   `logos.test` node without a funded membership should start and receive but fail sends; one
   without the RLN modules installed should end RLN bring-up in `Failed` — runtime behaviour in
   Basecamp unverified. Basecamp now offers optional
   packages during install (basecamp #452).
-- **delivery_module 0.4.0 does not break its dependents' version ranges.** `chat_module` 0.3.0 and
-  `chat_ui` 0.3.0 declare `delivery_module >=0.3.0`, which 0.4.0 satisfies; `delivery_demo` 0.3.0
+- **delivery_module 0.3.3 satisfies the 0.3.0 dependents.** `chat_module` 0.3.0 and
+  `chat_ui` 0.3.0 declare `delivery_module >=0.3.0`; `delivery_demo` 0.3.0
   lists `delivery_module` and `liblogos_rln_module` unversioned, and delivery's own optional
-  dependencies carry no range, so liblogos will load 0.4.0 with RLN 0.12.0 / lez 5.1.0 (metadata.json
-  at the pinned commits). The risk is the unranged *optional* RLN pair: nothing stops an older
-  `liblogos_rln_module` / `liblogos_lez_rln_module` staying installed beside delivery 0.4.0, and
+  dependencies carry no range, so liblogos will load 0.3.3 with RLN 0.12.0 / lez 5.1.0 (metadata.json
+  at the pinned commits). A host that installed 0.4.0 before 2026-11-04 holds the same code under a higher number; nothing
+  in the catalog replaces it with 0.3.3 (whether Package Manager offers a "downgrade" is **unverified**), and that old 0.4.0
+  satisfies chat 0.4.0's `>=0.4.0` without the hash-keyed API chat 0.4.0 expects. The risk is the unranged *optional* RLN pair: nothing stops an older
+  `liblogos_rln_module` / `liblogos_lez_rln_module` staying installed beside delivery 0.3.3, and
   those older lez modules cannot sync the new `logos.test` zone (rln.md), so RLN bring-up or
   sends fail. Upgrade the pair to >= 0.12.0 / >= 5.1.0 together. The ABI is additive
   (`getLocalMixPeerRecord`, `addMixPeer`), so existing callers are unaffected. Not exercised at
   runtime (**unverified**).
-- **Every `logos.test` membership from before 0.4.0 is void.** The registry id changed, so a
-  node that was sending on 0.3.2 starts but fails to send on 0.4.0 until it registers again
+- **Every `logos.test` membership from before 0.3.3 (first shipped as 0.4.0) is void.** The registry id changed, so a
+  node that was sending on 0.3.2 starts but fails to send on 0.3.3 until it registers again
   (needs a payer funded on the v0.3.1 zone); chat has no RLN handling, so it will not say why.
-- `chat_module` reports `online` on `start()` acceptance, not on `nodeStarted`, and has no RLN
-  handling — an RLN failure (`rlnState` `Failed`, or sends that fail for lack of a membership) is not surfaced
+- `chat_module` 0.3.0 reports `online` on `start()` acceptance, not on `nodeStarted` (0.4.0 waits for `nodeStarted`), and neither
+  version has RLN handling — an RLN failure (`rlnState` `Failed`, or sends that fail for lack of a membership) is not surfaced
   by chat (unverified).
 - Config keys at top level silently switch to the flat parser (port collisions between
   instances).
-- `liblogos_lez_rln_module` and `libp2p_module` have no Windows build; `pluginKadDiscovery` and
-  `logos.test` RLN therefore cannot work on Windows.
+- `delivery_module` 0.3.3, `liblogos_lez_rln_module` and `libp2p_module` have no Windows build, so the catalog's delivery,
+  chat, `pluginKadDiscovery` and `logos.test` RLN cannot work on Windows. The withdrawn 0.4.0 package did ship `windows-x86_64`
+  (registry of 2026-11-04); the 0.3.3 package of the same code does not.
 - `run-node.md` still says the RLN modules live in a separate catalog
   (`logos-rln-modules` index), and that `start` passes only once the membership is active
   (stale since 0.3.1, see `rln.md`); both are in the Basecamp 0.3.2 default catalog snapshot.
-- `chat_module` identity is ephemeral per `init`; persisted history is read-only (`history_only`).
+- `chat_module` 0.3.0's identity is ephemeral per `init`; 0.4.0 keeps the account (and its address) but each `init` is a new
+  installation. Persisted history is read-only (`history_only`) in both.
 - `libp2p_module` gossipsub events serialise payload as a JSON string; non-UTF-8 payloads appear
   to throw in `dump()` and be dropped before queueing ([callbacks.cpp L174-L196](https://github.com/logos-co/logos-libp2p-module/blob/49f77430fbe6cc8dbb8eee2361670d7396565e5b/src/callbacks.cpp#L174-L196)) — unverified; base64 your data.
 - Open: no host-owned delivery lifecycle yet (chat TODO in actions.rs); whether `start()` on an

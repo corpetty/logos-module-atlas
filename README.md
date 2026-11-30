@@ -79,9 +79,9 @@ AGENTS.md            how an AI agent should use this repo (start here)
 registry.json        every module, machine-readable
 llms.txt             index of everything by raw URL
 modules/<name>/      README.md card · <name>.lidl contract · interface.* source · NOTES.md
-stacks/              EVM wallet, Monero wallet, blockchain & LEZ, messaging, storage, platform, key custody
+stacks/              EVM wallet & signers, Bitcoin, Zcash and Monero wallets, blockchain & LEZ, messaging, storage, platform, key custody
 guides/              calling official modules from your own module; SDK/variant compatibility
-gaps.md              roadmap items not in the release (e.g. Bitcoin, Zcash)
+gaps.md              roadmap items vs. the release (e.g. mix, atomic swaps)
 scripts/             build_registry.py, fetch_contracts.py, refresh.sh · check_mod.mjs, check_drift.py, issue.sh (CI checks and reports)
 hooks/               the Claude Code mod: register.js (events, tools, /atlas pane) · atlas.js (logic)
 tests/               the mod's tests, for `claude plugin test`
@@ -124,6 +124,18 @@ repos and remain under their terms. Each one names its source repo and commit.
 <!-- registry:start -->
 _Generated 2026-11-30 from Basecamp [0.3.2](https://github.com/logos-co/logos-basecamp/releases/tag/0.3.2) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-11-30T12:29)._
 
+### [Bitcoin wallet](stacks/bitcoin-wallet.md)
+
+| Module | Type | Version | Where | Contract | Description |
+|---|---|---|---|---|---|
+| [`bitcoin_node_module`](modules/bitcoin_node_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/bitcoin_node_module/bitcoin_node_module.lidl) | The Bitcoin wallet's sources per network: Kyoto peers, Electrum servers, and your node (in Logos or over RPC). Tor per source through one… |
+| [`bitcoin_wallet_backend`](modules/bitcoin_wallet_backend/README.md) | core | 0.2.0 | catalog | [lidl](modules/bitcoin_wallet_backend/bitcoin_wallet_backend.lidl) | Bitcoin wallet coordinator: custodian roles, the wallet registry, the wallet core's jobs under backend ids, sends from request to settlem… |
+| [`bitcoin_wallet_cli`](modules/bitcoin_wallet_cli/README.md) | core | 0.2.0 | catalog | [lidl](modules/bitcoin_wallet_cli/bitcoin_wallet_cli.lidl) | Headless Bitcoin wallet sessions for logosctl: relays to bitcoin_wallet_backend as itself, prompts when a send awaits approval in evm_sig… |
+| [`bitcoin_wallet_core_module`](modules/bitcoin_wallet_core_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/bitcoin_wallet_core_module/bitcoin_wallet_core_module.lidl) | Bitcoin wallet engine: BDK, watch-only, its database encrypted under its own key for the wallet from signer_manager_module once the perso… |
+| [`bitcoin_wallet_ui`](modules/bitcoin_wallet_ui/README.md) | ui_qml | 0.2.0 | catalog | — | The Bitcoin wallet: the confirmed balance and what is still on its way, sends approved in the signer app, a fresh receive address with a … |
+| [`bitcoind_module`](modules/bitcoind_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/bitcoind_module/bitcoind_module.lidl) | Runs a Bitcoin node (Bitcoin Core) in-process and serves the wallet Core's RPC over Logos IPC: per-network config, start, stop, flush, st… |
+| [`bitcoind_ui`](modules/bitcoind_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Run and manage a local Bitcoin node (Bitcoin Core): sync progress, peers, per-network settings, sending your transactions over Tor, the T… |
+
 ### [Blockchain & LEZ](stacks/blockchain-lez.md)
 
 | Module | Type | Version | Where | Contract | Description |
@@ -141,18 +153,11 @@ _Generated 2026-11-30 from Basecamp [0.3.2](https://github.com/logos-co/logos-ba
 | [`token_module`](modules/token_module/README.md) | core | 0.1.0 | catalog | [lidl](modules/token_module/token_module.lidl) | Universal Logos core module for LEZ token account reads and transactions |
 | [`token_ui`](modules/token_ui/README.md) | ui_qml | 0.1.0 | catalog | — | Logos UI module for creating and inspecting Token Program assets |
 
-### [EVM wallet](stacks/evm-wallet.md)
+### [EVM wallet & signers](stacks/evm-wallet.md)
 
 | Module | Type | Version | Where | Contract | Description |
 |---|---|---|---|---|---|
 | [`beacon_api_module`](modules/beacon_api_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/beacon_api_module/beacon_api_module.lidl) | Proxyable, fail-closed Ethereum Beacon API client. Per-chain consensus-layer provider lists with failover; serves the light-client routes… |
-| [`bitcoin_node_module`](modules/bitcoin_node_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/bitcoin_node_module/bitcoin_node_module.lidl) | The Bitcoin wallet's sources per network: Kyoto peers, Electrum servers, and your node (in Logos or over RPC). Tor per source through one… |
-| [`bitcoin_wallet_backend`](modules/bitcoin_wallet_backend/README.md) | core | 0.2.0 | catalog | [lidl](modules/bitcoin_wallet_backend/bitcoin_wallet_backend.lidl) | Bitcoin wallet coordinator: custodian roles, the wallet registry, the wallet core's jobs under backend ids, sends from request to settlem… |
-| [`bitcoin_wallet_cli`](modules/bitcoin_wallet_cli/README.md) | core | 0.2.0 | catalog | [lidl](modules/bitcoin_wallet_cli/bitcoin_wallet_cli.lidl) | Headless Bitcoin wallet sessions for logosctl: relays to bitcoin_wallet_backend as itself, prompts when a send awaits approval in evm_sig… |
-| [`bitcoin_wallet_core_module`](modules/bitcoin_wallet_core_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/bitcoin_wallet_core_module/bitcoin_wallet_core_module.lidl) | Bitcoin wallet engine: BDK, watch-only, its database encrypted under its own key for the wallet from signer_manager_module once the perso… |
-| [`bitcoin_wallet_ui`](modules/bitcoin_wallet_ui/README.md) | ui_qml | 0.2.0 | catalog | — | The Bitcoin wallet: the confirmed balance and what is still on its way, sends approved in the signer app, a fresh receive address with a … |
-| [`bitcoind_module`](modules/bitcoind_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/bitcoind_module/bitcoind_module.lidl) | Runs a Bitcoin node (Bitcoin Core) in-process and serves the wallet Core's RPC over Logos IPC: per-network config, start, stop, flush, st… |
-| [`bitcoind_ui`](modules/bitcoind_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Run and manage a local Bitcoin node (Bitcoin Core): sync progress, peers, per-network settings, sending your transactions over Tor, the T… |
 | [`eth_rpc_module`](modules/eth_rpc_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/eth_rpc_module/eth_rpc_module.lidl) | Proxyable, fail-closed Ethereum JSON-RPC client. Per-chain config (endpoint + proxy); RPC calls keyed by chainId. socks5h/Tor-ready. |
 | [`eth_rpc_ui`](modules/eth_rpc_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Device-wide JSON-RPC endpoints and light-client verified routing, shared by every Logos wallet on this device. |
 | [`eth_wallet_backend`](modules/eth_wallet_backend/README.md) | core | 0.2.0 | catalog | [lidl](modules/eth_wallet_backend/eth_wallet_backend.lidl) | EVM wallet composer over reusable chain, asset, token, account, fee, and transaction-sender modules, with multi-chain balances and activity. |
@@ -176,13 +181,6 @@ _Generated 2026-11-30 from Basecamp [0.3.2](https://github.com/logos-co/logos-ba
 | [`uniswap_ui`](modules/uniswap_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Swap EVM assets on Uniswap. A view over uniswap_backend, which composes the reusable EVM modules. |
 | [`verified_proxy_module`](modules/verified_proxy_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/verified_proxy_module/verified_proxy_module.lidl) | Light-client-verified Ethereum JSON-RPC, wrapping nimbus libverifproxy |
 | [`verified_proxy_ui`](modules/verified_proxy_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Configure and operate the light-client-verified Ethereum proxy |
-| [`zcash_node_module`](modules/zcash_node_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/zcash_node_module/zcash_node_module.lidl) | Zcash lightwalletd-protocol servers per network: presets, the proxy (the built-in Tor by default), a route table per call class, and live… |
-| [`zcash_wallet_backend`](modules/zcash_wallet_backend/README.md) | core | 0.2.0 | catalog | [lidl](modules/zcash_wallet_backend/zcash_wallet_backend.lidl) | Zcash wallet coordinator: roles, engine jobs, events, and server routes. Holds no key material. |
-| [`zcash_wallet_cli`](modules/zcash_wallet_cli/README.md) | core | 0.2.0 | catalog | [lidl](modules/zcash_wallet_cli/zcash_wallet_cli.lidl) | Headless Zcash wallet sessions for logosctl: relays to zcash_wallet_backend, takes secrets as @file arguments, and names the configure th… |
-| [`zcash_wallet_core_module`](modules/zcash_wallet_core_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/zcash_wallet_core_module/zcash_wallet_core_module.lidl) | Zcash wallet engine: librustzcash light client with keys sealed at rest, a SQLCipher database, and sync over Tor on a fixed download grid… |
-| [`zcash_wallet_ui`](modules/zcash_wallet_ui/README.md) | ui_qml | 0.2.0 | catalog | — | The Zcash wallet: shielded and transparent balances, sends reviewed and approved with the password, shielding one transparent address at … |
-| [`zebrad_module`](modules/zebrad_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/zebrad_module/zebrad_module.lidl) | Runs a Zcash node (Zebra) in-process and serves the wallet its lightwalletd service over Logos IPC: per-network config, start, stop, stat… |
-| [`zebrad_ui`](modules/zebrad_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Run and manage a local Zcash node (Zebra): sync progress, peers, settings, the ports it opens to other programs, and the node log. |
 
 ### [Messaging](stacks/messaging.md)
 
@@ -208,13 +206,6 @@ _Generated 2026-11-30 from Basecamp [0.3.2](https://github.com/logos-co/logos-ba
 | [`monerod_module`](modules/monerod_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/monerod_module/monerod_module.lidl) | Runs a Monero node in-process: per-network config, start, stop, status and log tail. |
 | [`monerod_ui`](modules/monerod_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Run and manage a local Monero node: sync progress, peers, settings and the node log. |
 
-### [other](stacks/other.md)
-
-| Module | Type | Version | Where | Contract | Description |
-|---|---|---|---|---|---|
-| [`tor_module`](modules/tor_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/tor_module/tor_module.lidl) | Tor for Logos modules, so no one has to run Tor themselves: Arti in this process. Modules make HTTP requests through it over IPC, each an… |
-| [`tor_ui`](modules/tor_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Manage the Tor that comes with Logos: whether it works and why not, which apps use it, what it carried and what it costs, Reconnect, Forg… |
-
 ### [Platform](stacks/platform.md)
 
 | Module | Type | Version | Where | Contract | Description |
@@ -226,6 +217,8 @@ _Generated 2026-11-30 from Basecamp [0.3.2](https://github.com/logos-co/logos-ba
 | [`package_downloader`](modules/package_downloader/README.md) | core | 1.0.0 | bundled | [lidl](modules/package_downloader/package_downloader.lidl) | Online package catalog and download service |
 | [`package_manager`](modules/package_manager/README.md) | core | 1.0.0 | bundled | [lidl](modules/package_manager/package_manager.lidl) | Plugin manager for the Logos system |
 | [`package_manager_ui`](modules/package_manager_ui/README.md) | ui_qml | 1.0.0 | bundled | — | Package Manager UI plugin for managing plugins and packages |
+| [`tor_module`](modules/tor_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/tor_module/tor_module.lidl) | Tor for Logos modules, so no one has to run Tor themselves: Arti in this process. Modules make HTTP requests through it over IPC, each an… |
+| [`tor_ui`](modules/tor_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Manage the Tor that comes with Logos: whether it works and why not, which apps use it, what it carried and what it costs, Reconnect, Forg… |
 
 ### [Storage](stacks/storage.md)
 
@@ -233,5 +226,17 @@ _Generated 2026-11-30 from Basecamp [0.3.2](https://github.com/logos-co/logos-ba
 |---|---|---|---|---|---|
 | [`storage_module`](modules/storage_module/README.md) | core | 3.1.0-rc1 | bundled + catalog | [lidl](modules/storage_module/storage_module.lidl) | Storage module |
 | [`storage_ui`](modules/storage_ui/README.md) | ui_qml | 3.1.0-rc1 | catalog | — | Storage interface for the Logos application |
+
+### [Zcash wallet](stacks/zcash-wallet.md)
+
+| Module | Type | Version | Where | Contract | Description |
+|---|---|---|---|---|---|
+| [`zcash_node_module`](modules/zcash_node_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/zcash_node_module/zcash_node_module.lidl) | Zcash lightwalletd-protocol servers per network: presets, the proxy (the built-in Tor by default), a route table per call class, and live… |
+| [`zcash_wallet_backend`](modules/zcash_wallet_backend/README.md) | core | 0.2.0 | catalog | [lidl](modules/zcash_wallet_backend/zcash_wallet_backend.lidl) | Zcash wallet coordinator: roles, engine jobs, events, and server routes. Holds no key material. |
+| [`zcash_wallet_cli`](modules/zcash_wallet_cli/README.md) | core | 0.2.0 | catalog | [lidl](modules/zcash_wallet_cli/zcash_wallet_cli.lidl) | Headless Zcash wallet sessions for logosctl: relays to zcash_wallet_backend, takes secrets as @file arguments, and names the configure th… |
+| [`zcash_wallet_core_module`](modules/zcash_wallet_core_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/zcash_wallet_core_module/zcash_wallet_core_module.lidl) | Zcash wallet engine: librustzcash light client with keys sealed at rest, a SQLCipher database, and sync over Tor on a fixed download grid… |
+| [`zcash_wallet_ui`](modules/zcash_wallet_ui/README.md) | ui_qml | 0.2.0 | catalog | — | The Zcash wallet: shielded and transparent balances, sends reviewed and approved with the password, shielding one transparent address at … |
+| [`zebrad_module`](modules/zebrad_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/zebrad_module/zebrad_module.lidl) | Runs a Zcash node (Zebra) in-process and serves the wallet its lightwalletd service over Logos IPC: per-network config, start, stop, stat… |
+| [`zebrad_ui`](modules/zebrad_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Run and manage a local Zcash node (Zebra): sync progress, peers, settings, the ports it opens to other programs, and the node log. |
 
 <!-- registry:end -->
