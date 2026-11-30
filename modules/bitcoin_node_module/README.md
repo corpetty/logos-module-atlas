@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Type | `core` · interface `cdylib` · rust |
-| Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
+| Stack | [bitcoin-wallet](../../stacks/bitcoin-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
 | Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
@@ -21,7 +21,7 @@
 
 1. **Contract** — [`bitcoin_node_module.lidl`](bitcoin_node_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
 2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/rust-lib/src/glue.rs). Doc comments here are the API reference.
-3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
+3. **Stack overview** — [stacks/bitcoin-wallet.md](../../stacks/bitcoin-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
 4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/README.md)
 
 ## API at a glance
