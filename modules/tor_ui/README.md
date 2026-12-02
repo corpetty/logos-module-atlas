@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Type | `ui_qml` · interface `universal` · qml+c++ |
-| Stack | [other](../../stacks/other.md) · category `network` |
+| Stack | [platform](../../stacks/platform.md) · category `network` |
 | Availability | installable from the default catalog *Logos Official* |
 | Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
@@ -19,7 +19,7 @@
 ## Read these first
 
 1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/TorBackend.rep`](https://github.com/logos-co/logos-tor-ui/blob/c1b65f365858f8ae1d0491755bdf701154a9aa5a/src/TorBackend.rep). Doc comments here are the API reference.
-2. **Stack overview** — [stacks/other.md](../../stacks/other.md): how this module fits with its neighbours, trust boundaries, flows.
+2. **Stack overview** — [stacks/platform.md](../../stacks/platform.md): how this module fits with its neighbours, trust boundaries, flows.
 3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-tor-ui/blob/c1b65f365858f8ae1d0491755bdf701154a9aa5a/README.md)
 
 ## API at a glance

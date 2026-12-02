@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Type | `core` · interface `cdylib` · rust |
-| Stack | [other](../../stacks/other.md) · category `network` |
+| Stack | [platform](../../stacks/platform.md) · category `network` |
 | Availability | installable from the default catalog *Logos Official* |
 | Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
@@ -21,7 +21,7 @@
 
 1. **Contract** — [`tor_module.lidl`](tor_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
 2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-tor-module/blob/8a2ff25e6229293431293d31ed50b3f3bc1dfebc/rust-lib/src/glue.rs). Doc comments here are the API reference.
-3. **Stack overview** — [stacks/other.md](../../stacks/other.md): how this module fits with its neighbours, trust boundaries, flows.
+3. **Stack overview** — [stacks/platform.md](../../stacks/platform.md): how this module fits with its neighbours, trust boundaries, flows.
 4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-tor-module/blob/8a2ff25e6229293431293d31ed50b3f3bc1dfebc/README.md)
 
 ## API at a glance

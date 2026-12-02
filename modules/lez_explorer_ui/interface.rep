@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-blockchain/lez-explorer-ui@dbc1c693a1bb:src/lez_explorer_ui.rep
-// https://github.com/logos-blockchain/lez-explorer-ui/blob/dbc1c693a1bbd65bf40820f7a1598318f3190da6/src/lez_explorer_ui.rep
+// Extracted by logos-module-atlas from logos-blockchain/lez-explorer-ui@fdeb13de5a78:src/lez_explorer_ui.rep
+// https://github.com/logos-blockchain/lez-explorer-ui/blob/fdeb13de5a78158e6816e8f4cbd1d2283a06eeff/src/lez_explorer_ui.rep
 
 #include <QVariantList>
 #include <QVariantMap>

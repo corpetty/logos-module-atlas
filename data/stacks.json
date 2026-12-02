@@ -2,6 +2,9 @@
   "stacks": {
     "evm-wallet":     { "title": "EVM wallet",          "summary": "Ethereum/EVM accounts, signing, fees, RPC, tokens, swaps — one keystore, one tx sender, human approval in a signer UI." },
     "monero-wallet":  { "title": "Monero wallet",       "summary": "wallet2 (monero_c) in-process, a backend coordinator, remote or in-process monerod." },
+    "bitcoin-wallet": { "title": "Bitcoin wallet",      "summary": "BDK watch-only engine signing through the signer manager, a backend coordinator, Kyoto/Electrum/own-node sources over Tor, and in-process Bitcoin Core." },
+    "zcash-wallet":   { "title": "Zcash wallet",        "summary": "librustzcash light client with sealed keys, a backend coordinator, lightwalletd servers over Tor, and in-process Zebra." },
+    "key-custody":    { "title": "Key custody",         "summary": "Chain-agnostic signing: the signer manager that routes every signature request to an account's signer, and the Keycard signers; how keys are held across wallets." },
     "blockchain-lez": { "title": "Blockchain & LEZ",    "summary": "Logos blockchain node, the Logos Execution Zone (LEZ) client/wallet, indexer, explorer and AMM." },
     "messaging":      { "title": "Messaging",           "summary": "Delivery (Waku-style) node, e2e chat, libp2p, and RLN membership/proofs." },
     "storage":        { "title": "Storage",             "summary": "Logos Storage node: upload, download, manifests." },
@@ -14,11 +17,22 @@
     "verified_proxy_module": "evm-wallet", "verified_proxy_ui": "evm-wallet", "token_list_module": "evm-wallet",
     "token_list_ui": "evm-wallet", "evm_assets_module": "evm-wallet", "uniswap_module": "evm-wallet",
     "uniswap_backend": "evm-wallet", "uniswap_ui": "evm-wallet", "eth_wallet_backend": "evm-wallet",
-    "eth_wallet_ui": "evm-wallet",
+    "eth_wallet_ui": "evm-wallet", "beacon_api_module": "evm-wallet",
+
+    "signer_manager_module": "key-custody", "keycard_module": "key-custody", "keycard_shell_module": "key-custody",
+    "keycard_ui": "key-custody",
 
     "monero_wallet_core_module": "monero-wallet", "monero_wallet_backend": "monero-wallet",
     "monero_node_module": "monero-wallet", "monerod_module": "monero-wallet", "monerod_ui": "monero-wallet",
     "monero_wallet_ui": "monero-wallet", "monero_wallet_cli": "monero-wallet",
+
+    "bitcoin_wallet_core_module": "bitcoin-wallet", "bitcoin_wallet_backend": "bitcoin-wallet",
+    "bitcoin_node_module": "bitcoin-wallet", "bitcoind_module": "bitcoin-wallet", "bitcoind_ui": "bitcoin-wallet",
+    "bitcoin_wallet_ui": "bitcoin-wallet", "bitcoin_wallet_cli": "bitcoin-wallet",
+
+    "zcash_wallet_core_module": "zcash-wallet", "zcash_wallet_backend": "zcash-wallet",
+    "zcash_node_module": "zcash-wallet", "zebrad_module": "zcash-wallet", "zebrad_ui": "zcash-wallet",
+    "zcash_wallet_ui": "zcash-wallet", "zcash_wallet_cli": "zcash-wallet",
 
     "blockchain_module": "blockchain-lez", "blockchain_ui": "blockchain-lez", "lez_core": "blockchain-lez",
     "lez_wallet_ui": "blockchain-lez", "lez_indexer_module": "blockchain-lez", "lez_explorer_ui": "blockchain-lez",
@@ -27,16 +41,18 @@
 
     "delivery_module": "messaging", "chat_module": "messaging", "chat_ui": "messaging", "delivery_demo": "messaging",
     "libp2p_module": "messaging", "liblogos_rln_module": "messaging", "liblogos_lez_rln_module": "messaging",
+    "rln_module": "messaging", "rln_lez_module": "messaging", "membership_allocation_client_module": "messaging",
 
     "storage_module": "storage", "storage_ui": "storage",
 
     "package_manager": "platform", "package_downloader": "platform", "capability_module": "platform",
     "modules_state": "platform", "modules_state_module": "platform", "package_manager_ui": "platform",
-    "openmetrics": "platform", "accounts_ui": "platform", "json_rpc_bridge": "platform"
+    "openmetrics": "platform", "openmetrics_ui": "platform", "accounts_ui": "platform", "json_rpc_bridge": "platform",
+    "intents_module": "platform", "tor_module": "platform", "tor_ui": "platform"
   },
   "byCategory": {
     "wallet": "evm-wallet", "blockchain": "blockchain-lez", "amm": "blockchain-lez", "explorer": "blockchain-lez",
     "chat": "messaging", "messaging": "messaging", "protocol": "messaging",
-    "storage": "storage", "monitoring": "platform", "general": "platform"
+    "storage": "storage", "monitoring": "platform", "general": "platform", "platform": "platform", "network": "platform"
   }
 }
