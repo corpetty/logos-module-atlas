@@ -219,6 +219,7 @@ _Generated 2026-12-02 from Basecamp [0.4.0](https://github.com/logos-co/logos-ba
 | Module | Type | Version | Where | Contract | Description |
 |---|---|---|---|---|---|
 | [`accounts_ui`](modules/accounts_ui/README.md) | ui_qml | 0.4.1 | catalog | — | Create and manage Logos accounts and their keys. |
+| [`app_manager_ui`](modules/app_manager_ui/README.md) | ui_qml | 1.0.0 | bundled | — | Browse, install, upgrade and remove Logos apps |
 | [`capability_module`](modules/capability_module/README.md) | core | 1.0.0 | bundled | [lidl](modules/capability_module/capability_module.lidl) | Coordinates permissions between modules |
 | [`intents_module`](modules/intents_module/README.md) | core | 0.1.0 | bundled | [lidl](modules/intents_module/intents_module.lidl) | Routes user-mediated requests between modules: who provides what, getting a person's attention, and results for the requester alone |
 | [`modules_state`](modules/modules_state/README.md) | core | 0.1.0 | bundled | [lidl](modules/modules_state/modules_state.lidl) | Read-only registry of module lifecycle state |

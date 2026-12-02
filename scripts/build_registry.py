@@ -168,7 +168,9 @@ def bundled_inputs(flake_nix: str) -> list[str]:
     m = re.search(r"installedDistributed\s*=\s*map\s+\w+\s*\[(.*?)\];", flake_nix, re.S)
     if not m:
         return []
+    # `name.url = …`, or an attribute set `name = { url = …; … };` (0.4.0's logos-app-manager-ui)
     inputs = set(re.findall(r"^\s*([\w-]+)\.url\s*=", flake_nix, re.M))
+    inputs |= set(re.findall(r"^\s*([\w-]+)\s*=\s*\{\s*url\s*=", flake_nix, re.M))
     out = []
     for var in re.findall(r"^\s*([\w-]+)\s*$", re.sub(r"#.*", "", m.group(1)), re.M):
         name = var
@@ -826,7 +828,6 @@ def render_llms(reg: dict) -> str:
         f"- [registry.json]({RAW_BASE}/registry.json): every module — versions, deps, source commit, API summary",
         f"- [Calling official modules]({RAW_BASE}/guides/calling-official-modules.md): depend on and call a module from C++, Rust, Nim or QML",
         f"- [Compatibility]({RAW_BASE}/guides/compatibility.md): SDK/builder generations and variants that must match",
-        f"- [Key custody across chains]({RAW_BASE}/stacks/key-custody.md): who holds keys and how signing is approved, per chain",
         f"- [Gaps]({RAW_BASE}/gaps.md): roadmap items not shipped in {rel['tag']}",
         "",
         "## Stacks",

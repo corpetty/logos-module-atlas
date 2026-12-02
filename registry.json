@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T14:42:48+00:00",
+  "generatedAt": "2026-12-02T15:13:55+00:00",
   "scope": "Every module the latest Logos Basecamp release makes available: bundled in the app, or installable from its default catalog.",
   "basecamp": {
     "tag": "0.4.0",
@@ -14984,6 +14984,269 @@
       "notes": false
     },
     {
+      "name": "app_manager_ui",
+      "displayName": "App Manager",
+      "description": "Browse, install, upgrade and remove Logos apps",
+      "type": "ui_qml",
+      "interface": "universal",
+      "language": "qml+c++",
+      "category": "ui",
+      "stack": "platform",
+      "availability": {
+        "bundledInBasecamp": true,
+        "bundledVersion": "1.0.0",
+        "inDefaultCatalog": false
+      },
+      "catalog": null,
+      "source": {
+        "repo": "logos-co/logos-app-manager-ui",
+        "commit": "ae5a7c0d01a92fec217f1f76d0a28e77cb180f74",
+        "subdir": "",
+        "pinnedBy": "logos-co/logos-basecamp@0.4.0 flake.lock (logos-app-manager-ui)",
+        "url": "https://github.com/logos-co/logos-app-manager-ui/tree/ae5a7c0d01a92fec217f1f76d0a28e77cb180f74"
+      },
+      "dependencies": [
+        {
+          "name": "package_manager",
+          "version": null
+        },
+        {
+          "name": "package_downloader",
+          "version": null
+        }
+      ],
+      "requiredBy": [],
+      "concurrency": null,
+      "capabilities": [],
+      "provides": [
+        {
+          "intent": "apps.install",
+          "handoff": true,
+          "params": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "repositoryUrl",
+              "type": "string",
+              "required": false
+            }
+          ]
+        },
+        {
+          "intent": "apps.search",
+          "handoff": true,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "uses": [
+        {
+          "intent": "basecamp.apps.launch",
+          "cardinality": "single"
+        },
+        {
+          "intent": "basecamp.repositories.manage",
+          "cardinality": "single"
+        },
+        {
+          "intent": "basecamp.packages.confirm_install",
+          "cardinality": "single"
+        },
+        {
+          "intent": "basecamp.packages.confirm_uninstall",
+          "cardinality": "single"
+        },
+        {
+          "intent": "basecamp.packages.confirm_upgrade",
+          "cardinality": "single"
+        }
+      ],
+      "card": "modules/app_manager_ui/README.md",
+      "interfaceSource": {
+        "file": "interface.rep",
+        "from": "src/app_manager_ui.rep",
+        "url": "https://github.com/logos-co/logos-app-manager-ui/blob/ae5a7c0d01a92fec217f1f76d0a28e77cb180f74/src/app_manager_ui.rep",
+        "lang": "rep"
+      },
+      "docs": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/logos-co/logos-app-manager-ui/blob/ae5a7c0d01a92fec217f1f76d0a28e77cb180f74/README.md"
+        }
+      ],
+      "qmlView": null,
+      "api": {
+        "methods": [
+          {
+            "name": "loading",
+            "signature": "loading: bool",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "loaded",
+            "signature": "loaded: bool",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "loadError",
+            "signature": "loadError: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "online",
+            "signature": "online: bool",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "downloadSource",
+            "signature": "downloadSource: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "storageState",
+            "signature": "storageState: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "hostVariant",
+            "signature": "hostVariant: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "repositoryCount",
+            "signature": "repositoryCount: int",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "enabledRepositoryCount",
+            "signature": "enabledRepositoryCount: int",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "unreachableRepositories",
+            "signature": "unreachableRepositories: QStringList",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "categories",
+            "signature": "categories: QStringList",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "visibleCount",
+            "signature": "visibleCount: int",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "appCount",
+            "signature": "appCount: int",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "availableCount",
+            "signature": "availableCount: int",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "searchText",
+            "signature": "searchText: QString",
+            "summary": "property"
+          },
+          {
+            "name": "category",
+            "signature": "category: QString",
+            "summary": "property"
+          },
+          {
+            "name": "installState",
+            "signature": "installState: int",
+            "summary": "property"
+          },
+          {
+            "name": "showUnavailable",
+            "signature": "showUnavailable: bool",
+            "summary": "property"
+          },
+          {
+            "name": "details",
+            "signature": "details: QVariantMap",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "appRoleIds",
+            "signature": "appRoleIds: QVariantMap",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "refresh",
+            "signature": "refresh()",
+            "summary": "slot"
+          },
+          {
+            "name": "install",
+            "signature": "install(QString name, QString repositoryUrl) -> bool",
+            "summary": "slot"
+          },
+          {
+            "name": "uninstall",
+            "signature": "uninstall(QString name, QString repositoryUrl) -> bool",
+            "summary": "slot"
+          },
+          {
+            "name": "showDetails",
+            "signature": "showDetails(QString name, QString repositoryUrl)",
+            "summary": "slot"
+          },
+          {
+            "name": "closeDetails",
+            "signature": "closeDetails()",
+            "summary": "slot"
+          },
+          {
+            "name": "selectVersion",
+            "signature": "selectVersion(QString name, QString repositoryUrl, QString version)",
+            "summary": "slot"
+          },
+          {
+            "name": "setOptional",
+            "signature": "setOptional(QString name, bool selected)",
+            "summary": "slot"
+          }
+        ],
+        "events": [
+          {
+            "name": "finished",
+            "signature": "finished(QString name, int outcome, QString error)",
+            "summary": "signal"
+          },
+          {
+            "name": "changeEnded",
+            "signature": "changeEnded(QString change)",
+            "summary": "signal"
+          },
+          {
+            "name": "loadFailed",
+            "signature": "loadFailed(QString error)",
+            "summary": "signal"
+          },
+          {
+            "name": "searchRequested",
+            "signature": "searchRequested(QString query)",
+            "summary": "signal"
+          }
+        ]
+      },
+      "notes": false
+    },
+    {
       "name": "capability_module",
       "displayName": "Capabilities",
       "description": "Coordinates permissions between modules",
@@ -15521,6 +15784,7 @@
       },
       "dependencies": [],
       "requiredBy": [
+        "app_manager_ui",
         "package_manager_ui"
       ],
       "concurrency": "multi",
@@ -15702,6 +15966,7 @@
       },
       "dependencies": [],
       "requiredBy": [
+        "app_manager_ui",
         "package_manager_ui"
       ],
       "concurrency": null,

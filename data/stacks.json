@@ -46,7 +46,7 @@
     "storage_module": "storage", "storage_ui": "storage",
 
     "package_manager": "platform", "package_downloader": "platform", "capability_module": "platform",
-    "modules_state": "platform", "modules_state_module": "platform", "package_manager_ui": "platform",
+    "modules_state": "platform", "modules_state_module": "platform", "package_manager_ui": "platform", "app_manager_ui": "platform",
     "openmetrics": "platform", "openmetrics_ui": "platform", "accounts_ui": "platform", "json_rpc_bridge": "platform",
     "intents_module": "platform", "tor_module": "platform", "tor_ui": "platform"
   },

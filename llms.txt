@@ -1,6 +1,6 @@
 # Logos Module Atlas
 
-> AI-readable registry of every Logos module available in Logos Basecamp 0.4.0 (latest release): 7 bundled in the app, 74 installable from its default catalog. Each module has a card, its canonical LIDL contract, and its annotated interface source, all pinned to the exact source commit that was released.
+> AI-readable registry of every Logos module available in Logos Basecamp 0.4.0 (latest release): 8 bundled in the app, 74 installable from its default catalog. Each module has a card, its canonical LIDL contract, and its annotated interface source, all pinned to the exact source commit that was released.
 
 Start with AGENTS.md for how to use this repo. registry.json is the machine-readable form of everything below.
 
@@ -10,7 +10,6 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
 - [registry.json](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/registry.json): every module — versions, deps, source commit, API summary
 - [Calling official modules](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/guides/calling-official-modules.md): depend on and call a module from C++, Rust, Nim or QML
 - [Compatibility](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/guides/compatibility.md): SDK/builder generations and variants that must match
-- [Key custody across chains](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/stacks/key-custody.md): who holds keys and how signing is approved, per chain
 - [Gaps](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/gaps.md): roadmap items not shipped in 0.4.0
 
 ## Stacks
@@ -147,6 +146,7 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
 ## Modules: Platform
 
 - [accounts_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/accounts_ui/README.md): ui_qml 0.4.1 — Create and manage Logos accounts and their keys.
+- [app_manager_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/app_manager_ui/README.md): ui_qml 1.0.0 — Browse, install, upgrade and remove Logos apps
 - [capability_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/capability_module/README.md): core 1.0.0 — Coordinates permissions between modules
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/capability_module/capability_module.lidl
 - [intents_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/intents_module/README.md): core 0.1.0 — Routes user-mediated requests between modules: who provides what, getting a person's attention, and results for the requester alone
