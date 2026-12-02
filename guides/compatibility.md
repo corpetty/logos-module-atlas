@@ -1,8 +1,12 @@
-# Compatibility: loading a third-party module next to the Basecamp 0.3.2 catalog
+# Compatibility: loading a third-party module next to the Basecamp 0.4.0 catalog
 
-What has to line up for your module to build, load and be callable in **Logos Basecamp 0.3.2** (tag `0.3.2` = [`f2fae63`][bc], released 2026-10-06) alongside the six bundled modules and the 49 catalog packages. It also covers how to check what generation a module was built on, how to pin one, and how to install a local build for testing.
+What has to line up for your module to build, load and be callable in **Logos Basecamp 0.4.0** (tag `0.4.0` = [`4ae39f3`][bc], published 2026-12-01) alongside the eight bundled modules and the 74 catalog packages. It also covers how to check what generation a module was built on, how to pin one, and how to install a local build for testing.
 
-Companion guide: [`calling-official-modules.md`](calling-official-modules.md), which covers how to call a module once it loads. All facts were checked on 2026-10-14 against the commits linked here, unless marked **unverified**. The catalog figures (§1 generation table, §4 and §5 counts) were re-measured on 2026-11-04 against the live index (`generatedAt` 2026-11-04T12:26:17Z) and the registry of that day. The Muster observations (§2, §3, §6) date from 2026-10-01 and were not re-checked. This guide was first written against the 0.3.1 release (`aeb8192`); where 0.3.2 changed something, the text says so.
+Companion guide: [`calling-official-modules.md`](calling-official-modules.md), which covers how to call a module once it loads.
+
+**Verified against** (2026-12-02): Basecamp 0.4.0 (`4ae39f3`), logos-module-builder `0.4.0` (`c1572d8f`), logos-protocol `0.9.0` (`9d59f5de`), logos-cpp-sdk `05e14426` in Basecamp and `3bf5365c` in the builder, logos-plugin-qt `98519c78` and `2d36a088`, logos-view-module-runtime `9b8201cc` and `fd902f81`, liblogos `af19e519`, logos-package-manager `88fd48e9`, corpetty/logos-nim-sdk `70c586e7`, and the bundled capability_module 1.0.0 (`0edae0e`), intents_module 0.1.0 (`76b1901`), modules_state 0.1.0 (`726c4b7`), package_downloader 1.0.0 (`cd3a504`), package_manager 1.0.0 (`a1a5cab`), package_manager_ui 1.0.0 (`6a84d7f`) and storage_module 3.1.0 (`bded2b2`). Catalog figures are from the live index (`generatedAt` 2026-12-02T14:27:15Z: 74 packages, 214 published versions) and `registry.json` of the same day.
+
+Everything marked **unverified** was not checked. The Muster observations in §2, §3 and §6 date from 2026-10-01, except where they name Muster's `feeb09ae` (2026-12-01). This guide was first written against Basecamp 0.3.1 (`aeb8192`) and revised for 0.3.2 (`f2fae63`). Where 0.4.0 changed something, the text says so.
 
 ---
 
@@ -15,52 +19,61 @@ Companion guide: [`calling-official-modules.md`](calling-official-modules.md), w
 | 3 | **One** logos-protocol and **one** logos-qt-host on every link line | `follows` in the flakes | Two protocols on one link line give an 8-byte heap overrun on every `getClient()`: silent on macOS, fatal on glibc ([Basecamp flake.nix][bc-one-proto]). A plugin-qt older than the protocol fails to **compile**, because `logos_consumer.h` upper-bounds the MINOR ([builder flake.nix][b-upper]) |
 | 4 | A `ui_qml` view plugin is built on the **same SDK generation** as Basecamp's `ui-host` and view-module runtime | Nothing | `std::bad_alloc` in `ui-host`, or "Timeout waiting for ui-host" ([muster labbook][m-lab-ui]) |
 | 5 | Your builder's **LIDL parser understands your dependencies' contracts** | Build | Parse error on e.g. `optional_depends` (logos-lidl ≥ [`c0d9f9c`][lidl-optdeps], 2026-09-07) |
-| 6 | The package **variant** matches the host build (`linux-amd64` for the release AppImage, `linux-amd64-dev` for a nix dev build) | lgpm / logos-module variant lists | "has no variant matching this platform: tried […], package provides […]" ([lgpm][lgpm-mismatch]) |
+| 6 | The package **variant** matches the host build (`linux-amd64` for the release AppImage, `linux-amd64-dev` for a nix dev build) | lgpm / logos-module variant lists | "has no variant matching this platform: tried […], package provides […]" ([lgpm][lgpm-mismatch]). New in 0.4.0's lgpm: a dev build says it is one and names the portable variant the package has |
 | 7 | Each declared dependency `version` range is satisfied by the installed version | liblogos dependency gate ([dependency_gate.h][dep-gate]) | Load refused, failing closed |
+| 8 | **New in 0.4.0.** An installed package's files still match the `manifest.json` beside them, and a signed package's `manifest.sig` still matches that manifest | Basecamp's integrity preflight, before every load ([#533][bc-533], [CoreModuleManager.cpp][bc-loadpolicy]) | Not loaded, and the load-failure dialog says why. A failing optional dependency is skipped. Bundled modules, `--module`/`--modules-dir` roots and standalone mode are never checked |
+| 9 | **New in 0.4.0.** Your package name is not one Basecamp reserves: its bundled modules and apps, each app's `<app>_backend`, `intents_module`, and the caller names `core`, `core_service`, `main_ui`, `logos_link` | The install trust judge ([CLAUDE.md "Trust at install"][bc-claude-trust]) | Install refused. A bundled name installs only if a Logos key signed it, except `storage_module`. A copy of Package Manager or App Manager in the user directories is moved to `set-aside/` |
 
-Rule 2 is the one that broke Muster, and the protocol header says it has broken the platform twice: `grant_host_services` at 0.3 and the teardown pair at 0.5.
+Rule 2 is the one that broke Muster, and the protocol header says it has broken the platform twice: `grant_host_services` at 0.3 and the teardown pair at 0.5. 0.4.0 does not add a third, because the protocol did not move.
 
 ---
 
-## 1. What Basecamp 0.3.2 and the builder release are built from
+## 1. What Basecamp 0.4.0 and the builder release are built from
 
-**Basecamp 0.3.2 root pins** (`git show 0.3.2:flake.lock`; the 0.3.1 rev is in the notes where it moved):
+**Basecamp 0.4.0 root pins** (`git show 0.4.0:flake.lock`; the 0.3.2 rev is in the notes where it moved):
 
 | Input | Rev | Notes |
 |---|---|---|
-| logos-protocol | `9d59f5de` | **0.9.0**, still 12 module-impl exports. 0.3.1: `8bbc027c`, also 0.9.0. Since then an unknown method name is answered with the `unknown_method` error object, not NULL (#462), and a replica keeps only the completions it may be waiting for (#475) |
-| logos-cpp-sdk | `3bf5365c` | Exactly builder `0.3.3`'s. Adds "fix(lidl-gen): refuse an unknown method name instead of answering NULL". 0.3.1: `c24c4ab9`, one commit past builder 0.3.1's `3f34c0b2` |
-| logos-plugin-qt | `2d36a088` | qt-host + the cdylib glue generator. The glue now answers `unknown_method` when a backend returns NULL for a name it does not list, and makes deferred-call ids unique per module instance. 0.3.1: `3a471be1` |
-| logos-qt-sdk | `b0c57af8` | 0.3.1: `03e489b1` |
-| logos-liblogos | `00f19ef8` | Loader, protocol gate, dependency gate. Now registers a module's token with capability_module before the child holds it, so a call from the module's own init is not refused. 0.3.1: `db45024f` |
-| logos-module | `f71d16dd` | Unchanged. Module directory and variant resolution, `lm` |
-| logos-module-loader-qt | `dc2b3dfa` | Relock only. 0.3.1: `888da92c` |
-| logos-view-module-runtime | `4c429723` | `ui-host`, `LogosQmlBridge`, the frozen intents surface. A provider's refusal now reaches QML as an error, not a value. On Windows, `ui-host` now dies with the app (#467). 0.3.1: `91dc59b3` |
-| logos-package-manager | `4771a648` | lgpm library. Newest-version-wins scan (#479), see §5. 0.3.1: `3133786e` |
-| logos-package | `c25a1167` | lgx library. Streams `Package::load` (#456). 0.3.1: `d759f34b` |
+| logos-protocol | `9d59f5de` | **0.9.0**, 12 module-impl exports. Unchanged since 0.3.2, and still the protocol's HEAD |
+| logos-cpp-sdk | `05e14426` | Three commits past builder `0.4.0`'s `3bf5365c`: a doctest move, then a feature (#181) and its revert (#182). The diff from `3bf5365c` touches only `doctests/` and CI, so the code is `3bf5365c`'s |
+| logos-plugin-qt | `98519c78` | One commit past `2d36a088`, a comment in `logos_plugin_unload.h`: both hosts now give a module 10 s of a 12 s unload window |
+| logos-qt-sdk | `b0c57af8` | Unchanged |
+| logos-liblogos | `af19e519` | 0.3.2: `00f19ef8`. Logs an absent optional dependency at info (#242). The rest is a logos-module relock, CI, doctests and docs |
+| logos-module | `a6ac9bd1` | 0.3.2: `f71d16dd`. Module directory and variant resolution, `lm` |
+| logos-module-loader-qt | `3eee8553` | 0.3.2: `dc2b3dfa` |
+| logos-view-module-runtime | `9b8201cc` | `ui-host`, `LogosQmlBridge`, the QML intents surface. 0.3.2: `4c429723`. Connects a view to a backend that runs as a core module (`"backend": "module"`), gives `aboutToUnload()` 10 s, passes `callModuleAsync`'s deadline to the remote call, and deprecates `ui-host` and QML's direct core access (§1, "What 0.4.0 changes") |
+| logos-package-manager | `88fd48e9` | lgpm library. 0.3.2: `4771a648`. Hash-checks every install whatever the signature policy (`5136169`), and names the dev build in the variant error (`7e92976`) |
+| logos-package | `4bdd9041` | lgx library. 0.3.2: `c25a1167`. Hashes installed files in 1 MiB chunks, for the integrity check |
+| logos-intents-module | `76b1901b` | **New.** The intent broker for app backends and core modules (§1) |
+| logos-app-manager-ui | `ae5a7c0d` | **New.** App Manager, now an app of its own |
+| basecamp-installer-common | `bd00a22e` | **New.** The install pipeline and trust words App Manager and Package Manager share |
 | logos-nix | `7c1eb8bc` | Unchanged, so nixpkgs, which follows it, and Qt are unchanged |
-| nix-bundle-logos-module-install | `4ebf721f` | Relock only. 0.3.1: `19b27700` |
-| logos-qt-mcp | `8885d24a` | UI-test inspector only (#464). Shipping builds set `enableInspector = false`. 0.3.1: `1fea5094` |
+| nix-bundle-logos-module-install | `4ebf721f` | Unchanged |
 
-**Bundled modules** (`installedDev` for the dev `app`, `installPortable` for `appDistributed`, which is what the AppImage is built from; [flake.nix][bc-installed]):
+**Bundled modules** (`installedDev` for the dev `app`, `installedDistributed` for `appDistributed`, which is what the AppImage is built from; [flake.nix][bc-installed]):
 
 | Module | Repo@rev | Builder | Protocol |
 |---|---|---|---|
-| package_manager | logos-package-manager-module@`4c5fa074` | `62861b94` | 0.9.0 (`46386344`) |
-| package_downloader | logos-package-downloader-module@`7b0ca8b7` | `3a64943f` (`0.3.3`) | 0.9.0 (`9d59f5de`) |
-| capability_module | logos-capability-module@`1a1b8b5a` | `de169fd4` | 0.9.0 (`8bbc027c`) |
-| modules_state | logos-modules-state-module@`c70da49a` | `3818566d` | 0.9.0 (`d8389858`) |
-| package_manager_ui | logos-package-manager-ui@`8b67bf02` | `fc31329d` | 0.9.0 (`8bbc027c`) |
-| storage_module | logos-storage-module@`7548f41a` (v3.0.2) | `fb8d5513` | 0.9.0 (`fdc09ff5`) |
+| package_manager | logos-package-manager-module@`a1a5caba` | `62861b94` | 0.9.0 (`46386344`) |
+| package_downloader | logos-package-downloader-module@`cd3a5049` | `3a64943f` (`0.3.3`) | 0.9.0 (`9d59f5de`) |
+| capability_module | logos-capability-module@`0edae0ee` | `de169fd4` | 0.9.0 (`8bbc027c`) |
+| intents_module | logos-intents-module@`76b1901b` | `c1572d8f` (`0.4.0`) | 0.9.0 (`9d59f5de`) |
+| modules_state | logos-modules-state-module@`726c4b75` | `3818566d` | 0.9.0 (`d8389858`) |
+| package_manager_ui | logos-package-manager-ui@`6a84d7f6` | `c1572d8f` (`0.4.0`) | 0.9.0 (`9d59f5de`) |
+| app_manager_ui | logos-app-manager-ui@`ae5a7c0d` | `c1572d8f` (`0.4.0`) | 0.9.0 (`9d59f5de`) |
+| storage_module | logos-storage-module@`bded2b23` (v3.1.0) | `c1572d8f` (`0.4.0`) | 0.9.0 (`9d59f5de`) |
 
-Since 0.3.1, every bundled module except capability_module has moved:
+`registry.json` lists all eight bundled modules. Both installer apps are `ui_qml` with `"backend": "module"`: each runs a `<app>_backend` core module beside its view.
 
-- package_downloader moved to builder `0.3.3` and gained `start()`, which Basecamp calls as soon as the module is loaded (#469, #474).
-- modules_state moved to builder `3818566d` and package_manager_ui to `fc31329d`.
-- package_manager was relocked onto the newest-version-wins scan, with the same builder.
-- storage_module moved from v3.0.0 (`a9c14b8c`) to v3.0.2, with the same builder.
+Since 0.3.2:
 
-The six modules still span four protocol revisions, all 0.9.0.
+- intents_module and app_manager_ui are new.
+- package_manager_ui moved to builder `0.4.0` and now runs its backend as a core module (`package_manager_ui_backend`). Basecamp builds it in, and "Package Manager comes with Basecamp and updates only with it" ([README][bc-builtin]).
+- storage_module moved from v3.0.2 to v3.1.0, on builder `0.4.0`.
+- package_downloader moved to `cd3a5049` on the same builder. It gained a download source (`setDownloadSource`: Logos Storage, HTTP or both) and `startStorage()`.
+- package_manager and modules_state moved with the same builders. capability_module moved from `1a1b8b5a` to `0edae0ee`, which changes only doctests and CI.
+
+The eight modules span four protocol revisions, all 0.9.0.
 
 **logos-module-builder release tags:**
 
@@ -69,38 +82,51 @@ The six modules still span four protocol revisions, all 0.9.0.
 | `0.3.1` | `16e2f6bd` | `3f34c0b2` | `8bbc027c` (0.9.0) | `3a471be1` | `03e489b1` | `b572e817` | `42d91408` |
 | `0.3.2` | `4b799827` | `3f34c0b2` | `8bbc027c` (0.9.0) | `3a471be1` | `03e489b1` | `569ecc5e` | `42d91408` |
 | `0.3.3` | `3a64943f` | `3bf5365c` | `9d59f5de` (0.9.0) | `2d36a088` | `b0c57af8` | `040e94e8` | `fd902f81` |
+| `0.4.0` | `c1572d8f` | `3bf5365c` | `9d59f5de` (0.9.0) | `2d36a088` | `b0c57af8` | `040e94e8` | `fd902f81` |
 
-Builder `0.3.3` (commit of 2026-10-03, released 2026-10-06, the same day as Basecamp 0.3.2) matches Basecamp 0.3.2 on protocol, cpp-sdk, plugin-qt, qt-sdk and logos-nix. Only view-module-runtime differs: `fd902f81` is the parent of Basecamp's `4c429723`, and the one commit between them is the Windows `ui-host` fix. **This is "the 0.3.2 generation".** Despite its name, builder `0.3.2` is the 0.3.1 generation with a newer rust-sdk. No builder release is newer than `0.3.3`. Master (`5f74cdb`, 2026-10-30) is 11 commits past it, unreleased, and one catalog package builds on an unreleased builder branch (below).
+Builder `0.4.0` (commit of 2026-11-24, released 2026-12-01) locks **the same SDK set as `0.3.3`**. What it adds is build features, not a new generation ([release notes][b-040]):
 
-**What 0.3.2 changes for a third-party module:**
+- `"backend": "module"`: build a `ui_qml` app's `.rep` backend as a core module named `<name>_backend` ([configuration.md][cfg-backend]).
+- `provides`/`uses` for app backends and core modules, through intents_module ([configuration.md][cfg-provides]).
+- UI modules run in Basecamp's standalone mode, and logos-standalone-app is dropped (#274). `nix run .` and `.#ui-dev` launch Basecamp's `dev`, and `ui-dev-portable` runs in the portable build.
+- `postFixup`, design-system templates, and nix-bundle-lgx `55e4c99f`.
 
-- **Loading: nothing.** The protocol MAJOR is still 0 and the version still 0.9.0, so rule 1 admits what it admitted before. The module-impl ABI still declares the same 12 exports, including the unload-callback pair. The glue at plugin-qt `2d36a088` calls the same 12 symbols as at `3a471be1`, so rule 2 asks nothing new. A module built for 0.3.1 loads in 0.3.2.
-- **Unknown method names.** C++ and Rust backends built on builder `0.3.3` answer an unknown name with `{"code":"unknown_method","message":…,"origin":…}` as the result ([logos_module_impl.h][abi]). Older-generation modules still answer a bare null, the same bytes as a method that legitimately returns null, and that is most of the catalog (below). So a caller can rely on the error object only from a `0.3.3`-generation callee. QML views get the refusal as an error.
-- **Calls across a module reload.** Since #475, a replica keeps only the completions it may be waiting for, so a call made after a module reload no longer gets another call's old result. Glue built on `0.3.3` also stops a reloaded module reusing `lc-0`-style call ids. Rebuilding on `0.3.3` gets you both halves. Whether a module on older glue is fully covered by the host-side half alone is **unverified**.
+Against Basecamp 0.4.0 it matches protocol, qt-sdk and logos-nix exactly, and cpp-sdk and plugin-qt in code (above). Only view-module-runtime differs: `fd902f81` against Basecamp's `9b8201cc`, seven commits that are host-side bridge and `ui-host` changes. **Builders `0.3.3` and `0.4.0` are "the 0.4.0 generation".** No builder release is newer than `0.4.0`.
+
+**What 0.4.0 changes for a third-party module:**
+
+- **Loading: nothing in the protocol.** The protocol MAJOR is still 0 and the version still 0.9.0 at the same commit, so rule 1 admits what it admitted before. The glue a builder generates calls the same 12 exports as at 0.3.2, so rule 2 asks nothing new. A module built for 0.3.x loads in 0.4.0. Rules 8 and 9 above are new, and they apply to every installed package.
+- **`package_manager` and `package_downloader` are closed to modules.** At startup Basecamp registers a restriction with capability_module, so only `core`, `package_manager_ui_backend` and `app_manager_ui_backend` may call them ([main.cpp][bc-restrict]). The comment says why: a module "installed 'anyway' could otherwise trust its own key, or install with no dialog". A module that wants something installed asks for an intent instead ([calling guide §6][calling-6]).
+- **intents_module runs in every build.** App backends and core modules ask and answer through it. Apps' screens keep the QML intent path beside it until 0.5, and each side reaches only its own providers ([intents doc §9][int-9]).
+- **`ui-host` and QML core access are deprecated.** A view's `logos.callModule`, `callModuleAsync` and `onModuleEvent` log "DEPRECATED: … QML access to logos core is removed in the next breaking release" once per app ([LogosQmlBridge.cpp][qml-deprecated]). `ui-host` carries a `[[deprecated]]` that Basecamp silences with `LOGOS_UI_HOST_ALLOWED`. Both still work in 0.4.0. The way forward is `"backend": "module"`, which needs builder `0.4.0` and a 0.4.0 host. What a 0.3.2 host does with such a package is **unverified**.
+- **No more logos-standalone-app.** Test an app with Basecamp's standalone mode (`--module <install root>`, §5). It loads a dependency outside its declared range "anyway" and logs it, where the real Basecamp refuses it (rule 7), so a standalone run does not prove your ranges.
 
 ### The catalog is not one generation
 
-Resolved at today's catalog (index 2026-11-04T12:26Z), from each package's pinned source (`registry.json` → `.modules[].source`, including its `subdir`). Each one's `flake.lock` → its builder → that builder's SDK inputs. [`data/catalog-pins.tsv`](../data/catalog-pins.tsv) is the 2026-10-01 snapshot. Since then, 24 of that snapshot's 46 pins have moved, and 3 packages are new.
+Resolved at today's catalog (index 2026-12-02T14:27Z), from each package's pinned source (`registry.json` → `.modules[].source`, including its `subdir`): each one's `flake.lock` → its builder → that builder's SDK inputs, following `follows`. [`data/catalog-pins.tsv`](../data/catalog-pins.tsv) is the 2026-10-01 snapshot and is now far out of date.
 
-| Generation | protocol (rev) | cpp-sdk | Catalog modules |
-|---|---|---|---|
-| 0.9, Oct 3 (builder `0.3.3`) | 0.9.0 (`9d59f5de`) | `3bf5365c` | **lez_core**, lez_wallet_ui, storage_ui, the five packages built from `lez-programs` (amm module+ui, token module+ui, oracle_module; see "Wrapper packages" below), blockchain_ui (on an unreleased builder branch, see below) |
-| 0.9, Sept 17–23 | 0.9.0 (`8bbc027c`) | `3f34c0b2` | blockchain_module, chat module+ui, delivery_module, delivery_demo, lez_explorer_ui, libp2p, monerod module+ui, openmetrics, uniswap_backend |
-| 0.9, Sept 8–16 | 0.9.0 (`46386344`, `fdc09ff5`) | `e1d6bf20`, `fb88c7d5`, `50017552`, `7e29573e` | **every EVM wallet module** (keystore, tx_sender, eth_rpc, fee, token_list, uniswap, evm_assets, eth_wallet backend+ui, evm signer/keystore UIs and CLIs, eth_rpc_ui, token_list_ui), **every Monero wallet module** (core, backend, node, cli, ui), storage_module, the RLN modules (`liblogos_rln_module`, `liblogos_lez_rln_module`: builder `9f420c29` in each subdir's lock), accounts_ui, uniswap_ui, verified_proxy module+ui |
-| 0.2 | — | — | None. In 0.3.1: lez_core and openmetrics |
-| 0.1 | 0.1.0 (`9de4165a`) | `1bc101df` | lez_indexer_module |
-| Pre-protocol | None. Builder `d5ac0dce` (2026-06-10) has no logos-protocol input | `40e76314` | logos_execution_zone 1.0.0 |
+| Generation | protocol (rev) | cpp-sdk | Catalog modules (builder rev) | Count |
+|---|---|---|---|---|
+| 0.9, Oct 3 wave (builder `0.3.3` to `0.4.0`) | 0.9.0 (`9d59f5de`) | `3bf5365c` | `0.4.0` `c1572d8f`: keycard_shell_module, lez_wallet_ui, storage_module. Master `5f74cdb3` (Oct 30): bitcoin_wallet_ui, lez_core, lez_explorer_ui, monero_wallet_ui, zcash_wallet_ui. `a99b32a4` (Oct 27): eth_wallet_backend, evm_assets_module, evm_keystore_cli, evm_signer_cli, fee_module, monero_wallet_backend, monero_wallet_cli, monero_wallet_core_module, tx_sender_module, uniswap_backend, uniswap_module. `76f0a7e1` (Oct 8): bitcoind_module, bitcoind_ui, bitcoin_node_module, bitcoin_wallet_backend, bitcoin_wallet_cli, bitcoin_wallet_core_module, evm_keystore_ui, evm_signer_ui, keycard_module, keycard_ui, signer_manager_module, zcash_wallet_core_module, zebrad_module. `0.3.3` `3a64943f`: the five `lez-programs` packages (amm module+ui, token module+ui, oracle_module; see "Wrapper packages"), openmetrics_ui, storage_ui, tor_module, tor_ui, zcash_node_module, zcash_wallet_backend, zcash_wallet_cli, zebrad_ui. Branch `a648b359`: blockchain_ui (below) | **46** |
+| 0.9, Sept 17–23 | 0.9.0 (`8bbc027c`) | `3f34c0b2` | `0.3.1` `16e2f6bd`: blockchain_module, chat_module, chat_ui, delivery_demo, delivery_module, membership_allocation_client_module. `0.3.2` `4b799827`: openmetrics. `c99a5f82`: libp2p_module. `de169fd4`: monerod_module, monerod_ui | 10 |
+| 0.9, Sept 8–16 | 0.9.0 (`46386344`, `fdc09ff5`) | `e1d6bf20`, `7e29573e`, `fb88c7d5` | `9f420c29`: keystore_module, eth_rpc_ui, eth_wallet_ui, token_list_module, token_list_ui, verified_proxy_ui, and the four RLN modules (liblogos_rln_module, liblogos_lez_rln_module, rln_module, rln_lez_module). `a57dc7fd`: beacon_api_module, uniswap_ui, verified_proxy_module. `1adcfb86`: accounts_ui. `02929509`: monero_node_module. `e1a25706`: eth_rpc_module | 16 |
+| 0.1 | 0.1.0 (`9de4165a`) | `1bc101df` | `02101345`: lez_indexer_module | 1 |
+| Pre-protocol | None. Builder `d5ac0dce` (2026-06-10) has no logos-protocol input | `40e76314` | logos_execution_zone 1.0.0 | 1 |
 
-**Wrapper packages.** `amm_module`, `amm_ui`, `token_module`, `token_ui` and `oracle_module` are published from wrapper repos in `logos-blockchain` (`logos-amm-module`, `logos-amm-ui-module`, `logos-token-module`, `logos-token-ui-module`, `logos-twap-oracle-module`). A wrapper holds a `metadata.json` and a `flake.nix` that re-exports one output of `logos-blockchain/lez-programs`: `lgx = lez_programs.packages.${system}.token-module-lgx`, for example ([logos-token-module flake.nix][w-token]). Its root inputs are only `flake-utils` and `lez_programs`, with `lez_programs` pinned by commit, and it has no builder input of its own. So the source, the contract and the builder generation all live in lez-programs, at the subdir in `registry.json` → `source.subdir` (`modules/amm`, `apps/amm`, `modules/token`, `apps/token`, `modules/oracle`). The wrapper pin is in `source.wrapper`, and each module card has a "Wrapper" row. All five wrappers re-export their own `lez_programs.packages.${system}.*-lgx` outputs and pin lez-programs [`543563a`][lp-543] (2026-10-29), in `flake.nix` and in `flake.lock`. That commit's root lock and each of those five subdirs' locks resolve builder `0.3.3` (`3a64943f`), so protocol `9d59f5de`, cpp-sdk `3bf5365c`, plugin-qt `2d36a088`, qt-sdk `b0c57af8` and view-module-runtime `fd902f81`. That is the "0.3.2 generation" row above. That the published `.lgx` is the build of that pin follows from the wrapper's `flake.nix`. Nothing was rebuilt or extracted here to confirm it, so it is **unverified**.
+The builder revs `76f0a7e1`, `a99b32a4` and `5f74cdb3` are unreleased master commits between `0.3.3` and `0.4.0`. All three lock the `0.3.3` SDK set, so they are the same generation.
 
-**blockchain_ui builds on an unreleased builder.** Its flake input is `logos-module-builder/feat/systems-opt-out`, locked at `a648b359`, with a `TODO` to return to the default branch once [logos-module-builder#284][b-284] merges ([flake.nix][bui-flake]). That commit is 13 commits past `0.3.3`. The SDK inputs it resolves are the same as `0.3.3`'s, so it is on the 0.3.2 generation. The change adds an `excludeSystems` argument, which is how 0.3.5 left out the Windows build (§4). Its manifest is version `0.7.0`, the only one in the catalog.
+**Wrapper packages.** `amm_module`, `amm_ui`, `token_module`, `token_ui` and `oracle_module` are published from wrapper repos in `logos-blockchain` (`logos-amm-module`, `logos-amm-ui-module`, `logos-token-module`, `logos-token-ui-module`, `logos-twap-oracle-module`). A wrapper holds a `metadata.json` and a `flake.nix` that re-exports one output of `logos-blockchain/lez-programs`, e.g. `lgx = lez_programs.packages.${system}.token-module-lgx` ([logos-token-module flake.nix][w-token]). It has no builder input of its own. So the source, the contract and the builder generation live in lez-programs, at the subdir in `registry.json` → `source.subdir`. The wrapper pin is in `source.wrapper`, and each module card has a "Wrapper" row. All five still pin lez-programs [`543563a`][lp-543] (2026-10-29), whose root lock and five subdir locks resolve builder `0.3.3`. That the published `.lgx` is the build of that pin follows from the wrapper's `flake.nix`. Nothing was rebuilt or extracted to confirm it, so it is **unverified**. These five are also the only current releases in the catalog that carry a signature (below).
+
+**blockchain_ui builds on an unreleased builder branch.** Its flake input is `logos-module-builder/feat/systems-opt-out`, locked at `a648b359` (2026-11-01), with a `TODO` to return to the default branch once [logos-module-builder#284][b-284] merges ([flake.nix][bui-flake]). #284 is still open. The SDK inputs it resolves are `0.3.3`'s. The change adds an `excludeSystems` argument, which is how blockchain_ui leaves out the Windows build (§4).
 
 Consequences:
 
 - Rule 1 admits all of these. The gate loads a module with no protocol stamp "permissively with a warning". Whether logos_execution_zone's plugin carries a stamp is **unverified**.
-- Only nine of the 49 catalog packages are on the 0.3.2 generation: lez_core, lez_wallet_ui, storage_ui, blockchain_ui and the five `lez-programs` packages. Core modules at 0.1 and pre-protocol ship next to 0.9 ones. Whether each has been exercised against the 0.3.2 host is **unverified**.
-- A 0.2-generation caller works against a 0.9-generation callee in at least one tested case: Muster (0.2 glue) → `delivery_module` v0.3.0 (0.9) passed Muster's `scripts/ui-parity.sh` 8/8 in the standalone runner on 2026-10-01. The catalog now ships delivery_module 0.4.0, still on the Sept 17–23 generation (builder `0.3.1`, `16e2f6bd`, in its lock at the pin `1e1fb56`).
-- **UI modules all sit on 0.9 builders from Sept 8 to Oct 3.** Their view-module-runtime is `3ab072ea`, `42d91408`, `db31d118`, `da1069ae` or `fd902f81`, never Basecamp's exact `4c429723`. Rule 4 is therefore "same generation", not "same hash".
+- 46 of the 74 catalog packages, and five of the eight bundled modules, are on the 0.4.0 generation. A C++ or Rust callee there answers an unknown method name with the `unknown_method` error object. The rest answer a bare null ([calling guide §3][calling-3]). modules_state's builder `3818566d` is a pre-tag commit named "relock onto the unknown-method wave". Whether it answers `unknown_method` is **unverified**.
+- **The official signing path straddles generations.** signer_manager_module and tx_sender_module are on the Oct 3 wave, but keystore_module 0.2.1 (`de0b8a1`) still locks builder `9f420c29` of Sept 8.
+- Whether each package has been exercised against the 0.4.0 host is **unverified**.
+- A 0.2-generation caller worked against a 0.9-generation callee in one tested case: Muster (0.2 glue) → `delivery_module` v0.3.0 passed Muster's `scripts/ui-parity.sh` 8/8 in the standalone runner on 2026-10-01. The catalog now ships delivery_module 0.4.0 (`acfe102`, released 2026-12-01), still on builder `0.3.1`, with changed event signatures ([calling guide §1][calling-range]).
+- **UI modules sit on 0.9 builders from Sept 8 to Nov 24.** Their view-module-runtime is `fd902f81`, `42d91408`, `da1069ae`, `3ab072ea` or `db31d118`, never Basecamp's exact `9b8201cc`. Rule 4 is therefore "same generation", not "same hash". No catalog app sets `"backend": "module"`: no current manifest carries a `backend` field. Every catalog `ui_qml` app runs its backend in the deprecated `ui-host`, or has none.
 
 ---
 
@@ -121,20 +147,20 @@ Muster's labbook ([`basecamp-sdk-skew-unload-callback.md`][m-lab-unload]) descri
    | `accept_inbound_token` | ≥ 0.8 |
 
 3. At 0.9.0 the ABI has **12** exports ([logos_module_impl.h][abi], list via `#module-impl-abi`, §3). The C++ and Rust backends define all of them, and each runs a CI diff against the protocol's export list.
-4. **logos-nim-sdk `6077eb7` defines 7.** These are the 0.2 set ([gen.nim][nim-gen-provider]). It also hard-codes `get_protocol_version` to `"0.1.0"`.
+4. **logos-nim-sdk defines 7.** These are the 0.2 set ([gen.nim][nim-gen-provider]). It also hard-codes `get_protocol_version` to `"0.1.0"`.
 5. Muster's module builder at the time was the fork `720ac2f` (PR #226), which is **protocol 0.9.0** (`48afc01c`, checked). Its glue therefore called `logos_module_set_unload_done_callback`, the Nim backend did not define it, and the `.so` linked with `U logos_module_set_unload_done_callback`. On Linux, `dlopen` failed.
 6. The fix that shipped was to rebuild on a **protocol 0.2.0** builder: `corpetty/logos-module-builder@c10a94c` with every SDK input overridden to `cpp-sdk c3fa1b5a`, `protocol 6401e30a`, and so on. That glue calls only the 7 exports, so the module loads.
 
 **The general rule.** Pick the builder generation by **what your language backend can define**, not by what the host runs. The host accepts any `0.x` module (rule 1). The two cpp-sdk revisions named in the comment, `58c65737` and `8554ecd7`, both have the C++ backend *defining* the symbol ([lidl_gen_cdylib.cpp][cpp-unload-def]). The ABI declares it a **module** export, so the host is never meant to provide it. "Make the host export it" is therefore not a fix.
 
-**On 0.3.2 it is still there**, for any backend that does not define the pair. 0.3.2 fixed nothing in the mechanism:
+**On 0.4.0 it is still there**, for any backend that does not define the pair. Nothing in the mechanism moved:
 
 - Protocol `9d59f5de` declares the same 12 exports.
-- The glue at plugin-qt `2d36a088` still calls `logos_module_set_unload_done_callback` directly under MINOR ≥ 5 ([glue][glue-unload]).
-- logos-nim-sdk is still at `6077eb7`, with no commits since 2026-09-29, and defines 7.
-- The C++ backend at Basecamp's cpp-sdk `3bf5365c` defines the symbol ([lidl_gen_cdylib.cpp][cpp-unload-def-032]).
+- The glue at plugin-qt `2d36a088` (builder `0.4.0`) still calls `logos_module_set_unload_done_callback` directly under MINOR ≥ 5 ([glue][glue-unload]). Basecamp's `98519c78` changes only a comment.
+- logos-nim-sdk is now at [`70c586e7`][nim-head] (2026-11-24). It added async client twins and turns a handler's `Defect` into an error reply, but the provider still defines 7 exports and still answers `"0.1.0"`.
+- The C++ backend at cpp-sdk `3bf5365c` defines the symbol ([lidl_gen_cdylib.cpp][cpp-unload-def-032]), and so does Basecamp's `05e14426`, which has the same code.
 
-The fix is still on the module side (§6). One related change: when a backend's dispatch returns NULL, `0.3.3` glue checks `logos_module_get_methods`, one of the 7. If the name is not listed, it answers `unknown_method`; otherwise it returns null as before. The glue's own comment names a hand-written Nim backend as the case it covers. A protocol-0.2 builder like Muster's does not get this.
+The fix is still on the module side (§6). One related behaviour: when a backend's dispatch returns NULL, glue from `0.3.3` on checks `logos_module_get_methods`, one of the 7. If the name is not listed, it answers `unknown_method`; otherwise it returns null as before. The glue's own comment names a hand-written Nim backend as the case it covers. A protocol-0.2 builder like Muster's does not get this.
 
 ---
 
@@ -150,11 +176,13 @@ gh api "repos/logos-co/logos-protocol/contents/cpp/logos_protocol.h?ref=<rev>" \
    -H 'Accept: application/vnd.github.raw' | grep '#define LOGOS_PROTOCOL_VERSION_STRING'
 ```
 
-- Repeat the same walk for `logos-cpp-sdk`, `logos-plugin-qt`, `logos-qt-sdk` and `logos-view-module-runtime`.
+- Repeat the same walk for `logos-cpp-sdk`, `logos-plugin-qt`, `logos-qt-sdk`, `logos-rust-sdk` and `logos-view-module-runtime`. A `follows` is a path from the root: resolve it there.
 - `nix flake metadata --json` shows the same graph.
 - A builder with no `logos-protocol` input at all is pre-protocol (logos_execution_zone's `d5ac0dce`, above).
 - In a monorepo the package's lock is the one in its `subdir` (the RLN modules), not the root one. For a wrapper package, use `source.repo`, `source.commit` and `source.subdir` (lez-programs), not `source.wrapper`: the wrapper's own lock has no builder.
 - A gitignored `flake.lock` (Muster's `module/` ignores it) means the effective set is whatever `flake.nix` pins by rev, plus each input's own lock for everything not overridden.
+
+The §1 table was made this way for all 80 modules in `registry.json`, with `gh api …/contents/<subdir>/flake.lock?ref=<commit>`.
 
 **From a built plugin:**
 
@@ -165,7 +193,7 @@ nm -D --undefined-only <plugin.so> | grep logos_module_           # MUST print n
 nm <plugin.so> | grep -c ' [Tt] logos_module_'                    # 7 = 0.2 set, 10 = 0.5, 12 = 0.8+ (static symtab; not present if stripped)
 ```
 
-**Authoritative export list for a protocol revision** (Basecamp 0.3.2's):
+**Authoritative export list for a protocol revision** (Basecamp 0.4.0's, the same as 0.3.2's):
 
 ```bash
 nix build 'github:logos-co/logos-protocol/9d59f5de526624b120d42f4c422a3d83c0b9d64f#module-impl-abi'
@@ -188,24 +216,24 @@ cat result/version result/exports.txt   # 0.9.0 + the 12 names; result/bin/logos
 | Builder output | `.#lgx`, `.#install` (nix-bundle-lgx default, nix-bundle-logos-module-install `.dev`) | `.#lgx-portable`, `.#install-portable` ([mkLogosModule][mk-outputs]) |
 | Variant key in `manifest.json#main` | `linux-amd64-dev` (`darwin-arm64-dev`, …) | `linux-amd64`, `darwin-arm64`, `linux-arm64`, `windows-x86_64` |
 | Runtime deps | `/nix/store` paths: runs only where that store exists | Self-contained: `nix-bundle-dir` co-locates the libraries |
-| Host that accepts it | A nix-built **dev** Basecamp (`nix build` → `app`, `LOGOS_PORTABLE_BUILD=OFF`), dev `lgpm`, dev `logoscore` | The **release AppImage/DMG** (`appDistributed`, `portable = true`), portable `lgpm` (`cli-portable`), `logoscore`'s default resolver |
-| What the catalog ships | — | Portable only (checked against the 2026-11-04 index, all 143 published versions: no `-dev` keys) |
+| Host that accepts it | A nix-built **dev** Basecamp (`nix build` → `app`, `.#app-standalone`, `nix run .#dev`), dev `lgpm`, dev `logoscore` | The **release AppImage/DMG/installer** (`appDistributed`), `.#bin-bundle-dir`, `.#app-standalone-portable`, `nix run .#dev-portable`, portable `lgpm` (`cli-portable`), `logoscore`'s default resolver |
+| What the catalog ships | — | Portable only (checked against the 2026-12-02 index, all 214 published versions: no `-dev` keys) |
 
 **Why a dev-built module is rejected by the release AppImage.**
 
 1. lgpm builds its candidate variant list from the host platform. In a non-portable build it **appends `-dev`** to every spelling ([package_manager_lib.cpp][lgpm-dev]). A portable host therefore tries `linux-amd64` and its arch aliases only.
-2. A dev `.lgx` contains only `linux-amd64-dev`, so the install fails. The message is "package '…' has no variant matching this platform: tried [linux-amd64, …], package provides [linux-amd64-dev]" ([lgpm][lgpm-mismatch]).
+2. A dev `.lgx` contains only `linux-amd64-dev`, so the install fails. The message is "package '…' has no variant matching this platform: tried [linux-amd64, …], package provides [linux-amd64-dev]" ([lgpm][lgpm-mismatch]). In the other direction, 0.4.0's dev lgpm now says "This is a dev build, which installs only '-dev' variants; the package has the portable variant …".
 3. A hand-placed dev module is "present-but-rejected" ("variant linux-amd64-dev not supported"). Observed when baking a dev-keyed module into the AppImage set.
-4. In the other direction, a dev host reports a portable module as "Module not found in known modules" ([muster labbook][m-lab-ui]).
+4. A dev host reports a portable module as "Module not found in known modules" ([muster labbook][m-lab-ui]).
 5. Even with the key forced, a dev plugin's `/nix/store` RUNPATH does not exist on a user's machine.
 
-Ship and test against the AppImage with **`.#lgx-portable`**. Test against a nix-built Basecamp with **`.#lgx`**.
+Ship and test against the AppImage with **`.#lgx-portable`**. Test against a nix-built Basecamp with **`.#lgx`**. Basecamp's standalone mode follows the same rule: "a dev build loads its `#install` output (`-dev` variants), a portable one its `#install-portable` output" ([README][bc-standalone]).
 
 **Windows.**
 
-- Basecamp 0.3.2 ships a Windows installer (`LogosBasecamp-Desktop-v0.3.2-f2fae6-x86_64-setup.exe`) next to the AppImages and the DMG.
-- 34 of the 49 catalog packages ship a `windows-x86_64` variant (each package's latest version, 2026-11-04). The 15 without one: blockchain_module, blockchain_ui (0.3.5 dropped it), the five `lez-programs` packages, lez_core, lez_wallet_ui, lez_explorer_ui, lez_indexer_module, logos_execution_zone, liblogos_lez_rln_module, libp2p_module and accounts_ui.
-- New in 0.3.2: Basecamp's UI doc-tests have Windows legs (#470, #471), and `ui-host` dies with the app on Windows (#467).
+- Basecamp 0.4.0 ships `logos-basecamp-0.4.0-x86_64-setup.exe` next to the two AppImages and an unsigned macOS `.app.tar.gz`. The release notes say "Some apps aren't built for Windows yet."
+- 56 of the 74 catalog packages ship a `windows-x86_64` variant (each package's latest version, 2026-12-02). The 18 without one: accounts_ui, blockchain_module, blockchain_ui, delivery_module (0.3.2 had one; 0.3.3 and 0.4.0 do not), lez_core, lez_explorer_ui, lez_indexer_module, lez_wallet_ui, logos_execution_zone (no `darwin-arm64` either), libp2p_module, liblogos_lez_rln_module, rln_lez_module, membership_allocation_client_module, and the five `lez-programs` packages.
+- **Five packages ship a Windows variant that cannot resolve there**, because a required dependency has none: chat_module, chat_ui and delivery_demo (→ delivery_module), liblogos_rln_module (→ liblogos_lez_rln_module), and rln_module (→ rln_lez_module, membership_allocation_client_module). This was read from the manifests. Installing one on Windows was not tried, so what the user sees is **unverified**.
 - Whether a third-party module's `windows-x86_64` variant installs and loads in the Windows build is **unverified**.
 
 ---
@@ -215,87 +243,108 @@ Ship and test against the AppImage with **`.#lgx-portable`**. Test against a nix
 - **Build:**
   - `nix build .#lgx-portable` (or `.#lgx`).
   - `nix build github:logos-co/logos-package#lgx` provides the CLI. `lgx manifest X.lgx` prints name, version, manifest version, **variants** and dependencies. `lgx extract X.lgx --assets-only` gives `assets/lidl/<name>.lidl` on current bundlers ([lgx README][lgx-readme]).
-  - Example check of Muster's portable `.lgx` (built 2026-09-23): manifest `0.3.0`, variant `linux-amd64`, deps `delivery_module`, `lez_core`, unsigned, no root assets. Of the catalog's 49 current releases, 46 are manifest `0.6.0`, blockchain_ui is `0.7.0`, and lez_indexer_module and logos_execution_zone are `0.2.0`.
+  - Of the catalog's 74 current releases, 51 are manifest `0.6.0`, 21 are `0.7.0`, and lez_indexer_module and logos_execution_zone are `0.2.0`. With manifest `0.7.0`, an app built with `"backend": "module"` carries `backend` and its backend's `main` in the manifest ([configuration.md][cfg-backend]).
+  - Example check of Muster's portable `.lgx` (built 2026-09-23): manifest `0.3.0`, variant `linux-amd64`, deps `delivery_module`, `lez_core`, unsigned, no root assets.
+- **Signatures.** Nine published versions in the index carry a `signature` (ed25519, signer "Logos", one `did:jwk`). Among current releases that is only the five `lez-programs` packages. Basecamp 0.4.0 shows who signed each package in its install dialog, asks before trusting a new key, and warns that an unsigned package "isn't signed by anyone". The installer's signature policy stays WARN, so this is the user's gate, not enforcement ([CLAUDE.md][bc-claude-trust]).
 - **Install into Basecamp, GUI (release AppImage or dev build):**
-  1. Install every dependency first, from the catalog. **A local `.lgx` install does not resolve dependencies** ([PMUI][pmui-local]).
-  2. In Package Manager, use the "install local" action. It opens a file dialog titled "Select LGX Package to Install" ([PackageManager.qml][pmui-dialog]).
-  3. PMUI inspects the manifest and decides between install, upgrade, downgrade and reinstall by version.
-  4. Basecamp confirms, then installs.
-- **A dependency only Basecamp ships.** If your package is in a catalog and depends on a bundled module, such as storage_module, that no enabled catalog lists, 0.3.2's App Manager keeps the installed copy if it satisfies the range ([#472][bc-472]). In 0.3.1 the install could not start, with "no candidate matches '<dependency>'".
-- **Version decides which copy loads.** Since 0.3.2, when the same package name is in the app's embedded directory and the user directory, the scan keeps the **newest version**, and takes the user copy only on a tie ([package_manager_lib.cpp][lgpm-scan], #479). In 0.3.1 the user copy always won. A local build that replaces a bundled module therefore needs a version at least as high as the bundled one, for example storage_module ≥ 3.0.2.
+  1. Install every dependency first, from the catalog. **A local `.lgx` install still installs only that file.** Basecamp's answer to a local file is "a file approval installs that file or nothing" ([PMUI README][pmui-approved]). This was read from the source and not exercised.
+  2. In Package Manager, use the "install local" action. It opens a file dialog titled "Select LGX Package to Install" ([PackageManager.qml][pmui-dialog], [PackageManagerBackend.cpp][pmui-local]).
+  3. Package Manager copies the file into a directory only this user can write, and asks Basecamp with `basecamp.packages.confirm_install`. Basecamp's dialog shows the package and its signer, then the copy is checked again and installed.
+- **A dependency only Basecamp ships.** If your package depends on a bundled module, such as storage_module, that no enabled catalog lists, the App Manager keeps the installed copy if it satisfies the range ([#472][bc-472], since 0.3.2).
+- **Version decides which copy loads.** When the same package name is in the app's embedded directory and the user directory, the scan keeps the **newest version**, and takes the user copy only on a tie ([package_manager_lib.cpp][lgpm-scan], since 0.3.2). 0.4.0 adds a second limit: a package named like a bundled one installs only if a Logos key signed it, except storage_module (rule 9). So a local replacement for capability_module, package_manager, package_downloader, modules_state or intents_module cannot be installed through the dialog. For storage_module it needs a version of at least 3.1.0. Replace the others with `--module`/`--modules-dir` in standalone mode instead.
+- **Edits after install are refused.** Before loading an installed package, Basecamp re-hashes its files against the `manifest.json` beside them (rule 8, [#533][bc-533]). Patch your module by reinstalling it, not by copying a new `.so` over the installed one.
 - **Install into Basecamp, CLI:** run lgpm against the session directories. On Linux these are `~/.local/share/Logos/LogosBasecamp/{modules,plugins}`. A dev build adds a `Dev` suffix, and `--user-dir` or `LOGOS_USER_DIR` moves them ([README][bc-dirs]).
   ```bash
   lgpm --modules-dir ~/.local/share/Logos/LogosBasecamp/modules \
        --ui-plugins-dir ~/.local/share/Logos/LogosBasecamp/plugins install --file ./muster-module.lgx
   ```
   - Use **portable** lgpm for an AppImage's directories and dev lgpm for a dev build's.
-  - Portable lgpm comes from `nix build github:logos-co/logos-package-manager#cli-portable`. There is also the prebuilt [lgpm `0.3.1` release][lgpm-rel] (2026-10-06): Basecamp 0.3.2's pin `4771a648` plus a version bump, with portable builds for Linux, macOS and Windows (`lgpm-x86_64-windows.zip`).
-  - `--allow-unsigned` silences the unsigned-package warning, and nothing in the catalog is signed.
+  - Basecamp 0.4.0 pins lgpm `88fd48e9`: `nix build github:logos-co/logos-package-manager/88fd48e985fb566b2dfd50b1a5b69b3264a7125e#cli-portable`. The newest prebuilt [lgpm release is still `0.3.1`][lgpm-rel] (2026-10-06), which is Basecamp 0.3.2's pin. Whether a package installed by lgpm 0.3.1 passes 0.4.0's integrity check is **unverified**.
+  - `--allow-unsigned` silences the unsigned-package warning.
   - Whether a running Basecamp picks up a CLI install without a restart is **unverified**. Restart it.
-- **Isolated test instance:** `LogosBasecamp --user-dir /tmp/bc-a` gives an instance with its own `plugins/`, `modules/`, `module_data/` and `logs/`. Logs go to `<session>/logs/`.
-- **Baking into a Basecamp build (dev only):** add the module's flake as an input and put its `.install` output (dev set) or `.install-portable` output (AppImage set) into `installedDev` or `installedDistributed`. Pair each module's `.install` with the dev set and `.install-portable` with the AppImage set. Mixing them gives the variant rejection above. Keep such bakes out of upstream commits.
+- **Standalone mode (replaces logos-standalone-app).** `LogosBasecamp --module <install root> [--modules-dir <deps root>] [--qml-source <app>=<dir>]` opens only the apps you pass, each in a tab, in the real runtime ([README][bc-standalone]). It starts no downloader, Package Manager, App Manager or catalogue, ignores the user directory, and installs nothing: every dependency comes in through `--modules-dir`. `nix run github:logos-co/logos-basecamp#dev -- --module …` resolves dependencies for you, and builder 0.4.0's `nix run .` and `.#ui-dev` launch that. Use `.#dev-portable` / `.#ui-dev-portable` to test the portable build. Remember that it loads out-of-range dependencies "anyway".
+- **Isolated test instance:** `LogosBasecamp --user-dir /tmp/bc-a` gives an instance with its own `plugins/`, `modules/`, `module_data/` and `logs/`. One Basecamp runs per data directory; `--new-instance` skips that guard ([README][bc-dirs]).
+- **Baking into a Basecamp build (dev only):** add the module's flake as an input and put its `.install` output (dev set) or `.install-portable` output (AppImage set) into `installedDev` or `installedDistributed` ([flake.nix][bc-installed]). Pair each module's `.install` with the dev set and `.install-portable` with the AppImage set. Mixing them gives the variant rejection above. Keep such bakes out of upstream commits.
 
 ---
 
-## 6. Pinning a third-party module to the 0.3.2 generation
+## 6. Pinning a third-party module to the 0.4.0 generation
 
 **C++ (`universal`) or Rust (`cdylib` + `codegen.rust`): do not override anything.**
 
 ```nix
-inputs.logos-module-builder.url = "github:logos-co/logos-module-builder/0.3.3";   # 3a64943f
+inputs.logos-module-builder.url = "github:logos-co/logos-module-builder/0.4.0";   # c1572d8f
 # no inputs.logos-module-builder.inputs.* overrides — the tag's own lock IS the generation
 ```
 
 1. Run `nix flake lock`.
-2. Check (§3) that you resolved `protocol 9d59f5de`, `cpp-sdk 3bf5365c`, `plugin-qt 2d36a088`, `qt-sdk b0c57af8`.
-3. Builder `0.3.3` already matches Basecamp 0.3.2's cpp-sdk, so the `logos-cpp-sdk` override this guide suggested for 0.3.1 is no longer needed. If you override anything, override a full coherent set, never a single input (rule 3).
-4. Pin dependency module flakes by commit. The current pins are in `registry.json` → `.modules[].source`. [`data/catalog-pins.tsv`](../data/catalog-pins.tsv) is the 2026-10-01 snapshot.
+2. Check (§3) that you resolved `protocol 9d59f5de`, `cpp-sdk 3bf5365c`, `plugin-qt 2d36a088`, `qt-sdk b0c57af8`, `rust-sdk 040e94e8`. These are `0.3.3`'s too.
+3. If you override anything, override a full coherent set, never a single input (rule 3).
+4. Pin dependency module flakes by commit. The current pins are in `registry.json` → `.modules[].source`.
 
-Staying on builder `0.3.1` or `0.3.2` still loads in 0.3.2: the protocol and exports are the same. You lose `unknown_method` answers and per-instance call ids (§1).
+Staying on builder `0.3.3` loads exactly as `0.4.0` does, because the SDK set is the same. You give up `"backend": "module"`, intents for backends and core modules, and Basecamp's standalone mode from `nix run .`. Builders `0.3.1` and `0.3.2` still load in 0.4.0 as well (same protocol and exports). They lose `unknown_method` answers and per-instance call ids.
 
 **Nim (`codegen.nim`): blocked today.** Muster would need all of the following.
 
 | Step | Where | What |
 |---|---|---|
-| 1 | logos-nim-sdk `lidl-gen/gen.nim` `providerExports` + `src/logos_sdk/ffi.nim` | Define the 5 missing exports:<br>• `logos_module_grant_host_services(json)` → forward to `lp_grant_host_services`<br>• `logos_module_set_unload_done_callback(cb, ud)` and `logos_module_about_to_unload()` → store `cb`, return `0`<br>• `logos_module_set_call_caller(json)` → a per-thread push/pop stack, plus a `currentCaller()` accessor<br>• `logos_module_accept_inbound_token(caller, token)` → forward to `lp_token_save_inbound`<br>Return `$lp_protocol_version()` from `get_protocol_version` instead of the hard-coded `"0.1.0"`. Bind `lp_grant_host_services` and `lp_token_save_inbound` ([logos_protocol.h][lp-h]). Answer an unknown name from `logos_module_dispatch` with the `unknown_method` error object: at protocol `9d59f5de`, NULL means a structural failure ([logos_module_impl.h][abi]) |
+| 1 | logos-nim-sdk `lidl-gen/gen.nim` `providerExports` + `src/logos_sdk/ffi.nim` | Define the 5 missing exports:<br>• `logos_module_grant_host_services(json)` → forward to `lp_grant_host_services`<br>• `logos_module_set_unload_done_callback(cb, ud)` and `logos_module_about_to_unload()` → store `cb`, return `0`<br>• `logos_module_set_call_caller(json)` → a per-thread push/pop stack, plus a `currentCaller()` accessor<br>• `logos_module_accept_inbound_token(caller, token)` → forward to `lp_token_save_inbound`<br>Return `$lp_protocol_version()` from `get_protocol_version` instead of the hard-coded `"0.1.0"`. Bind `lp_grant_host_services` and `lp_token_save_inbound` ([logos_protocol.h][lp-h]). Answer an unknown name from `logos_module_dispatch` with the `unknown_method` error object: at protocol `9d59f5de`, NULL means a structural failure ([logos_module_impl.h][abi]). Still undone at `70c586e7` |
 | 2 | logos-nim-sdk CI | Diff the generated provider against `#module-impl-abi`'s `exports.txt`, as the C++ and Rust SDKs do |
-| 3 | logos-module-builder | Rebase PR #226's `nim.packages` and RUNPATH commits (`165839f`, `720ac2f`) onto tag `0.3.3`. `codegen.nim` itself (#202) is already upstream |
-| 4 | Muster `module/flake.nix` | Point at the rebased builder, **drop every `inputs.logos-module-builder.inputs.*` override**, and drop `deliveryForModule`, because the `0.3.3` parser reads `optional_depends` |
-| 5 | Muster `ui/flake.nix` | Builder `4717b9af` → `0.3.3` (tracked as muster `exo-817`). Rebuild and run `scripts/ui-parity.sh` |
+| 3 | logos-module-builder | Rebase PR #226's `nim.packages` and RUNPATH commits (`165839f`, `720ac2f`) onto tag `0.4.0`. #226 is still open. `codegen.nim` itself (#202) is upstream, stdlib only ([mkLogosModule nim][mk-nim]) |
+| 4 | Muster `module/flake.nix` | Point at the rebased builder, **drop every `inputs.logos-module-builder.inputs.*` override**, and drop `deliveryForModule`, because the `0.4.0` parser reads `optional_depends`. At `feeb09ae` it still pins the fork `c10a94c` with the protocol-0.2 overrides ([module/flake.nix][m-flake-head]) |
+| 5 | Muster `ui/flake.nix` | Builder `4717b9af` → `0.4.0` (tracked as muster `exo-817`; still `4717b9af` at `feeb09ae`). Rebuild and test in Basecamp's standalone mode, since builder 0.4.0 has no logos-standalone-app |
 | 6 | Verify | `nm -D --undefined-only muster_module_plugin.so \| grep logos_module_` is empty. Load in the release AppImage from `.#lgx-portable` |
 
-**Until then**, Muster stays on its protocol-0.2 module builder. It is loadable (rule 1) and has been shown to call a 0.9 module (delivery v0.3.0, runner). Its UI should still move to a 0.9-generation builder for rule 4. Moving the UI is independent of the Nim module, because the UI is C++ (`universal` + `.rep`).
+**Until then**, Muster stays on its protocol-0.2 module builder. It is loadable (rule 1) and has been shown to call a 0.9 module (delivery v0.3.0, runner). Its UI should still move to a 0.9-generation builder for rule 4. Moving the UI is independent of the Nim module, because the UI is C++ (`universal` + `.rep`). Moving it to `0.4.0` also allows `"backend": "module"`, which is where 0.5 is going.
 
 ---
 
-## 7. Checklist before you ship a module next to 0.3.2
+## 7. Checklist before you ship a module next to 0.4.0
 
-- [ ] `protocol` resolves to `0.9.0` (`9d59f5de`, builder `0.3.3`), **or** you have a reason to stay older and know which exports your backend defines.
+- [ ] `protocol` resolves to `0.9.0` (`9d59f5de`, builder `0.4.0` or `0.3.3`), **or** you have a reason to stay older and know which exports your backend defines.
 - [ ] `nm -D --undefined-only <plugin> | grep logos_module_` is empty, checked on **Linux**.
 - [ ] One protocol and one qt-host in the closure: no partial SDK overrides.
-- [ ] `ui_qml`: built on builder `0.3.3`. Builders `0.3.1` and `0.3.2` are the same 0.9 generation, one SDK wave older. The view renders in the release AppImage (not only in `logos-standalone-app`, which loads in-process with the access policy off).
-- [ ] Every dependency's `.lidl` parses with your builder, and every dependency has a `version` range.
-- [ ] `.#lgx-portable` installs through PMUI "install local" after its dependencies are installed from the catalog.
-- [ ] If it replaces a bundled module, its version is at least the bundled one, or the bundled copy wins the scan.
+- [ ] `ui_qml`: built on builder `0.4.0` (or `0.3.3`). The view renders in the release AppImage, not only in standalone mode, which loads out-of-range dependencies anyway.
+- [ ] `ui_qml`: if your view calls core modules from QML, you know it logs a deprecation in 0.4.0 and stops working in the next breaking release. Plan the move to `"backend": "module"`.
+- [ ] Every dependency's `.lidl` parses with your builder, and every dependency has a `version` range that admits the catalog version you tested with.
+- [ ] Your package name is not a bundled module's, a bundled app's, any app's `<app>_backend`, or `intents_module` (rule 9).
+- [ ] `.#lgx-portable` installs through Package Manager's "install local" after its dependencies are installed from the catalog, and loads after a restart (rule 8).
+- [ ] If it replaces storage_module, its version is at least 3.1.0. Other bundled modules cannot be replaced by an install.
+- [ ] It does not call `package_manager` or `package_downloader`: Basecamp refuses that. Ask for `packages.install` or `apps.install` instead.
 - [ ] Callers handle an `unknown_method` error object, and do not count on one from an older-generation callee, which still answers null.
-- [ ] It works under `--access-policy enforce`: every module you call is in `dependencies`.
+- [ ] It works under `--access-policy enforce`: every module you call is in `dependencies`. If it uses intents_module, it does **not** work under `enforce` (calling guide §6).
 - [ ] Outbound calls are attributed to your module name: callee `caller_identity()` or `current_caller()` shows `module/<you>`, not `host` or `unknown`.
+- [ ] If you ship a `windows-x86_64` variant, every required dependency ships one too.
 
 ---
 
-[bc]: https://github.com/logos-co/logos-basecamp/tree/f2fae630737bc56ef8c4bb33ce92ae365ba8abb9
+[bc]: https://github.com/logos-co/logos-basecamp/tree/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c
 [bc-472]: https://github.com/logos-co/logos-basecamp/commit/6b6f2e89e67c2f0dff5bf51726e03aa96dd95f26
-[bc-one-proto]: https://github.com/logos-co/logos-basecamp/blob/f2fae630737bc56ef8c4bb33ce92ae365ba8abb9/flake.nix#L15-L30
-[bc-installed]: https://github.com/logos-co/logos-basecamp/blob/f2fae630737bc56ef8c4bb33ce92ae365ba8abb9/flake.nix#L221-L239
-[bc-dirs]: https://github.com/logos-co/logos-basecamp/blob/f2fae630737bc56ef8c4bb33ce92ae365ba8abb9/README.md#L94-L165
+[bc-533]: https://github.com/logos-co/logos-basecamp/pull/533
+[bc-one-proto]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/flake.nix#L15-L29
+[bc-installed]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/flake.nix#L242-L277
+[bc-restrict]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/main.cpp#L102-L129
+[bc-loadpolicy]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/CoreModuleManager.cpp#L96-L142
+[bc-claude-trust]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/CLAUDE.md#L134
+[bc-standalone]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/README.md#L134-L270
+[bc-builtin]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/README.md#L285-L300
+[bc-dirs]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/README.md#L303-L375
+[int-9]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/docs/app-to-app-intents.md#L327-L355
+[calling-3]: calling-official-modules.md#3-calling-a-dependency-per-language
+[calling-6]: calling-official-modules.md#6-app-to-app-intents-handing-the-user-to-another-app
+[calling-range]: calling-official-modules.md#1-metadatajson-fields-that-matter
 [w-token]: https://github.com/logos-blockchain/logos-token-module/blob/2afe8a796a67b1a5ce807851b3f74660114e1ee2/flake.nix
 [lp-543]: https://github.com/logos-blockchain/lez-programs/tree/543563af88b5638e308a981106fd821690227011
+[b-040]: https://github.com/logos-co/logos-module-builder/releases/tag/0.4.0
 [b-284]: https://github.com/logos-co/logos-module-builder/pull/284
-[bui-flake]: https://github.com/logos-blockchain/logos-blockchain-ui/blob/df4fea7d4f351a5359321688d9bcf85155f14f10/flake.nix#L8-L14
-[b-upper]: https://github.com/logos-co/logos-module-builder/blob/3a64943fe6827bab4c4686fb35c37d24d5df0710/flake.nix#L50-L62
-[mk-outputs]: https://github.com/logos-co/logos-module-builder/blob/3a64943fe6827bab4c4686fb35c37d24d5df0710/lib/mkLogosModule.nix#L1160-L1176
-[ll-gate]: https://github.com/logos-co/logos-liblogos/blob/00f19ef8e2ffd54e2cf97616a960cd19232ad4ba/src/logos_core/module_manager.cpp#L837-L870
-[dep-gate]: https://github.com/logos-co/logos-liblogos/blob/00f19ef8e2ffd54e2cf97616a960cd19232ad4ba/src/logos_core/dependency_gate.h#L8-L24
+[bui-flake]: https://github.com/logos-blockchain/logos-blockchain-ui/blob/2e79265609370e6ce04440b3ab744ed9144294d1/flake.nix#L11-L13
+[b-upper]: https://github.com/logos-co/logos-module-builder/blob/c1572d8fab858151e2547c752a856dc96215c290/flake.nix#L53-L62
+[cfg-backend]: https://github.com/logos-co/logos-module-builder/blob/c1572d8fab858151e2547c752a856dc96215c290/docs/configuration.md#L251-L268
+[cfg-provides]: https://github.com/logos-co/logos-module-builder/blob/c1572d8fab858151e2547c752a856dc96215c290/docs/configuration.md#L388-L522
+[mk-outputs]: https://github.com/logos-co/logos-module-builder/blob/c1572d8fab858151e2547c752a856dc96215c290/lib/mkLogosModule.nix#L1185-L1200
+[mk-nim]: https://github.com/logos-co/logos-module-builder/blob/c1572d8fab858151e2547c752a856dc96215c290/lib/mkLogosModule.nix#L665-L712
+[ll-gate]: https://github.com/logos-co/logos-liblogos/blob/af19e519c9b579a1dab86e8dc3960925fc28b526/src/logos_core/module_manager.cpp#L837-L898
+[dep-gate]: https://github.com/logos-co/logos-liblogos/blob/af19e519c9b579a1dab86e8dc3960925fc28b526/src/logos_core/dependency_gate.h#L8-L24
 [abi]: https://github.com/logos-co/logos-protocol/blob/9d59f5de526624b120d42f4c422a3d83c0b9d64f/cpp/logos_module_impl.h#L52-L297
 [abi-teardown]: https://github.com/logos-co/logos-protocol/blob/9d59f5de526624b120d42f4c422a3d83c0b9d64f/cpp/logos_module_impl.h#L162-L190
 [lp-h]: https://github.com/logos-co/logos-protocol/blob/9d59f5de526624b120d42f4c422a3d83c0b9d64f/cpp/logos_protocol.h#L739-L899
@@ -303,14 +352,18 @@ Staying on builder `0.3.1` or `0.3.2` still loads in 0.3.2: the protocol and exp
 [glue-unload]: https://github.com/logos-co/logos-plugin-qt/blob/2d36a08819b8df36094036d02d130aa4bd3a6132/qt-host-generator/lidl_gen_cdylib_glue.cpp#L670-L690
 [cpp-unload-def]: https://github.com/logos-co/logos-cpp-sdk/blob/58c657375185b2768239d495ea8defab237b608e/cpp-generator/experimental/lidl_gen_cdylib.cpp#L1023
 [cpp-unload-def-032]: https://github.com/logos-co/logos-cpp-sdk/blob/3bf5365c5412f89bbbf30e3f46237cd68cff0599/cpp-generator/experimental/lidl_gen_cdylib.cpp#L1055-L1062
-[nim-gen-provider]: https://github.com/corpetty/logos-nim-sdk/blob/6077eb70a8709dccf3d60601121dbf66e794b89c/lidl-gen/gen.nim#L135-L180
+[qml-deprecated]: https://github.com/logos-co/logos-view-module-runtime/blob/9b8201cc0f516c3b836e2099e6ba2b001023932d/src/LogosQmlBridge.cpp#L129-L144
+[nim-gen-provider]: https://github.com/corpetty/logos-nim-sdk/blob/70c586e74acf33766a906b11e112ff103d0464eb/lidl-gen/gen.nim#L135-L185
+[nim-head]: https://github.com/corpetty/logos-nim-sdk/tree/70c586e74acf33766a906b11e112ff103d0464eb
 [lidl-optdeps]: https://github.com/logos-co/logos-lidl/commit/c0d9f9c
-[lgpm-dev]: https://github.com/logos-co/logos-package-manager/blob/4771a648952c8e3b991ed800ba551c6d72d6650b/src/package_manager_lib.cpp#L1450-L1459
-[lgpm-mismatch]: https://github.com/logos-co/logos-package-manager/blob/4771a648952c8e3b991ed800ba551c6d72d6650b/src/package_manager_lib.cpp#L1544-L1569
-[lgpm-scan]: https://github.com/logos-co/logos-package-manager/blob/4771a648952c8e3b991ed800ba551c6d72d6650b/src/package_manager_lib.cpp#L742-L809
+[lgpm-dev]: https://github.com/logos-co/logos-package-manager/blob/88fd48e985fb566b2dfd50b1a5b69b3264a7125e/src/package_manager_lib.cpp#L1485-L1494
+[lgpm-mismatch]: https://github.com/logos-co/logos-package-manager/blob/88fd48e985fb566b2dfd50b1a5b69b3264a7125e/src/package_manager_lib.cpp#L1588-L1621
+[lgpm-scan]: https://github.com/logos-co/logos-package-manager/blob/88fd48e985fb566b2dfd50b1a5b69b3264a7125e/src/package_manager_lib.cpp#L777-L790
 [lgpm-rel]: https://github.com/logos-co/logos-package-manager/releases/tag/0.3.1
-[lgx-readme]: https://github.com/logos-co/logos-package/blob/c25a1167578aef5cbd9a9b6f822ffe2ae4fd6a89/README.md
-[pmui-local]: https://github.com/logos-co/logos-package-manager-ui/blob/8b67bf0213596e021d441e5d1d43f857142003b6/src/PackageManagerBackend.cpp#L1242-L1256
-[pmui-dialog]: https://github.com/logos-co/logos-package-manager-ui/blob/8b67bf0213596e021d441e5d1d43f857142003b6/src/qml/PackageManager.qml#L302-L311
+[lgx-readme]: https://github.com/logos-co/logos-package/blob/4bdd9041ebfbd06c2b22134afdcd27fce8a43f3c/README.md
+[pmui-local]: https://github.com/logos-co/logos-package-manager-ui/blob/6a84d7f6c104e4b48c4947e2365badcbb200f6d2/src/PackageManagerBackend.cpp#L238-L245
+[pmui-dialog]: https://github.com/logos-co/logos-package-manager-ui/blob/6a84d7f6c104e4b48c4947e2365badcbb200f6d2/src/qml/PackageManager.qml#L425-L433
+[pmui-approved]: https://github.com/logos-co/logos-package-manager-ui/blob/6a84d7f6c104e4b48c4947e2365badcbb200f6d2/README.md#L62-L80
 [m-lab-unload]: https://github.com/corpetty/muster/blob/fff01afa45c5a0ff1bd18a533e0a7bd90f51b65a/docs/labbook/basecamp-sdk-skew-unload-callback.md
 [m-lab-ui]: https://github.com/corpetty/muster/blob/fff01afa45c5a0ff1bd18a533e0a7bd90f51b65a/docs/labbook/nim-cdylib-modules-cannot-load-in-basecamp-sdk-skew.md
+[m-flake-head]: https://github.com/corpetty/muster/blob/feeb09ae41575dba411f0a9be42255881c819d98/module/flake.nix#L24-L51
