@@ -7,9 +7,9 @@
 |---|---|
 | Type | `core` · interface `universal` · c++ |
 | Stack | [platform](../../stacks/platform.md) · category `management` |
-| Availability | bundled in Basecamp 0.3.2 (v1.0.0) |
-| Source | [logos-co/logos-package-downloader-module@7b0ca8b](https://github.com/logos-co/logos-package-downloader-module/tree/7b0ca8b74acde01c277431a1372092980a3f31df) |
-| Pinned by | logos-co/logos-basecamp@0.3.2 flake.lock (logos-package-downloader-module) |
+| Availability | bundled in Basecamp 0.4.0 (v1.0.0) |
+| Source | [logos-co/logos-package-downloader-module@cd3a504](https://github.com/logos-co/logos-package-downloader-module/tree/cd3a5049cdad60b15ce189ea4300661b083d639d) |
+| Pinned by | logos-co/logos-basecamp@0.4.0 flake.lock (logos-package-downloader-module) |
 | Depends on | — |
 | Required by | [`package_manager_ui`](../package_manager_ui/README.md) |
 | Concurrency | `multi` |
@@ -17,9 +17,9 @@
 ## Read these first
 
 1. **Contract** — [`package_downloader.lidl`](package_downloader.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/package_downloader_impl.h`](https://github.com/logos-co/logos-package-downloader-module/blob/7b0ca8b74acde01c277431a1372092980a3f31df/src/package_downloader_impl.h). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/package_downloader_impl.h`](https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/src/package_downloader_impl.h). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/platform.md](../../stacks/platform.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-package-downloader-module/blob/7b0ca8b74acde01c277431a1372092980a3f31df/README.md), [`docs/index.md`](https://github.com/logos-co/logos-package-downloader-module/blob/7b0ca8b74acde01c277431a1372092980a3f31df/docs/index.md), [`docs/project.md`](https://github.com/logos-co/logos-package-downloader-module/blob/7b0ca8b74acde01c277431a1372092980a3f31df/docs/project.md), [`docs/spec.md`](https://github.com/logos-co/logos-package-downloader-module/blob/7b0ca8b74acde01c277431a1372092980a3f31df/docs/spec.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/README.md), [`docs/index.md`](https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/docs/index.md), [`docs/project.md`](https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/docs/project.md), [`docs/spec.md`](https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/docs/spec.md)
 
 ## API at a glance
 
@@ -34,21 +34,24 @@
 | `getCatalogForRepo` | `getCatalogForRepo(repoUrlOrName: tstr) -> [any]` |  |
 | `getDownloadSource` | `getDownloadSource() -> tstr` |  |
 | `setDownloadSource` | `setDownloadSource(source: tstr)` |  |
+| `getStorageState` | `getStorageState()` |  |
 | `downloadPinned` | `downloadPinned(repoUrlOrName: tstr, packageName: tstr, version: tstr, rootHash: tstr)` |  |
 | `downloadResolvedDependencies` | `downloadResolvedDependencies(dependenciesJson: tstr, installedPackagesJson: tstr) -> [any]` |  |
 | `resolveDependencies` | `resolveDependencies(dependenciesJson: tstr, installedPackagesJson: tstr) -> [any]` |  |
 | `start` | `start()` |  |
+| `startStorage` | `startStorage()` |  |
 | `stop` | `stop()` |  |
 | `getState` | `getState() -> tstr` |  |
 
 | Event | Payload | Summary |
 |---|---|---|
 | `catalogChanged` | `catalogChanged()` |  |
-| `downloadProgress` | `downloadProgress(packageName: tstr, received: uint, total: uint)` |  |
+| `downloadProgress` | `downloadProgress(packageName: tstr, received: uint, total: uint, transport: tstr)` |  |
 | `downloadDone` | `downloadDone(packageName: tstr, source: tstr)` |  |
 | `stateChanged` | `stateChanged(state: tstr)` |  |
+| `storageStateChanged` | `storageStateChanged(state: tstr, error: tstr)` |  |
 
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["package_downloader"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-package-downloader-module/7b0ca8b74acde01c277431a1372092980a3f31df#lidl' --no-link --print-out-paths`
+- Contract from source: `nix build 'github:logos-co/logos-package-downloader-module/cd3a5049cdad60b15ce189ea4300661b083d639d#lidl' --no-link --print-out-paths`

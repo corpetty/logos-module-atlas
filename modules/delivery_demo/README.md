@@ -5,24 +5,74 @@
 
 | | |
 |---|---|
-| Type | `ui_qml` · qml |
+| Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [messaging](../../stacks/messaging.md) · category `messaging` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.3.0** (released 2026-09-30) · all: 0.3.0 |
+| Catalog version | **0.4.0** (released 2026-12-01) · all: 0.4.0, 0.3.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [delivery_demo-v0.3.0](https://github.com/logos-co/logos-modules-release/releases/download/delivery_demo-v0.3.0/delivery_demo-0.3.0.lgx) · sha256 `ec497534e16846dd…` |
-| Source | [logos-co/logos-delivery-demo@8625dba](https://github.com/logos-co/logos-delivery-demo/tree/8625dbabd322f4dcc23feaaeec5108ff276f18ea) |
-| Pinned by | logos-co/logos-modules-release@43d3a421e658 submodules/logos-delivery-demo (tag delivery_demo-v0.3.0) |
-| Depends on | [`delivery_module`](../delivery_module/README.md), [`liblogos_rln_module`](../liblogos_rln_module/README.md) |
+| Package | [delivery_demo-v0.4.0](https://github.com/logos-co/logos-modules-release/releases/download/delivery_demo-v0.4.0/delivery_demo-0.4.0.lgx) · sha256 `75f4960e4b8f96b5…` |
+| Source | [logos-co/logos-delivery-demo@3e30f80](https://github.com/logos-co/logos-delivery-demo/tree/3e30f808cc7dfd4629fcbb8f766e132895ac3c7d) |
+| Pinned by | logos-co/logos-modules-release@f0365e513d1e submodules/logos-delivery-demo (tag delivery_demo-v0.4.0) |
+| Depends on | [`delivery_module`](../delivery_module/README.md), [`rln_module`](../rln_module/README.md) |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/delivery_demo_plugin.h`](https://github.com/logos-co/logos-delivery-demo/blob/8625dbabd322f4dcc23feaaeec5108ff276f18ea/src/delivery_demo_plugin.h). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/delivery_demo.rep`](https://github.com/logos-co/logos-delivery-demo/blob/3e30f808cc7dfd4629fcbb8f766e132895ac3c7d/src/delivery_demo.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-delivery-demo/blob/8625dbabd322f4dcc23feaaeec5108ff276f18ea/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-delivery-demo/blob/3e30f808cc7dfd4629fcbb8f766e132895ac3c7d/README.md)
+
+## API at a glance
+
+| Method | Signature | Summary |
+|---|---|---|
+| `connectionStatus` | `connectionStatus: QString` | property (read-only) |
+| `nodeReady` | `nodeReady: bool` | property (read-only) |
+| `lastError` | `lastError: QString` | property (read-only) |
+| `peerId` | `peerId: QString` | property (read-only) |
+| `multiaddrs` | `multiaddrs: QString` | property (read-only) |
+| `deliveryVersion` | `deliveryVersion: QString` | property (read-only) |
+| `rlnConfigured` | `rlnConfigured: bool` | property (read-only) |
+| `rlnState` | `rlnState: QString` | property (read-only) |
+| `rlnStateMessage` | `rlnStateMessage: QString` | property (read-only) |
+| `rlnRegistryId` | `rlnRegistryId: QString` | property (read-only) |
+| `rlnMembershipState` | `rlnMembershipState: QString` | property (read-only) |
+| `rlnMembershipHash` | `rlnMembershipHash: QString` | property (read-only) |
+| `rlnRateLimit` | `rlnRateLimit: int` | property (read-only) |
+| `rlnRemaining` | `rlnRemaining: int` | property (read-only) |
+| `rlnEpochIndex` | `rlnEpochIndex: QString` | property (read-only) |
+| `rlnEpochSizeSec` | `rlnEpochSizeSec: int` | property (read-only) |
+| `rlnStatus` | `rlnStatus: QString` | property (read-only) |
+| `rlnProofs` | `rlnProofs: int` | property (read-only) |
+| `rlnValidations` | `rlnValidations: int` | property (read-only) |
+| `createNode` | `createNode(QString preset, QString mode, QString anonymityLevel) -> QString` | slot |
+| `createNodeWithConfig` | `createNodeWithConfig(QString configJson) -> QString` | slot |
+| `subscribe` | `subscribe(QString topic) -> QString` | slot |
+| `unsubscribe` | `unsubscribe(QString topic) -> QString` | slot |
+| `sendMessage` | `sendMessage(QString topic, QString payloadHex) -> QString` | slot |
+| `channelCreate` | `channelCreate(QString channelId, QString contentTopic, QString senderId) -> QString` | slot |
+| `channelExists` | `channelExists(QString channelId) -> QString` | slot |
+| `channelSend` | `channelSend(QString channelId, QString payloadHex) -> QString` | slot |
+| `channelClose` | `channelClose(QString channelId) -> QString` | slot |
+
+| Event | Payload | Summary |
+|---|---|---|
+| `messageReceived` | `messageReceived(QString topic, QString payload, QString messageHash, QString source, qint64 timestamp)` | signal |
+| `messageSentNotif` | `messageSentNotif(QString messageHash, qint64 timestamp)` | signal |
+| `messagePropagatedNotif` | `messagePropagatedNotif(QString messageHash, qint64 timestamp)` | signal |
+| `messageErrorNotif` | `messageErrorNotif(QString messageHash, QString kind, QString errorText, qint64 timestamp)` | signal |
+| `channelMessageReceived` | `channelMessageReceived(QString channelId, QString senderId, QString payload, qint64 timestamp)` | signal |
+| `channelMessageSentNotif` | `channelMessageSentNotif(QString channelId, QString requestId, qint64 timestamp)` | signal |
+| `channelMessageErrorNotif` | `channelMessageErrorNotif(QString channelId, QString requestId, QString errorText, qint64 timestamp)` | signal |
+| `connectionStateChangedNotif` | `connectionStateChangedNotif(QString connectionStatus, qint64 timestamp)` | signal |
+| `nodeStartedNotif` | `nodeStartedNotif(bool success, QString message, qint64 timestamp)` | signal |
+| `nodeStoppedNotif` | `nodeStoppedNotif(bool success, QString message, qint64 timestamp)` | signal |
+| `rlnProofRequested` | `rlnProofRequested(QString signalHex, qint64 epochTimestamp, qint64 timestamp)` | signal |
+| `rlnValidationRequested` | `rlnValidationRequested(QString signalHex, qint64 epochTimestamp, qint64 timestamp)` | signal |
+| `rlnMembershipTransition` | `rlnMembershipTransition(QString membershipHash, QString state, QString previous)` | signal |
+| `rlnStateChangedNotif` | `rlnStateChangedNotif(QString state, QString message, qint64 timestamp)` | signal |
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-delivery-demo/8625dbabd322f4dcc23feaaeec5108ff276f18ea#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install delivery_demo --version 0.3.0`
+- Contract from source: `nix build 'github:logos-co/logos-delivery-demo/3e30f808cc7dfd4629fcbb8f766e132895ac3c7d#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install delivery_demo --version 0.4.0`

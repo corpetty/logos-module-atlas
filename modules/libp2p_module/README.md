@@ -8,11 +8,11 @@
 | Type | `core` · interface `universal` · c++ |
 | Stack | [messaging](../../stacks/messaging.md) · category `protocol` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **1.1.0** (released 2026-09-30) · all: 1.1.0, 1.0.0 |
+| Catalog version | **1.1.1** (released 2026-12-01) · all: 1.1.1, 1.1.0, 1.0.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [libp2p_module-v1.1.0](https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.0/libp2p_module-1.1.0.lgx) · sha256 `28f296e1f4cdd349…` |
-| Source | [logos-co/logos-libp2p-module@49f7743](https://github.com/logos-co/logos-libp2p-module/tree/49f77430fbe6cc8dbb8eee2361670d7396565e5b) |
-| Pinned by | logos-co/logos-modules-release@43d3a421e658 submodules/logos-libp2p-module (tag libp2p_module-v1.1.0) |
+| Package | [libp2p_module-v1.1.1](https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx) · sha256 `bf09d190a40711e0…` |
+| Source | [logos-co/logos-libp2p-module@6327594](https://github.com/logos-co/logos-libp2p-module/tree/63275942f125c3fd77d4842e137bea2a8cded665) |
+| Pinned by | logos-co/logos-modules-release@f0365e513d1e submodules/logos-libp2p-module (tag libp2p_module-v1.1.1) |
 | Depends on | — |
 | Required by | [`accounts_ui`](../accounts_ui/README.md) |
 
@@ -20,7 +20,7 @@
 
 1. **Contract** — [`libp2p_module.lidl`](libp2p_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
 2. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-libp2p-module/blob/49f77430fbe6cc8dbb8eee2361670d7396565e5b/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-libp2p-module/blob/63275942f125c3fd77d4842e137bea2a8cded665/README.md)
 
 ## API at a glance
 
@@ -63,6 +63,7 @@
 | `gossipsubUnsubscribe` | `gossipsubUnsubscribe(topic: tstr) -> result` |  |
 | `gossipsubNextMessage` | `gossipsubNextMessage(topic: tstr, timeoutMs: int) -> result` |  |
 | `toCid` | `toCid(key: tstr) -> result` |  |
+| `kadWaitBootstrap` | `kadWaitBootstrap(timeoutMs: int) -> result` |  |
 | `kadFindNode` | `kadFindNode(peerId: tstr) -> result` |  |
 | `kadPutValue` | `kadPutValue(key: tstr, value: tstr) -> result` |  |
 | `kadGetValue` | `kadGetValue(key: tstr, quorum: int) -> result` |  |
@@ -92,5 +93,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["libp2p_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-libp2p-module/49f77430fbe6cc8dbb8eee2361670d7396565e5b#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install libp2p_module --version 1.1.0`
+- Contract from source: `nix build 'github:logos-co/logos-libp2p-module/63275942f125c3fd77d4842e137bea2a8cded665#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install libp2p_module --version 1.1.1`

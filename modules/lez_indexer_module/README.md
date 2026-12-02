@@ -14,7 +14,7 @@
 | Source | [logos-blockchain/lez-indexer-module@87463b1](https://github.com/logos-blockchain/lez-indexer-module/tree/87463b1173fc685dd40f789d5de013c2564519da) |
 | Pinned by | logos-co/logos-modules-release@c5edc70ce35a submodules/lez-indexer-module (tag lez_indexer_module-v1.2.1) |
 | Depends on | — |
-| Required by | [`lez_explorer_ui`](../lez_explorer_ui/README.md) |
+| Required by | — |
 
 ## Read these first
 

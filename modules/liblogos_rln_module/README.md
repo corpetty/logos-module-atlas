@@ -14,7 +14,7 @@
 | Source | [logos-co/logos-rln-modules@d9f8b3d](https://github.com/logos-co/logos-rln-modules/tree/d9f8b3d5ff93f6fd6fb363f5689098c07e81ac47/logos-rln-module) (`logos-rln-module/`) |
 | Pinned by | logos-co/logos-modules-release@83ae6cc3ea54 submodules/logos-rln-modules (tag liblogos_rln_module-v0.12.0) |
 | Depends on | [`liblogos_lez_rln_module`](../liblogos_lez_rln_module/README.md) |
-| Required by | [`delivery_demo`](../delivery_demo/README.md) |
+| Required by | — |
 | Concurrency | `multi` |
 
 ## Read these first

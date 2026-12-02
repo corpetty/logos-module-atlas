@@ -122,7 +122,7 @@ repos and remain under their terms. Each one names its source repo and commit.
 ## Modules
 
 <!-- registry:start -->
-_Generated 2026-11-30 from Basecamp [0.3.2](https://github.com/logos-co/logos-basecamp/releases/tag/0.3.2) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-11-30T18:27)._
+_Generated 2026-12-02 from Basecamp [0.4.0](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-12-02T00:52)._
 
 ### [Blockchain & LEZ](stacks/blockchain-lez.md)
 
@@ -131,13 +131,16 @@ _Generated 2026-11-30 from Basecamp [0.3.2](https://github.com/logos-co/logos-ba
 | [`amm_module`](modules/amm_module/README.md) | core | 0.3.0 | catalog | [lidl](modules/amm_module/amm_module.lidl) | Core module for the Logos DEX (AMM) — on-chain pool resolution, swaps, and liquidity. |
 | [`amm_ui`](modules/amm_ui/README.md) | ui_qml | 0.3.0 | catalog | — | Trade tokens and provide liquidity on the Logos DEX. |
 | [`blockchain_module`](modules/blockchain_module/README.md) | core | 0.4.0 | catalog | [lidl](modules/blockchain_module/blockchain_module.lidl) | Logos blockchain node for logos-core |
-| [`blockchain_ui`](modules/blockchain_ui/README.md) | ui_qml | 0.3.5 | catalog | — | Blockchain UI module for the Logos application |
-| [`lez_core`](modules/lez_core/README.md) | core | 0.5.1 | catalog | [lidl](modules/lez_core/lez_core.lidl) | Logos Execution Zone Core Module for Logos Core |
-| [`lez_explorer_ui`](modules/lez_explorer_ui/README.md) | ui_qml | 1.2.3 | catalog | — | Logos Execution Zone Block Explorer |
+| [`blockchain_ui`](modules/blockchain_ui/README.md) | ui_qml | 0.4.0 | catalog | — | Blockchain UI module for the Logos application |
+| [`lez_core`](modules/lez_core/README.md) | core | 0.8.0 | catalog | [lidl](modules/lez_core/lez_core.lidl) | Logos Execution Zone Core Module for Logos Core |
+| [`lez_explorer_ui`](modules/lez_explorer_ui/README.md) | ui_qml | 1.4.0 | catalog | — | Logos Execution Zone Block Explorer |
 | [`lez_indexer_module`](modules/lez_indexer_module/README.md) | core | 1.2.1 | catalog | [lidl](modules/lez_indexer_module/lez_indexer_module.lidl) | Logos Execution Zone Indexer Module for Logos Core |
-| [`lez_wallet_ui`](modules/lez_wallet_ui/README.md) | ui_qml | 1.2.2 | catalog | — | Execution Zone Wallet UI module for the Logos application |
+| [`lez_wallet_ui`](modules/lez_wallet_ui/README.md) | ui_qml | 1.4.0 | catalog | — | Execution Zone Wallet UI module for the Logos application |
 | [`logos_execution_zone`](modules/logos_execution_zone/README.md) | core | 1.0.0 | catalog | [lidl](modules/logos_execution_zone/logos_execution_zone.lidl) | Logos Execution Zone Module for Logos Core |
+| [`membership_allocation_client_module`](modules/membership_allocation_client_module/README.md) | core | 0.3.3 | catalog | [lidl](modules/membership_allocation_client_module/membership_allocation_client_module.lidl) | RLN membership allocation client: requests a membership from an allocator over a libp2p node of its own, with auth produced by pluggable … |
 | [`oracle_module`](modules/oracle_module/README.md) | core | 0.1.0 | catalog | [lidl](modules/oracle_module/oracle_module.lidl) | Universal Logos core module for canonical oracle prices and TWAP feeds |
+| [`rln_lez_module`](modules/rln_lez_module/README.md) | core | 6.3.0 | catalog | [lidl](modules/rln_lez_module/rln_lez_module.lidl) | RLN registry provider (LEZ chain reads + registration/funding txs) |
+| [`rln_module`](modules/rln_module/README.md) | core | 0.20.0 | catalog | [lidl](modules/rln_module/rln_module.lidl) | Registry-agnostic RLN membership management (RLN-MEMBERSHIP-MANAGEMENT) |
 | [`token_module`](modules/token_module/README.md) | core | 0.1.0 | catalog | [lidl](modules/token_module/token_module.lidl) | Universal Logos core module for LEZ token account reads and transactions |
 | [`token_ui`](modules/token_ui/README.md) | ui_qml | 0.1.0 | catalog | — | Logos UI module for creating and inspecting Token Program assets |
 
@@ -190,11 +193,11 @@ _Generated 2026-11-30 from Basecamp [0.3.2](https://github.com/logos-co/logos-ba
 |---|---|---|---|---|---|
 | [`chat_module`](modules/chat_module/README.md) | core | 0.4.0 | catalog | [lidl](modules/chat_module/chat_module.lidl) | Chat module for Logos |
 | [`chat_ui`](modules/chat_ui/README.md) | ui_qml | 0.4.0 | catalog | — | Chat App for Logos - Private messaging interface |
-| [`delivery_demo`](modules/delivery_demo/README.md) | ui_qml | 0.3.0 | catalog | — | Educational UI demo for logos-delivery-module: subscribe to content topics, send and receive messages, see which delivery_module API call… |
-| [`delivery_module`](modules/delivery_module/README.md) | core | 0.3.3 | catalog | [lidl](modules/delivery_module/delivery_module.lidl) | Logos Delivery Module - High-level message-delivery API |
+| [`delivery_demo`](modules/delivery_demo/README.md) | ui_qml | 0.4.0 | catalog | — | Educational UI demo for logos-delivery-module: subscribe to content topics, send and receive messages, see which delivery_module API call… |
+| [`delivery_module`](modules/delivery_module/README.md) | core | 0.4.0 | catalog | [lidl](modules/delivery_module/delivery_module.lidl) | Logos Delivery Module - High-level message-delivery API |
 | [`liblogos_lez_rln_module`](modules/liblogos_lez_rln_module/README.md) | core | 5.1.0 | catalog | [lidl](modules/liblogos_lez_rln_module/liblogos_lez_rln_module.lidl) | RLN registry provider (LEZ chain reads + registration/funding txs) |
 | [`liblogos_rln_module`](modules/liblogos_rln_module/README.md) | core | 0.12.0 | catalog | [lidl](modules/liblogos_rln_module/liblogos_rln_module.lidl) | Registry-agnostic RLN membership management (RLN-MEMBERSHIP-MANAGEMENT) |
-| [`libp2p_module`](modules/libp2p_module/README.md) | core | 1.1.0 | catalog | [lidl](modules/libp2p_module/libp2p_module.lidl) | Libp2p network protocol module for Logos |
+| [`libp2p_module`](modules/libp2p_module/README.md) | core | 1.1.1 | catalog | [lidl](modules/libp2p_module/libp2p_module.lidl) | Libp2p network protocol module for Logos |
 
 ### [Monero wallet](stacks/monero-wallet.md)
 
@@ -212,6 +215,7 @@ _Generated 2026-11-30 from Basecamp [0.3.2](https://github.com/logos-co/logos-ba
 
 | Module | Type | Version | Where | Contract | Description |
 |---|---|---|---|---|---|
+| [`intents_module`](modules/intents_module/README.md) | core | 0.1.0 | bundled | [lidl](modules/intents_module/intents_module.lidl) | Routes user-mediated requests between modules: who provides what, getting a person's attention, and results for the requester alone |
 | [`tor_module`](modules/tor_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/tor_module/tor_module.lidl) | Tor for Logos modules, so no one has to run Tor themselves: Arti in this process. Modules make HTTP requests through it over IPC, each an… |
 | [`tor_ui`](modules/tor_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Manage the Tor that comes with Logos: whether it works and why not, which apps use it, what it carried and what it costs, Reconnect, Forg… |
 
@@ -219,7 +223,7 @@ _Generated 2026-11-30 from Basecamp [0.3.2](https://github.com/logos-co/logos-ba
 
 | Module | Type | Version | Where | Contract | Description |
 |---|---|---|---|---|---|
-| [`accounts_ui`](modules/accounts_ui/README.md) | ui_qml | 0.4.0 | catalog | — | Create and manage Logos accounts and their keys. |
+| [`accounts_ui`](modules/accounts_ui/README.md) | ui_qml | 0.4.1 | catalog | — | Create and manage Logos accounts and their keys. |
 | [`capability_module`](modules/capability_module/README.md) | core | 1.0.0 | bundled | [lidl](modules/capability_module/capability_module.lidl) | Coordinates permissions between modules |
 | [`modules_state`](modules/modules_state/README.md) | core | 0.1.0 | bundled | [lidl](modules/modules_state/modules_state.lidl) | Read-only registry of module lifecycle state |
 | [`openmetrics`](modules/openmetrics/README.md) | core | 0.1.2 | catalog | [lidl](modules/openmetrics/openmetrics.lidl) | Serves an OpenMetrics /metrics endpoint by scraping modules that implement collectMetrics() |
@@ -231,7 +235,7 @@ _Generated 2026-11-30 from Basecamp [0.3.2](https://github.com/logos-co/logos-ba
 
 | Module | Type | Version | Where | Contract | Description |
 |---|---|---|---|---|---|
-| [`storage_module`](modules/storage_module/README.md) | core | 3.1.0-rc2 | bundled + catalog | [lidl](modules/storage_module/storage_module.lidl) | Storage module |
-| [`storage_ui`](modules/storage_ui/README.md) | ui_qml | 3.1.0-rc2 | catalog | — | Storage interface for the Logos application |
+| [`storage_module`](modules/storage_module/README.md) | core | 3.1.0 | bundled + catalog | [lidl](modules/storage_module/storage_module.lidl) | Storage module |
+| [`storage_ui`](modules/storage_ui/README.md) | ui_qml | 3.1.0 | catalog | — | Storage interface for the Logos application |
 
 <!-- registry:end -->

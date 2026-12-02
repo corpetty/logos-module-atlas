@@ -8,19 +8,19 @@
 | Type | `ui_qml` · qml |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **1.2.2** (released 2026-10-12) · all: 1.2.2, 1.2.1, 1.2.0, 1.1.3, 1.1.1, 1.1.0, 1.0.0 |
+| Catalog version | **1.4.0** (released 2026-11-30) · all: 1.4.0, 1.2.2, 1.2.1, 1.2.0, 1.1.3, 1.1.1, 1.1.0, 1.0.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [lez_wallet_ui-v1.2.2](https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.2.2/lez_wallet_ui-1.2.2.lgx) · sha256 `12eb2eccfe4d1e70…` |
-| Source | [logos-blockchain/logos-execution-zone-wallet-ui@486379e](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/tree/486379ec41ea0bd4e59cf3c82632429b0fed393b) |
-| Pinned by | logos-co/logos-modules-release@95e08eb5e38d submodules/logos-execution-zone-wallet-ui (tag lez_wallet_ui-v1.2.2) |
-| Depends on | [`lez_core`](../lez_core/README.md) `>=0.5.1` |
+| Package | [lez_wallet_ui-v1.4.0](https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.4.0/lez_wallet_ui-1.4.0.lgx) · sha256 `93d2870f247efeb7…` |
+| Source | [logos-blockchain/logos-execution-zone-wallet-ui@c25746c](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/tree/c25746c23540c75c09dd1cd86ce2fd51c190b00a) |
+| Pinned by | logos-co/logos-modules-release@46ae243e8da8 submodules/logos-execution-zone-wallet-ui (tag lez_wallet_ui-v1.4.0) |
+| Depends on | [`lez_core`](../lez_core/README.md) `>=0.8.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/LEZWalletBackend.rep`](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/486379ec41ea0bd4e59cf3c82632429b0fed393b/src/LEZWalletBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/LEZWalletBackend.rep`](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/486379ec41ea0bd4e59cf3c82632429b0fed393b/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/README.md)
 
 ## API at a glance
 
@@ -28,6 +28,7 @@
 |---|---|---|
 | `isWalletOpen` | `isWalletOpen: bool` | property (read-only) |
 | `isStartupResolved` | `isStartupResolved: bool` | property (read-only) |
+| `needsPassword` | `needsPassword: bool` | property (read-only) |
 | `configPath` | `configPath: QString` | property (read-only) |
 | `storagePath` | `storagePath: QString` | property (read-only) |
 | `notice` | `notice: QString` | property (read-only) |
@@ -44,20 +45,22 @@
 | `getPublicAccountKey` | `getPublicAccountKey(QString accountIdHex) -> QString` | slot |
 | `getPrivateAccountKeys` | `getPrivateAccountKeys(QString accountIdHex) -> QString` | slot |
 | `syncToBlock` | `syncToBlock(quint64 blockId) -> bool` | slot |
-| `transferPublic` | `transferPublic(QString fromHex, QString toHex, QString amountStr) -> QString` | slot |
-| `transferPrivate` | `transferPrivate(QString fromHex, QString toHex, QString amountStr) -> QString` | slot |
-| `transferPrivateOwned` | `transferPrivateOwned(QString fromHex, QString toHex, QString amountStr) -> QString` | slot |
-| `transferShielded` | `transferShielded(QString fromHex, QString toKeysJson, QString amountStr) -> QString` | slot |
-| `transferShieldedOwned` | `transferShieldedOwned(QString fromHex, QString toHex, QString amountStr) -> QString` | slot |
-| `transferDeshielded` | `transferDeshielded(QString fromHex, QString toHex, QString amountStr) -> QString` | slot |
-| `bridgeWithdraw` | `bridgeWithdraw(QString fromHex, QString bedrockAccountPkHex, QString amountStr) -> QString` | slot |
+| `transferPublic` | `transferPublic(QString fromHex, QString toHex, QString amountStr, QString feeParamsJson, bool dryRun) -> QString` | slot |
+| `transferPrivate` | `transferPrivate(QString fromHex, QString toHex, QString amountStr, QString feeParamsJson, bool dryRun) -> QString` | slot |
+| `transferPrivateOwned` | `transferPrivateOwned(QString fromHex, QString toHex, QString amountStr, QString feeParamsJson, bool dryRun) -> QString` | slot |
+| `transferShielded` | `transferShielded(QString fromHex, QString toKeysJson, QString amountStr, QString feeParamsJson, bool dryRun) -> QString` | slot |
+| `transferShieldedOwned` | `transferShieldedOwned(QString fromHex, QString toHex, QString amountStr, QString feeParamsJson, bool dryRun) -> QString` | slot |
+| `transferDeshielded` | `transferDeshielded(QString fromHex, QString toHex, QString amountStr, QString feeParamsJson, bool dryRun) -> QString` | slot |
+| `bridgeWithdraw` | `bridgeWithdraw(QString fromHex, QString bedrockAccountPkHex, QString amountStr, QString feeParamsJson, bool dryRun) -> QString` | slot |
 | `createNew` | `createNew(QString password, QString sequencerAddr) -> QString` | slot |
-| `openExisting` | `openExisting(QString configPath, QString storagePath) -> QString` | slot |
+| `openExisting` | `openExisting(QString configPath, QString storagePath, QString password) -> QString` | slot |
+| `unlockSaved` | `unlockSaved(QString password) -> QString` | slot |
+| `defaultWalletFiles` | `defaultWalletFiles() -> QStringList` | slot |
 | `copyToClipboard` | `copyToClipboard(QString text)` | slot |
 | `checkLabelAvailable` | `checkLabelAvailable(QString label) -> bool` | slot |
 | `addLabel` | `addLabel(QString label, QString accountIdHex, bool isPublic) -> QString` | slot |
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-blockchain/logos-execution-zone-wallet-ui/486379ec41ea0bd4e59cf3c82632429b0fed393b#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install lez_wallet_ui --version 1.2.2`
+- Contract from source: `nix build 'github:logos-blockchain/logos-execution-zone-wallet-ui/c25746c23540c75c09dd1cd86ce2fd51c190b00a#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install lez_wallet_ui --version 1.4.0`

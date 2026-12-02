@@ -8,20 +8,20 @@
 | Type | `core` · interface `universal` · c++ |
 | Stack | [messaging](../../stacks/messaging.md) · category `protocol` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.3.3** (released 2026-10-26) · all: 0.3.3, 0.3.2, 0.3.1, 0.3.0, 0.2.1, 0.2.0, 0.1.3, 0.1.2 |
+| Catalog version | **0.4.0** (released 2026-12-01) · all: 0.4.0, 0.3.3, 0.3.2, 0.3.1, 0.3.0, 0.2.1, 0.2.0, 0.1.3, 0.1.2 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [delivery_module-v0.3.3](https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.3.3/delivery_module-0.3.3.lgx) · sha256 `fd538b07488dfb51…` |
-| Source | [logos-co/logos-delivery-module@1d995bd](https://github.com/logos-co/logos-delivery-module/tree/1d995bda3128e13f21ed17e0f925f4c04d2bd117) |
-| Pinned by | logos-co/logos-modules-release@433017d2a856 submodules/logos-delivery-module (tag delivery_module-v0.3.3) |
-| Depends on | — |
+| Package | [delivery_module-v0.4.0](https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx) · sha256 `4000ccab1ffbca27…` |
+| Source | [logos-co/logos-delivery-module@acfe102](https://github.com/logos-co/logos-delivery-module/tree/acfe1027050fd5eb9e6283daec77ba41634a5473) |
+| Pinned by | logos-co/logos-modules-release@f0365e513d1e submodules/logos-delivery-module (tag delivery_module-v0.4.0) |
+| Depends on | [`rln_module`](../rln_module/README.md) |
 | Required by | [`chat_module`](../chat_module/README.md), [`chat_ui`](../chat_ui/README.md), [`delivery_demo`](../delivery_demo/README.md) |
 
 ## Read these first
 
 1. **Contract** — [`delivery_module.lidl`](delivery_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/delivery_module_plugin.h`](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/src/delivery_module_plugin.h). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/delivery_module_plugin.h`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/src/delivery_module_plugin.h). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/README.md), [`docs/index.rst`](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/index.rst), [`docs/pages/api-layers.rst`](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/api-layers.rst), [`docs/pages/api_reference.rst`](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/api_reference.rst), [`docs/pages/architecture.md`](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/architecture.md), [`docs/pages/internal.rst`](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/internal.rst), [`docs/pages/networks.md`](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/networks.md), [`docs/pages/query-node.md`](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/query-node.md), [`docs/pages/rln.md`](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/rln.md), [`docs/pages/run-node.md`](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/run-node.md), [`docs/pages/versioning.md`](https://github.com/logos-co/logos-delivery-module/blob/1d995bda3128e13f21ed17e0f925f4c04d2bd117/docs/pages/versioning.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/README.md), [`docs/index.rst`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/index.rst), [`docs/pages/api-layers.rst`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/api-layers.rst), [`docs/pages/api_reference.rst`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/api_reference.rst), [`docs/pages/architecture.md`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/architecture.md), [`docs/pages/internal.rst`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/internal.rst), [`docs/pages/networks.md`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/networks.md), [`docs/pages/query-node.md`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/query-node.md), [`docs/pages/rln.md`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/rln.md), [`docs/pages/run-node.md`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/run-node.md), [`docs/pages/versioning.md`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/versioning.md)
 
 ## API at a glance
 
@@ -51,10 +51,9 @@
 
 | Event | Payload | Summary |
 |---|---|---|
-| `messageQueued` | `messageQueued(requestId: tstr, messageHash: tstr, timestamp: int)` | @brief Emitted when a send is held back because the epoch's rate-limit budget is spent. |
-| `messageSent` | `messageSent(requestId: tstr, messageHash: tstr, timestamp: int)` | @brief Emitted when the network has validated a sent message. |
-| `messageError` | `messageError(requestId: tstr, messageHash: tstr, error: tstr, timestamp: int)` | @brief Emitted when the module could not send a message; `error` carries the reason. |
-| `messagePropagated` | `messagePropagated(requestId: tstr, messageHash: tstr, timestamp: int)` | @brief Emitted when a message has reached the network but is not yet validated. |
+| `messageSent` | `messageSent(messageHash: tstr, timestamp: int)` | @brief Emitted when the network has validated a sent message. |
+| `messageError` | `messageError(messageHash: tstr, kind: tstr, error: tstr, timestamp: int)` | @brief Emitted when an accepted send fails; `error` carries the reason. |
+| `messagePropagated` | `messagePropagated(messageHash: tstr, timestamp: int)` | @brief Emitted when a message has reached the network but is not yet validated. |
 | `messageReceived` | `messageReceived(messageHash: tstr, contentTopic: tstr, payload: bstr, source: tstr, timestamp: int)` | @brief Emitted when a message arrives on a subscribed content topic. |
 | `connectionStateChanged` | `connectionStateChanged(connectionStatus: tstr, timestamp: int)` | @brief Emitted when the node's connectivity changes. |
 | `channelMessageReceived` | `channelMessageReceived(channelId: tstr, senderId: tstr, payload: bstr, timestamp: int)` | @brief Emitted when a message arrives on an open reliable channel. |
@@ -71,5 +70,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["delivery_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-delivery-module/1d995bda3128e13f21ed17e0f925f4c04d2bd117#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install delivery_module --version 0.3.3`
+- Contract from source: `nix build 'github:logos-co/logos-delivery-module/acfe1027050fd5eb9e6283daec77ba41634a5473#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install delivery_module --version 0.4.0`

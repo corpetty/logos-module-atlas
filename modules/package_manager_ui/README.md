@@ -7,17 +7,17 @@
 |---|---|
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [platform](../../stacks/platform.md) · category `ui` |
-| Availability | bundled in Basecamp 0.3.2 (v1.0.0) |
-| Source | [logos-co/logos-package-manager-ui@8b67bf0](https://github.com/logos-co/logos-package-manager-ui/tree/8b67bf0213596e021d441e5d1d43f857142003b6) |
-| Pinned by | logos-co/logos-basecamp@0.3.2 flake.lock (logos-package-manager-ui) |
+| Availability | bundled in Basecamp 0.4.0 (v1.0.0) |
+| Source | [logos-co/logos-package-manager-ui@6a84d7f](https://github.com/logos-co/logos-package-manager-ui/tree/6a84d7f6c104e4b48c4947e2365badcbb200f6d2) |
+| Pinned by | logos-co/logos-basecamp@0.4.0 flake.lock (logos-package-manager-ui) |
 | Depends on | [`package_manager`](../package_manager/README.md), [`package_downloader`](../package_downloader/README.md) |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/package_manager_ui.rep`](https://github.com/logos-co/logos-package-manager-ui/blob/8b67bf0213596e021d441e5d1d43f857142003b6/src/package_manager_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/package_manager_ui.rep`](https://github.com/logos-co/logos-package-manager-ui/blob/6a84d7f6c104e4b48c4947e2365badcbb200f6d2/src/package_manager_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/platform.md](../../stacks/platform.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-package-manager-ui/blob/8b67bf0213596e021d441e5d1d43f857142003b6/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-package-manager-ui/blob/6a84d7f6c104e4b48c4947e2365badcbb200f6d2/README.md)
 
 ## API at a glance
 
@@ -32,6 +32,11 @@
 | `actionPlanItems` | `actionPlanItems: QVariantList` | property (read-only) |
 | `isInstalling` | `isInstalling: bool` | property (read-only) |
 | `isLoading` | `isLoading: bool` | property (read-only) |
+| `loaded` | `loaded: bool` | property (read-only) |
+| `loadError` | `loadError: QString` | property (read-only) |
+| `online` | `online: bool` | property (read-only) |
+| `downloadSource` | `downloadSource: QString` | property (read-only) |
+| `storageState` | `storageState: QString` | property (read-only) |
 | `searchText` | `searchText: QString` | property |
 | `installStateFilter` | `installStateFilter: int` | property |
 | `showUnavailable` | `showUnavailable: bool` | property |
@@ -48,25 +53,26 @@
 | `refreshCatalog` | `refreshCatalog()` | slot |
 | `installLocalPackage` | `installLocalPackage(QUrl fileUrl)` | slot |
 | `runSelectedActions` | `runSelectedActions()` | slot |
-| `installSelected` | `installSelected()` | slot |
 | `uninstallSelected` | `uninstallSelected()` | slot |
 | `togglePackage` | `togglePackage(int index, bool checked)` | slot |
 | `reloadPackage` | `reloadPackage(int index)` | slot |
 | `setRowVersion` | `setRowVersion(int index, int versionIndex)` | slot |
-| `requestPackageDetails` | `requestPackageDetails(int index)` | slot |
+| `requestPackageDetailsFor` | `requestPackageDetailsFor(QString name, QString repositoryUrl)` | slot |
 | `displayNameForModule` | `displayNameForModule(QString moduleName) -> QString` | slot |
-| `performInstall` | `performInstall(QString name, QString version, QString repositoryUrl, QVariantList optionalPackages)` | slot |
-| `performUpgrade` | `performUpgrade(QString moduleName, QString version, int mode, QString repositoryUrl, QVariantList optionalPackages)` | slot |
-| `performUninstall` | `performUninstall(QStringList names)` | slot |
-| `reportActionFailed` | `reportActionFailed(QStringList names, QString error)` | slot |
+| `confirmInstall` | `confirmInstall(QString name, QString version, QString repositoryUrl)` | slot |
+| `confirmUpgrade` | `confirmUpgrade(QString moduleName, QString version, int mode, QString repositoryUrl)` | slot |
+| `confirmUninstall` | `confirmUninstall(QString moduleName)` | slot |
+| `manageRepositories` | `manageRepositories()` | slot |
+| `answerReveal` | `answerReveal(QString dispatch, bool ok, QString error)` | slot |
 
 | Event | Payload | Summary |
 |---|---|---|
+| `revealRequested` | `revealRequested(QString dispatch, QString intent, QString name)` | signal |
+| `loadFailed` | `loadFailed(QString error)` | signal |
 | `errorOccurred` | `errorOccurred(int errorType)` | signal |
 | `installationProgressUpdated` | `installationProgressUpdated(int progressType, QString packageName, int completed, int total, bool success, QString error)` | signal |
+| `changeEnded` | `changeEnded(QString change)` | signal |
 | `packageDetailsLoaded` | `packageDetailsLoaded(QVariantMap details)` | signal |
-| `selectionsCleared` | `selectionsCleared()` | signal |
-| `cancellationOccurred` | `cancellationOccurred(QString name, QString message)` | signal |
 
 ## App-to-app intents
 
@@ -79,4 +85,4 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-package-manager-ui/8b67bf0213596e021d441e5d1d43f857142003b6#lidl' --no-link --print-out-paths`
+- Contract from source: `nix build 'github:logos-co/logos-package-manager-ui/6a84d7f6c104e4b48c4947e2365badcbb200f6d2#lidl' --no-link --print-out-paths`

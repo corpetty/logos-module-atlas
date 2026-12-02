@@ -1,5 +1,5 @@
 module libp2p_module {
-  version "1.1.0"
+  version "1.1.1"
   description "Libp2p network protocol module for Logos"
   category "protocol"
   depends []
@@ -41,6 +41,7 @@ module libp2p_module {
   method gossipsubUnsubscribe(topic: tstr) -> result
   method gossipsubNextMessage(topic: tstr, timeoutMs: int) -> result
   method toCid(key: tstr) -> result
+  method kadWaitBootstrap(timeoutMs: int) -> result
   method kadFindNode(peerId: tstr) -> result
   method kadPutValue(key: tstr, value: tstr) -> result
   method kadGetValue(key: tstr, quorum: int) -> result

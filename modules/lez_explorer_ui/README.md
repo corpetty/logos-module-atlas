@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `explorer` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **1.2.3** (released 2026-10-13) · all: 1.2.3, 1.2.2, 1.2.1, 1.2.0, 1.1.2, 1.1.1, 1.1.0, 1.0.0 |
+| Catalog version | **1.4.0** (released 2026-11-30) · all: 1.4.0, 1.2.3, 1.2.2, 1.2.1, 1.2.0, 1.1.2, 1.1.1, 1.1.0, 1.0.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [lez_explorer_ui-v1.2.3](https://github.com/logos-co/logos-modules-release/releases/download/lez_explorer_ui-v1.2.3/lez_explorer_ui-1.2.3.lgx) · sha256 `6f14952aa3f23021…` |
-| Source | [logos-blockchain/lez-explorer-ui@72039dd](https://github.com/logos-blockchain/lez-explorer-ui/tree/72039ddea2527d4671a2d1721a0b898bf7688ca1) |
-| Pinned by | logos-co/logos-modules-release@e3dcc9b69ae4 submodules/lez-explorer-ui (tag lez_explorer_ui-v1.2.3) |
-| Depends on | [`lez_indexer_module`](../lez_indexer_module/README.md) `>=1.2.0` |
+| Package | [lez_explorer_ui-v1.4.0](https://github.com/logos-co/logos-modules-release/releases/download/lez_explorer_ui-v1.4.0/lez_explorer_ui-1.4.0.lgx) · sha256 `7add645d2896eacf…` |
+| Source | [logos-blockchain/lez-explorer-ui@dbc1c69](https://github.com/logos-blockchain/lez-explorer-ui/tree/dbc1c693a1bbd65bf40820f7a1598318f3190da6) |
+| Pinned by | logos-co/logos-modules-release@46ae243e8da8 submodules/lez-explorer-ui (tag lez_explorer_ui-v1.4.0) |
+| Depends on | [`lez_core`](../lez_core/README.md) `>=0.8.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/lez_explorer_ui.rep`](https://github.com/logos-blockchain/lez-explorer-ui/blob/72039ddea2527d4671a2d1721a0b898bf7688ca1/src/lez_explorer_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/lez_explorer_ui.rep`](https://github.com/logos-blockchain/lez-explorer-ui/blob/dbc1c693a1bbd65bf40820f7a1598318f3190da6/src/lez_explorer_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/lez-explorer-ui/blob/72039ddea2527d4671a2d1721a0b898bf7688ca1/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/lez-explorer-ui/blob/dbc1c693a1bbd65bf40820f7a1598318f3190da6/README.md)
 
 ## API at a glance
 
@@ -33,7 +33,7 @@
 | `configText` | `configText: QString` | property (read-only) |
 | `defaultConfig` | `defaultConfig: QString` | property (read-only) |
 | `applyConfigJson` | `applyConfigJson(QString json) -> bool` | slot |
-| `resetIndexerCache` | `resetIndexerCache() -> bool` | slot |
+| `resetSequencerCache` | `resetSequencerCache() -> bool` | slot |
 | `refreshBlocks` | `refreshBlocks()` | slot |
 | `loadMoreBlocks` | `loadMoreBlocks()` | slot |
 | `getBlockById` | `getBlockById(QString id) -> QVariantMap` | slot |
@@ -53,5 +53,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-blockchain/lez-explorer-ui/72039ddea2527d4671a2d1721a0b898bf7688ca1#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install lez_explorer_ui --version 1.2.3`
+- Contract from source: `nix build 'github:logos-blockchain/lez-explorer-ui/dbc1c693a1bbd65bf40820f7a1598318f3190da6#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install lez_explorer_ui --version 1.4.0`

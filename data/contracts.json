@@ -50,8 +50,8 @@
   {
     "name": "capability_module",
     "status": "ok",
-    "commit": "1a1b8b5a1167931afbf41ebaafbe76034e6357a0",
-    "ref": "github:logos-co/logos-capability-module/1a1b8b5a1167931afbf41ebaafbe76034e6357a0#lidl"
+    "commit": "0edae0eed8f7475f8e48e0202388f968865b2736",
+    "ref": "github:logos-co/logos-capability-module/0edae0eed8f7475f8e48e0202388f968865b2736#lidl"
   },
   {
     "name": "chat_module",
@@ -62,8 +62,8 @@
   {
     "name": "delivery_module",
     "status": "ok",
-    "commit": "1d995bda3128e13f21ed17e0f925f4c04d2bd117",
-    "ref": "github:logos-co/logos-delivery-module/1d995bda3128e13f21ed17e0f925f4c04d2bd117#lidl"
+    "commit": "acfe1027050fd5eb9e6283daec77ba41634a5473",
+    "ref": "github:logos-co/logos-delivery-module/acfe1027050fd5eb9e6283daec77ba41634a5473#lidl"
   },
   {
     "name": "eth_rpc_module",
@@ -102,6 +102,12 @@
     "ref": "github:logos-co/logos-evm-fee-module/f2065e787eebcd7fa49f6cf6ab1dc39457cba981#lidl"
   },
   {
+    "name": "intents_module",
+    "status": "ok",
+    "commit": "76b1901b9dd6d76991ba58c1bdae78708354a8b8",
+    "ref": "github:logos-co/logos-intents-module/76b1901b9dd6d76991ba58c1bdae78708354a8b8#lidl"
+  },
+  {
     "name": "keycard_module",
     "status": "ok",
     "commit": "b7d385c4418ed23795316af297afd9f964d62e9b",
@@ -122,8 +128,8 @@
   {
     "name": "lez_core",
     "status": "ok",
-    "commit": "51a6fee385eedfdc65ba71f01447c5411a54bdf7",
-    "ref": "github:logos-blockchain/logos-execution-zone-module/51a6fee385eedfdc65ba71f01447c5411a54bdf7#lidl"
+    "commit": "bffb7082b15a942055e7f0e0f4f847baa3d37396",
+    "ref": "github:logos-blockchain/logos-execution-zone-module/bffb7082b15a942055e7f0e0f4f847baa3d37396#lidl"
   },
   {
     "name": "lez_indexer_module",
@@ -146,8 +152,8 @@
   {
     "name": "libp2p_module",
     "status": "ok",
-    "commit": "49f77430fbe6cc8dbb8eee2361670d7396565e5b",
-    "ref": "github:logos-co/logos-libp2p-module/49f77430fbe6cc8dbb8eee2361670d7396565e5b#lidl"
+    "commit": "63275942f125c3fd77d4842e137bea2a8cded665",
+    "ref": "github:logos-co/logos-libp2p-module/63275942f125c3fd77d4842e137bea2a8cded665#lidl"
   },
   {
     "name": "logos_execution_zone",
@@ -156,10 +162,16 @@
     "ref": "github:logos-blockchain/logos-execution-zone-module/01ceef19af6e454469bb43c59088e76989103b3a#lidl"
   },
   {
+    "name": "membership_allocation_client_module",
+    "status": "ok",
+    "commit": "e9cef12455b577088a485142e41e65a564047f15",
+    "ref": "github:logos-co/logos-membership-allocation-client-module/e9cef12455b577088a485142e41e65a564047f15#lidl"
+  },
+  {
     "name": "modules_state",
     "status": "ok",
-    "commit": "c70da49aa56e48f867d50b9ff58679749f09dbcf",
-    "ref": "github:logos-co/logos-modules-state-module/c70da49aa56e48f867d50b9ff58679749f09dbcf#lidl"
+    "commit": "726c4b755e78bd8ac131fb57a37294da11e03e7b",
+    "ref": "github:logos-co/logos-modules-state-module/726c4b755e78bd8ac131fb57a37294da11e03e7b#lidl"
   },
   {
     "name": "monero_node_module",
@@ -206,14 +218,26 @@
   {
     "name": "package_downloader",
     "status": "ok",
-    "commit": "7b0ca8b74acde01c277431a1372092980a3f31df",
-    "ref": "github:logos-co/logos-package-downloader-module/7b0ca8b74acde01c277431a1372092980a3f31df#lidl"
+    "commit": "cd3a5049cdad60b15ce189ea4300661b083d639d",
+    "ref": "github:logos-co/logos-package-downloader-module/cd3a5049cdad60b15ce189ea4300661b083d639d#lidl"
   },
   {
     "name": "package_manager",
     "status": "ok",
-    "commit": "4c5fa074489f1977f57d6ae0b0538b379c4428d4",
-    "ref": "github:logos-co/logos-package-manager-module/4c5fa074489f1977f57d6ae0b0538b379c4428d4#lidl"
+    "commit": "a1a5caba057fb55eb0b69efa0b18047c10ffbe47",
+    "ref": "github:logos-co/logos-package-manager-module/a1a5caba057fb55eb0b69efa0b18047c10ffbe47#lidl"
+  },
+  {
+    "name": "rln_lez_module",
+    "status": "ok",
+    "commit": "215be96b8b115741c332d53fa03f6d6f31207044",
+    "ref": "github:logos-co/logos-rln-lez-module/215be96b8b115741c332d53fa03f6d6f31207044#lidl"
+  },
+  {
+    "name": "rln_module",
+    "status": "ok",
+    "commit": "3ecb3ee35697700d90d9b1d004cfd5c2e2064358",
+    "ref": "github:logos-co/logos-rln-module/3ecb3ee35697700d90d9b1d004cfd5c2e2064358#lidl"
   },
   {
     "name": "signer_manager_module",
@@ -224,8 +248,8 @@
   {
     "name": "storage_module",
     "status": "ok",
-    "commit": "4b39b1f51269aa8ea3fafb11c9c341cd939ae869",
-    "ref": "github:logos-co/logos-storage-module/4b39b1f51269aa8ea3fafb11c9c341cd939ae869#lidl"
+    "commit": "bded2b231ca5ad57ddb2dc68e0d085f078f3752b",
+    "ref": "github:logos-co/logos-storage-module/bded2b231ca5ad57ddb2dc68e0d085f078f3752b#lidl"
   },
   {
     "name": "token_list_module",

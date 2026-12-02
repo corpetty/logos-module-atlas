@@ -7,18 +7,18 @@
 |---|---|
 | Type | `core` · interface `universal` · c++ |
 | Stack | [platform](../../stacks/platform.md) · category `security` |
-| Availability | bundled in Basecamp 0.3.2 (v1.0.0) |
-| Source | [logos-co/logos-capability-module@1a1b8b5](https://github.com/logos-co/logos-capability-module/tree/1a1b8b5a1167931afbf41ebaafbe76034e6357a0) |
-| Pinned by | logos-co/logos-basecamp@0.3.2 flake.lock (logos-capability-module) |
+| Availability | bundled in Basecamp 0.4.0 (v1.0.0) |
+| Source | [logos-co/logos-capability-module@0edae0e](https://github.com/logos-co/logos-capability-module/tree/0edae0eed8f7475f8e48e0202388f968865b2736) |
+| Pinned by | logos-co/logos-basecamp@0.4.0 flake.lock (logos-capability-module) |
 | Depends on | — |
 | Required by | — |
 
 ## Read these first
 
 1. **Contract** — [`capability_module.lidl`](capability_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`src/capability_module.lidl`](https://github.com/logos-co/logos-capability-module/blob/1a1b8b5a1167931afbf41ebaafbe76034e6357a0/src/capability_module.lidl). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`src/capability_module.lidl`](https://github.com/logos-co/logos-capability-module/blob/0edae0eed8f7475f8e48e0202388f968865b2736/src/capability_module.lidl). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/platform.md](../../stacks/platform.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-capability-module/blob/1a1b8b5a1167931afbf41ebaafbe76034e6357a0/README.md), [`docs/docs.md`](https://github.com/logos-co/logos-capability-module/blob/1a1b8b5a1167931afbf41ebaafbe76034e6357a0/docs/docs.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-capability-module/blob/0edae0eed8f7475f8e48e0202388f968865b2736/README.md), [`docs/docs.md`](https://github.com/logos-co/logos-capability-module/blob/0edae0eed8f7475f8e48e0202388f968865b2736/docs/docs.md)
 
 ## API at a glance
 
@@ -30,4 +30,4 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["capability_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-capability-module/1a1b8b5a1167931afbf41ebaafbe76034e6357a0#lidl' --no-link --print-out-paths`
+- Contract from source: `nix build 'github:logos-co/logos-capability-module/0edae0eed8f7475f8e48e0202388f968865b2736#lidl' --no-link --print-out-paths`
