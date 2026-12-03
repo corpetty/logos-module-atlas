@@ -1,0 +1,20 @@
+// Extracted by logos-module-atlas from logos-co/openmetrics-ui@d21264d0acd6:src/openmetrics_ui.rep
+// https://github.com/logos-co/openmetrics-ui/blob/d21264d0acd6b698957f4a9e161e78d66d0d4e1e/src/openmetrics_ui.rep
+
+class OpenmetricsUi
+{
+    PROP(QString state="starting" READONLY)
+    PROP(QString statusText="" READONLY)
+    PROP(QString grafanaUrl="" READONLY)
+    PROP(QString prometheusUrl="" READONLY)
+    PROP(QString metricsUrl="" READONLY)
+    PROP(QString scrapedModules="[]" READONLY)
+    PROP(QString dataDir="" READONLY)
+    PROP(QString versions="" READONLY)
+    PROP(QString summary="{}" READONLY)
+
+    SLOT(bool restart())
+    SLOT(bool stop())
+    SLOT(bool rescan())
+    SLOT(bool openDashboard(QString uid))
+}

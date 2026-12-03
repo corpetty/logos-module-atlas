@@ -122,7 +122,7 @@ repos and remain under their terms. Each one names its source repo and commit.
 ## Modules
 
 <!-- registry:start -->
-_Generated 2026-12-02 from Basecamp [0.4.0](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-12-02T00:52)._
+_Generated 2026-12-03 from Basecamp [0.4.0](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-12-03T06:42)._
 
 ### [Blockchain & LEZ](stacks/blockchain-lez.md)
 
@@ -131,9 +131,9 @@ _Generated 2026-12-02 from Basecamp [0.4.0](https://github.com/logos-co/logos-ba
 | [`amm_module`](modules/amm_module/README.md) | core | 0.3.0 | catalog | [lidl](modules/amm_module/amm_module.lidl) | Core module for the Logos DEX (AMM) — on-chain pool resolution, swaps, and liquidity. |
 | [`amm_ui`](modules/amm_ui/README.md) | ui_qml | 0.3.0 | catalog | — | Trade tokens and provide liquidity on the Logos DEX. |
 | [`blockchain_module`](modules/blockchain_module/README.md) | core | 0.4.0 | catalog | [lidl](modules/blockchain_module/blockchain_module.lidl) | Logos blockchain node for logos-core |
-| [`blockchain_ui`](modules/blockchain_ui/README.md) | ui_qml | 0.4.0 | catalog | — | Blockchain UI module for the Logos application |
+| [`blockchain_ui`](modules/blockchain_ui/README.md) | ui_qml | 0.4.1 | catalog | — | Blockchain UI module for the Logos application |
 | [`lez_core`](modules/lez_core/README.md) | core | 0.8.0 | catalog | [lidl](modules/lez_core/lez_core.lidl) | Logos Execution Zone Core Module for Logos Core |
-| [`lez_explorer_ui`](modules/lez_explorer_ui/README.md) | ui_qml | 1.4.0 | catalog | — | Logos Execution Zone Block Explorer |
+| [`lez_explorer_ui`](modules/lez_explorer_ui/README.md) | ui_qml | 1.4.1 | catalog | — | Logos Execution Zone Block Explorer |
 | [`lez_indexer_module`](modules/lez_indexer_module/README.md) | core | 1.2.1 | catalog | [lidl](modules/lez_indexer_module/lez_indexer_module.lidl) | Logos Execution Zone Indexer Module for Logos Core |
 | [`lez_wallet_ui`](modules/lez_wallet_ui/README.md) | ui_qml | 1.4.0 | catalog | — | Execution Zone Wallet UI module for the Logos application |
 | [`logos_execution_zone`](modules/logos_execution_zone/README.md) | core | 1.0.0 | catalog | [lidl](modules/logos_execution_zone/logos_execution_zone.lidl) | Logos Execution Zone Module for Logos Core |
@@ -227,6 +227,7 @@ _Generated 2026-12-02 from Basecamp [0.4.0](https://github.com/logos-co/logos-ba
 | [`capability_module`](modules/capability_module/README.md) | core | 1.0.0 | bundled | [lidl](modules/capability_module/capability_module.lidl) | Coordinates permissions between modules |
 | [`modules_state`](modules/modules_state/README.md) | core | 0.1.0 | bundled | [lidl](modules/modules_state/modules_state.lidl) | Read-only registry of module lifecycle state |
 | [`openmetrics`](modules/openmetrics/README.md) | core | 0.1.2 | catalog | [lidl](modules/openmetrics/openmetrics.lidl) | Serves an OpenMetrics /metrics endpoint by scraping modules that implement collectMetrics() |
+| [`openmetrics_ui`](modules/openmetrics_ui/README.md) | ui_qml | 0.1.0 | catalog | — | Prometheus + Grafana for Logos modules: scrapes every loaded module through openmetrics and shows Grafana dashboards, with a Logos Delive… |
 | [`package_downloader`](modules/package_downloader/README.md) | core | 1.0.0 | bundled | [lidl](modules/package_downloader/package_downloader.lidl) | Online package catalog and download service |
 | [`package_manager`](modules/package_manager/README.md) | core | 1.0.0 | bundled | [lidl](modules/package_manager/package_manager.lidl) | Plugin manager for the Logos system |
 | [`package_manager_ui`](modules/package_manager_ui/README.md) | ui_qml | 1.0.0 | bundled | — | Package Manager UI plugin for managing plugins and packages |

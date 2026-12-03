@@ -14,7 +14,7 @@
 | Source | [logos-co/openmetrics-module@802012a](https://github.com/logos-co/openmetrics-module/tree/802012aabbc63e24755251e0b1419769dda68715) |
 | Pinned by | logos-co/logos-modules-release@7d79f9f5f048 submodules/openmetrics-module (tag openmetrics-v0.1.2) |
 | Depends on | — |
-| Required by | — |
+| Required by | [`openmetrics_ui`](../openmetrics_ui/README.md) |
 
 ## Read these first
 
