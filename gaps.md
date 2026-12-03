@@ -7,7 +7,7 @@ Checked **2026-12-02**. This compares the v0.4 testnet scope in
 (`app_manager_ui`, `capability_module`, `intents_module`, `modules_state`, `package_downloader`, `package_manager`,
 `package_manager_ui`, `storage_module`) and the 74 packages in
 [`logos-co/logos-modules-release`](https://github.com/logos-co/logos-modules-release)
-([index](https://github.com/logos-co/logos-modules-release/releases/download/index/index.json), 2026-12-02T14:27Z),
+([index](https://github.com/logos-co/logos-modules-release/releases/download/index/index.json), 2026-12-03T06:42Z),
 81 modules in all. The [v0.4 release notes](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04-release.md)
 (`3ab0b12`, 2026-11-16, written before the release) and the per-track
 [v0.4 deliverable pages](https://github.com/logos-co/roadmap/tree/20128da453d216b822ffc743854d8cc3a65de1af/content/logoscore/roadmap/testnet_v0.4)
@@ -51,8 +51,8 @@ version placeholders.
 | Basecamp: package signature checks, trusted keys | **Shipped in Basecamp, unused in practice**: no package published since 2026-11-23 is signed, so every new install warns | `package_manager` 1.0.0, bundled | [§ Basecamp](#basecamp-improvements) |
 | Basecamp: in-app Basecamp updates | **Absent** | [logos-basecamp#319](https://github.com/logos-co/logos-basecamp/issues/319), [#523](https://github.com/logos-co/logos-basecamp/pull/523), both open | [§ Basecamp](#basecamp-improvements) |
 | Basecamp: prompt to kill modules slow to unload | **Absent**. A UI plugin gets a 10 s grace and is then torn down without a prompt | logos-basecamp #532 | [§ Basecamp](#basecamp-improvements) |
-| Blockchain: eras | **Shipped** in node 0.4.0 | `blockchain_module` 0.4.0, `blockchain_ui` 0.4.0 | [§ Eras](#eras) |
-| LEZ: actors, private fees, atomic deposits | **Shipped** in LEZ v0.4.1. Deposits start on the base layer, through `blockchain_module` | `lez_core` 0.8.0, `lez_wallet_ui` 1.4.0, `blockchain_ui` 0.4.0 | [§ LEZ](#lez) |
+| Blockchain: eras | **Shipped** in node 0.4.0 | `blockchain_module` 0.4.0, `blockchain_ui` 0.4.1 | [§ Eras](#eras) |
+| LEZ: actors, private fees, atomic deposits | **Shipped** in LEZ v0.4.1. Deposits start on the base layer, through `blockchain_module` | `lez_core` 0.8.0, `lez_wallet_ui` 1.4.0, `blockchain_ui` 0.4.1 | [§ LEZ](#lez) |
 | LEZ sequencer as a Core module | **Shipped inside `lez_core`**, not as its own package. Whether the public testnet's sequencers run this way is **unverified** | `lez_core` 0.8.0, `lez_explorer_ui` 1.4.1 | [§ LEZ](#lez) |
 | Delivery: Messaging API GA | **Mostly shipped**: `send` returns the hash and fails fast; no Store backfill; GA and the tech-debt target closed. The target architecture is still open, and the module locks an untagged logos-delivery commit, not a release | `delivery_module` 0.4.0 | [§ Delivery](#delivery-ga) |
 | Chat: self-healing groups, fork tools | **Partial**: SDS and fork detection are in libchat, but `chat_module` drops the sync events and never asks to re-add. No Ordering Policy | `chat_module` 0.4.0, `chat_ui` 0.4.0 | [§ Chat](#chat-self-healing-groups) |
@@ -233,7 +233,7 @@ Notes:
   The catalog still offers older `blockchain_module` versions. Whether 0.3.7 follows the fork is **unverified**.
 - The module's only era surface is `get_time_info`, which now returns `era_timings`
   ([header](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/src/logos_blockchain_module.h#L214-L218)).
-  `blockchain_ui` 0.4.0 shows it.
+  `blockchain_ui` 0.4.1 shows it.
 
 ## LEZ
 
@@ -254,9 +254,9 @@ node does not interoperate with older LEZ networks.
 - **Atomic deposits:** [LEZ#994](https://github.com/logos-blockchain/logos-execution-zone/pull/994)
   mints a deposit in the block pinned to it, and falls back to finality if the pin's signatures miss.
   - `lez_core` has only `bridge_withdraw`. A deposit starts in `blockchain_module` (`channel_deposit`),
-    through `blockchain_ui` 0.4.0's
-    [deposit wizard](https://github.com/logos-blockchain/logos-blockchain-ui/blob/2e79265609370e6ce04440b3ab744ed9144294d1/src/qml/views/ChannelDepositView.qml#L11-L15).
-  - Its LEZ preset is channel [`0404…04`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/2e79265609370e6ce04440b3ab744ed9144294d1/metadata.json#L18),
+    through `blockchain_ui` 0.4.1's
+    [deposit wizard](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/qml/views/ChannelDepositView.qml#L11-L15).
+  - Its LEZ preset is channel [`0404…04`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/metadata.json#L18),
     while LEZ v0.4.1's `networks/testnet.json` says `0101…01`. Which one the live testnet uses is
     **unverified**.
 - **Sequencer as a Core module: inside `lez_core`.**

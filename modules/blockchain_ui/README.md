@@ -8,19 +8,19 @@
 | Type | `ui_qml` · qml |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `blockchain` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.4.0** (released 2026-11-30) · all: 0.4.0, 0.3.5, 0.3.2, 0.3.1, 0.3.0, 0.2.1, 0.2.1-rc.3, 0.2.0, 0.1.3-rc.13, 0.0.999 |
+| Catalog version | **0.4.1** (released 2026-12-02) · all: 0.4.1, 0.4.0, 0.3.5, 0.3.2, 0.3.1, 0.3.0, 0.2.1, 0.2.1-rc.3, 0.2.0, 0.1.3-rc.13, 0.0.999 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [blockchain_ui-v0.4.0](https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.0/blockchain_ui-0.4.0.lgx) · sha256 `1ba0972a2137d92c…` |
-| Source | [logos-blockchain/logos-blockchain-ui@2e79265](https://github.com/logos-blockchain/logos-blockchain-ui/tree/2e79265609370e6ce04440b3ab744ed9144294d1) |
-| Pinned by | logos-co/logos-modules-release@da660bcd93ae submodules/logos-blockchain-ui (tag blockchain_ui-v0.4.0) |
+| Package | [blockchain_ui-v0.4.1](https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.1/blockchain_ui-0.4.1.lgx) · sha256 `3068f01a253b2410…` |
+| Source | [logos-blockchain/logos-blockchain-ui@317d288](https://github.com/logos-blockchain/logos-blockchain-ui/tree/317d288960c9626a41d08dad9e6deab84ee650b0) |
+| Pinned by | logos-co/logos-modules-release@9e37201ea422 submodules/logos-blockchain-ui (tag blockchain_ui-v0.4.1) |
 | Depends on | [`blockchain_module`](../blockchain_module/README.md) `>=0.4.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/BlockchainBackend.rep`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/2e79265609370e6ce04440b3ab744ed9144294d1/src/BlockchainBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/BlockchainBackend.rep`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/BlockchainBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/2e79265609370e6ce04440b3ab744ed9144294d1/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/README.md)
 
 ## API at a glance
 
@@ -33,14 +33,19 @@
 | `useGeneratedConfig` | `useGeneratedConfig: bool` | property |
 | `generatedUserConfigPath` | `generatedUserConfigPath: QString` | property (read-only) |
 | `configState` | `configState: ConfigState` | property (read-only) |
+| `expectedKeystorePath` | `expectedKeystorePath: QString` | property (read-only) |
+| `preUpgradeBackupPath` | `preUpgradeBackupPath: QString` | property (read-only) |
 | `configPowSection` | `configPowSection: QVariantMap` | property (read-only) |
 | `nodeDataDir` | `nodeDataDir: QString` | property (read-only) |
+| `databaseResetError` | `databaseResetError: QString` | property (read-only) |
+| `databaseDamaged` | `databaseDamaged: bool` | property (read-only) |
 | `nodeKeystorePath` | `nodeKeystorePath: QString` | property (read-only) |
 | `keysBackedUp` | `keysBackedUp: bool` | property (read-only) |
 | `bootstrapPeers` | `bootstrapPeers: QStringList` | property (read-only) |
 | `lezChannelId` | `lezChannelId: QString` | property (read-only) |
 | `setupInProgress` | `setupInProgress: bool` | property |
 | `accountRows` | `accountRows: QVariantList` | property |
+| `accountBalances` | `accountBalances: QVariantMap` | property (read-only) |
 | `claimableTickets` | `claimableTickets: int` | property |
 | `soonestExpirySlots` | `soonestExpirySlots: int` | property |
 | `soonestExpiryCount` | `soonestExpiryCount: int` | property |
@@ -87,6 +92,8 @@
 | `powClaimTargets` | `powClaimTargets: QVariantList` | property (read-only) |
 | `startBlockchain` | `startBlockchain()` | slot |
 | `stopBlockchain` | `stopBlockchain()` | slot |
+| `restartBlockchain` | `restartBlockchain()` | slot |
+| `resetDatabase` | `resetDatabase(QString path)` | slot |
 | `refreshAccounts` | `refreshAccounts()` | slot |
 | `getBalance` | `getBalance(QString addressHex) -> QVariantMap` | slot |
 | `transferFunds` | `transferFunds(QString fromKeyHex, QString toKeyHex, QString amountStr) -> QVariantMap` | slot |
@@ -110,6 +117,7 @@
 | `getConfigWalletKeys` | `getConfigWalletKeys(QString configPath) -> QVariantMap` | slot |
 | `getPowConfig` | `getPowConfig(QString configPath) -> QVariantMap` | slot |
 | `powConfigure` | `powConfigure(QString configPath, QString configJson) -> QVariantMap` | slot |
+| `powConfigureAndRestart` | `powConfigureAndRestart(QString configJson) -> QVariantMap` | slot |
 | `backupKeystore` | `backupKeystore(QString destinationPath) -> QVariantMap` | slot |
 | `getKeystoreKeys` | `getKeystoreKeys(QString configPath) -> QVariantMap` | slot |
 | `setClaimHistoryFilter` | `setClaimHistoryFilter(int mode)` | slot |
@@ -123,5 +131,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-blockchain/logos-blockchain-ui/2e79265609370e6ce04440b3ab744ed9144294d1#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install blockchain_ui --version 0.4.0`
+- Contract from source: `nix build 'github:logos-blockchain/logos-blockchain-ui/317d288960c9626a41d08dad9e6deab84ee650b0#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install blockchain_ui --version 0.4.1`
