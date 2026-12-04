@@ -7,17 +7,17 @@
 |---|---|
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [platform](../../stacks/platform.md) · category `ui` |
-| Availability | bundled in Basecamp 0.4.0 (v1.0.0) |
-| Source | [logos-co/logos-app-manager-ui@ae5a7c0](https://github.com/logos-co/logos-app-manager-ui/tree/ae5a7c0d01a92fec217f1f76d0a28e77cb180f74) |
-| Pinned by | logos-co/logos-basecamp@0.4.0 flake.lock (logos-app-manager-ui) |
+| Availability | bundled in Basecamp 0.4.1 (v1.0.0) |
+| Source | [logos-co/logos-app-manager-ui@84d5546](https://github.com/logos-co/logos-app-manager-ui/tree/84d5546c8b8f34ba37e1d4087e6373e81450154e) |
+| Pinned by | logos-co/logos-basecamp@0.4.1 flake.lock (logos-app-manager-ui) |
 | Depends on | [`package_manager`](../package_manager/README.md), [`package_downloader`](../package_downloader/README.md) |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/app_manager_ui.rep`](https://github.com/logos-co/logos-app-manager-ui/blob/ae5a7c0d01a92fec217f1f76d0a28e77cb180f74/src/app_manager_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/app_manager_ui.rep`](https://github.com/logos-co/logos-app-manager-ui/blob/84d5546c8b8f34ba37e1d4087e6373e81450154e/src/app_manager_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/platform.md](../../stacks/platform.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-app-manager-ui/blob/ae5a7c0d01a92fec217f1f76d0a28e77cb180f74/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-app-manager-ui/blob/84d5546c8b8f34ba37e1d4087e6373e81450154e/README.md)
 
 ## API at a glance
 
@@ -70,4 +70,4 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-app-manager-ui/ae5a7c0d01a92fec217f1f76d0a28e77cb180f74#lidl' --no-link --print-out-paths`
+- Contract from source: `nix build 'github:logos-co/logos-app-manager-ui/84d5546c8b8f34ba37e1d4087e6373e81450154e#lidl' --no-link --print-out-paths`

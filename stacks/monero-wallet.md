@@ -1,8 +1,8 @@
 # Monero wallet stack
 
-**Pinned at:** Basecamp 0.4.0 (`4ae39f3`); monero_node_module 0.2.0 (`179c0a8`), monero_wallet_backend 0.2.0 (`34f2c86`), monero_wallet_cli 0.2.0 (`f1ea8a4`), monero_wallet_core_module 0.2.0 (`590f065`), monero_wallet_ui 0.2.0 (`c90c102`), monerod_module 0.2.0 (`b921a3f`), monerod_ui 0.2.0 (`1068ae8`).
+**Pinned at:** Basecamp 0.4.1 (`eb28eda`); monero_node_module 0.2.0 (`179c0a8`), monero_wallet_backend 0.2.0 (`34f2c86`), monero_wallet_cli 0.2.0 (`f1ea8a4`), monero_wallet_core_module 0.2.0 (`590f065`), monero_wallet_ui 0.2.0 (`c90c102`), monerod_module 0.2.0 (`b921a3f`), monerod_ui 0.2.0 (`1068ae8`).
 
-Seven catalog packages, none bundled in Basecamp 0.4.0, all `0.2.0`, published 2026-11-28 (the
+Seven catalog packages, none bundled in Basecamp 0.4.1, all `0.2.0`, published 2026-11-28 (the
 previous release, 0.1.1, was 2026-10-07). What 0.2.0 changed from 0.1.1:
 
 - **"Use Tor for"** (`all`, `identifying` or `none`, per network) now decides where wallet2
@@ -178,7 +178,7 @@ by anyone.
 **Inter-module access.** Basecamp's `--access-policy` is still **off by default** (0.4.0 restricts
 only `package_manager` and `package_downloader`): any loaded module may call any other. With
 `enforce`, a module may call only what its `metadata.json` declares
-([Basecamp README L421-482](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/README.md#L421-L482)).
+([Basecamp README L421-482](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/README.md#L421-L482)).
 `monerod_module` calls `tor_module` by name without declaring it, so under `enforce` that call
 should be refused and `txProxy` falls back to `127.0.0.1:9250` (inferred, not run). Whether the
 derived allow-list admits the node module's *optional* `monerod_module` is unverified.
@@ -415,13 +415,13 @@ its password sheet, and answers `ok:true` only when *that* wallet ends up open; 
 "another wallet is already open", "a different wallet was opened", wrong password and similar
 provider errors reach you as `failed`; no wallet app installed ⇒ `unavailable`
 ([QML L147-162, L290-301](https://github.com/logos-co/logos-monero-wallet-ui/blob/c90c10293153e33de183d76e1604e8cb86bb892e/qml/MoneroWalletView.qml#L147-L301),
-[intent error codes](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/docs/app-to-app-intents.md#L158-L181)).
+[intent error codes](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md#L158-L181)).
 Requires `"uses": [{"intent": "monero.wallet.unlock"}]` (objects, not strings) in the ui_qml
 `metadata.json`. Get wallet names from `list_wallets()`. `monero.accounts.manage` (handoff) just
 brings wallet management up. The wallet UI provides these on the screens' (QML) intent path;
 Basecamp 0.4.0's new `intents_module` path for app backends and core modules sees only its own
 providers, so ask from your `ui_qml`, not from your core module
-([intents doc L327-350](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/docs/app-to-app-intents.md#L327-L350)).
+([intents doc L327-350](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md#L327-L350)).
 
 **Unlocking yourself (custodian).** Requires enrolment (§4) and passes the password as a plain
 string arg your UI → your module → backend → core, across process boundaries for out-of-process

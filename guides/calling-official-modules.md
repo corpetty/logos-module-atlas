@@ -1,8 +1,8 @@
 # Calling an official module from your own module
 
-How a third-party Logos module depends on, and calls, a module from the Basecamp 0.4.0 catalog: what to declare, how to get the contract, the call and event patterns in each SDK, what the callee learns about you, and when to hand the user to another app's UI instead. It ends with Muster as a worked example.
+How a third-party Logos module depends on, and calls, a module from the Basecamp 0.4.1 catalog: what to declare, how to get the contract, the call and event patterns in each SDK, what the callee learns about you, and when to hand the user to another app's UI instead. It ends with Muster as a worked example.
 
-**Verified against** (2026-12-02): Basecamp `0.4.0` ([4ae39f3][bc]), logos-module-builder `0.4.0` (`c1572d8f`, which locks the same SDK set as `0.3.3`), logos-cpp-sdk `3bf5365c` (Basecamp's `05e14426` differs only in doctests), logos-rust-sdk `040e94e8`, logos-protocol `0.9.0` (`9d59f5de`), logos-view-module-runtime `9b8201cc`, liblogos `af19e519`, corpetty/logos-nim-sdk `70c586e7`, capability_module `0edae0e`, intents_module 0.1.0 (`76b1901`), signer_manager_module 0.2.1 (`152c96d`), keystore_module 0.2.1 (`de0b8a1`), tx_sender_module 0.2.0 (`f1754c3`), evm_signer_ui 0.2.1 (`4b4b196`), monero_wallet_backend 0.2.0 (`34f2c86`) and monero_wallet_core_module 0.2.0 (`590f065`).
+**Verified against** (2026-12-04): Basecamp `0.4.1` ([eb28eda][bc]), logos-module-builder `0.4.0` (`c1572d8f`, which locks the same SDK set as `0.3.3`), logos-cpp-sdk `3bf5365c` (Basecamp's `05e14426` differs only in doctests), logos-rust-sdk `040e94e8`, logos-protocol `0.9.0` (`9d59f5de`), logos-view-module-runtime `9b8201cc`, liblogos `af19e519`, corpetty/logos-nim-sdk `70c586e7`, capability_module `0edae0e`, intents_module 0.1.0 (`76b1901`), signer_manager_module 0.2.1 (`152c96d`), keystore_module 0.2.1 (`de0b8a1`), tx_sender_module 0.2.0 (`f1754c3`), evm_signer_ui 0.2.1 (`4b4b196`), monero_wallet_backend 0.2.0 (`34f2c86`) and monero_wallet_core_module 0.2.0 (`590f065`).
 
 Everything marked **unverified** was not checked. Behaviour marked "measured on 0.3.2" comes from [#6][a6] and was not re-measured on 0.4.0. Nothing in this revision was built or run: the 0.4.0 facts come from reading the sources at the commits above. First written 2026-10-01 against Basecamp 0.3.1 (`aeb8192`), and revised for 0.3.2 (`f2fae63`).
 
@@ -212,6 +212,8 @@ Gaps to know about:
 | QML only | `logos.callModuleAsync("signer_manager_module", "accounts", [], function(json) {...}, 30000)` | Holds the call until the module appears, and since 0.4.0 the deadline also bounds the remote call, which the SDK's 20 s default used to cut off ([LogosQmlBridge.cpp][qml-timeout]). The callback receives a JSON **string**. `logos.callModule(...)` is the synchronous form: avoid it at startup ([LogosQmlBridge.h][qml-call]). A provider's refusal comes back as the bridge's error payload: "Method not found" for `unknown_method`, "Call refused" for `invalid_args`/`dispatch_failed` ([LogosQmlBridge.cpp][qml-refusal]). **Deprecated in 0.4.0** (below) |
 | C++ backend in `ui-host` (`interface: "universal"` + `codegen.rep`) | `modules().signer_manager_module.accounts()` | Qt-typed (`QString`, `qlonglong`). The dep must be in **the UI's** `dependencies` and flake inputs. This is how evm_signer_ui 0.2.1 calls the manager ([SignerView backend][esu-backend]). `ui-host` is deprecated |
 | C++ backend as a core module (`+ "backend": "module"`, builder 0.4.0) | The same calls, from `<app>_backend` | The view talks only to its backend, through the `.rep`. The backend is the app's identity for intents_module (§6). Needs a 0.4.0 host |
+
+**Only allowlisted Qt imports (0.4.1).** A view may import `QtQuick`, `QtQml`, `QtCore` (with submodules), `QML`, `Qt.labs.folderlistmodel` and `Qt.labs.qmlmodels`, and no other Qt QML module, including through `Qt.createQmlObject` ([compatibility rule 10](compatibility.md#0-the-rules-in-the-order-they-bite)).
 
 **QML access to core modules is deprecated.** In 0.4.0 a view's `logos.callModule`, `logos.callModuleAsync` and `logos.onModuleEvent` log, once per app, "DEPRECATED: … calls logos core from QML … QML access to logos core is removed in the next breaking release" ([LogosQmlBridge.cpp][qml-deprecated]). A view whose backend is a module gets a bridge with no core access at all. Move such calls into a backend module.
 
@@ -443,22 +445,22 @@ By reading the manifests and sources:
 
 ---
 
-[bc]: https://github.com/logos-co/logos-basecamp/tree/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c
-[int]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/docs/app-to-app-intents.md
-[int-limits]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/docs/app-to-app-intents.md#L211-L226
-[int-confirm]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/docs/app-to-app-intents.md#L183-L209
-[int-9]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/docs/app-to-app-intents.md#L327-L355
+[bc]: https://github.com/logos-co/logos-basecamp/tree/eb28eda096c3759eb34ab0d22556370bc8986360
+[int]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md
+[int-limits]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md#L211-L226
+[int-confirm]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md#L183-L209
+[int-9]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md#L327-L355
 [int-mod]: https://github.com/logos-co/logos-intents-module/tree/76b1901b9dd6d76991ba58c1bdae78708354a8b8
 [int-mod-ask]: https://github.com/logos-co/logos-intents-module/blob/76b1901b9dd6d76991ba58c1bdae78708354a8b8/README.md#L35-L117
 [int-mod-present]: https://github.com/logos-co/logos-intents-module/blob/76b1901b9dd6d76991ba58c1bdae78708354a8b8/README.md#L119-L169
 [int-design]: https://github.com/logos-co/logos-intents-module/blob/76b1901b9dd6d76991ba58c1bdae78708354a8b8/docs/design.md
 [int-design-call]: https://github.com/logos-co/logos-intents-module/blob/76b1901b9dd6d76991ba58c1bdae78708354a8b8/docs/design.md#L24-L33
 [int-sec-req]: https://github.com/logos-co/logos-intents-module/blob/76b1901b9dd6d76991ba58c1bdae78708354a8b8/docs/security.md#L164-L194
-[bc-policy]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/main.cpp#L536-L560
-[bc-restrict]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/main.cpp#L102-L129
-[bc-backend]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PluginLoader.cpp#L189-L235
-[bc-loadpolicy]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/CoreModuleManager.cpp#L96-L142
-[bc-coredeps]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PluginLoader.cpp#L253-L332
+[bc-policy]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L536-L560
+[bc-restrict]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L102-L129
+[bc-backend]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PluginLoader.cpp#L189-L235
+[bc-loadpolicy]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/CoreModuleManager.cpp#L96-L142
+[bc-coredeps]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PluginLoader.cpp#L253-L332
 [bc-462]: https://github.com/logos-co/logos-basecamp/pull/462
 [bc-472]: https://github.com/logos-co/logos-basecamp/pull/472
 [bc-479]: https://github.com/logos-co/logos-basecamp/pull/479

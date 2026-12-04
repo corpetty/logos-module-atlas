@@ -7,9 +7,9 @@
 |---|---|
 | Type | `core` · interface `universal` · c++ |
 | Stack | [platform](../../stacks/platform.md) · category `management` |
-| Availability | bundled in Basecamp 0.4.0 (v1.0.0) |
+| Availability | bundled in Basecamp 0.4.1 (v1.0.0) |
 | Source | [logos-co/logos-package-manager-module@a1a5cab](https://github.com/logos-co/logos-package-manager-module/tree/a1a5caba057fb55eb0b69efa0b18047c10ffbe47) |
-| Pinned by | logos-co/logos-basecamp@0.4.0 flake.lock (logos-package-manager-module) |
+| Pinned by | logos-co/logos-basecamp@0.4.1 flake.lock (logos-package-manager-module) |
 | Depends on | — |
 | Required by | [`app_manager_ui`](../app_manager_ui/README.md), [`package_manager_ui`](../package_manager_ui/README.md) |
 

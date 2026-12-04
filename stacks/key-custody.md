@@ -1,6 +1,6 @@
 # Key custody across chains
 
-**Pinned at:** Basecamp 0.4.0 (`4ae39f3`), catalog index of 2026-12-02. This stack: signer_manager_module 0.2.1 (`152c96d`), keycard_module 0.2.0 (`b7d385c`), keycard_shell_module 0.2.0 (`a6db30e`), keycard_ui 0.2.0 (`4ab5170`). Read for the cross-chain summary: keystore_module 0.2.1 (`de0b8a1`), tx_sender_module 0.2.0 (`f1754c3`), evm_signer_ui 0.2.1 (`4b4b196`), evm_signer_cli 0.2.1 (`2cb46d8`), bitcoin_wallet_core_module 0.2.0 (`e80fa5e`), bitcoin_wallet_backend 0.2.0 (`207aca3`), bitcoin_wallet_ui 0.2.0 (`d73847a`), zcash_wallet_core_module 0.2.0 (`75d8218`), zcash_wallet_backend 0.2.0 (`d49db93`), zcash_wallet_ui 0.2.0 (`908ba4c`), monero_wallet_core_module 0.2.0 (`590f065`), monero_wallet_backend 0.2.0 (`34f2c86`), monero_wallet_ui 0.2.0 (`c90c102`), monero_wallet_cli 0.2.0 (`f1ea8a4`), lez_core 0.8.0 (`bffb708`).
+**Pinned at:** Basecamp 0.4.1 (`eb28eda`), catalog index of 2026-12-04. This stack: signer_manager_module 0.2.1 (`152c96d`), keycard_module 0.2.0 (`b7d385c`), keycard_shell_module 0.2.0 (`a6db30e`), keycard_ui 0.2.0 (`4ab5170`). Read for the cross-chain summary: keystore_module 0.2.1 (`de0b8a1`), tx_sender_module 0.2.0 (`f1754c3`), evm_signer_ui 0.2.1 (`4b4b196`), evm_signer_cli 0.2.1 (`2cb46d8`), bitcoin_wallet_core_module 0.2.0 (`e80fa5e`), bitcoin_wallet_backend 0.2.0 (`207aca3`), bitcoin_wallet_ui 0.2.0 (`d73847a`), zcash_wallet_core_module 0.2.0 (`75d8218`), zcash_wallet_backend 0.2.0 (`d49db93`), zcash_wallet_ui 0.2.0 (`908ba4c`), monero_wallet_core_module 0.2.0 (`590f065`), monero_wallet_backend 0.2.0 (`34f2c86`), monero_wallet_ui 0.2.0 (`c90c102`), monero_wallet_cli 0.2.0 (`f1ea8a4`), lez_core 0.8.0 (`bffb708`).
 
 Also read: [`logos-signer-interface`](https://github.com/logos-co/logos-signer-interface) at
 `d8cfff8`, the `signer.lidl` and `wallets.lidl` the signer manager is built against (its
@@ -457,7 +457,7 @@ modules**:
 
 - **Basecamp 0.4.0 runs with `--access-policy` off by default.** Any loaded module may call any
   other, except that `package_manager` and `package_downloader` are always restricted to Basecamp
-  itself ([Basecamp README L421-L463](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/README.md#L421-L463)).
+  itself ([Basecamp README L421-L463](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/README.md#L421-L463)).
   `enforce` limits each module to its declared dependencies. The keystore and both Keycard modules
   call back into the manager (`data_key`, `enroll_seed`, `forget_seed`) without declaring it, since
   the manager depends on them. Whether `enforce` admits those calls is **unverified**; if it doesn't,

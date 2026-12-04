@@ -5,7 +5,7 @@
 (`3ecb3ee`), rln_lez_module 6.3.0 (`215be96`), membership_allocation_client_module 0.3.3 (`e9cef12`),
 liblogos_rln_module 0.12.0 (`d9f8b3d`), liblogos_lez_rln_module 5.1.0 (`d9f8b3d`).
 
-Scope: Logos Basecamp 0.4.0 (`4ae39f3`, 2026-12-01) and its default catalog
+Scope: Logos Basecamp 0.4.1 (`eb28eda`, 2026-12-04) and its default catalog
 `logos-co/logos-modules-release` (index of 2026-12-02). All source facts below were read at the
 commits pinned in `registry.json` (`source.commit`); links are commit-pinned. "Unverified" = read in
 code/docs but not exercised at runtime.

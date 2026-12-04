@@ -1,8 +1,8 @@
-# Stack: Platform modules (bundled in Basecamp 0.4.0) + catalog utilities
+# Stack: Platform modules (bundled in Basecamp 0.4.1) + catalog utilities
 
-**Pinned at:** Basecamp 0.4.0 (`4ae39f3`); accounts_ui 0.4.1 (`4d51051`), app_manager_ui 1.0.0 (`ae5a7c0`), capability_module 1.0.0 (`0edae0e`), intents_module 0.1.0 (`76b1901`), modules_state 0.1.0 (`726c4b7`), openmetrics 0.1.2 (`802012a`), openmetrics_ui 0.1.0 (`d21264d`), package_downloader 1.0.0 (`cd3a504`), package_manager 1.0.0 (`a1a5cab`), package_manager_ui 1.0.0 (`6a84d7f`), tor_module 0.2.0 (`8a2ff25`), tor_ui 0.2.0 (`c1b65f3`).
+**Pinned at:** Basecamp 0.4.1 (`eb28eda`); accounts_ui 0.4.1 (`4d51051`), app_manager_ui 1.0.0 (`84d5546`), capability_module 1.0.0 (`0edae0e`), intents_module 0.1.0 (`76b1901`), modules_state 0.1.0 (`726c4b7`), openmetrics 0.1.2 (`802012a`), openmetrics_ui 0.1.0 (`d21264d`), package_downloader 1.0.0 (`cd3a504`), package_manager 1.0.0 (`a1a5cab`), package_manager_ui 1.0.0 (`ce1e3c6`), tor_module 0.2.0 (`8a2ff25`), tor_ui 0.2.0 (`c1b65f3`).
 
-What every Logos module runs next to. Basecamp 0.4.0 (tag `0.4.0` = `4ae39f3`, published 2026-12-01)
+What every Logos module runs next to. Basecamp 0.4.1 (tag `0.4.1` = `eb28eda`, published 2026-12-04)
 bakes eight packages into the app image. This doc covers seven of them, plus five catalog packages.
 The eighth, `storage_module` (3.1.0, also in the catalog), is covered in `stacks/storage.md`.
 
@@ -24,7 +24,36 @@ The eighth, `storage_module` (3.1.0, also in the catalog), is covered in `stacks
   - **accounts_ui**: AccountLog identity app with its own key vault. It now publishes on LEZ.
   - **tor_module** and **tor_ui**: Arti in-process, new.
 
-**Changes since Basecamp 0.3.2** (`f2fae63`):
+**Changes in Basecamp 0.4.1** (eight commits on 0.4.0, [compare](https://github.com/logos-co/logos-basecamp/compare/4ae39f3...eb28eda)).
+Of the bundled modules only the two installer apps moved. The rest is in the app:
+- **A new Logos signing key, and the old one is revoked because it leaked.** Basecamp now locks
+  `basecamp-installer-common` `2d471bf`, whose `logosKeys()` lists the new key and revokes the old one
+  ([Trust.cpp#L16-L26](https://github.com/logos-co/basecamp-installer-common/blob/2d471bfa94e1f4a82e48cb4f568c627563c8942e/src/Trust.cpp#L16-L26), [#615](https://github.com/logos-co/logos-basecamp/pull/615)). A package signed with the
+  revoked key counts as a failed signature: the install dialog marks it invalid and offers only Cancel,
+  unless the package is already installed ([Trust.cpp#L436-L472](https://github.com/logos-co/basecamp-installer-common/blob/2d471bfa94e1f4a82e48cb4f568c627563c8942e/src/Trust.cpp#L436-L472)).
+  Every signed version in the catalog (index 2026-12-04T13:58Z) carries the revoked key and none carries
+  the new one. That includes the latest `amm_module`, `amm_ui`, `oracle_module`, `token_module` and
+  `token_ui`, so on 0.4.1 those five cannot be newly installed until they are re-signed. This was read
+  from the source and **not run**. The catalog's `logos-repo.json` now trusts only the new key
+  ([e960992](https://github.com/logos-co/logos-modules-release/commit/e960992cd4347d3ee847dcbb789884aae0c6bf8f)).
+- **Apps may import only allowlisted Qt QML modules:** `QtQuick`, `QtQml` and `QtCore` (with their
+  submodules), `QML`, `Qt.labs.folderlistmodel` and `Qt.labs.qmlmodels`
+  ([AllowedQtModules.h#L18-L29](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/restricted/AllowedQtModules.h#L18-L29), [#609](https://github.com/logos-co/logos-basecamp/pull/609)).
+  Any other Qt module is "not installed", whether a file imports it or `Qt.createQmlObject` does, and
+  the app no longer ships QtWebView or QtWebEngine. Of the catalog's 27 `ui_qml` apps only
+  `openmetrics_ui` is affected: its embedded browser builds a `WebView` at run time, so on 0.4.1 it
+  falls back to "embedded browser unavailable"
+  ([Main.qml#L110-L116](https://github.com/logos-co/openmetrics-ui/blob/d21264d0acd6b698957f4a9e161e78d66d0d4e1e/src/qml/Main.qml#L110-L116)).
+  The others import only allowlisted modules outside their tests (checked by grep at each pinned commit).
+- **App Manager and Package Manager say why a version can't be installed** ("Can't upgrade", "Not
+  available", and the reason) instead of offering an action that Basecamp's dialog then refused
+  ([app_manager_ui 0affd87](https://github.com/logos-co/logos-app-manager-ui/commit/0affd87),
+  [package_manager_ui ce1e3c6](https://github.com/logos-co/logos-package-manager-ui/commit/ce1e3c6),
+  [#595](https://github.com/logos-co/logos-basecamp/issues/595)). Links below at their 0.4.0 commits point at files 0.4.1 did not change.
+- Smaller fixes: the welcome page says when an app can't upgrade ([#604](https://github.com/logos-co/logos-basecamp/pull/604)), and a dragged
+  tab lands where it is dropped ([#607](https://github.com/logos-co/logos-basecamp/pull/607)).
+
+**Changes since Basecamp 0.3.2** (`f2fae63`), in 0.4.0:
 - **Source changes.** `capability_module` (`1a1b8b5` → `0edae0e`) and `modules_state` (`c70da49` →
   `726c4b7`) changed only CI and doctests. `package_manager` (`4c5fa07` → `a1a5cab`) only relocked
   lgpm. The behaviour changes are in four places:
@@ -68,39 +97,39 @@ them:
 | `capability_module` | core | token broker; access-rule store | per-module auth tokens (via host services) | — | 1.0.0, bundled `logos-capability-module@0edae0e` |
 | `intents_module` | core (single dispatch) | broker for person-mediated requests: registry of `uses`/`provides`, pending → chooser → delivery → result for the requester alone | no (a presenter secret in memory) | — (apps bind its contract, never depend on it) | 0.1.0, bundled `logos-intents-module@76b1901` |
 | `modules_state` | core (`concurrency: single`) | lifecycle registry + `module_state_changed` | no | — | 0.1.0, bundled `logos-modules-state-module@726c4b7` |
-| `package_manager_ui` | ui_qml, `"backend": "module"` | Package Manager app; backend `package_manager_ui_backend` | no | `package_manager`, `package_downloader` | 1.0.0, bundled `logos-package-manager-ui@6a84d7f` |
-| `app_manager_ui` | ui_qml, `"backend": "module"` | App Manager app (apps: install, upgrade, remove); provides `apps.install`, `apps.search` | no | `package_manager`, `package_downloader` | 1.0.0, bundled `logos-app-manager-ui@ae5a7c0` |
+| `package_manager_ui` | ui_qml, `"backend": "module"` | Package Manager app; backend `package_manager_ui_backend` | no | `package_manager`, `package_downloader` | 1.0.0, bundled `logos-package-manager-ui@ce1e3c6` |
+| `app_manager_ui` | ui_qml, `"backend": "module"` | App Manager app (apps: install, upgrade, remove); provides `apps.install`, `apps.search` | no | `package_manager`, `package_downloader` | 1.0.0, bundled `logos-app-manager-ui@84d5546` |
 | `openmetrics` | core | OpenMetrics `/metrics` HTTP endpoint scraping listed modules | no | interface dep `metrics_source` | catalog 0.1.2 (`openmetrics-module@802012a`) |
 | `openmetrics_ui` | ui_qml | "Metrics": finds every module with metrics, runs local Prometheus + Grafana | no (Grafana `admin`/`admin`) | `openmetrics` | catalog 0.1.0 (`openmetrics-ui@d21264d`), released 2026-12-02 |
 | `accounts_ui` | ui_qml | create/import/observe Logos accounts, publish AccountLogs to the LEZ account registry | **yes**: scrypt-sealed vault, one file per account | `lez_core`, `libp2p_module` | catalog 0.4.1 (`logos-accounts-ui@4d51051`); darwin-arm64, linux-amd64, linux-arm64 only |
 | `tor_module` | core (rust cdylib, `concurrency: single`) | Arti in-process: HTTP over IPC per caller, loopback SOCKS port (on by default, 127.0.0.1:9250); management gated to `tor_ui` | no keys (Arti guard state + directory cache only) | — | catalog 0.2.0 (`logos-tor-module@8a2ff25`) |
 | `tor_ui` | ui_qml | Tor app: status, apps using Tor, usage, SOCKS toggle, Reconnect, Forget Tor's data, log; provides `tor.manage` | no | `tor_module ~0.2.0` | catalog 0.2.0 (`logos-tor-ui@c1b65f3`) |
 
-Bundled list: [flake.nix#L268-L277](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/flake.nix#L268-L277)
+Bundled list: [flake.nix#L268-L277](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/flake.nix#L268-L277)
 (`installedDistributed`: package_manager, package_downloader, capability_module, intents_module,
 modules_state, package_manager_ui, app_manager_ui, storage_module). The standalone (`--module`) build
 bundles only package_manager, capability_module, intents_module and modules_state
-([L289-L298](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/flake.nix#L289-L298)).
+([L289-L298](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/flake.nix#L289-L298)).
 `json_rpc_bridge` is gone from the catalog repo (see Gotchas).
 
 ## Where things live (Basecamp 0.4.0)
 
 | path | contents | source |
 |---|---|---|
-| `<app>/../modules`, `<app>/../plugins` | **embedded** (read-only) core modules / UI plugins: the bundled eight | [LogosBasecampPaths.h#L95-L108](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/utils/LogosBasecampPaths.h#L95-L108) |
-| `<base>/modules`, `<base>/plugins` | **user**-installed packages | [L51-L60](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/utils/LogosBasecampPaths.h#L51-L60) |
-| `<base>/set-aside/` | copies of Basecamp's own apps found in the user dirs, moved out before anything loads | [L62-L67](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/utils/LogosBasecampPaths.h#L62-L67) |
-| `<base>/keyring/` | the trusted publishers (package_manager's keyring), seeded with the Logos key | [PackageCoordinator.cpp#L2586-L2593](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PackageCoordinator.cpp#L2586-L2593) |
-| `<base>/module_data/<module>/<instanceId>/` | each module's `instancePersistencePath()` (e.g. `repositories.json`, Tor's `arti/`) | [app/main.cpp#L533-L535](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/main.cpp#L533-L535) |
-| `<base>/onboarding.ini`, `<base>/themes/` | first-run state (the download source choice), installed themes | [OnboardingState.cpp#L13](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/OnboardingState.cpp#L13) |
+| `<app>/../modules`, `<app>/../plugins` | **embedded** (read-only) core modules / UI plugins: the bundled eight | [LogosBasecampPaths.h#L95-L108](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/utils/LogosBasecampPaths.h#L95-L108) |
+| `<base>/modules`, `<base>/plugins` | **user**-installed packages | [L51-L60](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/utils/LogosBasecampPaths.h#L51-L60) |
+| `<base>/set-aside/` | copies of Basecamp's own apps found in the user dirs, moved out before anything loads | [L62-L67](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/utils/LogosBasecampPaths.h#L62-L67) |
+| `<base>/keyring/` | the trusted publishers (package_manager's keyring), seeded with the Logos key (the new one since 0.4.1) | [PackageCoordinator.cpp#L2586-L2593](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PackageCoordinator.cpp#L2586-L2593) |
+| `<base>/module_data/<module>/<instanceId>/` | each module's `instancePersistencePath()` (e.g. `repositories.json`, Tor's `arti/`) | [app/main.cpp#L533-L535](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L533-L535) |
+| `<base>/onboarding.ini`, `<base>/themes/` | first-run state (the download source choice), installed themes | [OnboardingState.cpp#L13](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/OnboardingState.cpp#L13) |
 | `<base>/logs/`, `<base>/config.yaml` | session logs (module hosts' stderr included) | README |
 
 `<base>` is Qt `AppDataLocation`: `~/.local/share/Logos/LogosBasecamp` on Linux,
 `~/Library/Application Support/Logos/LogosBasecamp` on macOS. Non-portable builds append `Dev`.
-`LOGOS_USER_DIR` or `--user-dir` overrides it ([L40-L49](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/utils/LogosBasecampPaths.h#L40-L49)).
+`LOGOS_USER_DIR` or `--user-dir` overrides it ([L40-L49](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/utils/LogosBasecampPaths.h#L40-L49)).
 Standalone mode (`--module`) defaults to `./.logos-basecamp-dev` instead.
 On startup Basecamp gives `package_manager` the user directories and sets its keyring folder
-([PackageCoordinator.cpp#L195-L199](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PackageCoordinator.cpp#L195-L199)).
+([PackageCoordinator.cpp#L195-L199](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PackageCoordinator.cpp#L195-L199)).
 
 ```mermaid
 flowchart TB
@@ -133,12 +162,13 @@ flowchart TB
 
 **Identity card.** A repository *is* the URL of its `logos-repo.json`, which holds
 `{schemaVersion, name, displayName, description, homepage, indexUrl, trustedSigners[], includesUrl?}`.
-The default catalog's card ([logos-repo.json](https://github.com/logos-co/logos-modules-release/blob/7e2acd3e696c93e54dd0ba29849e3792b61e92d6/logos-repo.json#L1-L11)):
+The default catalog's card ([logos-repo.json](https://github.com/logos-co/logos-modules-release/blob/e960992cd4347d3ee847dcbb789884aae0c6bf8f/logos-repo.json#L1-L11)):
 name `logos-modules-official`, `indexUrl`
 `https://github.com/logos-co/logos-modules-release/releases/download/index/index.json`.
-`trustedSigners` has held one DID, the official Logos release key, since `ecf12ae` (2026-10-20).
-It is the same key Basecamp ships as "Logos"
-([installer-common Trust.cpp#L16-L23](https://github.com/logos-co/basecamp-installer-common/blob/bd00a22e549a1bac940ee5e3c3b4830f1ad09774/src/Trust.cpp#L16-L23)).
+`trustedSigners` holds one DID, the official Logos release key. Since `e960992` (2026-12-03) that is
+the new key. From `ecf12ae` (2026-10-20) until then it was the key that leaked, now revoked. Basecamp
+0.4.1 ships the same pair: the new key as "Logos" and the old one revoked
+([installer-common Trust.cpp#L16-L26](https://github.com/logos-co/basecamp-installer-common/blob/2d471bfa94e1f4a82e48cb4f568c627563c8942e/src/Trust.cpp#L16-L26)).
 
 **The default repo URL is compiled into lgpd**:
 `https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json`
@@ -152,13 +182,14 @@ size, sha256, rootHash, manifest, icon?, signature?}`. `manifest` is the package
 (`name, version, type, category, main{variant: file}, dependencies, hashes{root, variants,
 variants/<v>}, manifestVersion, view?, provides?…`).
 
-The 2026-12-02T14:27Z snapshot has 74 packages and 214 versions:
-- 61 versions add `logos:<network>:<cid>` URLs: 56 on `logos.dev` and 44 on `logos.test`.
-- 9 versions carry a `signature`, all by the Logos key: delivery_module 0.3.3, blockchain_module
+The 2026-12-04T13:58Z snapshot has 74 packages and 216 versions:
+- 63 versions add `logos:<network>:<cid>` URLs: 59 on `logos.dev` and 46 on `logos.test`.
+- 9 versions carry a `signature`, all by the revoked Logos key: delivery_module 0.3.3, blockchain_module
   0.3.4, blockchain_ui 0.3.5, eth_rpc_ui 0.1.1, and the token, oracle and AMM packages.
 - Only five packages' latest releases are signed: `amm_module`, `amm_ui`, `oracle_module`,
   `token_module` and `token_ui`. Every other package's latest release is unsigned, which Basecamp
-  0.4.0's release notes acknowledge ("Packages aren't signed yet").
+  0.4.0's release notes acknowledge ("Packages aren't signed yet"). Basecamp 0.4.1 treats those five
+  signatures as failed (above).
 
 **Publishing pipeline** (`logos-co/logos-modules-release`, [README#L143-L181](https://github.com/logos-co/logos-modules-release/blob/7e2acd3e696c93e54dd0ba29849e3792b61e92d6/README.md#L143-L181)):
 each module is a git submodule. On every merge to `main` a Jenkins pipeline releases any
@@ -207,11 +238,11 @@ persisted with the repositories.
 - It starts the downloader as soon as it is loaded, then calls `startStorage()`, unless first-run
   onboarding has yet to choose the source ("Logos Storage or GitHub"). In that case nothing starts
   until the choice, which is saved before `start()`
-  ([PackageCoordinator.cpp#L316-L364](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PackageCoordinator.cpp#L316-L364),
-  [L1860-L1900](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PackageCoordinator.cpp#L1860-L1900)).
+  ([PackageCoordinator.cpp#L316-L364](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PackageCoordinator.cpp#L316-L364),
+  [L1860-L1900](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PackageCoordinator.cpp#L1860-L1900)).
 - Switching to `http` unloads `storage_module` when nothing else loaded uses it. Switching back
-  reloads it ([L1810-L1847](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PackageCoordinator.cpp#L1810-L1847),
-  [L1956-L1978](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PackageCoordinator.cpp#L1956-L1978)).
+  reloads it ([L1810-L1847](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PackageCoordinator.cpp#L1810-L1847),
+  [L1956-L1978](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PackageCoordinator.cpp#L1956-L1978)).
 
 `stacks/storage.md` covers the node side.
 
@@ -253,10 +284,10 @@ persisted with the repositories.
 4. **Launch-time integrity (Basecamp 0.4.0).** Before Basecamp loads anything from the user dirs,
    it re-hashes the package's files against the manifest lgpm wrote, and checks the signature for a
    signed one. A package edited after install is refused with a notice
-   ([InstalledIntegrity.h#L8-L16](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/utils/InstalledIntegrity.h#L8-L16)).
+   ([InstalledIntegrity.h#L8-L16](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/utils/InstalledIntegrity.h#L8-L16)).
    The core starts `capability_module` and `modules_state` itself. If the copy of either that would
    run is user-installed and fails this check, the whole user modules dir is left out for that
-   session ([main.cpp#L494-L527](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/main.cpp#L494-L527)).
+   session ([main.cpp#L494-L527](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L494-L527)).
    This catches corruption and edits. It is not a defence against a process that can write the
    user's files, which can rewrite the manifest too.
 
@@ -275,8 +306,8 @@ Use a release or AppImage build, or `nix build .#lgx` locally for dev builds.
   ([package_manager_lib.cpp#L776-L778](https://github.com/logos-co/logos-package-manager/blob/88fd48e985fb566b2dfd50b1a5b69b3264a7125e/src/package_manager_lib.cpp#L776-L778),
   [L841-L844](https://github.com/logos-co/logos-package-manager/blob/88fd48e985fb566b2dfd50b1a5b69b3264a7125e/src/package_manager_lib.cpp#L841-L844)).
 - Basecamp 0.4.0 adds three rules
-  ([InstallTrust.cpp#L14-L91](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/utils/InstallTrust.cpp#L14-L91),
-  [README#L285-L293](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/README.md#L285-L293)):
+  ([InstallTrust.cpp#L14-L91](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/utils/InstallTrust.cpp#L14-L91),
+  [README#L285-L293](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/README.md#L285-L293)):
   - **Built-in apps.** `package_manager_ui`, `app_manager_ui` and their `_backend`s never install,
     whoever signed them. A copy found in the user dirs is moved to `set-aside/` at startup.
   - **Identity names.** `core`, `core_service`, `main_ui` and `logos_link` never install.
@@ -295,7 +326,7 @@ Use a release or AppImage build, or `nix build .#lgx` locally for dev builds.
      `confirm_upgrade` / `confirm_uninstall` through `intents_module`
      ([PackageManagerBackend.cpp#L130-L175](https://github.com/logos-co/logos-package-manager-ui/blob/6a84d7f6c104e4b48c4947e2365badcbb200f6d2/src/PackageManagerBackend.cpp#L130-L175)).
      Only those two backends may ask. Basecamp declares the three intents `restricted` to them
-     ([DefaultApps.h#L41-L55](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/interfaces/DefaultApps.h#L41-L55)).
+     ([DefaultApps.h#L41-L55](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/interfaces/DefaultApps.h#L41-L55)).
   2. Basecamp draws one dialog: what the change brings or removes, who signed each package
      (trusted, untrusted, unsigned, unknown, invalid), and which running apps it stops.
      - A package signed by a publisher not yet trusted gets "Trust & install", which adds that key
@@ -316,13 +347,13 @@ Use a release or AppImage build, or `nix build .#lgx` locally for dev builds.
   once and waits as Queued.
 - The install dialog still lists the subject's optional packages, and available ones still start
   **checked**
-  ([PackageCoordinator.h#L570-L575](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PackageCoordinator.h#L570-L575),
-  [OptionalDependencyPreview.h#L215-L220](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/OptionalDependencyPreview.h#L215-L220)).
+  ([PackageCoordinator.h#L570-L575](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PackageCoordinator.h#L570-L575),
+  [OptionalDependencyPreview.h#L215-L220](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/OptionalDependencyPreview.h#L215-L220)).
   On Basecamp 0.3.2, installing `monero_wallet_backend` this way took 4 packages and about 51 s,
   `monerod_module` included ([#6](https://github.com/corpetty/logos-module-atlas/issues/6)).
   `logosctl package install` does not install optionals.
 - Core modules an update had to stop are started again once it ends
-  ([PackageCoordinator.cpp#L2490-L2554](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PackageCoordinator.cpp#L2490-L2554)).
+  ([PackageCoordinator.cpp#L2490-L2554](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PackageCoordinator.cpp#L2490-L2554)).
 
 ---
 
@@ -363,27 +394,27 @@ Rules come from two places.
        load the module.
      - Under `enforce`, the same rule is added to the policy for each of them the policy doesn't
        name.
-     - Sources: [main.cpp#L102-L129](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/main.cpp#L102-L129),
-       [L298-L301](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/main.cpp#L298-L301),
-       [L604-L637](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/main.cpp#L604-L637),
-       [DefaultApps.h#L133-L142](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/interfaces/DefaultApps.h#L133-L142).
+     - Sources: [main.cpp#L102-L129](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L102-L129),
+       [L298-L301](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L298-L301),
+       [L604-L637](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L604-L637),
+       [DefaultApps.h#L133-L142](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/interfaces/DefaultApps.h#L133-L142).
      - Any other module calling them gets `access policy denies '<caller>' -> 'package_manager'`
-       ([README#L421-L431](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/README.md#L421-L431)).
+       ([README#L421-L431](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/README.md#L421-L431)).
        The README names only Package Manager's backend, but the code also lets in App Manager's.
    - **An app's backend module** (`"backend": "module"`, registered as `<app>_backend`) may be
      called only by its own view, `core`, and `intents_module`. The rule goes in before the core
      can start the backend
-     ([PluginLoader.cpp#L567-L584](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PluginLoader.cpp#L567-L584)).
+     ([PluginLoader.cpp#L567-L584](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PluginLoader.cpp#L567-L584)).
 
 **How the two combine:**
 - **Basecamp 0.4.0 default: no policy.** Any loaded module may call any other, *except* the targets
-  Basecamp restricts above ([main.cpp#L537-L562](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/main.cpp#L537-L562)).
+  Basecamp restricts above ([main.cpp#L537-L562](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L537-L562)).
 - **Opting in.** Use `--access-policy enforce`, a JSON file path, inline JSON, or env
   `LOGOS_ACCESS_POLICY`. `restrictions.<target>.allowedCallers` replaces the derived list.
   - `ui_qml` apps are not tracked as dependents, so under `enforce` they are denied their own
     backends unless listed.
   - For a `"backend": "module"` app, Basecamp puts the view-only rule back when the view connects
-    ([README#L433-L481](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/README.md#L433-L481)).
+    ([README#L433-L481](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/README.md#L433-L481)).
   - Under `enforce` every request and delivery through `intents_module` is refused, because they
     are not dependency edges.
 - `capability_module`, `core` and `core_service` are never restricted as targets.
@@ -410,10 +441,10 @@ apps' screens. Apps declare `provides` / `uses` in `metadata.json`; see the Base
 - A request must be declared in the caller's `uses` as **objects** (`[{"intent": "packages.install"}]`).
   A bare string array is silently ignored.
 - Before every request Basecamp asks "Use this app? <caller> wants to …", even with a single
-  provider ([IntentBroker.cpp#L265-L277](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/IntentBroker.cpp#L265-L277),
-  [IntentChooserDialog.qml#L117-L118](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/src/Basecamp/Shell/IntentChooserDialog.qml#L117-L118)).
+  provider ([IntentBroker.cpp#L265-L277](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/IntentBroker.cpp#L265-L277),
+  [IntentChooserDialog.qml#L117-L118](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/src/Basecamp/Shell/IntentChooserDialog.qml#L117-L118)).
   A Cancel there reaches the caller as `cancelled`
-  ([IntentBroker.cpp#L384-L395](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/IntentBroker.cpp#L384-L395)).
+  ([IntentBroker.cpp#L384-L395](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/IntentBroker.cpp#L384-L395)).
   It did not remember the answer (measured on Basecamp 0.3.2 ([#6](https://github.com/corpetty/logos-module-atlas/issues/6))).
 - From 0.4.0 this path runs **beside** `intents_module`, and each path reaches only its own
   providers. Package Manager now provides `packages.show` / `packages.install` only through
@@ -553,11 +584,11 @@ and [security.md#L164-L194](https://github.com/logos-co/logos-intents-module/blo
 - It is **not a permission system**. Declaring an intent makes a module eligible to ask or answer,
   nothing more.
 
-**Basecamp as presenter** ([docs/app-to-app-intents.md §9](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/docs/app-to-app-intents.md#L327-L354)):
+**Basecamp as presenter** ([docs/app-to-app-intents.md §9](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md#L327-L354)):
 - **Claiming.** After liblogos has started `capability_module` and `modules_state`, Basecamp loads
   `intents_module` first, before `package_manager`. It claims it synchronously, waiting at most
   10 s. A claim that fails unloads the module, and intents through it are off for the session
-  ([main.cpp#L640-L679](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/main.cpp#L640-L679)).
+  ([main.cpp#L640-L679](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L640-L679)).
   Basecamp restarts and re-claims a stopped module up to three times.
 - **Declaring.**
   - Basecamp declares its own `basecamp.*` intents, with the three `confirm_*` restricted to the
@@ -566,7 +597,7 @@ and [security.md#L164-L194](https://github.com/logos-co/logos-intents-module/blo
     after every install or uninstall.
   - Basecamp's own requests (Welcome page, `basecamp://` links) go through `shell_request`.
 - **Attention**, set by `--intents-attention` or `LOGOS_INTENTS_ATTENTION`
-  ([IntentsModuleHost.cpp#L495-L512](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/intents/IntentsModuleHost.cpp#L495-L512)):
+  ([IntentsModuleHost.cpp#L495-L512](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/intents/IntentsModuleHost.cpp#L495-L512)):
   - `bundled`, the default: opens at once a request from a package that ships with Basecamp, and
     any other only after a real click or key press in the asking app's screen within 2 s, one
     request per input.
@@ -773,7 +804,7 @@ event module_state_changed(module, instance?, pid?, old_state, new_state, reason
 
 ## Module lifecycle in Basecamp
 
-**Startup** ([main.cpp#L593-L697](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/main.cpp#L593-L697)).
+**Startup** ([main.cpp#L593-L697](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L593-L697)).
 1. liblogos starts `capability_module` and `modules_state` itself.
 2. Basecamp moves aside any user-dir copy of its built-in apps.
 3. It registers the package-module rules.
@@ -785,14 +816,14 @@ Every one of these Basecamp loads goes through the launch-time integrity preflig
 
 **Loading a module also loads its *installed* optional dependencies.**
 - `CoreModuleManager::loadModule` asks for `LoadPolicy::RequiredAndOptional`
-  ([CoreModuleManager.cpp#L117-L142](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/CoreModuleManager.cpp#L117-L142),
-  [ICoreRuntime.h#L22-L26](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/interfaces/ICoreRuntime.h#L22-L26)).
+  ([CoreModuleManager.cpp#L117-L142](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/CoreModuleManager.cpp#L117-L142),
+  [ICoreRuntime.h#L22-L26](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/interfaces/ICoreRuntime.h#L22-L26)).
   It narrows that to required-only when an optional fails its integrity check.
 - Opening a `ui_qml` app loads its required core dependencies, then its installed optional ones
-  ([PluginLoader.cpp#L253-L333](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PluginLoader.cpp#L253-L333)).
+  ([PluginLoader.cpp#L253-L333](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PluginLoader.cpp#L253-L333)).
   A `"backend": "module"` app first registers and restricts its `<app>_backend`, then loads it as a
   required dependency
-  ([L186-L251](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PluginLoader.cpp#L186-L251)).
+  ([L186-L251](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PluginLoader.cpp#L186-L251)).
 - An optional dependency never fails the load. Since liblogos `76054ae` a missing one is logged
   once at info.
 - Whether an optional is installed in the first place depends on the installer. Basecamp's dialog
@@ -800,7 +831,7 @@ Every one of these Basecamp loads goes through the launch-time integrity preflig
 
 **Installing a core module does not load it.**
 - The install doesn't: `PackageCoordinator`'s `corePluginFileInstalled` handler only rescans
-  ([PackageCoordinator.cpp#L201-L212](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/PackageCoordinator.cpp#L201-L212)).
+  ([PackageCoordinator.cpp#L201-L212](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PackageCoordinator.cpp#L201-L212)).
 - A Basecamp restart doesn't: startup loads only the defaults above.
 - A call to it doesn't (below).
 
@@ -808,7 +839,7 @@ Three things do load core modules:
 - a `ui_qml` app that depends on them, when it opens. Closing the app leaves them loaded (measured
   on Basecamp 0.3.2 ([#6](https://github.com/corpetty/logos-module-atlas/issues/6)));
 - the Modules tab's manual load, which uses the same policy and the integrity check
-  ([UIPluginManager.cpp#L700-L733](https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/UIPluginManager.cpp#L700-L733));
+  ([UIPluginManager.cpp#L700-L733](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/UIPluginManager.cpp#L700-L733));
 - new in 0.4.0:
   - after an install, upgrade or uninstall, Basecamp starts again what that change stopped;
   - picking a core module in an `intents_module` chooser loads it.
@@ -1004,7 +1035,7 @@ module and no `provides`, so other modules cannot call it.
 | module | persisted | where |
 |---|---|---|
 | package_downloader | `repositories.json` `{schemaVersion, defaultDisabled, defaultRemoved, followIncludes, downloadSource, repositories:[{url, enabled}]}` | `<instance>/`; XDG `~/.config/logos/package-downloader/` outside a host |
-| package_manager | installed packages; trusted keys | user dirs; keyring `<base>/keyring` under Basecamp 0.4.0 (lgpm's default `~/.config/logos/trusted-keys/` elsewhere) |
+| package_manager | installed packages; trusted keys | user dirs; keyring `<base>/keyring` under Basecamp 0.4.x (lgpm's default `~/.config/logos/trusted-keys/` elsewhere) |
 | capability_module | nothing (tokens + rules in memory, re-registered each boot) | — |
 | intents_module | nothing (requests, results and the presenter secret in memory; gone on restart) | — |
 | modules_state | nothing (rebuilt from the host snapshot) | — |
@@ -1016,9 +1047,11 @@ module and no `provides`, so other modules cannot call it.
 
 ## Gotchas & open questions
 
-- **Signatures are mostly inert.** The catalog's `trustedSigners` now names the Logos key, and 9
-  versions are signed by it, but only five packages' latest releases are (AMM, oracle, token). The
-  policy is still `warn`. Integrity rests on HTTPS, GitHub releases, `rootHash` binding of file to
+- **Signatures now block more than they protect.** The catalog's `trustedSigners` names the new Logos
+  key, which has signed nothing yet. The 9 signed versions, among them the latest AMM, oracle and token
+  releases, carry the revoked key, which Basecamp 0.4.1 treats as a failed signature. The policy is
+  still `warn`, so an unsigned package installs after a warning while one with a revoked signature does
+  not. Integrity rests on HTTPS, GitHub releases, `rootHash` binding of file to
   index, and since 0.4.0 Basecamp's approved-plan checks and launch-time re-hash. Releases from the
   GitHub Actions fallback are unsigned by design.
 - **Installing code is now gated in Basecamp, not elsewhere.** Basecamp 0.4.0 closes

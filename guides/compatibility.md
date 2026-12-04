@@ -1,12 +1,12 @@
-# Compatibility: loading a third-party module next to the Basecamp 0.4.0 catalog
+# Compatibility: loading a third-party module next to the Basecamp 0.4.1 catalog
 
-What has to line up for your module to build, load and be callable in **Logos Basecamp 0.4.0** (tag `0.4.0` = [`4ae39f3`][bc], published 2026-12-01) alongside the eight bundled modules and the 74 catalog packages. It also covers how to check what generation a module was built on, how to pin one, and how to install a local build for testing.
+What has to line up for your module to build, load and be callable in **Logos Basecamp 0.4.1** (tag `0.4.1` = [`eb28eda`][bc], published 2026-12-04) alongside the eight bundled modules and the 74 catalog packages. It also covers how to check what generation a module was built on, how to pin one, and how to install a local build for testing.
 
 Companion guide: [`calling-official-modules.md`](calling-official-modules.md), which covers how to call a module once it loads.
 
-**Verified against** (2026-12-02): Basecamp 0.4.0 (`4ae39f3`), logos-module-builder `0.4.0` (`c1572d8f`), logos-protocol `0.9.0` (`9d59f5de`), logos-cpp-sdk `05e14426` in Basecamp and `3bf5365c` in the builder, logos-plugin-qt `98519c78` and `2d36a088`, logos-view-module-runtime `9b8201cc` and `fd902f81`, liblogos `af19e519`, logos-package-manager `88fd48e9`, corpetty/logos-nim-sdk `70c586e7`, and the bundled capability_module 1.0.0 (`0edae0e`), intents_module 0.1.0 (`76b1901`), modules_state 0.1.0 (`726c4b7`), package_downloader 1.0.0 (`cd3a504`), package_manager 1.0.0 (`a1a5cab`), package_manager_ui 1.0.0 (`6a84d7f`) and storage_module 3.1.0 (`bded2b2`). Catalog figures are from the live index (`generatedAt` 2026-12-02T14:27:15Z: 74 packages, 214 published versions) and `registry.json` of the same day.
+**Verified against** (2026-12-04): Basecamp 0.4.1 (`eb28eda`), logos-module-builder `0.4.0` (`c1572d8f`), logos-protocol `0.9.0` (`9d59f5de`), logos-cpp-sdk `05e14426` in Basecamp and `3bf5365c` in the builder, logos-plugin-qt `98519c78` and `2d36a088`, logos-view-module-runtime `9b8201cc` and `fd902f81`, liblogos `af19e519`, logos-package-manager `88fd48e9`, corpetty/logos-nim-sdk `70c586e7`, and the bundled capability_module 1.0.0 (`0edae0e`), intents_module 0.1.0 (`76b1901`), modules_state 0.1.0 (`726c4b7`), package_downloader 1.0.0 (`cd3a504`), package_manager 1.0.0 (`a1a5cab`), package_manager_ui 1.0.0 (`ce1e3c6`) and storage_module 3.1.0 (`bded2b2`). Catalog figures are from the live index (`generatedAt` 2026-12-04T13:58:38Z: 74 packages, 216 published versions) and `registry.json` of the same day.
 
-Everything marked **unverified** was not checked. The Muster observations in §2, §3 and §6 date from 2026-10-01, except where they name Muster's `feeb09ae` (2026-12-01). This guide was first written against Basecamp 0.3.1 (`aeb8192`) and revised for 0.3.2 (`f2fae63`). Where 0.4.0 changed something, the text says so.
+Everything marked **unverified** was not checked. The Muster observations in §2, §3 and §6 date from 2026-10-01, except where they name Muster's `feeb09ae` (2026-12-01). This guide was first written against Basecamp 0.3.1 (`aeb8192`) and revised for 0.3.2 (`f2fae63`). Where 0.4.0 or 0.4.1 changed something, the text says so. 0.4.1 (eight commits on 0.4.0) added rule 10 and revoked the Logos key that signed the catalog's signed packages (§5); everything else here held for 0.4.0 too.
 
 ---
 
@@ -24,13 +24,15 @@ Everything marked **unverified** was not checked. The Muster observations in §2
 | 8 | **New in 0.4.0.** An installed package's files still match the `manifest.json` beside them, and a signed package's `manifest.sig` still matches that manifest | Basecamp's integrity preflight, before every load ([#533][bc-533], [CoreModuleManager.cpp][bc-loadpolicy]) | Not loaded, and the load-failure dialog says why. A failing optional dependency is skipped. Bundled modules, `--module`/`--modules-dir` roots and standalone mode are never checked |
 | 9 | **New in 0.4.0.** Your package name is not one Basecamp reserves: its bundled modules and apps, each app's `<app>_backend`, `intents_module`, and the caller names `core`, `core_service`, `main_ui`, `logos_link` | The install trust judge ([CLAUDE.md "Trust at install"][bc-claude-trust]) | Install refused. A bundled name installs only if a Logos key signed it, except `storage_module`. A copy of Package Manager or App Manager in the user directories is moved to `set-aside/` |
 
+| 10 | **New in 0.4.1.** A `ui_qml` view imports only the Qt QML modules Basecamp allows: `QtQuick`, `QtQml`, `QtCore` (with submodules), `QML`, `Qt.labs.folderlistmodel`, `Qt.labs.qmlmodels` | The view sandbox's URL interceptor ([AllowedQtModules.h][bc-qtallow], [#609](https://github.com/logos-co/logos-basecamp/pull/609)) | The import fails as "not installed", from a file or from `Qt.createQmlObject`, and the log names the allowlist. QtWebView, QtWebEngine, QtMultimedia, QtCharts, `Qt5Compat.GraphicalEffects` and the rest are all out. Every catalog app passes except `openmetrics_ui`'s optional embedded browser ([platform.md](../stacks/platform.md)) |
+
 Rule 2 is the one that broke Muster, and the protocol header says it has broken the platform twice: `grant_host_services` at 0.3 and the teardown pair at 0.5. 0.4.0 does not add a third, because the protocol did not move.
 
 ---
 
-## 1. What Basecamp 0.4.0 and the builder release are built from
+## 1. What Basecamp 0.4.1 and the builder release are built from
 
-**Basecamp 0.4.0 root pins** (`git show 0.4.0:flake.lock`; the 0.3.2 rev is in the notes where it moved):
+**Basecamp 0.4.1 root pins** (`git show 0.4.1:flake.lock`). Against 0.4.0 only four inputs moved: the two installer apps, `basecamp-installer-common` and the design system. The 0.3.2 rev is in the notes where it moved:
 
 | Input | Rev | Notes |
 |---|---|---|
@@ -45,8 +47,8 @@ Rule 2 is the one that broke Muster, and the protocol header says it has broken 
 | logos-package-manager | `88fd48e9` | lgpm library. 0.3.2: `4771a648`. Hash-checks every install whatever the signature policy (`5136169`), and names the dev build in the variant error (`7e92976`) |
 | logos-package | `4bdd9041` | lgx library. 0.3.2: `c25a1167`. Hashes installed files in 1 MiB chunks, for the integrity check |
 | logos-intents-module | `76b1901b` | **New.** The intent broker for app backends and core modules (§1) |
-| logos-app-manager-ui | `ae5a7c0d` | **New.** App Manager, now an app of its own |
-| basecamp-installer-common | `bd00a22e` | **New.** The install pipeline and trust words App Manager and Package Manager share |
+| logos-app-manager-ui | `84d5546c` | **New** in 0.4.0 (`ae5a7c0d`). App Manager, now an app of its own. 0.4.1 says why a version can't be installed |
+| basecamp-installer-common | `2d471bfa` | **New** in 0.4.0 (`bd00a22e`). The install pipeline and trust words App Manager and Package Manager share. 0.4.1 trusts the new Logos key and revokes the old one |
 | logos-nix | `7c1eb8bc` | Unchanged, so nixpkgs, which follows it, and Qt are unchanged |
 | nix-bundle-logos-module-install | `4ebf721f` | Unchanged |
 
@@ -59,8 +61,8 @@ Rule 2 is the one that broke Muster, and the protocol header says it has broken 
 | capability_module | logos-capability-module@`0edae0ee` | `de169fd4` | 0.9.0 (`8bbc027c`) |
 | intents_module | logos-intents-module@`76b1901b` | `c1572d8f` (`0.4.0`) | 0.9.0 (`9d59f5de`) |
 | modules_state | logos-modules-state-module@`726c4b75` | `3818566d` | 0.9.0 (`d8389858`) |
-| package_manager_ui | logos-package-manager-ui@`6a84d7f6` | `c1572d8f` (`0.4.0`) | 0.9.0 (`9d59f5de`) |
-| app_manager_ui | logos-app-manager-ui@`ae5a7c0d` | `c1572d8f` (`0.4.0`) | 0.9.0 (`9d59f5de`) |
+| package_manager_ui | logos-package-manager-ui@`ce1e3c61` | `c1572d8f` (`0.4.0`) | 0.9.0 (`9d59f5de`) |
+| app_manager_ui | logos-app-manager-ui@`84d5546c` | `c1572d8f` (`0.4.0`) | 0.9.0 (`9d59f5de`) |
 | storage_module | logos-storage-module@`bded2b23` (v3.1.0) | `c1572d8f` (`0.4.0`) | 0.9.0 (`9d59f5de`) |
 
 `registry.json` lists all eight bundled modules. Both installer apps are `ui_qml` with `"backend": "module"`: each runs a `<app>_backend` core module beside its view.
@@ -245,7 +247,7 @@ Ship and test against the AppImage with **`.#lgx-portable`**. Test against a nix
   - `nix build github:logos-co/logos-package#lgx` provides the CLI. `lgx manifest X.lgx` prints name, version, manifest version, **variants** and dependencies. `lgx extract X.lgx --assets-only` gives `assets/lidl/<name>.lidl` on current bundlers ([lgx README][lgx-readme]).
   - Of the catalog's 74 current releases, 51 are manifest `0.6.0`, 21 are `0.7.0`, and lez_indexer_module and logos_execution_zone are `0.2.0`. With manifest `0.7.0`, an app built with `"backend": "module"` carries `backend` and its backend's `main` in the manifest ([configuration.md][cfg-backend]).
   - Example check of Muster's portable `.lgx` (built 2026-09-23): manifest `0.3.0`, variant `linux-amd64`, deps `delivery_module`, `lez_core`, unsigned, no root assets.
-- **Signatures.** Nine published versions in the index carry a `signature` (ed25519, signer "Logos", one `did:jwk`). Among current releases that is only the five `lez-programs` packages. Basecamp 0.4.0 shows who signed each package in its install dialog, asks before trusting a new key, and warns that an unsigned package "isn't signed by anyone". The installer's signature policy stays WARN, so this is the user's gate, not enforcement ([CLAUDE.md][bc-claude-trust]).
+- **Signatures.** Nine published versions in the index carry a `signature` (ed25519, signer "Logos", one `did:jwk`). Among current releases that is only the five `lez-programs` packages. Basecamp shows who signed each package in its install dialog, asks before trusting a new key, and warns that an unsigned package "isn't signed by anyone". The installer's signature policy stays WARN, so for an unsigned package this is the user's gate, not enforcement ([CLAUDE.md][bc-claude-trust]). **In 0.4.1 the key behind all nine signatures is revoked** (it leaked), and a package signed with a revoked key is refused like one whose signature fails, unless it is already installed. So a fresh install of the five `lez-programs` packages is blocked until Logos re-signs them with the new key ([platform.md](../stacks/platform.md)). Read from the source, **not run**.
 - **Install into Basecamp, GUI (release AppImage or dev build):**
   1. Install every dependency first, from the catalog. **A local `.lgx` install still installs only that file.** Basecamp's answer to a local file is "a file approval installs that file or nothing" ([PMUI README][pmui-approved]). This was read from the source and not exercised.
   2. In Package Manager, use the "install local" action. It opens a file dialog titled "Select LGX Package to Install" ([PackageManager.qml][pmui-dialog], [PackageManagerBackend.cpp][pmui-local]).
@@ -299,12 +301,13 @@ Staying on builder `0.3.3` loads exactly as `0.4.0` does, because the SDK set is
 
 ---
 
-## 7. Checklist before you ship a module next to 0.4.0
+## 7. Checklist before you ship a module next to 0.4.1
 
 - [ ] `protocol` resolves to `0.9.0` (`9d59f5de`, builder `0.4.0` or `0.3.3`), **or** you have a reason to stay older and know which exports your backend defines.
 - [ ] `nm -D --undefined-only <plugin> | grep logos_module_` is empty, checked on **Linux**.
 - [ ] One protocol and one qt-host in the closure: no partial SDK overrides.
 - [ ] `ui_qml`: built on builder `0.4.0` (or `0.3.3`). The view renders in the release AppImage, not only in standalone mode, which loads out-of-range dependencies anyway.
+- [ ] `ui_qml`: every Qt QML import is on 0.4.1's allowlist (rule 10), including any built with `Qt.createQmlObject`.
 - [ ] `ui_qml`: if your view calls core modules from QML, you know it logs a deprecation in 0.4.0 and stops working in the next breaking release. Plan the move to `"backend": "module"`.
 - [ ] Every dependency's `.lidl` parses with your builder, and every dependency has a `version` range that admits the catalog version you tested with.
 - [ ] Your package name is not a bundled module's, a bundled app's, any app's `<app>_backend`, or `intents_module` (rule 9).
@@ -318,18 +321,19 @@ Staying on builder `0.3.3` loads exactly as `0.4.0` does, because the SDK set is
 
 ---
 
-[bc]: https://github.com/logos-co/logos-basecamp/tree/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c
+[bc]: https://github.com/logos-co/logos-basecamp/tree/eb28eda096c3759eb34ab0d22556370bc8986360
 [bc-472]: https://github.com/logos-co/logos-basecamp/commit/6b6f2e89e67c2f0dff5bf51726e03aa96dd95f26
 [bc-533]: https://github.com/logos-co/logos-basecamp/pull/533
-[bc-one-proto]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/flake.nix#L15-L29
-[bc-installed]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/flake.nix#L242-L277
-[bc-restrict]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/main.cpp#L102-L129
-[bc-loadpolicy]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/CoreModuleManager.cpp#L96-L142
-[bc-claude-trust]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/CLAUDE.md#L134
-[bc-standalone]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/README.md#L134-L270
-[bc-builtin]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/README.md#L285-L300
-[bc-dirs]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/README.md#L303-L375
-[int-9]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/docs/app-to-app-intents.md#L327-L355
+[bc-qtallow]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/restricted/AllowedQtModules.h#L6-L29
+[bc-one-proto]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/flake.nix#L15-L29
+[bc-installed]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/flake.nix#L242-L277
+[bc-restrict]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L102-L129
+[bc-loadpolicy]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/CoreModuleManager.cpp#L96-L142
+[bc-claude-trust]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/CLAUDE.md#L134
+[bc-standalone]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/README.md#L134-L270
+[bc-builtin]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/README.md#L285-L300
+[bc-dirs]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/README.md#L303-L375
+[int-9]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md#L327-L355
 [calling-3]: calling-official-modules.md#3-calling-a-dependency-per-language
 [calling-6]: calling-official-modules.md#6-app-to-app-intents-handing-the-user-to-another-app
 [calling-range]: calling-official-modules.md#1-metadatajson-fields-that-matter

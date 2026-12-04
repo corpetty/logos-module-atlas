@@ -1,8 +1,8 @@
 # EVM wallet stack
 
-**Pinned at:** Basecamp 0.4.0 (`4ae39f3`); beacon_api_module 0.2.0 (`d0ac27d`), eth_rpc_module 0.2.0 (`9590ff3`), eth_rpc_ui 0.2.0 (`37338ab`), eth_wallet_backend 0.2.0 (`23b6423`), eth_wallet_ui 0.2.0 (`6a43607`), evm_assets_module 0.2.0 (`8d6a71c`), evm_keystore_cli 0.2.0 (`c6db2ad`), evm_keystore_ui 0.2.0 (`f192df8`), evm_signer_cli 0.2.1 (`2cb46d8`), evm_signer_ui 0.2.1 (`4b4b196`), fee_module 0.2.0 (`f2065e7`), keystore_module 0.2.1 (`de0b8a1`), token_list_module 0.2.0 (`5750f54`), token_list_ui 0.2.0 (`33d9563`), tx_sender_module 0.2.0 (`f1754c3`), uniswap_backend 0.2.0 (`d1cc6d1`), uniswap_module 0.2.0 (`2755021`), uniswap_ui 0.2.0 (`65f2518`), verified_proxy_module 0.2.1 (`3c4dd15`), verified_proxy_ui 0.2.0 (`552125d`); from the key-custody stack, signer_manager_module 0.2.1 (`152c96d`).
+**Pinned at:** Basecamp 0.4.1 (`eb28eda`); beacon_api_module 0.2.0 (`d0ac27d`), eth_rpc_module 0.2.0 (`9590ff3`), eth_rpc_ui 0.2.0 (`37338ab`), eth_wallet_backend 0.2.0 (`23b6423`), eth_wallet_ui 0.2.0 (`6a43607`), evm_assets_module 0.2.0 (`8d6a71c`), evm_keystore_cli 0.2.0 (`c6db2ad`), evm_keystore_ui 0.2.0 (`f192df8`), evm_signer_cli 0.2.1 (`2cb46d8`), evm_signer_ui 0.2.1 (`4b4b196`), fee_module 0.2.0 (`f2065e7`), keystore_module 0.2.1 (`de0b8a1`), token_list_module 0.2.0 (`5750f54`), token_list_ui 0.2.0 (`33d9563`), tx_sender_module 0.2.0 (`f1754c3`), uniswap_backend 0.2.0 (`d1cc6d1`), uniswap_module 0.2.0 (`2755021`), uniswap_ui 0.2.0 (`65f2518`), verified_proxy_module 0.2.1 (`3c4dd15`), verified_proxy_ui 0.2.0 (`552125d`); from the key-custody stack, signer_manager_module 0.2.1 (`152c96d`).
 
-The Ethereum/EVM wallet that Logos Basecamp 0.4.0 offers through its default catalog
+The Ethereum/EVM wallet that Logos Basecamp 0.4.1 offers through its default catalog
 (`logos-co/logos-modules-release`). None of these modules ships inside the app. Every one comes
 from the catalog: 20 packages, all published 2026-11-28, at `0.2.0` except `keystore_module`,
 `evm_signer_ui`, `evm_signer_cli` and `verified_proxy_module` at `0.2.1`. Signing now goes
@@ -732,12 +732,12 @@ signer measured 20 s timeouts from re-entering the IPC read stack [su-backend-au
 [vp-readme]: https://github.com/logos-co/logos-verified-proxy-module/blob/3c4dd15ffff83f3c85052de4752e37b07532556a/README.md#L1-L94
 [vp-beacon]: https://github.com/logos-co/logos-verified-proxy-module/blob/3c4dd15ffff83f3c85052de4752e37b07532556a/README.md#L146-L172
 [vp-config]: https://github.com/logos-co/logos-verified-proxy-module/blob/3c4dd15ffff83f3c85052de4752e37b07532556a/README.md#L174-L274
-[bc-intents-providers]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/docs/app-to-app-intents.md#L52
-[bc-intents-calling]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/docs/app-to-app-intents.md#L158-L178
-[bc-intents-handoff]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/docs/app-to-app-intents.md#L315
-[bc-intents-module]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/docs/app-to-app-intents.md#L327-L353
-[bc-main-policy]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/main.cpp#L537-L562
-[bc-paths]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/app/utils/LogosBasecampPaths.h#L23-L80
+[bc-intents-providers]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md#L52
+[bc-intents-calling]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md#L158-L178
+[bc-intents-handoff]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md#L315
+[bc-intents-module]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md#L327-L353
+[bc-main-policy]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L537-L562
+[bc-paths]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/utils/LogosBasecampPaths.h#L23-L80
 
 The link definitions above are invisible when rendered; each bracketed tag in the prose is a
 clickable permalink. Tag prefixes map to repositories and commits as follows:

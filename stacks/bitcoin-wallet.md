@@ -1,8 +1,8 @@
 # Bitcoin wallet stack
 
-**Pinned at:** Basecamp 0.4.0 (`4ae39f3`); bitcoin_node_module 0.2.0 (`680bda0`), bitcoin_wallet_backend 0.2.0 (`207aca3`), bitcoin_wallet_cli 0.2.0 (`568d3a5`), bitcoin_wallet_core_module 0.2.0 (`e80fa5e`), bitcoin_wallet_ui 0.2.0 (`d73847a`), bitcoind_module 0.2.1 (`12f359e`), bitcoind_ui 0.2.0 (`b2b036a`).
+**Pinned at:** Basecamp 0.4.1 (`eb28eda`); bitcoin_node_module 0.2.0 (`680bda0`), bitcoin_wallet_backend 0.2.0 (`207aca3`), bitcoin_wallet_cli 0.2.0 (`568d3a5`), bitcoin_wallet_core_module 0.2.0 (`e80fa5e`), bitcoin_wallet_ui 0.2.0 (`d73847a`), bitcoind_module 0.2.1 (`12f359e`), bitcoind_ui 0.2.0 (`b2b036a`).
 
-Seven catalog packages, none bundled in Basecamp 0.4.0, all published to the default catalog on
+Seven catalog packages, none bundled in Basecamp 0.4.1, all published to the default catalog on
 2026-11-28 (the first release of each; no 0.1.x was ever published). Every claim below was read at
 the commits in `registry.json`, not at HEAD, and links go to the source at that commit.
 **unverified** or **inferred** marks anything not confirmed in code or not exercised.
@@ -539,4 +539,4 @@ the compiled-in peer lists), `logos-bitcoin-privacy-tests` and `logos-bitcoin-wi
 [sm-specs-terms]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L345-L359
 [sm-psbt]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/psbt.rs#L232-L287
 [su-autoack]: https://github.com/logos-co/logos-evm-signer-ui/blob/4b4b196b7b9750a04bdf6f9c012bd29f2ba5fa3b/src/evm_signer_ui_backend.cpp#L259-L396
-[bc-policy]: https://github.com/logos-co/logos-basecamp/blob/4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c/README.md#L421-L464
+[bc-policy]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/README.md#L421-L464
