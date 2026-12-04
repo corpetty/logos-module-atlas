@@ -7,9 +7,9 @@
 |---|---|
 | Type | `core` · interface `universal` · c++ |
 | Stack | [platform](../../stacks/platform.md) · category `management` |
-| Availability | bundled in Basecamp 0.4.0 (v1.0.0) |
+| Availability | bundled in Basecamp 0.4.1 (v1.0.0) |
 | Source | [logos-co/logos-package-downloader-module@cd3a504](https://github.com/logos-co/logos-package-downloader-module/tree/cd3a5049cdad60b15ce189ea4300661b083d639d) |
-| Pinned by | logos-co/logos-basecamp@0.4.0 flake.lock (logos-package-downloader-module) |
+| Pinned by | logos-co/logos-basecamp@0.4.1 flake.lock (logos-package-downloader-module) |
 | Depends on | — |
 | Required by | [`package_manager_ui`](../package_manager_ui/README.md) |
 | Concurrency | `multi` |

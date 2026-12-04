@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T07:08:21+00:00",
+  "generatedAt": "2026-12-04T14:48:01+00:00",
   "scope": "Every module the latest Logos Basecamp release makes available: bundled in the app, or installable from its default catalog.",
   "basecamp": {
-    "tag": "0.4.0",
-    "name": "0.4.0",
-    "publishedAt": "2026-12-01T00:16:19Z",
-    "url": "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.0",
-    "commit": "4ae39f36da61b9b0dda3d0ac3aecaf1eba73f40c"
+    "tag": "0.4.1",
+    "name": "0.4.1",
+    "publishedAt": "2026-12-04T12:56:41Z",
+    "url": "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1",
+    "commit": "eb28eda096c3759eb34ab0d22556370bc8986360"
   },
   "defaultRepositoryUrl": "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json",
   "defaultRepositoryUrlSource": "logos-co/logos-package-downloader@a1ba7810feee1c352bc1cef33f378d14f66104ab",
@@ -18,7 +18,7 @@
       "name": "logos-modules-official",
       "displayName": "Logos Official",
       "indexUrl": "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json",
-      "indexGeneratedAt": "2026-12-03T06:42:19Z",
+      "indexGeneratedAt": "2026-12-04T13:58:38Z",
       "packageCount": 74
     }
   ],
@@ -582,8 +582,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.4.0",
+        "latest": "0.4.2",
         "versions": [
+          "0.4.2",
           "0.4.0",
           "0.3.7",
           "0.3.6",
@@ -600,12 +601,12 @@
           "0.1.3-rc.13",
           "0.0.999"
         ],
-        "releasedAt": "2026-11-30T11:50:39Z",
-        "publisherRef": "blockchain_module-v0.4.0",
-        "catalogCommit": "6acc1323276f33569c4bfd1563df68e50f9276d7",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_module-v0.4.0/blockchain_module-0.4.0.lgx",
-        "sha256": "e10d8cca1a11cd5e3886c9d7ca44a00d5f2aafd2a3c490509607901571d1aa5b",
-        "size": 151083040,
+        "releasedAt": "2026-12-04T13:55:43Z",
+        "publisherRef": "blockchain_module-v0.4.2",
+        "catalogCommit": "a1a26e713e7f7c8788a305ae79b67a01edb8c3d7",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_module-v0.4.2/blockchain_module-0.4.2.lgx",
+        "sha256": "46a3300e4ffa0ef069b372f0137fe92c883a7d834dcbab11e6d1039589d61c65",
+        "size": 151161985,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -614,10 +615,10 @@
       },
       "source": {
         "repo": "logos-blockchain/logos-blockchain-module",
-        "commit": "91967ec1ab9954e839fa539a7eb3dd9ad3fa3457",
+        "commit": "4822de20295f5aeb6db44736c6ee3cc9f0dde17c",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@6acc1323276f submodules/logos-blockchain-module (tag blockchain_module-v0.4.0)",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-module/tree/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457"
+        "pinnedBy": "logos-co/logos-modules-release@a1a26e713e7f submodules/logos-blockchain-module (tag blockchain_module-v0.4.2)",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-module/tree/4822de20295f5aeb6db44736c6ee3cc9f0dde17c"
       },
       "dependencies": [],
       "requiredBy": [
@@ -631,19 +632,19 @@
       "interfaceSource": {
         "file": "interface.lidl",
         "from": "blockchain_module.lidl",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/blockchain_module.lidl",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/4822de20295f5aeb6db44736c6ee3cc9f0dde17c/blockchain_module.lidl",
         "lang": "lidl"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/README.md"
+          "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/4822de20295f5aeb6db44736c6ee3cc9f0dde17c/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "blockchain_module.lidl",
-        "builtFrom": "91967ec1ab9954e839fa539a7eb3dd9ad3fa3457",
+        "builtFrom": "4822de20295f5aeb6db44736c6ee3cc9f0dde17c",
         "stale": false
       },
       "api": {
@@ -16434,7 +16435,7 @@
         "repo": "logos-co/logos-intents-module",
         "commit": "76b1901b9dd6d76991ba58c1bdae78708354a8b8",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-basecamp@0.4.0 flake.lock (logos-intents-module)",
+        "pinnedBy": "logos-co/logos-basecamp@0.4.1 flake.lock (logos-intents-module)",
         "url": "https://github.com/logos-co/logos-intents-module/tree/76b1901b9dd6d76991ba58c1bdae78708354a8b8"
       },
       "dependencies": [],
@@ -17064,7 +17065,7 @@
         "repo": "logos-co/logos-capability-module",
         "commit": "0edae0eed8f7475f8e48e0202388f968865b2736",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-basecamp@0.4.0 flake.lock (logos-capability-module)",
+        "pinnedBy": "logos-co/logos-basecamp@0.4.1 flake.lock (logos-capability-module)",
         "url": "https://github.com/logos-co/logos-capability-module/tree/0edae0eed8f7475f8e48e0202388f968865b2736"
       },
       "dependencies": [],
@@ -17135,7 +17136,7 @@
         "repo": "logos-co/logos-modules-state-module",
         "commit": "726c4b755e78bd8ac131fb57a37294da11e03e7b",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-basecamp@0.4.0 flake.lock (logos-modules-state-module)",
+        "pinnedBy": "logos-co/logos-basecamp@0.4.1 flake.lock (logos-modules-state-module)",
         "url": "https://github.com/logos-co/logos-modules-state-module/tree/726c4b755e78bd8ac131fb57a37294da11e03e7b"
       },
       "dependencies": [],
@@ -17455,7 +17456,7 @@
         "repo": "logos-co/logos-package-downloader-module",
         "commit": "cd3a5049cdad60b15ce189ea4300661b083d639d",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-basecamp@0.4.0 flake.lock (logos-package-downloader-module)",
+        "pinnedBy": "logos-co/logos-basecamp@0.4.1 flake.lock (logos-package-downloader-module)",
         "url": "https://github.com/logos-co/logos-package-downloader-module/tree/cd3a5049cdad60b15ce189ea4300661b083d639d"
       },
       "dependencies": [],
@@ -17636,7 +17637,7 @@
         "repo": "logos-co/logos-package-manager-module",
         "commit": "a1a5caba057fb55eb0b69efa0b18047c10ffbe47",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-basecamp@0.4.0 flake.lock (logos-package-manager-module)",
+        "pinnedBy": "logos-co/logos-basecamp@0.4.1 flake.lock (logos-package-manager-module)",
         "url": "https://github.com/logos-co/logos-package-manager-module/tree/a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
       },
       "dependencies": [],
@@ -17948,10 +17949,10 @@
       "catalog": null,
       "source": {
         "repo": "logos-co/logos-package-manager-ui",
-        "commit": "6a84d7f6c104e4b48c4947e2365badcbb200f6d2",
+        "commit": "ce1e3c611c7f95dcaf30b9a63e75bfc811975d17",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-basecamp@0.4.0 flake.lock (logos-package-manager-ui)",
-        "url": "https://github.com/logos-co/logos-package-manager-ui/tree/6a84d7f6c104e4b48c4947e2365badcbb200f6d2"
+        "pinnedBy": "logos-co/logos-basecamp@0.4.1 flake.lock (logos-package-manager-ui)",
+        "url": "https://github.com/logos-co/logos-package-manager-ui/tree/ce1e3c611c7f95dcaf30b9a63e75bfc811975d17"
       },
       "dependencies": [
         {
@@ -17998,13 +17999,13 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/package_manager_ui.rep",
-        "url": "https://github.com/logos-co/logos-package-manager-ui/blob/6a84d7f6c104e4b48c4947e2365badcbb200f6d2/src/package_manager_ui.rep",
+        "url": "https://github.com/logos-co/logos-package-manager-ui/blob/ce1e3c611c7f95dcaf30b9a63e75bfc811975d17/src/package_manager_ui.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-package-manager-ui/blob/6a84d7f6c104e4b48c4947e2365badcbb200f6d2/README.md"
+          "url": "https://github.com/logos-co/logos-package-manager-ui/blob/ce1e3c611c7f95dcaf30b9a63e75bfc811975d17/README.md"
         }
       ],
       "qmlView": null,

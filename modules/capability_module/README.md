@@ -7,9 +7,9 @@
 |---|---|
 | Type | `core` · interface `universal` · c++ |
 | Stack | [platform](../../stacks/platform.md) · category `security` |
-| Availability | bundled in Basecamp 0.4.0 (v1.0.0) |
+| Availability | bundled in Basecamp 0.4.1 (v1.0.0) |
 | Source | [logos-co/logos-capability-module@0edae0e](https://github.com/logos-co/logos-capability-module/tree/0edae0eed8f7475f8e48e0202388f968865b2736) |
-| Pinned by | logos-co/logos-basecamp@0.4.0 flake.lock (logos-capability-module) |
+| Pinned by | logos-co/logos-basecamp@0.4.1 flake.lock (logos-capability-module) |
 | Depends on | — |
 | Required by | — |
 

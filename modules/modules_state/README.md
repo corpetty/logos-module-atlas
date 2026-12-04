@@ -7,9 +7,9 @@
 |---|---|
 | Type | `core` · interface `universal` · c++ |
 | Stack | [platform](../../stacks/platform.md) · category `system` |
-| Availability | bundled in Basecamp 0.4.0 (v0.1.0) |
+| Availability | bundled in Basecamp 0.4.1 (v0.1.0) |
 | Source | [logos-co/logos-modules-state-module@726c4b7](https://github.com/logos-co/logos-modules-state-module/tree/726c4b755e78bd8ac131fb57a37294da11e03e7b) |
-| Pinned by | logos-co/logos-basecamp@0.4.0 flake.lock (logos-modules-state-module) |
+| Pinned by | logos-co/logos-basecamp@0.4.1 flake.lock (logos-modules-state-module) |
 | Depends on | — |
 | Required by | — |
 | Concurrency | `single` |

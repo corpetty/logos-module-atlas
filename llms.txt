@@ -1,6 +1,6 @@
 # Logos Module Atlas
 
-> AI-readable registry of every Logos module available in Logos Basecamp 0.4.0 (latest release): 7 bundled in the app, 74 installable from its default catalog. Each module has a card, its canonical LIDL contract, and its annotated interface source, all pinned to the exact source commit that was released.
+> AI-readable registry of every Logos module available in Logos Basecamp 0.4.1 (latest release): 7 bundled in the app, 74 installable from its default catalog. Each module has a card, its canonical LIDL contract, and its annotated interface source, all pinned to the exact source commit that was released.
 
 Start with AGENTS.md for how to use this repo. registry.json is the machine-readable form of everything below.
 
@@ -11,7 +11,7 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
 - [Calling official modules](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/guides/calling-official-modules.md): depend on and call a module from C++, Rust, Nim or QML
 - [Compatibility](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/guides/compatibility.md): SDK/builder generations and variants that must match
 - [Key custody across chains](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/stacks/key-custody.md): who holds keys and how signing is approved, per chain
-- [Gaps](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/gaps.md): roadmap items not shipped in 0.4.0
+- [Gaps](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/gaps.md): roadmap items not shipped in 0.4.1
 
 ## Stacks
 
@@ -27,7 +27,7 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
 - [amm_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/amm_module/README.md): core 0.3.0 — Core module for the Logos DEX (AMM) — on-chain pool resolution, swaps, and liquidity.
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/amm_module/amm_module.lidl
 - [amm_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/amm_ui/README.md): ui_qml 0.3.0 — Trade tokens and provide liquidity on the Logos DEX.
-- [blockchain_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/blockchain_module/README.md): core 0.4.0 — Logos blockchain node for logos-core
+- [blockchain_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/blockchain_module/README.md): core 0.4.2 — Logos blockchain node for logos-core
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/blockchain_module/blockchain_module.lidl
 - [blockchain_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/blockchain_ui/README.md): ui_qml 0.4.1 — Blockchain UI module for the Logos application
 - [lez_core](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/lez_core/README.md): core 0.8.0 — Logos Execution Zone Core Module for Logos Core

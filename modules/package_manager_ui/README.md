@@ -7,17 +7,17 @@
 |---|---|
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [platform](../../stacks/platform.md) · category `ui` |
-| Availability | bundled in Basecamp 0.4.0 (v1.0.0) |
-| Source | [logos-co/logos-package-manager-ui@6a84d7f](https://github.com/logos-co/logos-package-manager-ui/tree/6a84d7f6c104e4b48c4947e2365badcbb200f6d2) |
-| Pinned by | logos-co/logos-basecamp@0.4.0 flake.lock (logos-package-manager-ui) |
+| Availability | bundled in Basecamp 0.4.1 (v1.0.0) |
+| Source | [logos-co/logos-package-manager-ui@ce1e3c6](https://github.com/logos-co/logos-package-manager-ui/tree/ce1e3c611c7f95dcaf30b9a63e75bfc811975d17) |
+| Pinned by | logos-co/logos-basecamp@0.4.1 flake.lock (logos-package-manager-ui) |
 | Depends on | [`package_manager`](../package_manager/README.md), [`package_downloader`](../package_downloader/README.md) |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/package_manager_ui.rep`](https://github.com/logos-co/logos-package-manager-ui/blob/6a84d7f6c104e4b48c4947e2365badcbb200f6d2/src/package_manager_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/package_manager_ui.rep`](https://github.com/logos-co/logos-package-manager-ui/blob/ce1e3c611c7f95dcaf30b9a63e75bfc811975d17/src/package_manager_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/platform.md](../../stacks/platform.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-package-manager-ui/blob/6a84d7f6c104e4b48c4947e2365badcbb200f6d2/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-package-manager-ui/blob/ce1e3c611c7f95dcaf30b9a63e75bfc811975d17/README.md)
 
 ## API at a glance
 
@@ -85,4 +85,4 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-package-manager-ui/6a84d7f6c104e4b48c4947e2365badcbb200f6d2#lidl' --no-link --print-out-paths`
+- Contract from source: `nix build 'github:logos-co/logos-package-manager-ui/ce1e3c611c7f95dcaf30b9a63e75bfc811975d17#lidl' --no-link --print-out-paths`

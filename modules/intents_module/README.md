@@ -7,9 +7,9 @@
 |---|---|
 | Type | `core` · interface `universal` · c++ |
 | Stack | [other](../../stacks/other.md) · category `platform` |
-| Availability | bundled in Basecamp 0.4.0 (v0.1.0) |
+| Availability | bundled in Basecamp 0.4.1 (v0.1.0) |
 | Source | [logos-co/logos-intents-module@76b1901](https://github.com/logos-co/logos-intents-module/tree/76b1901b9dd6d76991ba58c1bdae78708354a8b8) |
-| Pinned by | logos-co/logos-basecamp@0.4.0 flake.lock (logos-intents-module) |
+| Pinned by | logos-co/logos-basecamp@0.4.1 flake.lock (logos-intents-module) |
 | Depends on | — |
 | Required by | — |
 
