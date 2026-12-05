@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Type | `ui_qml` · interface `universal` · qml+c++ |
-| Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
+| Stack | [bitcoin-wallet](../../stacks/bitcoin-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
 | Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
@@ -19,7 +19,7 @@
 ## Read these first
 
 1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/BitcoindBackend.rep`](https://github.com/logos-co/logos-bitcoind-ui/blob/b2b036a4a1e15118590b30b8cf5a13bff63371d5/src/BitcoindBackend.rep). Doc comments here are the API reference.
-2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
+2. **Stack overview** — [stacks/bitcoin-wallet.md](../../stacks/bitcoin-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
 3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-bitcoind-ui/blob/b2b036a4a1e15118590b30b8cf5a13bff63371d5/README.md)
 
 ## API at a glance

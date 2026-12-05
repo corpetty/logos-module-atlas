@@ -1,417 +1,605 @@
-# Roadmap vs. what ships in Basecamp 0.3.2
+# Roadmap vs. what ships in Basecamp 0.4.1
 
-Checked **2026-11-04**. This compares the v0.3 testnet scope in
-[`logos-co/roadmap` `content/testnets/v03.md`](https://github.com/logos-co/roadmap/blob/ca8f30ede6958e431e322b3c330cb03eed2f7ae7/content/testnets/v03.md)
-(branch `v5` @ `ca8f30e`; the page itself is unchanged since `f6da798`, 2026-07-20) with Basecamp
-[0.3.2](https://github.com/logos-co/logos-basecamp/releases/tag/0.3.2) (tag `f2fae63`, 2026-10-06),
-still the latest release: its 6 bundled modules (`package_manager`, `package_downloader`,
-`capability_module`, `modules_state`, `package_manager_ui`, `storage_module`) and the 49 packages in
+Checked **2026-12-02**, brought up to Basecamp 0.4.1 on 2026-12-04 and to the catalog of 2026-12-05. This compares the v0.4 testnet scope in
+[`logos-co/roadmap` `content/testnets/v04.md`](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md)
+(branch `v5` @ `20128da`; the page last changed in `473b8be`, 2026-11-12) with Basecamp 0.4.1 (`eb28eda`,
+[release](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1) published 2026-12-04, three days after 0.4.0): its 8 bundled modules
+(`app_manager_ui`, `capability_module`, `intents_module`, `modules_state`, `package_downloader`, `package_manager`,
+`package_manager_ui`, `storage_module`) and the 74 packages in
 [`logos-co/logos-modules-release`](https://github.com/logos-co/logos-modules-release)
-([index](https://github.com/logos-co/logos-modules-release/releases/download/index/index.json),
-2026-11-04T12:26Z, the same contents as the 2026-11-02 index the registry was built from). The 0.3.2
-notes are fixes and relocks, and none touches a roadmap item here. The
-[v0.3 release notes](https://github.com/logos-co/roadmap/blob/ca8f30ede6958e431e322b3c330cb03eed2f7ae7/content/testnets/v03-release.md)
-(last changed 2026-09-29, no 0.3.2 section) are cited where they differ. The default catalog now has
-token and oracle packages. Neither it, the [dev catalog](https://github.com/logos-co/logos-modules-dev)
-(11 packages, index 2026-11-04T12:27Z) nor [`logos-release-set`](https://github.com/logos-co/logos-release-set)
-(`6f19129`, unchanged; its only wallet is `lez_wallet_ui`) has a Bitcoin, Zcash or mix entry.
+([index](https://github.com/logos-co/logos-modules-release/releases/download/index/index.json), 2026-12-05T12:25Z),
+81 modules in all. The [v0.4 release notes](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04-release.md)
+(`3ab0b12`, 2026-11-16, written before the release) and the per-track
+[v0.4 deliverable pages](https://github.com/logos-co/roadmap/tree/20128da453d216b822ffc743854d8cc3a65de1af/content/logoscore/roadmap/testnet_v0.4)
+are cited where they say more. The [dev catalog](https://github.com/logos-co/logos-modules-dev) (16 packages,
+index 2026-12-02T12:37Z) has no Bitcoin, Zcash, mix or sequencer entry, and
+[`logos-release-set`](https://github.com/logos-co/logos-release-set) (`0c317a2`) now holds only `CHANGE-ME`
+version placeholders.
 
-**Since the 2026-10-14 check:**
+**Since the last check (2026-11-04):**
 
-- **Token and Oracle ship:** `token_module`, `token_ui` and `oracle_module` 0.1.0 joined the catalog on
-  2026-10-30, all wrapping lez-programs `lez-v0.2.x` @ `543563a`. [§ Token](#token-lez-program), [§ Oracle](#oracle)
-- **LEZ split:** those three and the DEX (now 0.3.0) need `lez_core` 0.4.3 exactly, the legacy LEZ line.
-  `lez_wallet_ui` 1.2.2 needs 0.5.1 or later, so one install likely cannot satisfy both. [§ Token](#token-lez-program)
-- **Mix:** `delivery_module` 0.4.0 ships mix routing on a shared RLN backend, but Chat still does not
-  ask for it. [§ Mix](#mix)
-- **RLN:** 0.12.0 and 5.1.0 are published for LEZ v0.3.1. Proof validation is still off, about five
-  weeks after the release notes. [§ RLN Membership](#rln-membership)
-- **Bitcoin and Zcash:** still no release or catalog entry. Both wallets now use the new `tor_module`,
-  and RFP-003 M6 reached its native Bitcoin proof on 2026-10-15. [§ Bitcoin](#bitcoin), [§ Zcash](#zcash)
+- **Basecamp 0.4.0 shipped** (rc.1 on 2026-11-05). App backends run as core modules, packages carry a
+  publisher trust check, onboarding picks the download source, and `intents_module` is bundled. In-app
+  Basecamp updates and the slow-unload prompt are not in it. [§ Basecamp](#basecamp-improvements)
+- **Bitcoin, Zcash, the signer manager, Keycard and Tor joined the catalog** on 2026-11-28
+  ([logos-modules-release#141](https://github.com/logos-co/logos-modules-release/pull/141)), 20 packages,
+  with the EVM and Monero stacks moved to 0.2.x. [§ Bitcoin](#bitcoin), [§ Zcash](#zcash), [§ Signer](#signer-keystore-and-keycard)
+- **Basecamp 0.4.1 (2026-12-04) revoked the Logos signing key, which had leaked.** The catalog's nine signed
+  versions now count as failed signatures. The same day the DEX and token were re-released unchanged and
+  unsigned (`amm_module`/`amm_ui` 0.3.1, `token_module`/`token_ui` 0.1.1), so they install again.
+  `oracle_module` 0.1.0 can't be newly installed until it is re-released too. 0.4.1 also limits QML apps to
+  allowlisted Qt modules. [§ Basecamp](#basecamp-improvements)
+- **No catalog package published since 2026-11-23 is signed.** Releases fall back to unsigned GitHub
+  Actions while Jenkins is down ([logos-modules-release#136](https://github.com/logos-co/logos-modules-release/pull/136)).
+  [§ Basecamp](#basecamp-improvements)
+- **Chat now sends through Mix by default**, when the node holds a Mix membership. RLN proof validation
+  is still off, 64 days after the v0.3 notes planned it for about two weeks out. [§ Mix](#mix), [§ RLN](#rln-membership-allocation)
+- **LEZ v0.4.1** ships through `lez_core` 0.8.0: actors, private fees, atomic deposits, and the
+  sequencer inside the module. The LEZ split is now `lez_core` 0.4.3 (Token, DEX, Oracle) against
+  >=0.8.0 (wallet, explorer). [§ LEZ](#lez), [§ Token, DEX and Oracle](#token-dex-and-oracle-legacy-lez-line)
+- **Eras** ship in node 0.4.0. The testnet's first era boundary is 2026-12-07T15:10Z. [§ Eras](#eras)
+- **RFP-003:** M2 (ZEC) was accepted on 2026-11-24 and M4 (XMR) submitted on 2026-11-26. The swap
+  desks still need Delivery ~0.2.0, so they cannot share an install with the catalog's Chat 0.4.0.
+  [§ Atomic swaps](#atomic-swaps-rfp-003)
 
 ## Summary
 
-| Roadmap item | Status in 0.3.2 catalog | Where the work lives | Evidence |
+| Roadmap item | Status in 0.4.0 | Where the work lives | Evidence |
 |---|---|---|---|
-| Chat, Delivery, LEZ, LEZ Indexer, Blockchain, Storage (modules) | Shipped | `chat_module` 0.3.0, `delivery_module` 0.4.0, `lez_core` 0.5.1 + `logos_execution_zone` 1.0.0, `lez_indexer_module` 1.2.1, `blockchain_module` 0.3.4, `storage_module` 3.0.2 | Catalog index 2026-11-04 |
-| RLN Membership | Shipped. Proof validation is still off | `liblogos_rln_module` 0.12.0, `liblogos_lez_rln_module` 5.1.0 | [§ RLN Membership](#rln-membership) |
-| Service Discovery | **Partial**: inside `libp2p_module`, opt-in, not a standalone package | [logos-libp2p-module](https://github.com/logos-co/logos-libp2p-module), [logos-delivery-module](https://github.com/logos-co/logos-delivery-module) | [§ Service Discovery](#service-discovery) |
-| Mix | **Partial**: `delivery_module` 0.4.0 ships mix routing and its presets mount mix, but Chat does not opt in. The standalone mix-node module is in no catalog | [logos-delivery-module](https://github.com/logos-co/logos-delivery-module), [logos-libp2p-mix-rln](https://github.com/logos-co/logos-libp2p-mix-rln) | [§ Mix](#mix) |
-| Wallet: Ethereum | Shipped as its own app and stack | `eth_wallet_ui`, `eth_wallet_backend`, plus 17 other EVM packages (keystore, signer, RPC, verified proxy, assets, fees, tx sender, token lists, Uniswap). Only `eth_rpc_ui` 0.1.1 and `verified_proxy_module` 0.1.4 changed | Catalog |
-| Wallet: Monero | Shipped as its own app and stack | `monero_wallet_ui`, `monero_wallet_backend`, `monero_wallet_core_module`, `monero_wallet_cli`, `monero_node_module`, `monerod_module`, `monerod_ui` (all 0.1.1) | Catalog. [stacks/monero-wallet.md](stacks/monero-wallet.md) |
-| Wallet: **Bitcoin** | **Not in the release.** A wallet stack exists as 11 unreleased repos (0.1.0, no tags). A BTC↔LEZ *swap* app is in a third-party catalog | [logos-bitcoin-wallet-core-module](https://github.com/logos-co/logos-bitcoin-wallet-core-module) and 10 siblings; [gateway-fm/lez-atomic-swaps](https://github.com/gateway-fm/lez-atomic-swaps) (RFP-003) | [§ Bitcoin](#bitcoin) |
-| Wallet: **Zcash** | **Not in the release.** A wallet stack exists as 8 unreleased repos (0.1.0, no tags). Nothing installable | [logos-zcash-wallet-core-module](https://github.com/logos-co/logos-zcash-wallet-core-module) and 7 siblings; RFP-003 M2, not submitted | [§ Zcash](#zcash) |
-| One "Wallet" module/app covering all four chains | **Absent.** ETH and XMR ship as two separate apps; BTC and ZEC are two more separate stacks | — | Release notes list "Monero wallet" and "EVM wallets" separately |
-| LEZ program: Token | **Shipped, for the legacy LEZ line**: `token_module` 0.1.0, `token_ui` 0.1.0. They need the legacy `lez_core`, which `lez_wallet_ui` 1.2.2 rules out. The programs are recorded only on the legacy testnet | lez-programs `lez-v0.2.x` (`543563a`), via [logos-token-module](https://github.com/logos-blockchain/logos-token-module) and [logos-token-ui-module](https://github.com/logos-blockchain/logos-token-ui-module) | [§ Token](#token-lez-program) |
-| LEZ program: DEX / App: DEX | Shipped, for the legacy LEZ line | `amm_module` 0.3.0, `amm_ui` 0.3.0 ("Logos DEX App"), with the same legacy `lez_core` pin as Token | Catalog. [§ Token](#token-lez-program) |
-| LEZ program: Oracle | **Module shipped, no app**: `oracle_module` 0.1.0, legacy LEZ line. RFP-019 M1, which asks for that module, is not accepted | lez-programs `twap_oracle`, via [logos-twap-oracle-module](https://github.com/logos-blockchain/logos-twap-oracle-module); [logos_oracle_network](https://github.com/logos-co/logos_oracle_network) | [§ Oracle](#oracle) |
-| Apps: Blockchain Dashboard, LEZ Wallet, LEZ Explorer, Chat, Storage | Shipped | `blockchain_ui` 0.3.5, `lez_wallet_ui` 1.2.2, `lez_explorer_ui` 1.2.3, `chat_ui` 0.3.0, `storage_ui` 3.0.2 | Catalog. Release notes say Chat uses mix through Delivery; the source does not show that ([§ Mix](#mix)) |
+| C3A Core PoC | **Partial**: a Nim PoC runs beside the current Core, outside Basecamp and every catalog. The specs are a draft, and the module ports live in personal forks | [logos-core-nim](https://github.com/logos-co/logos-core-nim), [logosd-nim](https://github.com/logos-co/logosd-nim), [logos-sdk-nim](https://github.com/logos-co/logos-sdk-nim), [logos-sdk-common](https://github.com/logos-co/logos-sdk-common), [logos-node-nim](https://github.com/logos-co/logos-node-nim) | [§ C3A](#c3a-core-poc) |
+| Bitcoin Wallet and Node (`bitcoind`) | **Shipped** in the catalog, not bundled | `bitcoin_wallet_core_module` 0.2.0, `bitcoin_wallet_backend` 0.2.0, `bitcoin_wallet_ui` 0.2.0, `bitcoin_wallet_cli` 0.2.0, `bitcoin_node_module` 0.2.0, `bitcoind_module` 0.2.1, `bitcoind_ui` 0.2.0 | [§ Bitcoin](#bitcoin), [stacks/bitcoin-wallet.md](stacks/bitcoin-wallet.md) |
+| Zcash Wallet and Node (`zebrad`) | **Shipped** in the catalog, not bundled | `zcash_wallet_core_module` 0.2.0, `zcash_wallet_backend` 0.2.0, `zcash_wallet_ui` 0.2.0, `zcash_wallet_cli` 0.2.0, `zcash_node_module` 0.2.0, `zebrad_module` 0.2.0, `zebrad_ui` 0.2.0 | [§ Zcash](#zcash), [stacks/zcash-wallet.md](stacks/zcash-wallet.md) |
+| Revamped Signer, unified Keystore, Keycard | **Shipped** for Ethereum and Bitcoin. Zcash and Monero keep their own keys, which the item does not ask for | `signer_manager_module` 0.2.1, `keystore_module` 0.2.1, `evm_signer_ui` 0.2.1, `keycard_module` 0.2.0, `keycard_shell_module` 0.2.0, `keycard_ui` 0.2.0 | [§ Signer](#signer-keystore-and-keycard), [stacks/key-custody.md](stacks/key-custody.md) |
+| Basecamp: UI backends as core modules | **Shipped**. A QML-only builder path with a deprecation warning was **not found** | logos-basecamp, logos-module-builder | [§ Basecamp](#basecamp-improvements) |
+| Basecamp: run apps standalone | **Shipped** as `--module`, a developer mode | logos-basecamp | [§ Basecamp](#basecamp-improvements) |
+| Basecamp: download source chosen at onboarding, shown while downloading | **Shipped** | logos-basecamp #525, #509 | [§ Basecamp](#basecamp-improvements) |
+| Basecamp: package signature checks, trusted keys | **Shipped in Basecamp, unused in practice**: no package published since 2026-11-23 is signed, so every new install warns, and 0.4.1 revoked the key behind the older signatures | `package_manager` 1.0.0, bundled | [§ Basecamp](#basecamp-improvements) |
+| Basecamp: in-app Basecamp updates | **Absent** | [logos-basecamp#319](https://github.com/logos-co/logos-basecamp/issues/319), [#523](https://github.com/logos-co/logos-basecamp/pull/523), both open | [§ Basecamp](#basecamp-improvements) |
+| Basecamp: prompt to kill modules slow to unload | **Absent**. A UI plugin gets a 10 s grace and is then torn down without a prompt | logos-basecamp #532 | [§ Basecamp](#basecamp-improvements) |
+| Blockchain: eras | **Shipped** in node 0.4.0 | `blockchain_module` 0.4.2, `blockchain_ui` 0.4.1 | [§ Eras](#eras) |
+| LEZ: actors, private fees, atomic deposits | **Shipped** in LEZ v0.4.1. Deposits start on the base layer, through `blockchain_module` | `lez_core` 0.8.0, `lez_wallet_ui` 1.4.0, `blockchain_ui` 0.4.1 | [§ LEZ](#lez) |
+| LEZ sequencer as a Core module | **Shipped inside `lez_core`**, not as its own package. Whether the public testnet's sequencers run this way is **unverified** | `lez_core` 0.8.0, `lez_explorer_ui` 1.4.1 | [§ LEZ](#lez) |
+| Delivery: Messaging API GA | **Mostly shipped**: `send` returns the hash and fails fast; no Store backfill; GA and the tech-debt target closed. The target architecture is still open, and the module locks an untagged logos-delivery commit, not a release | `delivery_module` 0.4.0 | [§ Delivery](#delivery-ga) |
+| Chat: self-healing groups, fork tools | **Partial**: SDS and fork detection are in libchat, but `chat_module` drops the sync events and never asks to re-add. No Ordering Policy | `chat_module` 0.4.0, `chat_ui` 0.4.0 | [§ Chat](#chat-self-healing-groups) |
+| RLN membership allocation service | **Partial**: the client and a separate Mix registry ship. The allocator service is in no catalog. Proof validation is still off | `rln_module` 0.20.0, `rln_lez_module` 6.3.0, `membership_allocation_client_module` 0.3.3 | [§ RLN](#rln-membership-allocation) |
+| Mix and Delivery as one module | **Partial**: Mix runs inside `delivery_module` and Chat uses it by default. Key rotation is on only for `logos.dev`. Cover traffic is absent (moved to v0.5) | `delivery_module` 0.4.0 | [§ Mix](#mix) |
+| Service Discovery as a Delivery plugin | **Partial**: still opt-in. The simplified API is only on libp2p-module `master` | `libp2p_module` 1.1.1 (optional for Delivery) | [§ Service Discovery](#service-discovery) |
+| De-MLS hardening, Oracle network, Zerokit | De-MLS: **shipped** in Chat's libchat. Oracle network: **in its repo, no module**. Zerokit: **released, in no shipped module** | `chat_module` 0.4.0 | [§ Other AnonComms](#other-anoncomms-items) |
+| Storage: naming service | **Shipped** | `storage_module` 3.1.0 (bundled and in the catalog) | [§ Storage](#storage) |
+| Storage: Service Discovery for Mix and DHT-proxy pools | **Shipped**, used only with Mix on, which is off by default | `storage_module` 3.1.0 | [§ Storage](#storage) |
+| Storage: faster downloads over Mix | **Unverified**: code changed, no measurement published | `storage_module` 3.1.0 | [§ Storage](#storage) |
+| Not on the v0.4 page: LEZ programs Token, DEX, Oracle | **Shipped, for the legacy LEZ line only**. They exclude the current LEZ wallet (they need `lez_core` 0.4.3) | `token_module` 0.1.1, `token_ui` 0.1.1, `amm_module` 0.3.1, `amm_ui` 0.3.1, `oracle_module` 0.1.0; v0.4 port open as [lez-programs#494](https://github.com/logos-blockchain/lez-programs/pull/494) | [§ Token, DEX and Oracle](#token-dex-and-oracle-legacy-lez-line) |
+| Not on the v0.4 page: atomic swaps (RFP-003) | **Not in the default catalog.** BTC, ZEC and XMR legs exist in Gateway's own catalog | [gateway-fm/lez-atomic-swaps](https://github.com/gateway-fm/lez-atomic-swaps) | [§ Atomic swaps](#atomic-swaps-rfp-003) |
+
+## C3A Core PoC
+
+**Partial.** A proof of concept of the new Core exists and runs beside the current one, as the
+[scope page](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md#L8-L10)
+asks. It is not in Basecamp 0.4.0 or any catalog, and two of the three
+[deliverables](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/logoscore/roadmap/testnet_v0.4/core-c3a_v0.4.md#L9-L14)
+are not met as written.
+
+- **The PoC, in Nim:** [`logos-core-nim`](https://github.com/logos-co/logos-core-nim) (created 2026-11-11;
+  runtime, module loader, capability authority, module host, package manager), with
+  [`logosd-nim`](https://github.com/logos-co/logosd-nim) (the `logosd` daemon and `logosctl`),
+  [`logos-sdk-nim`](https://github.com/logos-co/logos-sdk-nim) and
+  [`logos-sdk-common`](https://github.com/logos-co/logos-sdk-common) (CBOR, CDDL, commitments). They
+  have tags (logos-core-nim v0.3.0 to v0.5.0, all 2026-12-01 to 2026-12-02) but no GitHub releases.
+- **"Finalized specs": not met.** logos-core-nim's
+  [SPEC-STATUS.md](https://github.com/logos-co/logos-core-nim/blob/64e127a02a6b8c50bfa47b71db91af0dde038990/docs/SPEC-STATUS.md#L3)
+  builds against logos-lips `draft/logos-core-module-specs` at `6cac8335`, and lists spec items still
+  without an answer.
+- **"Blockchain, Delivery, Storage migrated": done outside the official repos.**
+  [`logos-node-nim`](https://github.com/logos-co/logos-node-nim) v0.4.1 (`3933501`, 2026-12-01)
+  [runs seven Testnet v0.4 modules under one `logosd`](https://github.com/logos-co/logos-node-nim/blob/39335015838720344ecde1b9f670004dea7ae701/README.md#L3-L5),
+  each in its own host process: storage, both RLN modules, the membership allocation client, delivery,
+  blockchain and openmetrics. Every one is built from a `logos-core-module` branch of a personal fork
+  (`dlipicar/…`), not from the module's own repo
+  ([flake.nix](https://github.com/logos-co/logos-node-nim/blob/39335015838720344ecde1b9f670004dea7ae701/flake.nix#L33-L76)).
+- The track page says the two Cores [cannot load each other's modules](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/logoscore/roadmap/core-c3a.md#L12).
+  So nothing in the catalog runs on the PoC, and nothing in the PoC runs in Basecamp.
 
 ## Bitcoin
 
-**Not in the release.** No Bitcoin package is in the default catalog, the dev catalog or the release
-set. Two bodies of work exist outside them: an unreleased wallet stack, and atomic-swap work.
+**Shipped.** Seven packages entered the default catalog on 2026-11-28
+([logos-modules-release#141](https://github.com/logos-co/logos-modules-release/pull/141), merge `89362e3`).
+They are the first catalog release of each repo, and all four variants are built, Windows included.
+None is bundled. Design, keys, sources and Tor routing are in
+[stacks/bitcoin-wallet.md](stacks/bitcoin-wallet.md); this section keeps only what affects the roadmap
+item.
 
-- **Wallet stack** (11 public `logos-co` repos, all created 2026-10-13, all pushed to since 2026-10-28):
-  wallet core ([`logos-bitcoin-wallet-core-module`](https://github.com/logos-co/logos-bitcoin-wallet-core-module)),
-  `-wallet-backend`, `-wallet-cli`, `-wallet-ui`, `logos-bitcoin-node-module`, `logos-bitcoind-module`,
-  `logos-bitcoind-ui`, `logos-bitcoin-core-nix`, `logos-bitcoin-peer-list`,
-  `logos-bitcoin-privacy-tests` and `logos-bitcoin-windows-tests`. The modules'
-  [`metadata.json`](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/226707c52b44f782a8007637066f48fcf2c51b08/metadata.json#L4)
-  files still say 0.1.0. None has a release or tag, and none is in a catalog.
-  - The core is a watch-only wallet on
-    [`bdk_wallet` 3.2.0, `bdk_electrum` 0.24.1, a patched `bdk_kyoto` 0.18.1 and `bdk_bitcoind_rpc` 0.22.1](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/226707c52b44f782a8007637066f48fcf2c51b08/rust-lib/Cargo.toml#L17-L24).
-    Its [README](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/226707c52b44f782a8007637066f48fcf2c51b08/README.md#L3-L7)
-    says it "holds no keys" and signs through `signer_manager_module`, which
-    [`metadata.json`](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/226707c52b44f782a8007637066f48fcf2c51b08/metadata.json#L12)
-    lists as a dependency. `signer_manager_module` is in no catalog either.
-  - Networks: [mainnet, testnet4, signet and regtest](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/226707c52b44f782a8007637066f48fcf2c51b08/rust-lib/src/network.rs#L13-L19)
-    (regtest is for test harnesses).
-  - Since 2026-10-14 the stack can sync from a Bitcoin Core RPC source
-    ([core #1](https://github.com/logos-co/logos-bitcoin-wallet-core-module/pull/1)), and the node module
-    uses `tor_module` as its default proxy ([node #3](https://github.com/logos-co/logos-bitcoin-node-module/pull/3),
-    merged 2026-10-30; see [§ Zcash](#zcash) for `tor_module`).
-  - The node module's [README](https://github.com/logos-co/logos-bitcoin-node-module/blob/46d8209b083c83e7ce370ddfd7bea72d00ce3718/README.md#L170-L180)
-    now says the peer lists are compiled in and not signed, and still calls them "provisional".
-- **Signer stack:** [`logos-signer-interface`](https://github.com/logos-co/logos-signer-interface)
-  (`logos.signer/1`), [`logos-signer-manager-module`](https://github.com/logos-co/logos-signer-manager-module),
-  the keycard modules and UIs ([`logos-keycard-module`](https://github.com/logos-co/logos-keycard-module),
-  [`-keycard-shell-module`](https://github.com/logos-co/logos-keycard-shell-module),
-  [`-keycard-shell-ui`](https://github.com/logos-co/logos-keycard-shell-ui),
-  [`-keycard-ui`](https://github.com/logos-co/logos-keycard-ui)), all created 2026-10-10. New since the
-  last check: an air-gapped QR signer ([`logos-qr-signer-module`](https://github.com/logos-co/logos-qr-signer-module),
-  2026-10-14, and `logos-qr-signer-ui`, with `logos-qr-scanner-module`) and
-  [`logos-account-kit`](https://github.com/logos-co/logos-account-kit) (2026-10-16). All are 0.1.0,
-  untagged, and in no catalog. The
-  [interface README](https://github.com/logos-co/logos-signer-interface/blob/2cbefe1a5d1e5704f4250ec07cf909669477d1b6/README.md#L22-L23)
-  lists PSBTs among what its test signer and its `psbt` feature handle.
-- **Keystore:** Bitcoin support is on `main` of the EVM keystore repos but not in the release.
-  [logos-evm-keystore-module#26](https://github.com/logos-co/logos-evm-keystore-module/pull/26)
-  (BIP84/BIP86 keys and PSBT signing, merged 2026-10-10) and
-  [logos-evm-keystore-ui#13](https://github.com/logos-co/logos-evm-keystore-ui/pull/13) (Bitcoin
-  wallets in the keys app, merged 2026-10-10) were followed by
-  [logos-evm-keystore-module#39](https://github.com/logos-co/logos-evm-keystore-module/pull/39)
-  (2026-11-01), which stops the keystore keeping a Bitcoin wallet's birthday. Neither repo has a tag.
-  The released `keystore_module` is still 0.1.0 (2026-09-28), built from `2318c67`.
-- **[gateway-fm/lez-atomic-swaps](https://github.com/gateway-fm/lez-atomic-swaps)** (created
-  2026-08-20; latest release still [v0.2.6](https://github.com/gateway-fm/lez-atomic-swaps/releases/tag/v0.2.6),
-  2026-10-08) is the RFP-003 grantee Gateway's repo
-  ([RFP](https://github.com/logos-co/rfp/blob/master/RFPs/RFP-003-atomic-swaps.md); proposal
-  [rfp#112](https://github.com/logos-co/rfp/issues/112), accepted 2026-07-10).
-  It does native BTC↔LEZ swaps with Taproot/MuSig2 adaptor signatures. Its two `ui_qml` swap desks,
-  `lez_atomic_swap_maker` and `lez_atomic_swap_taker` ("LEZ / BTC Maker/Taker"), are still 0.2.5 and
-  published only in the third-party catalog
-  [mandrigin/logos-modules-release-base](https://github.com/mandrigin/logos-modules-release-base).
-  They depend on `chat_module` and `delivery_module`, and drive Maker/Taker Node services and a
-  Bitcoin Core node that run outside Basecamp.
-  - Its [README](https://github.com/gateway-fm/lez-atomic-swaps/blob/4b76e2f7f31616ca1415f3ea0599610a68ad2bb4/README.md#L18-L22)
-    at v0.2.6 says public-network operation, production key management and an independent
-    cryptographic audit "are still in progress".
-  - [Issue #106](https://github.com/gateway-fm/lez-atomic-swaps/issues/106), to move that catalog to a
-    `gateway-fm` org repo, is still open; the catalog has not moved.
-    [Issue #107](https://github.com/gateway-fm/lez-atomic-swaps/issues/107) (LEZ 0.4 port) is open.
-  - [Issue #115](https://github.com/gateway-fm/lez-atomic-swaps/issues/115) (2026-10-16) records the
-    decision to move the Docker stack into Logos modules before M2. A
-    [2026-10-28 comment](https://github.com/gateway-fm/lez-atomic-swaps/issues/115#issuecomment-6465959583) asks Gateway to use
-    `logos-bitcoind-module` and `logos-zebrad-module` for the chain nodes.
-- **Milestones** (tracker [ecosystem#182](https://github.com/logos-co/ecosystem/issues/182)):
-  - The tracker's [15 October update](https://github.com/logos-co/ecosystem/issues/182#issuecomment-5616692159)
-    says "M6 Bitcoin part: native proof reached": a BTC to LEZ swap through the 0.2.5 desks in native
-    Basecamp. It adds that "M6 still waits on the ZEC app flow", that M2, M4, M5 and M7 remain
-    unsubmitted, and that M1 and M3 are unchanged since 9 October. There is no later update.
-  - M1 ([rfp#121](https://github.com/logos-co/rfp/issues/121)): ["M1 is clear for payment"](https://github.com/logos-co/rfp/issues/121#issuecomment-6080097469) (2026-10-09).
-  - M3 BTC leg ([rfp#123](https://github.com/logos-co/rfp/issues/123)): [accepted at v0.2.6](https://github.com/logos-co/rfp/issues/123#issuecomment-6079909704)
-    (`4b76e2f7`, 2026-10-09). Both issues are still open.
-  - M6 GUIs ([rfp#126](https://github.com/logos-co/rfp/issues/126)): a
-    [hosting question](https://github.com/logos-co/rfp/issues/126#issuecomment-6193369291) (2026-10-15)
-    notes that a Taker on the public LEZ testnet needs a Bedrock node, an indexer, a proxy and Bitcoin
-    Core beside it. The local chain froze again on 14 to 15 October:
-    [logos-blockchain#3643](https://github.com/logos-blockchain/logos-blockchain/issues/3643) is open,
-    and its only comment is the reviewer's new evidence. M7 audit is
-    [rfp#127](https://github.com/logos-co/rfp/issues/127) (open, no comments).
-- **Related:**
-  - [ecosystem#206](https://github.com/logos-co/ecosystem/issues/206) "[RFP] Wrapped Bitcoin": still a
-    one-line placeholder, though it was assigned and added to a project board on 2026-10-28.
-  - Draft maker-operator L-Prizes: [lambda-prize#165](https://github.com/logos-co/lambda-prize/pull/165)
-    and [#166](https://github.com/logos-co/lambda-prize/pull/166) are open, with no review beyond the
-    automated check. LP-0018 BTC-LEZ swap ([lambda-prize#28](https://github.com/logos-co/lambda-prize/pull/28)):
-    closed unmerged 2026-08-05.
-  - [logos-co/atomic-swaps-poc](https://github.com/logos-co/atomic-swaps-poc) (formerly
-    `eth-lez-atomic-swaps`): ETH↔LEZ only.
-  - [ecosystem#254](https://github.com/logos-co/ecosystem/issues/254) (docs planning) still lists a
-    "Bitcoin wallet module developer doc" as agreed. Its 2026-10-16 comment says R&D teams will drive
-    the journeys for their own features.
-  - [ecosystem#258](https://github.com/logos-co/ecosystem/issues/258) "Blockchain Wallet API" (open,
-    updated 2026-11-03) is the Logos Blockchain (L1) wallet, not Bitcoin.
-  - Adjacent: [corpetty/muster](https://github.com/corpetty/muster) (personal repo), a multisig
-    coordination client. Its wallet layer has a Bitcoin Core adapter. It is in neither the default
-    nor the dev catalog; it keeps its own (`catalog/index.json`).
-- **None found:** a Bitcoin package in any catalog. `gh search code bitcoin --filename metadata.json
-  --owner logos-co` lists the wallet repos above plus `logos-evm-keystore-cli` and
-  `logos-evm-keystore-ui`; the same search in logos-blockchain finds nothing.
-  [ecosystem#238](https://github.com/logos-co/ecosystem/issues/238) stays re-scoped away from a
-  "BDK-shaped" kit, and [#236](https://github.com/logos-co/ecosystem/issues/236) does not mention BDK.
+- The wallet core is watch-only and depends on `signer_manager_module` ~0.2.0. Keys are in
+  `keystore_module` or a Keycard ([§ Signer](#signer-keystore-and-keycard)).
+- `bitcoind_module` 0.2.1 runs Bitcoin Core 31.3 in-process
+  ([logos-bitcoind-module#8](https://github.com/logos-co/logos-bitcoind-module/pull/8), the pinned commit `12f359e`).
+- Networks: [mainnet, testnet4 and signet](https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/README.md#L9),
+  plus regtest for test harnesses.
+- **The peer lists rely on a package signature that is missing.** The node module's README
+  [says the compiled-in peer lists are not signed](https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/README.md#L209-L220)
+  because "Jenkins signs the package, which covers them". It still calls them "provisional". No
+  Bitcoin package in the 2026-12-02 index carries a `signature`
+  ([logos-modules-release#136](https://github.com/logos-co/logos-modules-release/pull/136)), so at
+  present nothing covers them.
+- [logos-bitcoind-module#5](https://github.com/logos-co/logos-bitcoind-module/issues/5) (after an
+  unclean exit the node won't start) is still open. #6 and #7, which restart a killed node and move a
+  damaged chain aside, are in 0.2.1. Whether they close #5's case is **unverified**.
+- Uncatalogued neighbours: `logos-qr-signer-module`, `logos-qr-signer-ui` and `logos-qr-scanner-module`
+  (metadata 0.2.0, no tags), `logos-keycard-shell-ui` (0.1.0, untouched since 2026-10-10),
+  `logos-signer-interface` and `logos-account-kit`. The air-gapped QR signer is therefore not
+  installable.
+- Open follow-ups: [ecosystem#295](https://github.com/logos-co/ecosystem/issues/295) (Bitcoin wallet UX)
+  and [ecosystem#281](https://github.com/logos-co/ecosystem/issues/281) (dogfooding the BTC, ZEC,
+  signer, Tor and Monero stacks).
+- [ecosystem#206](https://github.com/logos-co/ecosystem/issues/206) "[RFP] Wrapped Bitcoin" is
+  unchanged since 2026-10-28.
 
 ## Zcash
 
-**Not in the release.** Nothing Zcash-related is installable from any catalog.
+**Shipped.** Seven packages, all 0.2.0, entered the catalog in the same PR on 2026-11-28. None is
+bundled. Details are in [stacks/zcash-wallet.md](stacks/zcash-wallet.md).
 
-- **Wallet stack** (8 public `logos-co` repos, all created 2026-10-08):
-  [`logos-zcash-wallet-core-module`](https://github.com/logos-co/logos-zcash-wallet-core-module),
-  `-wallet-backend`, `-wallet-cli`, `-wallet-ui`, `logos-zcash-node-module` (the lightwalletd servers
-  a wallet talks to), `logos-zebrad-module`, `logos-zebrad-ui` and `logos-zebra-nix`. All still 0.1.0
-  per their `metadata.json`; no releases or tags; in no catalog.
-  - The core's [README](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/e684d5fb6d8dc5165c8dc33a9c94c7bccd56dd91/README.md#L3-L5)
-    now calls it a light client "built on librustzcash's NU7 release"
-    ([`zcash_client_backend` `=0.25.0`](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/e684d5fb6d8dc5165c8dc33a9c94c7bccd56dd91/rust-lib/Cargo.toml#L16)).
-    It left the `0.25.0-pre.1` pre-release in [#16](https://github.com/logos-co/logos-zcash-wallet-core-module/pull/16)
-    (merged 2026-10-22).
-  - It [syncs over Tor](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/e684d5fb6d8dc5165c8dc33a9c94c7bccd56dd91/README.md#L21-L24):
-    by default through `tor_module`, or through the user's own SOCKS proxy.
-  - A send [spends from one shielded pool at a time, Ironwood first](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/e684d5fb6d8dc5165c8dc33a9c94c7bccd56dd91/README.md#L56-L57).
-    Transparent shielding is also supported.
-- **Tor:** [`logos-tor-module`](https://github.com/logos-co/logos-tor-module) (`tor_module`, created
-  2026-10-27) runs Arti in-process behind a loopback SOCKS port, and
-  [`logos-tor-ui`](https://github.com/logos-co/logos-tor-ui) manages it. Both are 0.1.0, untagged, and in
-  no catalog. The Zcash node module and the Bitcoin node module use it by default.
-- [logos-workspace#107](https://github.com/logos-co/logos-workspace/pull/107), which adds Zcash apps
-  to the developer workspace, was merged on 2026-10-15. The workspace is not a catalog.
-- **RFP-003 M2, the ZEC-LEZ leg** ([rfp#122](https://github.com/logos-co/rfp/issues/122)): open
-  since 2026-07-20. Its one comment ([2026-10-16](https://github.com/logos-co/rfp/issues/122#issuecomment-6211332992))
-  says Gateway moves its Docker stack into Logos modules before starting M2
-  ([gateway-fm#115](https://github.com/gateway-fm/lez-atomic-swaps/issues/115)). The tracker says M2
-  is unsubmitted.
-  - Scope: BIP-199 HTLCs on transparent `t1…` addresses, using `librustzcash`/`zcash_primitives`.
-  - Shielded swaps (Sapling/Orchard) are out of scope; see
-    [appendix/zcash-atomic-swap-primitives.md](https://github.com/logos-co/rfp/blob/master/appendix/zcash-atomic-swap-primitives.md).
-- **Code in gateway-fm/lez-atomic-swaps:** `zec-swap-sdk`, `zec-reference-actor` and
-  `zebra-node-adapter` sit behind the `pair-zec` feature, which is off by default.
-  [docs/m6-zec-reconciliation.md](https://github.com/gateway-fm/lez-atomic-swaps/blob/4b76e2f7f31616ca1415f3ea0599610a68ad2bb4/docs/m6-zec-reconciliation.md#L32-L48)
-  ([#85](https://github.com/gateway-fm/lez-atomic-swaps/pull/85), merged 2026-09-21) records:
-  - ZEC was proven only at the service layer, against Zebra Regtest, on 2026-08-04.
-  - ZEC was removed from the desks on 2026-08-26, and the shipped Nodes are built without it.
-  - There has "never been one run from a desk click to a ZEC chain effect".
-- **M6:** per the tracker's 15 October update, "M6 still waits on the ZEC app flow".
-- [ecosystem#254](https://github.com/logos-co/ecosystem/issues/254) still notes that the planned-scope
-  page lists Zcash wallet support but the release notes don't.
+- The wallet core is a librustzcash NU7 light client that syncs over `tor_module`. It
+  [holds its own keys](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/README.md#L8)
+  and does not use the signer manager. Its only dependency is `tor_module` ~0.2.0.
+- `zebrad_module` 0.2.0 runs Zebra in-process (`ab43ad3`). Gateway's swap devnet builds its Zcash node
+  from that same commit, but not from the catalog package ([§ Atomic swaps](#atomic-swaps-rfp-003)).
+- [ecosystem#254](https://github.com/logos-co/ecosystem/issues/254) (docs planning), which noted that
+  the v0.3 release notes left out Zcash, was closed on 2026-11-24.
 
-## Service Discovery
+## Signer, Keystore and Keycard
 
-**Partial.** Shipped inside `libp2p_module` 1.1.0 (catalog pin `49f7743`), not as a separate package,
-and off by default.
+**Shipped** for the two wallets the item names
+([v04.md L16](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md#L16);
+[signers page](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/logoscore/roadmap/testnet_v0.4/signers_v0.4.md#L9-L10):
+"Unified Keystore for Ethereum and Bitcoin", "Keycard as signer device"). Who holds what, and how
+approval works, is in [stacks/key-custody.md](stacks/key-custody.md).
 
-- `libp2p_module` has `mountServiceDiscovery`, [default `false`](https://github.com/logos-co/logos-libp2p-module/blob/49f77430fbe6cc8dbb8eee2361670d7396565e5b/src/config.h#L45),
-  and `disco*` methods, added in logos-libp2p-module #40 (2026-04-27) and #53 (2026-06-16).
-- `delivery_module` 0.4.0 lists `libp2p_module` as an [`optional_dependency`](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/metadata.json#L15).
-  It installs the libp2p discovery plugin [only when the node asks for one](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.cpp#L810-L842)
-  ([parsing of `externalServiceDiscovery`](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/discovery_config.h#L99-L140)).
-  Wired in `ba4c5a7` (#97, 2026-09-27), building on [logos-delivery#4178](https://github.com/logos-messaging/logos-delivery/pull/4178).
-- Both presets list "Kademlia discovery" as on in
-  [networks.md](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/docs/pages/networks.md#L34-L38),
-  which is Delivery's internal discovery, not the plugin. `libp2p_module` has
-  [no build for Windows](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/flake.nix#L162).
-- [logos-delivery-module#157](https://github.com/logos-co/logos-delivery-module/issues/157) (open,
-  last comment 2026-10-07) proposes using the plugin in `logos.dev`.
-- The v0.4 [discovery page](https://github.com/logos-co/roadmap/blob/ca8f30ede6958e431e322b3c330cb03eed2f7ae7/content/anoncomms/roadmap/testnet_v0.4/discovery_v0.4.md)
-  starts with [anoncomms-pm#89](https://github.com/logos-co/anoncomms-pm/issues/89) "Simplify the
-  service discovery module API" (open, no comments).
-- Still not in the catalog: [logos-libp2p-module v1.1.1](https://github.com/logos-co/logos-libp2p-module/releases/tag/v1.1.1)
-  (2026-10-06, adds `kadWaitBootstrap`), which is still its latest release. Also open:
-  [logos-libp2p-module#113](https://github.com/logos-co/logos-libp2p-module/pull/113) (publish
-  caller-provided records) and [logos-docs#561](https://github.com/logos-co/logos-docs/issues/561), a
-  "run a Delivery node with service discovery" journey.
+- `signer_manager_module` 0.2.1 holds no keys and depends on `keystore_module` ~0.2.0. `tx_sender_module`,
+  `eth_wallet_backend`, `evm_signer_ui` and `bitcoin_wallet_core_module` all depend on it.
+- `keystore_module` 0.2.1 holds EVM and Bitcoin keys. Its contract has `import_bitcoin`, `delete_bitcoin_account`
+  and `database_key` ([keystore_module.lidl](modules/keystore_module/keystore_module.lidl)).
+  [logos-evm-keystore-module#40](https://github.com/logos-co/logos-evm-keystore-module/pull/40) "Bitcoin
+  removal" (2026-11-05) adds that Remove action for Bitcoin accounts. It does not take Bitcoin out.
+- `keycard_module` (a Keycard in a reader) and `keycard_shell_module` (a Keycard Shell over USB), both
+  0.2.0, are managed in `keycard_ui` 0.2.0.
+- Not covered by the item, and still separate: Zcash and Monero hold their own keys, and LEZ keeps its
+  wallet in `lez_core`.
+
+## Basecamp improvements
+
+The scope page lists five items
+([v04.md L17-L22](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md#L17-L22));
+the [Basecamp deliverables page](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/logoscore/roadmap/testnet_v0.4/basecamp_v0.4.md#L12-L25)
+splits them further. Every logos-basecamp PR below is in `0.3.2...0.4.0` (79 commits).
+
+- **UI backends as core modules: Shipped.** [logos-basecamp#529](https://github.com/logos-co/logos-basecamp/pull/529)
+  (2026-10-28) runs an app's backend as its own core module, and
+  [logos-module-builder#281](https://github.com/logos-co/logos-module-builder/pull/281) builds a
+  `ui_qml` app's `.rep` backend that way (the manifest's `backend` key,
+  [logos-package#49](https://github.com/logos-co/logos-package/pull/49)). The reference port is the
+  Package Manager UI ([#530](https://github.com/logos-co/logos-basecamp/pull/530)); the release notes
+  say the App Manager works the same way.
+  - The deliverables page also asks for a QML-only UI path in the module builder with a deprecation
+    warning on the old path. No such warning or PR was found. **Unverified.**
+- **Standalone apps: Shipped, as a developer mode.** `--module <root>` makes Basecamp host exactly the
+  apps passed to it ([README](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/README.md#L134-L204);
+  `cf16f9d`, [#506](https://github.com/logos-co/logos-basecamp/pull/506), [#528](https://github.com/logos-co/logos-basecamp/pull/528)).
+  Whether this replaces the per-app standalone builds is **unverified**:
+  [`logos-standalone-app`](https://github.com/logos-co/logos-standalone-app) still has open work.
+- **Download source: Shipped.** Onboarding picks Logos Storage or GitHub
+  ([#525](https://github.com/logos-co/logos-basecamp/pull/525)). The app list shows the source
+  ([#509](https://github.com/logos-co/logos-basecamp/pull/509)).
+- **Signature checks and trusted keys: Shipped in Basecamp, not yet usable.**
+  - [#536](https://github.com/logos-co/logos-basecamp/pull/536) adds the trust flows,
+    [#561](https://github.com/logos-co/logos-basecamp/pull/561) trusts a key only once it reads back,
+    and [#533](https://github.com/logos-co/logos-basecamp/pull/533) refuses installed packages whose
+    files changed after install.
+  - The bundled `package_manager` exposes `verifyPackage`, `setSignaturePolicy`, `addTrustedKey`,
+    `removeTrustedKey` and `listTrustedKeys` ([contract](modules/package_manager/package_manager.lidl)).
+  - A new keyring [starts with the Logos key](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/utils/PublisherKeyring.h#L15-L19).
+  - **But the catalog is almost entirely unsigned.** Of the 74 packages' latest versions, only
+    `oracle_module` 0.1.0 (2026-10-30) carries a `signature`. The DEX and token releases signed the same day
+    were superseded on 2026-12-04 by unsigned re-releases. The release notes list unsigned packages as a known issue.
+    [logos-modules-release#136](https://github.com/logos-co/logos-modules-release/pull/136) (merged
+    2026-11-23) publishes unsigned through GitHub Actions while Jenkins is down. Every package from the
+    Bitcoin, Zcash, signer and Delivery releases is unsigned.
+  - **Basecamp 0.4.1 revoked the key those nine signatures use.** It leaked; `basecamp-installer-common`
+    `2d471bf` lists a new Logos key and revokes the old one, and a package signed with a revoked key is
+    refused unless already installed ([#615](https://github.com/logos-co/logos-basecamp/pull/615)). The catalog's `logos-repo.json` trusts only the
+    new key since 2026-12-03, and no package is signed with it yet. So signing now blocks a fresh install of
+    `oracle_module`, the one package whose latest release still carries the revoked key, while unsigned
+    packages install after a warning. The DEX and token were re-released unsigned for exactly that reason
+    ([lez-programs#500](https://github.com/logos-blockchain/lez-programs/pull/500)). Read from the source,
+    **not run** ([stacks/platform.md](stacks/platform.md)).
+- **In-app Basecamp updates: Absent.** No update code is at `4ae39f3`.
+  [logos-basecamp#319](https://github.com/logos-co/logos-basecamp/issues/319) (auto-update, open,
+  updated 2026-12-01) and [#523](https://github.com/logos-co/logos-basecamp/pull/523) (an update
+  button, open since 2026-10-25) carry it. The v0.4 release notes list in-app updates anyway
+  ([L56](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04-release.md#L56)).
+- **Prompt to kill modules slow to unload: Absent.**
+  [#532](https://github.com/logos-co/logos-basecamp/pull/532) raised an in-process UI plugin's
+  `aboutToUnload()` grace from 3 s to 10 s. When it runs out, Basecamp
+  [tears the widget down anyway](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/UIPluginManager.cpp#L36-L48),
+  with no prompt. The out-of-process host kills a module after its 12 s window.
+- **Shipped but not on the scope page:** themes and a responsive layout
+  ([#537](https://github.com/logos-co/logos-basecamp/pull/537), [#567](https://github.com/logos-co/logos-basecamp/pull/567)),
+  a built-in Package Manager ([#564](https://github.com/logos-co/logos-basecamp/pull/564)), the App
+  Manager as its own app ([#578](https://github.com/logos-co/logos-basecamp/pull/578)), and app-to-app
+  intents with `intents_module` 0.1.0 bundled ([#573](https://github.com/logos-co/logos-basecamp/pull/573)).
+  See [§ Other deliverable pages](#other-v04-deliverable-pages).
+
+## Eras
+
+**Shipped.** The catalog's `blockchain_module` 0.4.2 (2026-12-04) builds node 0.4.2 (`db43fdf`), whose
+release notes do not describe its consensus and ledger changes. `blockchain_module` 0.4.0 built node 0.4.0
+([flake.lock](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/flake.lock#L199),
+`445493b`). [Node 0.4.0](https://github.com/logos-blockchain/logos-blockchain/releases/tag/0.4.0)
+(2026-11-30) carries the era work:
+
+- era support in every service ([#3774](https://github.com/logos-blockchain/logos-blockchain/pull/3774)) and multiple eras ([#3928](https://github.com/logos-blockchain/logos-blockchain/pull/3928));
+- a fork digest in transactions ([#3954](https://github.com/logos-blockchain/logos-blockchain/pull/3954)) and era-boundary tests ([#4026](https://github.com/logos-blockchain/logos-blockchain/pull/4026));
+- testnet era 1 at epoch 17 ([#4309](https://github.com/logos-blockchain/logos-blockchain/pull/4309)).
+
+Notes:
+
+- **The testnet hard-forks on 2026-12-07T15:10Z** (slot 5,100,000), and
+  [nodes of releases 0.3.1 to 0.3.6 do not follow the chain past it](https://github.com/logos-blockchain/logos-blockchain/blob/445493b010c45601f4f38fb99e4b124f0668aa1c/nodes/node/binary/src/config/deployment/testnet/era/schedule/17.yaml#L1-L12).
+  The catalog still offers older `blockchain_module` versions. Whether 0.3.7 follows the fork is **unverified**.
+- The module's only era surface is `get_time_info`, which now returns `era_timings`
+  ([header](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/src/logos_blockchain_module.h#L214-L218)).
+  `blockchain_ui` 0.4.1 shows it.
+
+## LEZ
+
+**Shipped.** `lez_core` 0.8.0 builds
+[LEZ v0.4.1](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/flake.nix#L16-L19)
+([release](https://github.com/logos-blockchain/logos-execution-zone/releases/tag/v0.4.1), 2026-11-30).
+[logos-modules-release#144](https://github.com/logos-co/logos-modules-release/pull/144) says a 0.8.0
+node does not interoperate with older LEZ networks.
+
+- **Actors:** [LEZ#935](https://github.com/logos-blockchain/logos-execution-zone/pull/935). The
+  `lez_core` send methods take `actor_state_program_account_ids_hex`.
+- **Private fees and dry runs:** [LEZ#985](https://github.com/logos-blockchain/logos-execution-zone/pull/985)
+  and [#1035](https://github.com/logos-blockchain/logos-execution-zone/pull/1035). `lez_core` has
+  `get_fee_state`, and every send takes `fee_params_json` and `dry_run`
+  ([header](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.h#L84-L91)).
+  `lez_wallet_ui` 1.4.0 prices a send with a dry run
+  ([FeeConfirmDialog.qml](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/qml/popups/FeeConfirmDialog.qml#L10-L32)).
+- **Atomic deposits:** [LEZ#994](https://github.com/logos-blockchain/logos-execution-zone/pull/994)
+  mints a deposit in the block pinned to it, and falls back to finality if the pin's signatures miss.
+  - `lez_core` has only `bridge_withdraw`. A deposit starts in `blockchain_module` (`channel_deposit`),
+    through `blockchain_ui` 0.4.1's
+    [deposit wizard](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/qml/views/ChannelDepositView.qml#L11-L15).
+  - Its LEZ preset is channel [`0404…04`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/metadata.json#L18),
+    while LEZ v0.4.1's `networks/testnet.json` says `0101…01`. Which one the live testnet uses is
+    **unverified**.
+- **Sequencer as a Core module: inside `lez_core`.**
+  - It has `setup_sequencer`, `start_sequencer`, `stop_sequencer` and `sequencer_is_healthy`
+    ([header](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.h#L42-L52)),
+    and `lez_explorer_ui` 1.4.1 starts it from its Settings page.
+  - [LEZ#1170](https://github.com/logos-blockchain/logos-execution-zone/pull/1170) (2026-11-30) adds a
+    Docker image that runs it through `logosctl`, and reports a daemon segfault under investigation.
+  - Open: [lez_core#80](https://github.com/logos-blockchain/logos-execution-zone-module/issues/80) (a
+    follower can't start) and [#81](https://github.com/logos-blockchain/logos-execution-zone-module/issues/81)
+    (promote a follower). No catalog has a separate sequencer package.
+- The roadmap's own v0.4 blockchain pages still show these as not released
+  ([index](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/blockchain/roadmap/index.md#L77-L84),
+  last changed 2026-11-05).
+
+## Delivery GA
+
+**Mostly shipped** ([v04.md L41-L46](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md#L41-L46)).
+
+- **What the catalog's 0.4.0 is.** It is a new build under an old number.
+  - The first 0.4.0 (`1e1fb56`) was withdrawn in October
+    ([logos-modules-release#118](https://github.com/logos-co/logos-modules-release/pull/118)), and its
+    release and tag were deleted on 2026-11-04.
+  - [logos-modules-release#152](https://github.com/logos-co/logos-modules-release/pull/152) (merged
+    2026-12-01) reused the tag for a build from `acfe102`. It now needs `rln_module`, not
+    `liblogos_rln_module`. The 0.3.x line stays in the catalog.
+  - It locks logos-delivery `686d3b7`, an untagged `master` commit of 2026-11-28
+    ([flake.nix](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/flake.nix#L14)).
+    It contains v0.40.0 and has diverged from v0.41.0 and v0.41.1.
+- **`send` returns the hash and fails fast: Shipped.**
+  - The module [returns the `0x` hash and refuses a rate-limited send](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/src/delivery_module_plugin.h#L166-L183)
+    with an error, no event and no retry.
+  - In the library, `send` returns `Result[WakuMessageHash, SendError]`
+    ([send.nim](https://github.com/logos-messaging/logos-delivery/blob/686d3b78084fb567a288378b10297fd31a07de8f/logos_delivery/messaging/api/send.nim#L22-L24)),
+    from [logos-delivery#4800](https://github.com/logos-messaging/logos-delivery/pull/4800) (2026-11-20).
+  - The limit applies only when configured or when RLN is mounted
+    ([rate_limit_manager.nim](https://github.com/logos-messaging/logos-delivery/blob/686d3b78084fb567a288378b10297fd31a07de8f/logos_delivery/messaging/rate_limit_manager/rate_limit_manager.nim#L178-L179)),
+    which means `logos.test`, not `logos.dev`.
+- **No Store backfill for new topics: Shipped.** A first subscribe
+  [records a point 20 s before itself](https://github.com/logos-messaging/logos-delivery/blob/686d3b78084fb567a288378b10297fd31a07de8f/logos_delivery/messaging/delivery_service/recv_service/backfill.nim#L78-L91).
+- **Monthly releases: Partial.** logos-delivery released v0.39.1 and v0.39.2 (October), v0.40.0
+  (2026-11-13), v0.41.0 (2026-11-27) and v0.41.1 (2026-11-30). The module followed on 2026-12-01, but
+  with a `master` commit, not a release.
+- **GA, tech debt, Store Sync: closed in the PM repo.**
+  - Messaging API GA: [pm#490](https://github.com/logos-messaging/pm/issues/490) closed 2026-11-23.
+  - Tech debt: [pm#479](https://github.com/logos-messaging/pm/issues/479) closed 2026-11-18.
+    [pm#505](https://github.com/logos-messaging/pm/issues/505) counts 188 of 207 baseline issues closed,
+    100 of them as "not planned".
+  - Store Sync: [pm#470](https://github.com/logos-messaging/pm/issues/470) closed 2026-11-23.
+  - **Open:** "target architecture agreed", [pm#492](https://github.com/logos-messaging/pm/issues/492).
+
+## Chat: self-healing groups
+
+**Partial** ([v04.md L50-L51](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md#L50-L51)).
+`chat_module` 0.4.0 locks libchat (`logos-messaging/logos-chat`) `25f062a`.
+
+- **SDS is in libchat.** GroupV3
+  [uses SDS for message ordering](https://github.com/logos-messaging/logos-chat/blob/25f062ab564a81684315aabdde09dd80be50bc0d/core/conversations/src/conversation/group_v3.rs#L1-L37).
+  libchat also fetches what SDS reports missing, detects forks, and can re-add a forked member.
+- **Recovery is not wired into the module.** libchat emits `Event::GroupSyncChanged` and offers
+  `request_readd` ([event.rs](https://github.com/logos-messaging/logos-chat/blob/25f062ab564a81684315aabdde09dd80be50bc0d/crates/generic-chat/src/event.rs#L77-L90)).
+  `chat_module` [drops those events](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/inbound.rs#L368-L408)
+  and never calls `request_readd`.
+- **Ordering Policy: absent.** No occurrence in libchat.
+- **Diagnosis: partial.** `get_debug_data` reports the epoch, an `epoch_fingerprint` and each member's
+  sync state ([chat_module.lidl](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/chat_module.lidl#L230-L236)),
+  and `chat_ui` 0.4.0 shows it in a DevTools panel. A tool to measure reliability was not found (**unverified**).
+- The PM epic [pm#482](https://github.com/logos-messaging/pm/issues/482) and its sub-issues for fork
+  tools, recovery, SDS and Ordering Policy (#511 to #514) are all open.
+
+## RLN membership allocation
+
+**Partial**, and **proof validation is still off**
+([v04.md L55-L56](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md#L55-L56)).
+
+- **Validation.** The `logos.test` preset in `delivery_module` 0.4.0 still has
+  [`.enableValidation = false`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/src/rln_presets.cpp#L66-L68).
+  The [v0.3 release notes](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v03-release.md)
+  (2026-09-29) planned it for about two weeks after release. The v0.4 notes do not mention it.
+- **Separate Mix registry: Shipped.** The same preset has its own
+  [`mixRegistryId`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/src/rln_presets.cpp#L73-L75).
+  The registries take rates 100 to 600 for relay and 20 to 100 for Mix. `logos.dev` runs with RLN off.
+- **Three new modules** (all published 2026-12-01 with Delivery 0.4.0):
+  - `rln_module` 0.20.0: memberships, proofs and checks, on zerokit `rln` 3.0.0
+    ([README](https://github.com/logos-co/logos-rln-module/blob/3ecb3ee35697700d90d9b1d004cfd5c2e2064358/README.md)).
+    To provision, it asks the network's allocators first and pays for itself otherwise.
+  - `rln_lez_module` 6.3.0: chain access, registration and the faucet, on LEZ v0.4.1. Its
+    [registries](https://github.com/logos-co/logos-rln-lez-module/blob/215be96b8b115741c332d53fa03f6d6f31207044/rust-lib/networks.json#L1-L27)
+    are `devnet-0.4-relay` and `devnet-0.4-mix` on `testnet.lez.logos.co`.
+  - `membership_allocation_client_module` 0.3.3: **the client only.** It asks an allocator over its own
+    libp2p node, with pluggable `auth_vector` providers
+    ([README](https://github.com/logos-co/logos-membership-allocation-client-module/blob/e9cef12455b577088a485142e41e65a564047f15/README.md)).
+- **The allocator service is not shipped.**
+  [`logos-membership-allocation-module`](https://github.com/logos-co/logos-membership-allocation-module)
+  (`membership_allocation_module` 0.1.0, HEAD `677b965`, 2026-11-26, no tags) has `serve` with built-in
+  auth vectors, but is in no catalog. Hosting it is tracked in
+  [logos-docs#659](https://github.com/logos-co/logos-docs/issues/659) (open). Whether a live allocator
+  serves `logos.test`, so that a fresh install gets a membership, is **unverified**.
+- [anoncomms-pm#95](https://github.com/logos-co/anoncomms-pm/issues/95) and
+  [#96](https://github.com/logos-co/anoncomms-pm/issues/96) were closed on 2026-12-01; #96 is a spec.
+- `liblogos_rln_module` 0.12.0 and `liblogos_lez_rln_module` 5.1.0 (LEZ v0.3.1) are still in the
+  catalog, for the Delivery 0.3.x line.
 
 ## Mix
 
-**Partial.** `delivery_module` 0.4.0 ships mix routing, and both network presets mount mix, but
-Chat's sends do not use it.
+**Partial** ([v04.md L57-L59](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md#L57-L59)).
+This reverses the last check: **Chat's sends now try Mix first.**
 
-- 0.4.0 (2026-10-14) ships [logos-delivery-module#148](https://github.com/logos-co/logos-delivery-module/pull/148),
-  which reapplies mix routing with a shared RLN backend, and
-  [#160](https://github.com/logos-co/logos-delivery-module/pull/160). It adds
-  [`getLocalMixPeerRecord` and `addMixPeer`](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.h#L297-L298),
-  so a host can connect its node to standalone mix intermediates.
-- Mix routing is "on" for `logos.dev` and `logos.test` in
-  [networks.md](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/docs/pages/networks.md#L34-L38)
-  and in [`networks_config.nim`](https://github.com/logos-messaging/logos-delivery/blob/37b4b800acf18c7069c0de7beb61a8b91f274d10/logos_delivery/waku/factory/networks_config.nim#L89)
-  ([L127](https://github.com/logos-messaging/logos-delivery/blob/37b4b800acf18c7069c0de7beb61a8b91f274d10/logos_delivery/waku/factory/networks_config.nim#L127)),
-  at `37b4b80`, the logos-delivery revision 0.4.0 locks. That revision includes
-  [logos-delivery#4282](https://github.com/logos-messaging/logos-delivery/pull/4282). Upstream, #4282 is
-  in the pre-release `v0.40.0-rc.0` (2026-10-27) but not in `v0.39.2`, the latest release.
-- **The release notes say "Chat uses RLN and mix through Delivery"; the source does not show it.**
-  `chat_module` is still 0.3.0, and it creates its node with only
-  [`mode`, `preset` and a log level](https://github.com/logos-co/logos-chat-module/blob/5053dd5062817f34a93055435781c1c448c7ce6c/rust-lib/src/actions.rs#L259-L263).
-  It sets no `anonymityLevel`. In 0.4.0 the default is `None`, and only a higher level
-  [routes sends through mix](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/delivery_module_plugin.h#L86-L90).
-  The mix send processor is added only for
-  [`Preferred` or `Required`](https://github.com/logos-messaging/logos-delivery/blob/37b4b800acf18c7069c0de7beb61a8b91f274d10/logos_delivery/messaging/delivery_service/send_service/send_service.nim#L117-L129).
-  So Chat's sends take the plain path. Chat's `main` (`8e5b68d`, 2026-10-23) sets no level either.
-  Chat's use of RLN was not checked.
-- The release notes' "Mix module: Enables running mix middle nodes" is
-  [logos-co/logos-libp2p-mix-rln](https://github.com/logos-co/logos-libp2p-mix-rln)
-  (`libp2p_mix_rln_module` 0.1.0, created 2026-08-13, last commit still `9ebf684`, 2026-10-12).
-  It is in neither the default nor the dev catalog and has no releases or tags, so it must be built
-  from source. [logos-modules-release#74](https://github.com/logos-co/logos-modules-release/pull/74),
-  which would add it, is still an open draft with no activity since 2026-09-29.
-- v0.4: [anoncomms-pm#91](https://github.com/logos-co/anoncomms-pm/issues/91) (open) plans one Logos
-  Mix module that acts as intermediate, entry or exit node; see the
-  [v0.4 mix page](https://github.com/logos-co/roadmap/blob/ca8f30ede6958e431e322b3c330cb03eed2f7ae7/content/anoncomms/roadmap/testnet_v0.4/mix_v0.4.md).
+- **How Chat gets Mix.** `chat_module` 0.4.0 still sets only
+  [`mode`, `preset` and a log level](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/src/actions.rs#L385-L398),
+  and its preset defaults to `logos.test`. The library now gives a node on a preset that runs Mix the
+  level [`Preferred`](https://github.com/logos-messaging/logos-delivery/blob/686d3b78084fb567a288378b10297fd31a07de8f/logos_delivery/api/conf/modes.nim#L99-L105)
+  when it sets none ([logos-delivery#4821](https://github.com/logos-messaging/logos-delivery/pull/4821)),
+  and the module [mirrors that](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/src/delivery_module_plugin.cpp#L637-L670).
+  So a send tries Mix and falls back to the plain path.
+- **Mix needs a second membership.** On `logos.test` a node sends through Mix only with
+  [a membership on the Mix registry](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/networks.md#L43-L50)
+  ([logos-delivery#4806](https://github.com/logos-messaging/logos-delivery/pull/4806)).
+- The module's own header still calls `"None"` the
+  [default](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/src/delivery_module_plugin.h#L101-L105),
+  which is out of date.
+- **One combined module: in design.** [logos-delivery-module#183](https://github.com/logos-co/logos-delivery-module/issues/183)
+  (open) puts Mix inside `delivery_module`: Core mode is the intermediate and exit node, Edge sends.
+  [anoncomms-pm#91](https://github.com/logos-co/anoncomms-pm/issues/91) is open.
+- **Key rotation: in the library, on only for `logos.dev`.**
+  [`mixKeyRotation`](https://github.com/logos-messaging/logos-delivery/blob/686d3b78084fb567a288378b10297fd31a07de8f/logos_delivery/api/conf/messaging_conf.nim#L105-L108)
+  is set in the [`logos.dev` preset](https://github.com/logos-messaging/logos-delivery/blob/686d3b78084fb567a288378b10297fd31a07de8f/logos_delivery/waku/factory/networks_config.nim#L113-L128)
+  but not in `logos.test`, the preset Chat uses.
+- **Poisson cover traffic: Absent.** There is no cover-traffic code in the locked library.
+  [anoncomms-pm#87](https://github.com/logos-co/anoncomms-pm/issues/87) moved to v0.5 on 2026-12-01.
+  The v0.4 release notes list it anyway
+  ([L43-L45](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04-release.md#L43-L45)).
+- **Standalone mix node: not installable.** [`logos-libp2p-mix-rln`](https://github.com/logos-co/logos-libp2p-mix-rln)
+  is still at `9ebf684` (2026-10-12) and in no catalog.
+  [logos-modules-release#74](https://github.com/logos-co/logos-modules-release/pull/74) is a draft,
+  unchanged since 2026-09-29.
 
-## RLN Membership
+## Service Discovery
 
-**Shipped** as `liblogos_rln_module` 0.12.0 and `liblogos_lez_rln_module` 5.1.0, with validation off.
+**Partial** ([v04.md L60](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md#L60)).
 
-- [logos-modules-release#115](https://github.com/logos-co/logos-modules-release/pull/115) bumped them
-  for LEZ v0.3.1, and both were published on 2026-10-14, built from logos-rln-modules `d9f8b3d`.
-  `liblogos_lez_rln_module` 5.1.0 adds `check_registry`, which tells a caller whether a registry is
-  deployed on the chain it is using. Its
-  [`networks.json`](https://github.com/logos-co/logos-rln-modules/blob/d9f8b3d5ff93f6fd6fb363f5689098c07e81ac47/logos-lez-rln-module/rust-lib/networks.json#L21-L25)
-  points the `logos.test` registry at deployment `testnet-v03-z3` on `testnet.lez.logos.co`.
-- The release notes say "RLN proof validation: Activation is planned approximately two weeks after
-  release" ([v03-release.md](https://github.com/logos-co/roadmap/blob/ca8f30ede6958e431e322b3c330cb03eed2f7ae7/content/testnets/v03-release.md),
-  dated 2026-09-29). As of 2026-11-04, 36 days on, it is still off: the `logos.test` preset has
-  `.enableValidation = false` in `delivery_module` 0.4.0
-  ([`rln_presets.cpp`](https://github.com/logos-co/logos-delivery-module/blob/1e1fb56aaf4bb6b80e8d1fef043ce64eba6bd28f/src/rln_presets.cpp#L57))
-  and on `main` at [`23d724d`](https://github.com/logos-co/logos-delivery-module/blob/23d724da0f982400acb51114f7906c04c3151d57/src/rln_presets.cpp#L57)
-  (2026-10-29). The networks page agrees: "RLN | off | on — LEZ testnet registry, 600 s epochs, validation off".
-- The catalog also has `delivery_module` 0.3.3, published 2026-10-26. Per
-  [logos-modules-release#118](https://github.com/logos-co/logos-modules-release/pull/118) it is the
-  same code as 0.4.0 under a lower version, for the `logos.test` fleet. That PR planned to unpublish
-  0.4.0 afterwards, but 0.4.0 is still in the index.
-- v0.4: [anoncomms-pm#95](https://github.com/logos-co/anoncomms-pm/issues/95) (a standalone
-  membership allocation service module) and [#96](https://github.com/logos-co/anoncomms-pm/issues/96)
-  (on-chain memberships and accounting compatible with Logos zones and LEZ), both open, in the
-  [v0.4 RLN page](https://github.com/logos-co/roadmap/blob/ca8f30ede6958e431e322b3c330cb03eed2f7ae7/content/anoncomms/roadmap/testnet_v0.4/rln_v0.4.md).
+- `libp2p_module` 1.1.1 (now in the catalog) still has
+  [`mountServiceDiscovery = false`](https://github.com/logos-co/logos-libp2p-module/blob/63275942f125c3fd77d4842e137bea2a8cded665/src/config.h#L45),
+  and `delivery_module` 0.4.0 lists it only as an optional dependency.
+- The Delivery plugin is still opt-in: [`DefaultPluginKadEnabled = false`](https://github.com/logos-messaging/logos-delivery/blob/686d3b78084fb567a288378b10297fd31a07de8f/logos_delivery/waku/factory/conf_builder/external_discovery_conf_builder.nim#L40-L46).
+  The presets use Delivery's in-process Kademlia discovery instead, which now also carries Mix keys.
+- **The simplified API is not released.** [anoncomms-pm#89](https://github.com/logos-co/anoncomms-pm/issues/89)
+  closed on 2026-12-01, citing logos-libp2p-module #131 and #135. Both are only on `master` (metadata
+  2.0.0). The latest release is still v1.1.1.
+- Still open: [logos-libp2p-module#113](https://github.com/logos-co/logos-libp2p-module/issues/113),
+  [logos-delivery-module#157](https://github.com/logos-co/logos-delivery-module/issues/157) and
+  [logos-docs#561](https://github.com/logos-co/logos-docs/issues/561).
 
-## Token (LEZ program)
+## Other AnonComms items
 
-**Shipped, for the legacy LEZ line.** `token_module` 0.1.0 and `token_ui` 0.1.0 were published on
-2026-10-30. They target the legacy v0.2.4 testnet, not the reset v0.3 one, and their `lez_core`
-requirement clashes with the LEZ wallet's.
+- **De-MLS hardening: Shipped** in the libchat Chat locks (logos-chat #338 and #343).
+  [anoncomms-pm#88](https://github.com/logos-co/anoncomms-pm/issues/88) closed on 2026-12-01.
+- **Oracle network: in its repo, no module.** [logos_oracle_network](https://github.com/logos-co/logos_oracle_network)
+  has multi-source prices ([#19](https://github.com/logos-co/logos_oracle_network/pull/19)) and a
+  dispute window (#26). anoncomms-pm #92 to #94 closed on 2026-12-01. It has no releases and no Logos
+  module; [logos_oracle_network#8](https://github.com/logos-co/logos_oracle_network/issues/8) is open.
+- **Zerokit: released, unused.** [zerokit v3.1.0](https://github.com/vacp2p/zerokit/releases/tag/v3.1.0)
+  (2026-11-11) adds Poseidon2. `delivery_module` bundles an older zerokit, and `rln_module` uses `rln`
+  3.0.0, so no shipped module has Poseidon2. The static analysis of the circuits is **unverified**.
 
-- **Packaging.** [`logos-token-module`](https://github.com/logos-blockchain/logos-token-module) and
-  [`logos-token-ui-module`](https://github.com/logos-blockchain/logos-token-ui-module), empty on
-  2026-10-14, are now thin wrappers. Each [`flake.nix`](https://github.com/logos-blockchain/logos-token-module/blob/2afe8a796a67b1a5ce807851b3f74660114e1ee2/flake.nix#L19)
-  re-exports lez-programs at `543563a`, the merge of lez-programs#476 on branch `lez-v0.2.x`
-  (2026-10-29). [logos-modules-release#126](https://github.com/logos-co/logos-modules-release/pull/126)
-  released them together with the DEX and Oracle wrappers. The module's API (16 methods: reads,
-  fungible and non-fungible creation, transfer, mint, burn, authorities) is on its
-  [card](modules/token_module/README.md).
-- **The LEZ split.**
-  - [`token_module`](https://github.com/logos-blockchain/logos-token-module/blob/2afe8a796a67b1a5ce807851b3f74660114e1ee2/metadata.json#L9),
-    [`token_ui`](https://github.com/logos-blockchain/logos-token-ui-module/blob/255f0cac9e530dc0e1587f83a4a2d57185b5f5eb/metadata.json#L11),
-    [`oracle_module`](https://github.com/logos-blockchain/logos-twap-oracle-module/blob/a964dc4d32780adec3e6fa63ee549f151d3871b2/metadata.json#L9-L11)
-    and [`amm_module`](https://github.com/logos-blockchain/logos-amm-module/blob/0efc26a6012e86f252c1b99a4964aac4a96d96c9/metadata.json#L11)
-    (and `amm_ui`) declare `lez_core` version `"0.4.3"`, which allows only that version.
-  - `lez_core` 0.4.3 (published 2026-10-16) builds LEZ at
-    [`80a648a`](https://github.com/logos-blockchain/logos-execution-zone-module/blob/e02937cc9248dabc684c3b1d7daaa8431be27bff/flake.nix#L8-L9),
-    the head of LEZ's `release/lez-legacy` branch and 12 commits past
-    [v0.2.4-lez-legacy](https://github.com/logos-blockchain/logos-execution-zone/releases/tag/v0.2.4-lez-legacy)
-    (2026-10-13). `lez_core` 0.5.1 builds
-    [LEZ v0.3.1](https://github.com/logos-blockchain/logos-execution-zone-module/blob/51a6fee385eedfdc65ba71f01447c5411a54bdf7/flake.nix#L14-L15).
-  - [`lez_wallet_ui` 1.2.2](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/486379ec41ea0bd4e59cf3c82632429b0fed393b/metadata.json#L12)
-    declares `lez_core` `>=0.5.1`, and the RLN modules moved to LEZ v0.3.1 ([§ RLN Membership](#rln-membership)).
-    The catalog offers `lez_core` 0.4.0 to 0.5.1, latest 0.5.1.
-  - liblogos's [dependency gate](https://github.com/logos-co/logos-liblogos/blob/00f19ef8e2ffd54e2cf97616a960cd19232ad4ba/src/logos_core/dependency_gate.h#L8-L24)
-    refuses to load a module whose installed dependency is outside its declared range
-    ([guides/compatibility.md](guides/compatibility.md), rule 7). With one `lez_core` installed,
-    either the Token, DEX and Oracle group or the LEZ wallet should then be refused. **This is
-    inferred from the gate's rules, not tested in Basecamp.**
-- **Testnets.** [lez-programs#423](https://github.com/logos-blockchain/lez-programs/pull/423) (merged
-  2026-10-19) says `testnet.lez.logos.co` now runs LEZ v0.3.0, so the v0.2.4 programs were redeployed
-  to `testnet-legacy.lez.logos.co`. DEPLOYMENTS.md, the same at
-  [`543563a`](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/DEPLOYMENTS.md)
-  and on [`main`](https://github.com/logos-blockchain/lez-programs/blob/6674d7833a8f5d618126d992eed5cfe21bd86ba4/DEPLOYMENTS.md)
-  (`6674d78`), now lists `token`, `amm`, `twap_oracle` and `token_mint_authority` only under
-  "Testnet legacy (v0.2.4)". No deployment on the reset testnet is recorded.
-  - The RFP-019 review on 2026-10-19 ([rfp#215](https://github.com/logos-co/rfp/issues/215#issuecomment-6262951133))
-    found nothing from DEPLOYMENTS.md live on the legacy testnet that day. Whether the programs are
-    live there now is **unverified**: this check did not query the chain.
-- **`main` is a separate line.** lez-programs `main` builds against LEZ v0.2.5-rc2
-  ([#385](https://github.com/logos-blockchain/lez-programs/pull/385), a PR the last check called an
-  open issue, merged 2026-10-20), and its module metadata declares `lez_core` with no range.
-  [#478](https://github.com/logos-blockchain/lez-programs/pull/478) (open) ports the packaging fixes to
-  `main`.
-- `stablecoin_module` 0.1.0 is still in lez-programs (at `543563a` and on `main`) and in no catalog.
+## Storage
 
-## Oracle
+**Partial.** `storage_module` 3.1.0 builds logos-storage-nim v0.6.0
+([v04.md L67-L69](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md#L67-L69)).
 
-**Module shipped, no app.** `oracle_module` 0.1.0 (2026-10-30) wraps the `twap_oracle` program from
-lez-programs `lez-v0.2.x` @ `543563a`, through
-[`logos-twap-oracle-module`](https://github.com/logos-blockchain/logos-twap-oracle-module) (created
-2026-10-21). Like Token, it needs the legacy `lez_core` 0.4.3 and targets the legacy testnet
-([§ Token](#token-lez-program)).
+- **Naming service: Shipped.** `namePublish`, `nameStopPublishing`, `nameRefresh`, `nameResolve`
+  and `nameResolveKey` ([header](https://github.com/logos-co/logos-storage-module/blob/bded2b231ca5ad57ddb2dc68e0d085f078f3752b/src/storage_module_plugin.h#L427-L451)).
+- **Service Discovery for Mix and DHT proxies: Shipped, with Mix on.** With `mix-enabled`, the node
+  [finds Mix relays and proxies through service discovery](https://github.com/logos-co/logos-storage-module/blob/bded2b231ca5ad57ddb2dc68e0d085f078f3752b/src/storage_module_plugin.h#L92-L93).
+  `mix-enabled` defaults to false.
+- **Faster downloads over Mix: Unverified.** The transport changed (swarms, MixTransport DHT-proxy
+  streams), but no measurement of the 20 % target is published.
+  [storage-pm#33](https://github.com/logos-storage/logos-storage-pm/issues/33) to #35 are open.
 
-- It exposes [nine methods](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/modules/oracle/src/oracle_module_impl.h#L22-L57):
-  program and feed lookups, creating the tick, observation and price accounts, `updateCurrentTick`,
-  `recordTick` and `publishPrice`. The price-feed dashboard app that RFP-019 asks for does not exist.
-- **RFP-019 M1** ([rfp#215](https://github.com/logos-co/rfp/issues/215), "LEZ testnet v0.2.4 target")
-  is open and not accepted. Its second deliverable is a "Logos module wrapping the program".
-  - The [2026-10-19 review](https://github.com/logos-co/rfp/issues/215#issuecomment-6262951133)
-    requested changes, including M1-019-06: no Logos module wrapped the oracle.
-  - A [2026-10-23 re-review](https://github.com/logos-co/rfp/issues/215#issuecomment-6361006305),
-    against a local v0.2.5-rc2 chain, found M1-019-01 to -04 fixed. It still listed the module as
-    partial, along with M1-019-05 (permissionless recording) and -07 (no decimals field).
-  - On [2026-11-04](https://github.com/logos-co/rfp/issues/215#issuecomment-6629925757) the team
-    replied that the module is implemented for the legacy testnet on `lez-v0.2.x`, the branch
-    `oracle_module` 0.1.0 is built from, and argued that -05 and -07 are by design. No reviewer has answered.
-    **Whether `oracle_module` 0.1.0 meets the deliverable is therefore not settled.**
-  - lez-programs tracks the module's remaining work in
-    [#436](https://github.com/logos-blockchain/lez-programs/issues/436) to
-    [#444](https://github.com/logos-blockchain/lez-programs/issues/444) (opened 2026-10-21, all open),
-    and further oracle fixes in [#481](https://github.com/logos-blockchain/lez-programs/issues/481)
-    to [#484](https://github.com/logos-blockchain/lez-programs/issues/484) (opened 2026-11-02).
-- RFP-019 M2 ([rfp#216](https://github.com/logos-co/rfp/issues/216), "LEZ testnet v0.4 target") is
-  open with no comments. Tracker: [ecosystem#188](https://github.com/logos-co/ecosystem/issues/188)
-  (no comments).
-- [RFP-019](https://github.com/logos-co/rfp/blob/master/RFPs/RFP-019-twap-oracle.md) (TWAP) and
-  [RFP-020](https://github.com/logos-co/rfp/blob/master/RFPs/RFP-020-redstone-oracle-adaptor.md)
-  (RedStone) are still `status: closed` to proposals. RFP-020 is unchanged: M0
-  ([rfp#146](https://github.com/logos-co/rfp/issues/146)) closed 2026-10-09, and M1 to M5
-  ([#147](https://github.com/logos-co/rfp/issues/147) to [#151](https://github.com/logos-co/rfp/issues/151))
-  are open with no comments.
-- The AnonComms [Logos Oracle Network](https://github.com/logos-co/logos_oracle_network) still has no
-  Logos module. In [logos_oracle_network#8](https://github.com/logos-co/logos_oracle_network/issues/8)
-  "Few blockers on being a module" (open), the maintainers agreed on 2026-10-23 to wait for the next
-  version of Logos modules rather than build on the current one.
-- The v0.4 [oracle page](https://github.com/logos-co/roadmap/blob/ca8f30ede6958e431e322b3c330cb03eed2f7ae7/content/anoncomms/roadmap/testnet_v0.4/oracle_v0.4.md)
-  tracks [anoncomms-pm#92](https://github.com/logos-co/anoncomms-pm/issues/92) to
-  [#94](https://github.com/logos-co/anoncomms-pm/issues/94) in
-  [milestone 29](https://github.com/logos-co/anoncomms-pm/milestone/29), due 2026-11-23. All three
-  are open, with no comments.
+## Token, DEX and Oracle (legacy LEZ line)
+
+Not on the v0.4 page; carried from the last check. **Unchanged packages, wider split.**
+
+- The catalog's `token_module` 0.1.1, `token_ui` 0.1.1, `amm_module` 0.3.1 and `amm_ui` 0.3.1 are built
+  from lez-programs `lez-v0.2.x` @ `42deec6`, which is `543563a` plus version bumps (re-released unsigned on
+  2026-12-04, [#500](https://github.com/logos-blockchain/lez-programs/pull/500)). `oracle_module` 0.1.0 is
+  still built from `543563a`. All declare `lez_core` `"0.4.3"` exactly. `lez_wallet_ui` 1.4.0 and `lez_explorer_ui` 1.4.1 declare `>=0.8.0`. One install
+  cannot satisfy both groups, so liblogos's dependency gate should refuse one of them
+  ([guides/compatibility.md](guides/compatibility.md)). This is inferred from the gate's rules, not
+  tested in Basecamp.
+- `DEPLOYMENTS.md` still lists `token`, `amm`, `twap_oracle` and `token_mint_authority` only under
+  ["Testnet legacy (v0.2.4)"](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/DEPLOYMENTS.md#L5-L21),
+  and the LEZ wallet defaults to `testnet.lez.logos.co`. Live chain state was not queried.
+- **The v0.4 port is open.** [lez-programs#494](https://github.com/logos-blockchain/lez-programs/pull/494)
+  ("LEZ v0.4.x upgrade branch", updated 2026-12-01) ports token, NFT and `twap_oracle` to actors, with
+  the module FFIs [not yet ported](https://github.com/logos-blockchain/lez-programs/blob/472ea4125ba0950c42c6db399942b960e977e3fd/Cargo.toml#L15-L22).
+  [#478](https://github.com/logos-blockchain/lez-programs/pull/478) merged on 2026-11-19, so `main` now
+  declares `lez_core` `"0.4.2"` exactly. No catalog PR since 2026-11-04 touches these packages.
+  `stablecoin_module` is still in no catalog.
+- **A related risk:** `accounts_ui` 0.4.1 declares `lez_core` with no range, so it gets 0.8.0, but it
+  was built against the 0.5.1 client
+  ([flake.nix](https://github.com/logos-co/logos-accounts-ui/blob/4d510512d2701428b251c471d1cf615d0d127cda/flake.nix#L11-L12)).
+  It calls `send_generic_public_transaction` with
+  [six arguments](https://github.com/logos-co/logos-accounts-ui/blob/4d510512d2701428b251c471d1cf615d0d127cda/src/AccountsBackend.cpp#L331-L337).
+  0.8.0's [takes eight](modules/lez_core/lez_core.lidl), adding `root_mention`, `fee_params_json` and
+  `dry_run`. Its writes are likely to fail. This is inferred, not tested.
+- **Oracle RFPs.**
+  - RFP-019 M1 ([rfp#215](https://github.com/logos-co/rfp/issues/215)) is still unanswered since the
+    team's 2026-11-04 reply. M2 ([rfp#216](https://github.com/logos-co/rfp/issues/216)) and
+    lez-programs #436 to #444 and #481 to #484 are open with no comments.
+  - RFP-020 moved: M1 ([rfp#147](https://github.com/logos-co/rfp/issues/147)) and M2
+    ([#148](https://github.com/logos-co/rfp/issues/148)) were approved and closed on 2026-11-25. Its
+    modules (`kanon_relayer`, `kanon_ui` 0.1.0 in [equilibriumco/kanon](https://github.com/equilibriumco/kanon),
+    branch `m5-preview`) are in no catalog.
+
+## Atomic swaps (RFP-003)
+
+Not on the v0.4 page; carried from the last check. Grantee Gateway,
+[gateway-fm/lez-atomic-swaps](https://github.com/gateway-fm/lez-atomic-swaps), tracker
+[ecosystem#182](https://github.com/logos-co/ecosystem/issues/182).
+
+- **Releases.** Nine versioned releases since v0.2.6, plus a build-inputs pre-release. The latest is
+  [v0.4.1](https://github.com/gateway-fm/lez-atomic-swaps/releases/tag/v0.4.1) (2026-11-27, `2373e28`).
+  - v0.3.0 to v0.3.6 (2026-11-12 to 2026-11-23) added the ZEC pair. v0.3.0 to v0.3.4 are marked
+    "Do not use"; v0.3.3 fixed a ZEC flow where a Maker could claim LEZ without funding Zcash.
+  - v0.4.0 (2026-11-26) added XMR, one direction only, and runs Zebra as `zebrad_module`.
+- **The README still says** public-network operation, production key management and an independent
+  audit [are in progress](https://github.com/gateway-fm/lez-atomic-swaps/blob/2373e28735b732d2183bb4ce2b494c95ff8d42a1/README.md#L41-L44).
+  Only Monero Stagenet is a [public network](https://github.com/gateway-fm/lez-atomic-swaps/blob/2373e28735b732d2183bb4ce2b494c95ff8d42a1/README.md#L250-L257);
+  LEZ is a v0.2.4 devnet.
+- **Catalog.** `lez_atomic_swap_maker` and `lez_atomic_swap_taker` 0.4.1 are published only in
+  [gateway-fm/logos-modules-release-base](https://github.com/gateway-fm/logos-modules-release-base)
+  (9 packages, index 2026-12-02T12:33Z). The `mandrigin` repo was transferred there
+  ([#106](https://github.com/gateway-fm/lez-atomic-swaps/issues/106) closed 2026-11-11).
+- **The desks cannot share an install with the default catalog.** Their published manifests need
+  `chat_module` 0.2.2-delivery.1 (Gateway's own build), `delivery_module` ~0.2.0 and `lez_core`
+  0.4.1-sign.4. The default `chat_module` and `chat_ui` 0.4.0 need `delivery_module` >=0.4.0, and the LEZ
+  wallet needs `lez_core` >=0.8.0. Gateway tested on Basecamp 0.3.2; whether the desks load in 0.4.0 is
+  **unverified**.
+- **They do not use the catalog's chain nodes.** Bitcoin is still Bitcoin Core regtest in Docker.
+  [#115](https://github.com/gateway-fm/lez-atomic-swaps/issues/115) closed on 2026-11-16 with
+  everything moved to modules except Bitcoin, and Gateway
+  [explained on 2026-11-11](https://github.com/gateway-fm/lez-atomic-swaps/issues/115#issuecomment-6809052920)
+  why `bitcoind_module` doesn't fit yet. The migration left the milestones in
+  [#129](https://github.com/gateway-fm/lez-atomic-swaps/issues/129) (open). Zebra runs as
+  `zebrad_module` built from `ab43ad3`, the catalog's commit, through a host desk `lez_zcash_node` that
+  is in no catalog.
+- **Milestones.**
+  - M2, the ZEC leg ([rfp#122](https://github.com/logos-co/rfp/issues/122)), was
+    [accepted at v0.3.6](https://github.com/logos-co/rfp/issues/122#issuecomment-7136329275) on 2026-11-24.
+  - M4, the XMR leg ([rfp#124](https://github.com/logos-co/rfp/issues/124)), was
+    [submitted at v0.4.1](https://github.com/logos-co/rfp/issues/124#issuecomment-7200127066) on
+    2026-11-26, with no review yet.
+  - M3 ([rfp#123](https://github.com/logos-co/rfp/issues/123)) has a 2026-11-23 note that an escrow
+    fix (#185) also touches the accepted BTC escrow.
+  - M1, M5, M6 and M7 (rfp#121, #125, #126, #127) are open.
+  - The tracker has no comment after its status post (last edited 2026-10-15), which still calls M2 and
+    M4 unsubmitted.
+- **Independent QA:** [iftech/qa-audits#64](https://github.com/iftech/qa-audits/issues/64)
+  (2026-11-27, at `5cea5f4`) finds the delivery "does not yet meet RFP-003 in full", with 29 problems,
+  3 of them high.
+- [gateway-fm#107](https://github.com/gateway-fm/lez-atomic-swaps/issues/107) (the LEZ 0.4 port) is open.
+  [logos-blockchain#3643](https://github.com/logos-blockchain/logos-blockchain/issues/3643) is
+  unchanged since 2026-10-15.
+- **Maker L-Prizes.** [lambda-prize#165](https://github.com/logos-co/lambda-prize/pull/165) and
+  [#166](https://github.com/logos-co/lambda-prize/pull/166) are open and were revised on 2026-12-01.
+  The last check missed the change-request reviews both got on 2026-10-16.
+
+## Other v0.4 deliverable pages
+
+The per-track pages under `content/logoscore/roadmap/testnet_v0.4/` and `content/blockchain/roadmap/`
+name work that `v04.md` does not.
+
+- **Generic intents: Shipped.** `intents_module` 0.1.0 is bundled, with Basecamp as its presenter
+  ([logos-basecamp#573](https://github.com/logos-co/logos-basecamp/pull/573)).
+- **Default apps: Partial.** The Package Manager is built in, and the App Manager is its own app. The
+  QML sandbox allowlist is still an open PR ([logos-basecamp#609](https://github.com/logos-co/logos-basecamp/pull/609)).
+- **Design system, theming: Shipped** ([#537](https://github.com/logos-co/logos-basecamp/pull/537),
+  [#567](https://github.com/logos-co/logos-basecamp/pull/567)).
+- **Uplink referral app: Absent.** [logos-uplink-app](https://github.com/logos-co/logos-uplink-app)
+  calls itself early development, with its backend not released
+  ([README](https://github.com/logos-co/logos-uplink-app/blob/bb4d4e18f3db1142fd8135cd26333e0c657561be/README.md)).
+  It is in no catalog.
+- **"Merge Explorer into the LEZ app": Absent.**
+  [lez_v0.4.md](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/logoscore/roadmap/testnet_v0.4/lez_v0.4.md#L15-L16)
+  asks for it, but `lez_wallet_ui` and `lez_explorer_ui` are still separate packages.
+- **EmPoWering analysis and the ASIC-resistant puzzle** are research items with no module surface;
+  every box is unchecked ([blockchain_empowering.md](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/blockchain/roadmap/blockchain_empowering.md#L78-L110)).
+  Status **unverified**.
 
 ## How this was checked
 
-Every "none found" above comes from these searches. The 2026-11-04 re-run covers 2026-10-14 to 2026-11-04:
+Every "none found" and "absent" above comes from these searches. The 2026-12-02 run covers 2026-11-04
+to 2026-12-02:
 
-- **Orgs:** logos-co (287 repos), logos-blockchain (40), logos-storage (119), vacp2p (53), status-im
-  (851) and logos-messaging (92), as `gh repo list` returns them: 1,442 in all, up from 1,420.
-  `gh repo list` covered all of them, grepped for
-  btc|bitcoin|zec|zcash|zebra|orchard|sapling|bdk|electrum|wallet|signer|keycard|swap|mix|discover|oracle|twap|token|stablecoin|tor.
-  New since 2026-10-14 and relevant here: `logos-twap-oracle-module`, the QR signer repos,
-  `logos-account-kit` and the two Tor repos.
-- **`gh search repos`:** bitcoin, btc, zcash and zec in each org. On all of GitHub: "lez atomic
-  swap" and logos/lez/basecamp × bitcoin/zcash, updated since 2026-10-14. The only hits are the
-  Gateway repo and the `logos-co` wallet repos above.
-- **`gh search issues --include-prs`:** bitcoin and zcash in all six orgs, updated since 2026-10-14.
-  The hits are the repos and issues named above. All issue and PR states, comments and milestones
-  cited here were re-read on 2026-11-04.
-- **`gh search code`:** bitcoin and zcash `filename:metadata.json` in logos-co and logos-blockchain;
-  `stablecoin_module` in logos-co (no hits).
-- **Third-party catalogs:** `gh search code` for `logos-repo.json` found 22 files in 21 repos. This
-  pass read 19 of their indexes, plus the `mandrigin` index directly. `logos-ecodev-catalog` has no
-  published index, and `logos-modules-release-base` is a template. None lists a Zcash, oracle or LEZ
-  token-program package; one (`hackyguru/logos-modules`) has a shop app with its own LEZ token. The
-  only Bitcoin packages are the two swap desks. `vpavlin`'s catalogs list a `keycard` smartcard-login
-  package, not the signer stack's `keycard_module`. `atomic-swaps-poc`'s `swap` and `swap_ui` are
-  ETH↔LEZ.
-- **Also read:** the default and dev catalog indexes (2026-11-04), `release-set.json` at `6f19129`,
-  lez-programs `lez-v0.2.x` and `main` (DEPLOYMENTS.md and module metadata), the `lez_core` 0.4.3
-  and 0.5.1 sources the catalog pins, LEZ releases (latest
-  [v0.3.2](https://github.com/logos-blockchain/logos-execution-zone/releases/tag/v0.3.2) and
-  `v0.4.0-rc1`, both 2026-10-29), and the roadmap's v0.3 pages and v0.4 deliverable pages. There is
-  still no v0.4 testnet page.
-- **Code claims:** for repos without releases, the links above are permalinks at the commit `HEAD`
-  pointed to on 2026-11-04. Source reads for Delivery, Chat, RLN, LEZ, Token, Oracle and DEX use the
-  commits their catalog packages pin.
-- **Roadmap revision read:** `logos-co/roadmap` branch `v5` (`ca8f30e`).
+- **Orgs:** logos-co (306 repos), logos-blockchain (42), logos-storage (120), vacp2p (53), status-im
+  (857) and logos-messaging (94), as `gh repo list` returns them: 1,472 in all, up from 1,442. 33
+  were created since 2026-11-04. Names grepped for
+  btc|bitcoin|zec|zcash|zebra|bdk|electrum|wallet|signer|keycard|swap|mix|discover|oracle|twap|token|stablecoin|tor|c3a|cddl|sequencer|era|qr|account.
+  Relevant new repos: the C3A Nim repos, `logos-membership-allocation-module`, `logos-intents-module` and
+  `logos-messaging/account-registry-lez`. No sequencer, referral-module or mix-module repo appeared.
+- **`gh search repos`:** bitcoin, btc, zcash and zec in each org (logos-co 11/0/8/0, others 0). On
+  all of GitHub, updated since 2026-11-04: "lez atomic swap" (2 hits), "logos bitcoin" (10),
+  "logos zcash" (5) and "logos monero" (8). The only hits outside the logos-co stacks are Gateway and
+  a new [Monero-Merchant](https://github.com/Monero-Merchant/logos-monero-merchant-module) module.
+- **`gh search issues --include-prs`,** updated since 2026-11-04:
+  - bitcoin, zcash and "atomic swap" in all six orgs (logos-co 92/40/19, logos-blockchain 2/0/0,
+    the rest 0 or spam);
+  - unload, self-update, auto-update, "in-app update" and ui_qml in logos-co;
+  - "sequencer module" in logos-co and logos-blockchain;
+  - backfill, "rate limit", "fail fast", "cover traffic", "tech debt", "membership allocation",
+    allocator and "mix download" in the messaging and storage orgs.
+  All issue and PR states, comments and labels cited here were re-read on 2026-12-02.
+- **`gh search code`:** bitcoin and zcash `filename:metadata.json` in logos-co (10, 7) and
+  logos-blockchain (0, 0).
+- **Third-party catalogs:** `gh search code --filename logos-repo.json` found 29 files in 27 repos,
+  pointing to 25 published indexes; 24 were read. Gateway's catalog is a fork that code search misses,
+  so it was read directly. Its swap desks are the only Bitcoin, Zcash or XMR packages.
+  - `Monero-Merchant` lists `monero_merchant` 0.4.0 on Delivery 0.3.3.
+  - `atomic-swaps-poc` lists `swap` and `swap_ui` 0.5.0, ETH↔LEZ only.
+  - No third-party catalog lists an oracle or LEZ-program package.
+- **Also read:**
+  - the default and dev catalog indexes, the release-set at `0c317a2`, and Basecamp `0.3.2...0.4.0`;
+  - the 0.4.0 tree at `4ae39f3` (the self-update, unload and trust code);
+  - logos-delivery, LEZ, logos-blockchain, logos-storage-module and zerokit release lists;
+  - lez-programs on `lez-v0.2.x`, `main` and #494;
+  - the roadmap's v0.4 scope, release-notes and deliverable pages.
+- **Signatures:** the `signature` field of every version in the 2026-12-05 default index (still 9 versions
+  carry one, all from October).
+- **Code claims:** catalog modules were read at the commits `registry.json` pins, never `HEAD`. For
+  repos with no catalog pin, links are permalinks at the commit `HEAD` pointed to on 2026-12-02.
+- **Roadmap revision read:** `logos-co/roadmap` branch `v5` (`20128da`).

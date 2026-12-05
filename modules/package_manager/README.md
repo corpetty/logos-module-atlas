@@ -11,7 +11,7 @@
 | Source | [logos-co/logos-package-manager-module@a1a5cab](https://github.com/logos-co/logos-package-manager-module/tree/a1a5caba057fb55eb0b69efa0b18047c10ffbe47) |
 | Pinned by | logos-co/logos-basecamp@0.4.1 flake.lock (logos-package-manager-module) |
 | Depends on | — |
-| Required by | [`package_manager_ui`](../package_manager_ui/README.md) |
+| Required by | [`app_manager_ui`](../app_manager_ui/README.md), [`package_manager_ui`](../package_manager_ui/README.md) |
 
 ## Read these first
 

@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Type | `core` · interface `universal` · c++ |
-| Stack | [other](../../stacks/other.md) · category `platform` |
+| Stack | [platform](../../stacks/platform.md) · category `platform` |
 | Availability | bundled in Basecamp 0.4.1 (v0.1.0) |
 | Source | [logos-co/logos-intents-module@76b1901](https://github.com/logos-co/logos-intents-module/tree/76b1901b9dd6d76991ba58c1bdae78708354a8b8) |
 | Pinned by | logos-co/logos-basecamp@0.4.1 flake.lock (logos-intents-module) |
@@ -17,7 +17,7 @@
 
 1. **Contract** — [`intents_module.lidl`](intents_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
 2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/intents_module_impl.h`](https://github.com/logos-co/logos-intents-module/blob/76b1901b9dd6d76991ba58c1bdae78708354a8b8/src/intents_module_impl.h). Doc comments here are the API reference.
-3. **Stack overview** — [stacks/other.md](../../stacks/other.md): how this module fits with its neighbours, trust boundaries, flows.
+3. **Stack overview** — [stacks/platform.md](../../stacks/platform.md): how this module fits with its neighbours, trust boundaries, flows.
 4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-intents-module/blob/76b1901b9dd6d76991ba58c1bdae78708354a8b8/README.md), [`docs/design.md`](https://github.com/logos-co/logos-intents-module/blob/76b1901b9dd6d76991ba58c1bdae78708354a8b8/docs/design.md), [`docs/security.md`](https://github.com/logos-co/logos-intents-module/blob/76b1901b9dd6d76991ba58c1bdae78708354a8b8/docs/security.md)
 
 ## API at a glance

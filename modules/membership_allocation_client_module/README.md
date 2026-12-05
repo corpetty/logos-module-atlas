@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Type | `core` · interface `cdylib` · rust |
-| Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `blockchain` |
+| Stack | [messaging](../../stacks/messaging.md) · category `blockchain` |
 | Availability | installable from the default catalog *Logos Official* |
 | Catalog version | **0.3.3** (released 2026-12-01) · all: 0.3.3 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
@@ -19,7 +19,7 @@
 ## Read these first
 
 1. **Contract** — [`membership_allocation_client_module.lidl`](membership_allocation_client_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
+2. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
 3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-membership-allocation-client-module/blob/e9cef12455b577088a485142e41e65a564047f15/README.md)
 
 ## API at a glance
