@@ -2,8 +2,8 @@
   {
     "name": "amm_module",
     "status": "ok",
-    "commit": "543563af88b5638e308a981106fd821690227011",
-    "ref": "github:logos-blockchain/lez-programs/543563af88b5638e308a981106fd821690227011?dir=modules/amm#lidl"
+    "commit": "42deec6673905f6516e427defa768e1bba2f1c8f",
+    "ref": "github:logos-blockchain/lez-programs/42deec6673905f6516e427defa768e1bba2f1c8f?dir=modules/amm#lidl"
   },
   {
     "name": "beacon_api_module",
@@ -260,8 +260,8 @@
   {
     "name": "token_module",
     "status": "ok",
-    "commit": "543563af88b5638e308a981106fd821690227011",
-    "ref": "github:logos-blockchain/lez-programs/543563af88b5638e308a981106fd821690227011?dir=modules/token#lidl"
+    "commit": "42deec6673905f6516e427defa768e1bba2f1c8f",
+    "ref": "github:logos-blockchain/lez-programs/42deec6673905f6516e427defa768e1bba2f1c8f?dir=modules/token#lidl"
   },
   {
     "name": "tor_module",
