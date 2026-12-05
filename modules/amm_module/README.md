@@ -8,21 +8,21 @@
 | Type | `core` · interface `universal` · c++ |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `amm` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.3.0** (released 2026-10-30) · all: 0.3.0, 0.1.0 |
+| Catalog version | **0.3.1** (released 2026-12-04) · all: 0.3.1, 0.3.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [amm_module-v0.3.0](https://github.com/logos-co/logos-modules-release/releases/download/amm_module-v0.3.0/amm_module-0.3.0.lgx) · sha256 `284b5a208fe79912…` |
-| Source | [logos-blockchain/lez-programs@543563a](https://github.com/logos-blockchain/lez-programs/tree/543563af88b5638e308a981106fd821690227011/modules/amm) (`modules/amm/`) |
-| Wrapper | The package is built from [logos-blockchain/logos-amm-module@0efc26a](https://github.com/logos-blockchain/logos-amm-module/tree/0efc26a6012e86f252c1b99a4964aac4a96d96c9), which re-exports [logos-blockchain/lez-programs@543563a](https://github.com/logos-blockchain/lez-programs/tree/543563af88b5638e308a981106fd821690227011/modules/amm) (`modules/amm/`) through its flake input `lez_programs` |
-| Pinned by | logos-co/logos-modules-release@85f6d216a08f submodules/logos-amm-module (tag amm_module-v0.3.0) |
+| Package | [amm_module-v0.3.1](https://github.com/logos-co/logos-modules-release/releases/download/amm_module-v0.3.1/amm_module-0.3.1.lgx) · sha256 `f313801642ade3c8…` |
+| Source | [logos-blockchain/lez-programs@42deec6](https://github.com/logos-blockchain/lez-programs/tree/42deec6673905f6516e427defa768e1bba2f1c8f/modules/amm) (`modules/amm/`) |
+| Wrapper | The package is built from [logos-blockchain/logos-amm-module@b098adb](https://github.com/logos-blockchain/logos-amm-module/tree/b098adba8cd86a7f29a26413efbf62b24b817456), which re-exports [logos-blockchain/lez-programs@42deec6](https://github.com/logos-blockchain/lez-programs/tree/42deec6673905f6516e427defa768e1bba2f1c8f/modules/amm) (`modules/amm/`) through its flake input `lez_programs` |
+| Pinned by | logos-co/logos-modules-release@23241a0c9721 submodules/logos-amm-module (tag amm_module-v0.3.1) |
 | Depends on | [`lez_core`](../lez_core/README.md) `0.4.3` |
 | Required by | [`amm_ui`](../amm_ui/README.md) |
 
 ## Read these first
 
 1. **Contract** — [`amm_module.lidl`](amm_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`modules/amm/src/amm_module_impl.h`](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/modules/amm/src/amm_module_impl.h). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`modules/amm/src/amm_module_impl.h`](https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/modules/amm/src/amm_module_impl.h). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`modules/amm/README.md`](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/modules/amm/README.md)
+4. **Upstream docs** — [`modules/amm/README.md`](https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/modules/amm/README.md)
 
 ## API at a glance
 
@@ -54,5 +54,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["amm_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-blockchain/lez-programs/543563af88b5638e308a981106fd821690227011?dir=modules/amm#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install amm_module --version 0.3.0`
+- Contract from source: `nix build 'github:logos-blockchain/lez-programs/42deec6673905f6516e427defa768e1bba2f1c8f?dir=modules/amm#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install amm_module --version 0.3.1`

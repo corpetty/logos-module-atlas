@@ -1,5 +1,5 @@
 module amm_module {
-  version "0.3.0"
+  version "0.3.1"
   description "Core module for the Logos DEX (AMM) — on-chain pool resolution, swaps, and liquidity."
   category "amm"
   depends [lez_core]

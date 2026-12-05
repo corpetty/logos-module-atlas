@@ -8,20 +8,20 @@
 | Type | `ui_qml` · qml |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `amm` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.3.0** (released 2026-10-30) · all: 0.3.0, 0.1.0 |
+| Catalog version | **0.3.1** (released 2026-12-04) · all: 0.3.1, 0.3.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [amm_ui-v0.3.0](https://github.com/logos-co/logos-modules-release/releases/download/amm_ui-v0.3.0/amm_ui-0.3.0.lgx) · sha256 `e1904cc34d5dd5ef…` |
-| Source | [logos-blockchain/lez-programs@543563a](https://github.com/logos-blockchain/lez-programs/tree/543563af88b5638e308a981106fd821690227011/apps/amm) (`apps/amm/`) |
-| Wrapper | The package is built from [logos-blockchain/logos-amm-ui-module@31cfedc](https://github.com/logos-blockchain/logos-amm-ui-module/tree/31cfedc37a24dd3f6e58677a7a4cca385e1fcefa), which re-exports [logos-blockchain/lez-programs@543563a](https://github.com/logos-blockchain/lez-programs/tree/543563af88b5638e308a981106fd821690227011/apps/amm) (`apps/amm/`) through its flake input `lez_programs` |
-| Pinned by | logos-co/logos-modules-release@85f6d216a08f submodules/logos-amm-ui-module (tag amm_ui-v0.3.0) |
+| Package | [amm_ui-v0.3.1](https://github.com/logos-co/logos-modules-release/releases/download/amm_ui-v0.3.1/amm_ui-0.3.1.lgx) · sha256 `617d796b5a1fef69…` |
+| Source | [logos-blockchain/lez-programs@42deec6](https://github.com/logos-blockchain/lez-programs/tree/42deec6673905f6516e427defa768e1bba2f1c8f/apps/amm) (`apps/amm/`) |
+| Wrapper | The package is built from [logos-blockchain/logos-amm-ui-module@5b469bf](https://github.com/logos-blockchain/logos-amm-ui-module/tree/5b469bf34d3b2c6e86cf6d79575f2c6bc1ef96c2), which re-exports [logos-blockchain/lez-programs@42deec6](https://github.com/logos-blockchain/lez-programs/tree/42deec6673905f6516e427defa768e1bba2f1c8f/apps/amm) (`apps/amm/`) through its flake input `lez_programs` |
+| Pinned by | logos-co/logos-modules-release@23241a0c9721 submodules/logos-amm-ui-module (tag amm_ui-v0.3.1) |
 | Depends on | [`lez_core`](../lez_core/README.md) `0.4.3`, [`amm_module`](../amm_module/README.md) |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`apps/amm/src/AmmUiBackend.rep`](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/apps/amm/src/AmmUiBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`apps/amm/src/AmmUiBackend.rep`](https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/apps/amm/src/AmmUiBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`apps/amm/README.md`](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/apps/amm/README.md)
+3. **Upstream docs** — [`apps/amm/README.md`](https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/apps/amm/README.md)
 
 ## API at a glance
 
@@ -77,5 +77,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-blockchain/lez-programs/543563af88b5638e308a981106fd821690227011?dir=apps/amm#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install amm_ui --version 0.3.0`
+- Contract from source: `nix build 'github:logos-blockchain/lez-programs/42deec6673905f6516e427defa768e1bba2f1c8f?dir=apps/amm#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install amm_ui --version 0.3.1`

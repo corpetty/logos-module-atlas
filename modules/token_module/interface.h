@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-blockchain/lez-programs@543563af88b5:modules/token/src/token_module_impl.h
-// https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/modules/token/src/token_module_impl.h
+// Extracted by logos-module-atlas from logos-blockchain/lez-programs@42deec667390:modules/token/src/token_module_impl.h
+// https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/modules/token/src/token_module_impl.h
 
 #pragma once
 
