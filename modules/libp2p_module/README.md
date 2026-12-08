@@ -14,7 +14,7 @@
 | Source | [logos-co/logos-libp2p-module@6327594](https://github.com/logos-co/logos-libp2p-module/tree/63275942f125c3fd77d4842e137bea2a8cded665) |
 | Pinned by | logos-co/logos-modules-release@f0365e513d1e submodules/logos-libp2p-module (tag libp2p_module-v1.1.1) |
 | Depends on | — |
-| Required by | [`accounts_ui`](../accounts_ui/README.md) |
+| Required by | [`accounts_ui`](../accounts_ui/README.md), [`membership_allocation_module`](../membership_allocation_module/README.md) |
 
 ## Read these first
 

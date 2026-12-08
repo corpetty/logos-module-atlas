@@ -1,14 +1,14 @@
 # Roadmap vs. what ships in Basecamp 0.4.1
 
-Checked **2026-12-02**, brought up to Basecamp 0.4.1 on 2026-12-04 and to the catalog of 2026-12-05. This compares the v0.4 testnet scope in
+Checked **2026-12-02**, brought up to Basecamp 0.4.1 on 2026-12-04 and to the catalog of 2026-12-08. This compares the v0.4 testnet scope in
 [`logos-co/roadmap` `content/testnets/v04.md`](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md)
 (branch `v5` @ `20128da`; the page last changed in `473b8be`, 2026-11-12) with Basecamp 0.4.1 (`eb28eda`,
 [release](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1) published 2026-12-04, three days after 0.4.0): its 8 bundled modules
 (`app_manager_ui`, `capability_module`, `intents_module`, `modules_state`, `package_downloader`, `package_manager`,
-`package_manager_ui`, `storage_module`) and the 74 packages in
+`package_manager_ui`, `storage_module`) and the 75 packages in
 [`logos-co/logos-modules-release`](https://github.com/logos-co/logos-modules-release)
-([index](https://github.com/logos-co/logos-modules-release/releases/download/index/index.json), 2026-12-05T12:25Z),
-81 modules in all. The [v0.4 release notes](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04-release.md)
+([index](https://github.com/logos-co/logos-modules-release/releases/download/index/index.json), 2026-12-08T12:27Z),
+82 modules in all. The [v0.4 release notes](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04-release.md)
 (`3ab0b12`, 2026-11-16, written before the release) and the per-track
 [v0.4 deliverable pages](https://github.com/logos-co/roadmap/tree/20128da453d216b822ffc743854d8cc3a65de1af/content/logoscore/roadmap/testnet_v0.4)
 are cited where they say more. The [dev catalog](https://github.com/logos-co/logos-modules-dev) (16 packages,
@@ -29,9 +29,12 @@ version placeholders.
   unsigned (`amm_module`/`amm_ui` 0.3.1, `token_module`/`token_ui` 0.1.1), so they install again.
   `oracle_module` 0.1.0 can't be newly installed until it is re-released too. 0.4.1 also limits QML apps to
   allowlisted Qt modules. [§ Basecamp](#basecamp-improvements)
-- **No catalog package published since 2026-11-23 is signed.** Releases fall back to unsigned GitHub
-  Actions while Jenkins is down ([logos-modules-release#136](https://github.com/logos-co/logos-modules-release/pull/136)).
+- **Signed releases resumed on 2026-12-08**, with the new key: `blockchain_ui` 0.4.2 and
+  `membership_allocation_module` 0.1.0. Everything published from 2026-11-23 until then is unsigned, because releases fell back to
+  GitHub Actions while Jenkins was down ([logos-modules-release#136](https://github.com/logos-co/logos-modules-release/pull/136)).
   [§ Basecamp](#basecamp-improvements)
+- **The RLN membership allocator joined the catalog** on 2026-12-08, so anyone can run one.
+  [§ RLN](#rln-membership-allocation)
 - **Chat now sends through Mix by default**, when the node holds a Mix membership. RLN proof validation
   is still off, 64 days after the v0.3 notes planned it for about two weeks out. [§ Mix](#mix), [§ RLN](#rln-membership-allocation)
 - **LEZ v0.4.1** ships through `lez_core` 0.8.0: actors, private fees, atomic deposits, and the
@@ -53,15 +56,15 @@ version placeholders.
 | Basecamp: UI backends as core modules | **Shipped**. A QML-only builder path with a deprecation warning was **not found** | logos-basecamp, logos-module-builder | [§ Basecamp](#basecamp-improvements) |
 | Basecamp: run apps standalone | **Shipped** as `--module`, a developer mode | logos-basecamp | [§ Basecamp](#basecamp-improvements) |
 | Basecamp: download source chosen at onboarding, shown while downloading | **Shipped** | logos-basecamp #525, #509 | [§ Basecamp](#basecamp-improvements) |
-| Basecamp: package signature checks, trusted keys | **Shipped in Basecamp, unused in practice**: no package published since 2026-11-23 is signed, so every new install warns, and 0.4.1 revoked the key behind the older signatures | `package_manager` 1.0.0, bundled | [§ Basecamp](#basecamp-improvements) |
+| Basecamp: package signature checks, trusted keys | **Shipped in Basecamp, barely used**: two packages are signed with the current key (since 2026-12-08). 72 of the 75 latest releases are unsigned, so installing them warns, and 0.4.1 revoked the key behind the older signatures | `package_manager` 1.0.0, bundled | [§ Basecamp](#basecamp-improvements) |
 | Basecamp: in-app Basecamp updates | **Absent** | [logos-basecamp#319](https://github.com/logos-co/logos-basecamp/issues/319), [#523](https://github.com/logos-co/logos-basecamp/pull/523), both open | [§ Basecamp](#basecamp-improvements) |
 | Basecamp: prompt to kill modules slow to unload | **Absent**. A UI plugin gets a 10 s grace and is then torn down without a prompt | logos-basecamp #532 | [§ Basecamp](#basecamp-improvements) |
-| Blockchain: eras | **Shipped** in node 0.4.0 | `blockchain_module` 0.4.2, `blockchain_ui` 0.4.1 | [§ Eras](#eras) |
-| LEZ: actors, private fees, atomic deposits | **Shipped** in LEZ v0.4.1. Deposits start on the base layer, through `blockchain_module` | `lez_core` 0.8.0, `lez_wallet_ui` 1.4.0, `blockchain_ui` 0.4.1 | [§ LEZ](#lez) |
+| Blockchain: eras | **Shipped** in node 0.4.0 | `blockchain_module` 0.4.2, `blockchain_ui` 0.4.2 | [§ Eras](#eras) |
+| LEZ: actors, private fees, atomic deposits | **Shipped** in LEZ v0.4.1. Deposits start on the base layer, through `blockchain_module` | `lez_core` 0.8.0, `lez_wallet_ui` 1.4.0, `blockchain_ui` 0.4.2 | [§ LEZ](#lez) |
 | LEZ sequencer as a Core module | **Shipped inside `lez_core`**, not as its own package. Whether the public testnet's sequencers run this way is **unverified** | `lez_core` 0.8.0, `lez_explorer_ui` 1.4.1 | [§ LEZ](#lez) |
 | Delivery: Messaging API GA | **Mostly shipped**: `send` returns the hash and fails fast; no Store backfill; GA and the tech-debt target closed. The target architecture is still open, and the module locks an untagged logos-delivery commit, not a release | `delivery_module` 0.4.0 | [§ Delivery](#delivery-ga) |
 | Chat: self-healing groups, fork tools | **Partial**: SDS and fork detection are in libchat, but `chat_module` drops the sync events and never asks to re-add. No Ordering Policy | `chat_module` 0.4.0, `chat_ui` 0.4.0 | [§ Chat](#chat-self-healing-groups) |
-| RLN membership allocation service | **Partial**: the client and a separate Mix registry ship. The allocator service is in no catalog. Proof validation is still off | `rln_module` 0.20.0, `rln_lez_module` 6.3.0, `membership_allocation_client_module` 0.3.3 | [§ RLN](#rln-membership-allocation) |
+| RLN membership allocation service | **Partial**: the client, the allocator (since 2026-12-08) and a separate Mix registry ship. Whether an allocator serves the testnet is unverified. Proof validation is still off | `rln_module` 0.20.0, `rln_lez_module` 6.3.0, `membership_allocation_client_module` 0.3.3, `membership_allocation_module` 0.1.0 | [§ RLN](#rln-membership-allocation) |
 | Mix and Delivery as one module | **Partial**: Mix runs inside `delivery_module` and Chat uses it by default. Key rotation is on only for `logos.dev`. Cover traffic is absent (moved to v0.5) | `delivery_module` 0.4.0 | [§ Mix](#mix) |
 | Service Discovery as a Delivery plugin | **Partial**: still opt-in. The simplified API is only on libp2p-module `master` | `libp2p_module` 1.1.1 (optional for Delivery) | [§ Service Discovery](#service-discovery) |
 | De-MLS hardening, Oracle network, Zerokit | De-MLS: **shipped** in Chat's libchat. Oracle network: **in its repo, no module**. Zerokit: **released, in no shipped module** | `chat_module` 0.4.0 | [§ Other AnonComms](#other-anoncomms-items) |
@@ -197,16 +200,17 @@ splits them further. Every logos-basecamp PR below is in `0.3.2...0.4.0` (79 com
   - The bundled `package_manager` exposes `verifyPackage`, `setSignaturePolicy`, `addTrustedKey`,
     `removeTrustedKey` and `listTrustedKeys` ([contract](modules/package_manager/package_manager.lidl)).
   - A new keyring [starts with the Logos key](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/utils/PublisherKeyring.h#L15-L19).
-  - **But the catalog is almost entirely unsigned.** Of the 74 packages' latest versions, only
-    `oracle_module` 0.1.0 (2026-10-30) carries a `signature`. The DEX and token releases signed the same day
+  - **But the catalog is almost entirely unsigned.** Of the 75 packages' latest versions, three
+    carry a `signature`: `blockchain_ui` 0.4.2 and `membership_allocation_module` 0.1.0 (2026-12-08, the new
+    key), and `oracle_module` 0.1.0 (2026-10-30, the revoked one). The DEX and token releases signed the same day
     were superseded on 2026-12-04 by unsigned re-releases. The release notes list unsigned packages as a known issue.
     [logos-modules-release#136](https://github.com/logos-co/logos-modules-release/pull/136) (merged
-    2026-11-23) publishes unsigned through GitHub Actions while Jenkins is down. Every package from the
+    2026-11-23) publishes unsigned through GitHub Actions while Jenkins is down. The 2026-12-08 releases suggest it is back. Every package from the
     Bitcoin, Zcash, signer and Delivery releases is unsigned.
-  - **Basecamp 0.4.1 revoked the key those nine signatures use.** It leaked; `basecamp-installer-common`
+  - **Basecamp 0.4.1 revoked the key behind the catalog's nine older signatures.** It leaked; `basecamp-installer-common`
     `2d471bf` lists a new Logos key and revokes the old one, and a package signed with a revoked key is
     refused unless already installed ([#615](https://github.com/logos-co/logos-basecamp/pull/615)). The catalog's `logos-repo.json` trusts only the
-    new key since 2026-12-03, and no package is signed with it yet. So signing now blocks a fresh install of
+    new key since 2026-12-03, and the first packages signed with it came on 2026-12-08. The revocation still blocks a fresh install of
     `oracle_module`, the one package whose latest release still carries the revoked key, while unsigned
     packages install after a warning. The DEX and token were re-released unsigned for exactly that reason
     ([lez-programs#500](https://github.com/logos-blockchain/lez-programs/pull/500)). Read from the source,
@@ -247,7 +251,7 @@ Notes:
   The catalog still offers older `blockchain_module` versions. Whether 0.3.7 follows the fork is **unverified**.
 - The module's only era surface is `get_time_info`, which now returns `era_timings`
   ([header](https://github.com/logos-blockchain/logos-blockchain-module/blob/91967ec1ab9954e839fa539a7eb3dd9ad3fa3457/src/logos_blockchain_module.h#L214-L218)).
-  `blockchain_ui` 0.4.1 shows it.
+  `blockchain_ui` 0.4.2 shows it.
 
 ## LEZ
 
@@ -268,9 +272,9 @@ node does not interoperate with older LEZ networks.
 - **Atomic deposits:** [LEZ#994](https://github.com/logos-blockchain/logos-execution-zone/pull/994)
   mints a deposit in the block pinned to it, and falls back to finality if the pin's signatures miss.
   - `lez_core` has only `bridge_withdraw`. A deposit starts in `blockchain_module` (`channel_deposit`),
-    through `blockchain_ui` 0.4.1's
-    [deposit wizard](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/qml/views/ChannelDepositView.qml#L11-L15).
-  - Its LEZ preset is channel [`0404…04`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/metadata.json#L18),
+    through `blockchain_ui` 0.4.2's
+    [deposit wizard](https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/src/qml/views/ChannelDepositView.qml#L11-L15).
+  - Its LEZ preset is channel [`0404…04`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/metadata.json#L20),
     while LEZ v0.4.1's `networks/testnet.json` says `0101…01`. Which one the live testnet uses is
     **unverified**.
 - **Sequencer as a Core module: inside `lez_core`.**
@@ -353,7 +357,7 @@ node does not interoperate with older LEZ networks.
 - **Separate Mix registry: Shipped.** The same preset has its own
   [`mixRegistryId`](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/src/rln_presets.cpp#L73-L75).
   The registries take rates 100 to 600 for relay and 20 to 100 for Mix. `logos.dev` runs with RLN off.
-- **Three new modules** (all published 2026-12-01 with Delivery 0.4.0):
+- **Three new modules on the node's side** (all published 2026-12-01 with Delivery 0.4.0):
   - `rln_module` 0.20.0: memberships, proofs and checks, on zerokit `rln` 3.0.0
     ([README](https://github.com/logos-co/logos-rln-module/blob/3ecb3ee35697700d90d9b1d004cfd5c2e2064358/README.md)).
     To provision, it asks the network's allocators first and pays for itself otherwise.
@@ -363,10 +367,11 @@ node does not interoperate with older LEZ networks.
   - `membership_allocation_client_module` 0.3.3: **the client only.** It asks an allocator over its own
     libp2p node, with pluggable `auth_vector` providers
     ([README](https://github.com/logos-co/logos-membership-allocation-client-module/blob/e9cef12455b577088a485142e41e65a564047f15/README.md)).
-- **The allocator service is not shipped.**
-  [`logos-membership-allocation-module`](https://github.com/logos-co/logos-membership-allocation-module)
-  (`membership_allocation_module` 0.1.0, HEAD `677b965`, 2026-11-26, no tags) has `serve` with built-in
-  auth vectors, but is in no catalog. Hosting it is tracked in
+- **The allocator service: Shipped on 2026-12-08** as `membership_allocation_module` 0.1.0
+  ([`677b965`](https://github.com/logos-co/logos-membership-allocation-module/tree/677b965f89172282db289536d63271d75c617f74),
+  [logos-modules-release#156](https://github.com/logos-co/logos-modules-release/pull/156)). `serve` registers memberships for
+  nodes that ask, with twelve built-in auth types, and pays from `rln_lez_module`'s wallet
+  ([stacks/messaging.md](stacks/messaging.md#membership_allocation_module)). How to run one is written up in
   [logos-docs#659](https://github.com/logos-co/logos-docs/issues/659) (open). Whether a live allocator
   serves `logos.test`, so that a fresh install gets a membership, is **unverified**.
 - [anoncomms-pm#95](https://github.com/logos-co/anoncomms-pm/issues/95) and
@@ -598,8 +603,8 @@ to 2026-12-02:
   - logos-delivery, LEZ, logos-blockchain, logos-storage-module and zerokit release lists;
   - lez-programs on `lez-v0.2.x`, `main` and #494;
   - the roadmap's v0.4 scope, release-notes and deliverable pages.
-- **Signatures:** the `signature` field of every version in the 2026-12-05 default index (still 9 versions
-  carry one, all from October).
+- **Signatures:** the `signature` field of every version in the 2026-12-08 default index (11 versions
+  carry one: nine from 2026-10-26 to 2026-11-01 with the revoked key, two from 2026-12-08 with the new one).
 - **Code claims:** catalog modules were read at the commits `registry.json` pins, never `HEAD`. For
   repos with no catalog pin, links are permalinks at the commit `HEAD` pointed to on 2026-12-02.
 - **Roadmap revision read:** `logos-co/roadmap` branch `v5` (`20128da`).

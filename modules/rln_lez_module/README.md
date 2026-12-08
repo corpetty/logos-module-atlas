@@ -14,7 +14,7 @@
 | Source | [logos-co/logos-rln-lez-module@215be96](https://github.com/logos-co/logos-rln-lez-module/tree/215be96b8b115741c332d53fa03f6d6f31207044) |
 | Pinned by | logos-co/logos-modules-release@f0365e513d1e submodules/logos-rln-lez-module (tag rln_lez_module-v6.3.0) |
 | Depends on | — |
-| Required by | [`rln_module`](../rln_module/README.md) |
+| Required by | [`membership_allocation_module`](../membership_allocation_module/README.md), [`rln_module`](../rln_module/README.md) |
 | Concurrency | `multi` |
 
 ## Read these first

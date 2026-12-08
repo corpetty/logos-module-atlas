@@ -122,7 +122,7 @@ repos and remain under their terms. Each one names its source repo and commit.
 ## Modules
 
 <!-- registry:start -->
-_Generated 2026-12-05 from Basecamp [0.4.1](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-12-05T12:25)._
+_Generated 2026-12-08 from Basecamp [0.4.1](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-12-08T12:27)._
 
 ### [Bitcoin wallet](stacks/bitcoin-wallet.md)
 
@@ -143,7 +143,7 @@ _Generated 2026-12-05 from Basecamp [0.4.1](https://github.com/logos-co/logos-ba
 | [`amm_module`](modules/amm_module/README.md) | core | 0.3.1 | catalog | [lidl](modules/amm_module/amm_module.lidl) | Core module for the Logos DEX (AMM) — on-chain pool resolution, swaps, and liquidity. |
 | [`amm_ui`](modules/amm_ui/README.md) | ui_qml | 0.3.1 | catalog | — | Trade tokens and provide liquidity on the Logos DEX. |
 | [`blockchain_module`](modules/blockchain_module/README.md) | core | 0.4.2 | catalog | [lidl](modules/blockchain_module/blockchain_module.lidl) | Logos blockchain node for logos-core |
-| [`blockchain_ui`](modules/blockchain_ui/README.md) | ui_qml | 0.4.1 | catalog | — | Blockchain UI module for the Logos application |
+| [`blockchain_ui`](modules/blockchain_ui/README.md) | ui_qml | 0.4.2 | catalog | — | Blockchain UI module for the Logos application |
 | [`lez_core`](modules/lez_core/README.md) | core | 0.8.0 | catalog | [lidl](modules/lez_core/lez_core.lidl) | Logos Execution Zone Core Module for Logos Core |
 | [`lez_explorer_ui`](modules/lez_explorer_ui/README.md) | ui_qml | 1.4.1 | catalog | — | Logos Execution Zone Block Explorer |
 | [`lez_indexer_module`](modules/lez_indexer_module/README.md) | core | 1.2.1 | catalog | [lidl](modules/lez_indexer_module/lez_indexer_module.lidl) | Logos Execution Zone Indexer Module for Logos Core |
@@ -199,6 +199,7 @@ _Generated 2026-12-05 from Basecamp [0.4.1](https://github.com/logos-co/logos-ba
 | [`liblogos_rln_module`](modules/liblogos_rln_module/README.md) | core | 0.12.0 | catalog | [lidl](modules/liblogos_rln_module/liblogos_rln_module.lidl) | Registry-agnostic RLN membership management (RLN-MEMBERSHIP-MANAGEMENT) |
 | [`libp2p_module`](modules/libp2p_module/README.md) | core | 1.1.1 | catalog | [lidl](modules/libp2p_module/libp2p_module.lidl) | Libp2p network protocol module for Logos |
 | [`membership_allocation_client_module`](modules/membership_allocation_client_module/README.md) | core | 0.3.3 | catalog | [lidl](modules/membership_allocation_client_module/membership_allocation_client_module.lidl) | RLN membership allocation client: requests a membership from an allocator over a libp2p node of its own, with auth produced by pluggable … |
+| [`membership_allocation_module`](modules/membership_allocation_module/README.md) | core | 0.1.0 | catalog | [lidl](modules/membership_allocation_module/membership_allocation_module.lidl) | RLN membership allocator: serves membership registration requests over libp2p, authenticates them with its built-in auth vectors or a ver… |
 | [`rln_lez_module`](modules/rln_lez_module/README.md) | core | 6.3.0 | catalog | [lidl](modules/rln_lez_module/rln_lez_module.lidl) | RLN registry provider (LEZ chain reads + registration/funding txs) |
 | [`rln_module`](modules/rln_module/README.md) | core | 0.20.0 | catalog | [lidl](modules/rln_module/rln_module.lidl) | Registry-agnostic RLN membership management (RLN-MEMBERSHIP-MANAGEMENT) |
 

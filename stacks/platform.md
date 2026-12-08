@@ -31,12 +31,15 @@ Of the bundled modules only the two installer apps moved. The rest is in the app
   ([Trust.cpp#L16-L26](https://github.com/logos-co/basecamp-installer-common/blob/2d471bfa94e1f4a82e48cb4f568c627563c8942e/src/Trust.cpp#L16-L26), [#615](https://github.com/logos-co/logos-basecamp/pull/615)). A package signed with the
   revoked key counts as a failed signature: the install dialog marks it invalid and offers only Cancel,
   unless the package is already installed ([Trust.cpp#L436-L472](https://github.com/logos-co/basecamp-installer-common/blob/2d471bfa94e1f4a82e48cb4f568c627563c8942e/src/Trust.cpp#L436-L472)).
-  Every signed version in the catalog (index 2026-12-05T12:25Z) carries the revoked key and none carries
-  the new one. On 0.4.1 that blocked a fresh install of the DEX, token and oracle packages, whose latest
+  Nine versions in the catalog (index 2026-12-08T12:27Z) carry the revoked key. On 0.4.1 that blocked a
+  fresh install of the DEX, token and oracle packages, whose latest
   releases were signed. On 2026-12-04, the day 0.4.1 shipped, the DEX and token were re-released unchanged and unsigned
   (`amm_module`/`amm_ui` 0.3.1, `token_module`/`token_ui` 0.1.1,
   [lez-programs#500](https://github.com/logos-blockchain/lez-programs/pull/500)), so they install after the
-  unsigned warning. `oracle_module` 0.1.0 still cannot be newly installed. This was read from the source and
+  unsigned warning. `oracle_module` 0.1.0 still cannot be newly installed. The first releases signed with the
+  new key came on 2026-12-08: `blockchain_ui` 0.4.2 and `membership_allocation_module` 0.1.0. 0.4.1 trusts
+  that key, unless the user deleted Logos from the keyring. Basecamp 0.4.0 knows only the old key, so there the same packages should
+  show as an untrusted publisher copying Logos's name ([0.4.0's Trust.cpp#L16-L23](https://github.com/logos-co/basecamp-installer-common/blob/bd00a22e549a1bac940ee5e3c3b4830f1ad09774/src/Trust.cpp#L16-L23)). All of this was read from the source and
   **not run**. The catalog's `logos-repo.json` now trusts only the new key
   ([e960992](https://github.com/logos-co/logos-modules-release/commit/e960992cd4347d3ee847dcbb789884aae0c6bf8f)).
 - **Apps may import only allowlisted Qt QML modules:** `QtQuick`, `QtQml` and `QtCore` (with their
@@ -185,27 +188,30 @@ size, sha256, rootHash, manifest, icon?, signature?}`. `manifest` is the package
 (`name, version, type, category, main{variant: file}, dependencies, hashes{root, variants,
 variants/<v>}, manifestVersion, view?, provides?…`).
 
-The 2026-12-05T12:25Z snapshot has 74 packages and 220 versions:
-- 67 versions add `logos:<network>:<cid>` URLs: 63 on `logos.dev` and 50 on `logos.test`.
-- 9 versions carry a `signature`, all by the revoked Logos key: delivery_module 0.3.3, blockchain_module
-  0.3.4, blockchain_ui 0.3.5, eth_rpc_ui 0.1.1, and the token, oracle and AMM packages.
-- Only one package's latest release is signed: `oracle_module` 0.1.0. Every other package's latest
-  release is unsigned, which Basecamp 0.4.0's release notes acknowledge ("Packages aren't signed yet").
+The 2026-12-08T12:27Z snapshot has 75 packages and 222 versions:
+- 69 versions add `logos:<network>:<cid>` URLs: 65 on `logos.dev` and 52 on `logos.test`.
+- 11 versions carry a `signature`. Two are by the new Logos key: blockchain_ui 0.4.2 and
+  membership_allocation_module 0.1.0. Nine are by the revoked one: delivery_module 0.3.3, blockchain_module
+  0.3.4, blockchain_ui 0.3.5, eth_rpc_ui 0.1.1, token_module and token_ui 0.1.0, oracle_module 0.1.0, and
+  amm_module and amm_ui 0.3.0.
+- Three packages' latest releases are signed: those two, and `oracle_module` 0.1.0 with the revoked key.
+  The other 72 are unsigned, which Basecamp 0.4.0's release notes acknowledge ("Packages aren't signed yet").
   The AMM and token packages' latest releases were signed too until 2026-12-04, when they were re-released
   unsigned because Basecamp 0.4.1 treats the revoked signatures as failed (above).
 
-**Publishing pipeline** (`logos-co/logos-modules-release`, [README#L143-L181](https://github.com/logos-co/logos-modules-release/blob/7e2acd3e696c93e54dd0ba29849e3792b61e92d6/README.md#L143-L181)):
+**Publishing pipeline** (`logos-co/logos-modules-release`, [README#L143-L181](https://github.com/logos-co/logos-modules-release/blob/23241a0c9721534c652a91b0ef2ae2e3ee0ec0bb/README.md#L143-L181)):
 each module is a git submodule. On every merge to `main` a Jenkins pipeline releases any
 `metadata.json` version not yet published, so **the version bump is the trigger**. It builds
-linux-amd64, linux-arm64 and darwin-arm64, merges them into one `.lgx`, signs it with the Logos
+linux-amd64, linux-arm64, darwin-arm64 and, for modules whose flake targets it, windows-x86_64
+([combined.Jenkinsfile#L7-L16](https://github.com/logos-co/logos-modules-release/blob/23241a0c9721534c652a91b0ef2ae2e3ee0ec0bb/ci/combined.Jenkinsfile#L7-L16)), merges them into one `.lgx`, signs it with the Logos
 key, and publishes release `<name>-v<version>` with the `.lgx` and a `sidecar.json`.
 
 While Jenkins is down, a "temporary" GitHub Actions fallback publishes the same release
 **unsigned**, because the key exists only in Jenkins. A version already published is skipped, so an
-unsigned fallback release stays unsigned until someone re-releases it.
-
-The Jenkins list has no windows-x86_64, so a package re-released by Jenkins has no Windows variant.
-`accounts_ui` 0.4.1 lacks one; the Tor and openmetrics packages have one.
+unsigned fallback release stays unsigned until someone re-releases it. Jenkins looks to be running again:
+the two releases of 2026-12-08 are signed and were published by `logos-infra-bot`, where the fallback's are
+by `github-actions[bot]`. The README says to re-release every fallback version once Jenkins is back; as of
+that day's index none had been.
 
 The rolling `index` release is regenerated on each published release, by dispatch, and every 6 h
 ([rebuild-index.yml#L14-L26](https://github.com/logos-co/logos-modules-release/blob/7e2acd3e696c93e54dd0ba29849e3792b61e92d6/.github/workflows/rebuild-index.yml#L14-L26)).
@@ -1051,8 +1057,8 @@ module and no `provides`, so other modules cannot call it.
 ## Gotchas & open questions
 
 - **Signatures now block more than they protect.** The catalog's `trustedSigners` names the new Logos
-  key, which has signed nothing yet. The 9 signed versions, among them the latest `oracle_module`,
-  carry the revoked key, which Basecamp 0.4.1 treats as a failed signature. The policy is still `warn`,
+  key, which has signed two packages so far (since 2026-12-08). Nine older versions, among them the latest
+  `oracle_module`, carry the revoked key, which Basecamp 0.4.1 treats as a failed signature. The policy is still `warn`,
   so an unsigned package installs after a warning while one with a revoked signature does not. That is
   why the AMM and token packages were re-released unsigned on 2026-12-04. Integrity rests on HTTPS, GitHub releases, `rootHash` binding of file to
   index, and since 0.4.0 Basecamp's approved-plan checks and launch-time re-hash. Releases from the

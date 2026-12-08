@@ -3,10 +3,10 @@
 **Pinned at:** delivery_module 0.4.0 (`acfe102`), chat_module 0.4.0 (`2d1bb98`), chat_ui 0.4.0
 (`c7f928a`), delivery_demo 0.4.0 (`3e30f80`), libp2p_module 1.1.1 (`6327594`), rln_module 0.20.0
 (`3ecb3ee`), rln_lez_module 6.3.0 (`215be96`), membership_allocation_client_module 0.3.3 (`e9cef12`),
-liblogos_rln_module 0.12.0 (`d9f8b3d`), liblogos_lez_rln_module 5.1.0 (`d9f8b3d`).
+membership_allocation_module 0.1.0 (`677b965`), liblogos_rln_module 0.12.0 (`d9f8b3d`), liblogos_lez_rln_module 5.1.0 (`d9f8b3d`).
 
 Scope: Logos Basecamp 0.4.1 (`eb28eda`, 2026-12-04) and its default catalog
-`logos-co/logos-modules-release` (index of 2026-12-02). All source facts below were read at the
+`logos-co/logos-modules-release` (index of 2026-12-08). All source facts below were read at the
 commits pinned in `registry.json` (`source.commit`); links are commit-pinned. "Unverified" = read in
 code/docs but not exercised at runtime.
 
@@ -30,7 +30,9 @@ three-module chain: `rln_module` (membership management and proofs), its registr
 dependency, so `delivery_module` does not load without all three, whatever the preset. On
 `logos.test` a node holds two independent memberships, relay and Mix, on new registries in the LEZ
 testnet zone; every earlier membership is void. A new node first asks a membership allocator for
-one over libp2p and pays from its own LEZ wallet only when none grants. Proofs are attached but
+one over libp2p and pays from its own LEZ wallet only when none grants. The allocator itself,
+`membership_allocation_module`, joined the catalog on 2026-12-08, for operators who want to pay for
+other nodes' memberships; an ordinary node does not need it. Proofs are attached but
 **not validated** on `logos.test`. The older pair, `liblogos_rln_module` and
 `liblogos_lez_rln_module`, is still in the catalog but nothing in the release uses it.
 
@@ -49,17 +51,18 @@ even though several of its modules publish a Windows package.
 | [`rln_module`](../modules/rln_module/README.md) | core / cdylib (Rust, zerokit) | RLN membership management, provisioning, proof gen/verify, encrypted keystore | `rln_lez_module`, `membership_allocation_client_module` (unversioned) | 0.20.0 | logos-rln-module `3ecb3ee` |
 | [`rln_lez_module`](../modules/rln_lez_module/README.md) | core / cdylib (Rust, LEZ `core_ffi`) | RLN registry provider: LEZ chain reads, Register tx, its own wallet | none | 6.3.0 | logos-rln-lez-module `215be96` |
 | [`membership_allocation_client_module`](../modules/membership_allocation_client_module/README.md) | core / cdylib (Rust + nim-libp2p) | asks a membership allocator for an RLN membership over a libp2p node of its own | none | 0.3.3 | logos-membership-allocation-client-module `e9cef12` |
+| [`membership_allocation_module`](../modules/membership_allocation_module/README.md) | core / cdylib (Rust) | the allocator: registers RLN memberships for other nodes and pays for them | `libp2p_module`, `rln_lez_module` (unversioned) | 0.1.0 | logos-membership-allocation-module `677b965` |
 | [`liblogos_rln_module`](../modules/liblogos_rln_module/README.md) | core / cdylib (Rust, zerokit) | **superseded** by `rln_module`; nothing depends on it | `liblogos_lez_rln_module` | 0.12.0 | logos-rln-modules `d9f8b3d` (`logos-rln-module/`) |
 | [`liblogos_lez_rln_module`](../modules/liblogos_lez_rln_module/README.md) | core / cdylib (Rust, LEZ wallet) | **superseded** by `rln_lez_module`; only `liblogos_rln_module` depends on it | none | 5.1.0 | logos-rln-modules `d9f8b3d` (`logos-lez-rln-module/`) |
 
-Platforms (catalog `main`): `chat_module`, `chat_ui`, `delivery_demo`, `rln_module` and
-`liblogos_rln_module` ship a windows-x86_64 package; `delivery_module` (dropped since its 0.3.3
+Platforms (catalog `main`): `chat_module`, `chat_ui`, `delivery_demo`, `rln_module`,
+`membership_allocation_module` and `liblogos_rln_module` ship a windows-x86_64 package; `delivery_module` (dropped since its 0.3.3
 release), `libp2p_module`, `rln_lez_module`, `membership_allocation_client_module` and
-`liblogos_lez_rln_module` do not. Every Windows package here needs `delivery_module` or one of
-`rln_module`'s dependencies, so none of them can load on Windows. Delivery's flake builds a
+`liblogos_lez_rln_module` do not. Every Windows package here needs at least one module with no
+Windows build, so none of them can load on Windows. Delivery's flake builds a
 Windows variant with `rln_module` made optional for CI only
 ([flake.nix L155-L160](https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/flake.nix#L155-L160)).
-None of these is bundled in Basecamp 0.4.0; all come from the catalog.
+None of these is bundled in Basecamp 0.4.1; all come from the catalog.
 
 ## Dependency / call direction
 
@@ -79,6 +82,9 @@ graph LR
   rln_module -->|registry reads, Register tx| rln_lez_module
   rln_module -->|discover/request| membership_allocation_client_module
   membership_allocation_client_module -->|own libp2p node| alloc((membership allocators))
+  alloc -. "an operator's host runs" .-> membership_allocation_module
+  membership_allocation_module -->|mount protocol, advertise| libp2p_module
+  membership_allocation_module -->|register_member, get_membership| rln_lez_module
   rln_lez_module -->|HTTP JSON-RPC| lez((LEZ testnet sequencer))
   liblogos_rln_module -. "superseded, unused" .-> liblogos_lez_rln_module
 ```
@@ -323,7 +329,8 @@ What a fresh `logos.test` node does, with the default `manage-backend: true`:
    ([rln_module.lidl L223-L234](https://github.com/logos-co/logos-rln-module/blob/3ecb3ee35697700d90d9b1d004cfd5c2e2064358/rust-lib/rln_module.lidl#L223-L234)).
 
 Whether any allocator advertises on the `logos.test` DHT today is **unverified**: no pinned
-source names a running one and delivery's e2e suite does not exercise one. A host that wants
+source names a running one and delivery's e2e suite does not exercise one. Anyone can run one since
+2026-12-08 ([below](#membership_allocation_module)). A host that wants
 another allocator, or none, sets `manage-backend: false` and starts `rln_module` itself with an
 `allocator` block (`null` = funded registration only); `RLN_ALLOCATOR_NETWORKS` replaces the
 built-in bootstrap table for another network. No auth-vector producer module is in the catalog,
@@ -492,11 +499,51 @@ service discovery as a client, publishes no record, never calls `libp2p_module` 
 `LIBP2P_MODULE_CONFIG`. Its key is `allocation_node.key` (0600) in the module's persistence
 directory, which gives a stable peer id; treat it as a secret
 ([README L9-L45](https://github.com/logos-co/logos-membership-allocation-client-module/blob/e9cef12455b577088a485142e41e65a564047f15/README.md#L9-L45)).
-The allocator side, `logos-membership-allocation-module`, is not in the catalog.
+The allocator side is the next module.
+
+### membership_allocation_module
+
+The allocator, in the catalog since 2026-12-08 (0.1.0). A host that runs it registers RLN
+memberships on chain for nodes that ask, and pays for them. Its one method is `serve(args_json)`:
+
+- **What it does.** It mounts `/logos/paymaster/rln-membership/1.0.0` on the host's shared
+  `libp2p_module` node, advertises the (registry, auth type) pairs it serves, checks each request and
+  registers the commitment through `rln_lez_module.register_member`, one request at a time
+  ([README](https://github.com/logos-co/logos-membership-allocation-module/blob/677b965f89172282db289536d63271d75c617f74/README.md#L9-L20)).
+- **Before `serve`.** Create and start the `libp2p_module` node yourself, with Kademlia and service
+  discovery mounted and the `logos.test` bootstrap nodes set. A node without discovery serves
+  unadvertised and says so in `advertiseError`. The upstream walkthrough is
+  [logos-docs#659](https://github.com/logos-co/logos-docs/issues/659) (open, not run here).
+- **Arguments.** `config` (the default registry's account, required), `registries` (more of them, each
+  with an optional `maxRateLimit`), `maxRateLimit` (default 100), `authVerifiers`,
+  `consumedNullifiersPath`, `confirmBudgetSec` (default 150), `advertise`, `advertiseAddrs`. The reply
+  is `{mounted, registries, advertised, …}` or `{error}`
+  ([lib.rs L8-L34](https://github.com/logos-co/logos-membership-allocation-module/blob/677b965f89172282db289536d63271d75c617f74/rust-lib/src/lib.rs#L8-L34)). A requested rate is cut to the registry's cap;
+  with no rate requested it is 100 or the cap, whichever is lower
+  ([server.rs L165-L177](https://github.com/logos-co/logos-membership-allocation-module/blob/677b965f89172282db289536d63271d75c617f74/rust-lib/src/server.rs#L165-L177)). The `logos.test` relay preset asks
+  for 600, so serve that registry with `maxRateLimit: 600` or nodes get less than they asked for.
+- **Who may ask.** It verifies twelve auth types itself (`eth`, `lez`, `logos`, `keycard` and `peer`
+  schemes with `allowlist`, `any`, `attestation` or `pow-claim`), or hands a type to a verifier module.
+  **With no `authVerifiers` it is open to everyone.** Delivery nodes ask with `peer-any`, which grants one
+  membership per peer id and registry. Peer ids are free, so `peer-any` limits nothing in practice.
+- **Who pays.** Always `rln_lez_module`'s own payer, the account `wallet_status` reports
+  ([server.rs L255-L269](https://github.com/logos-co/logos-membership-allocation-module/blob/677b965f89172282db289536d63271d75c617f74/rust-lib/src/server.rs#L255-L269)). On a host that also runs Delivery, that is
+  the same wallet Delivery's own funded registration spends from.
+- **State.** Spent credentials are kept in memory unless `consumedNullifiersPath` names a file, so without
+  one a restart lets every peer claim again
+  ([nullifiers.rs](https://github.com/logos-co/logos-membership-allocation-crates/blob/a91fb8af6bcaf1030672a2476600fca95c97bb39/crates/service/src/nullifiers.rs#L9-L20)). `serve` is not remembered across
+  restarts. A registration whose outcome is unknown keeps the credential spent.
+- **Not gated.** Neither the module nor its engine checks who calls `serve`, and a later call replaces the
+  registries, caps and auth rules of the first
+  ([engine.rs L212-L308](https://github.com/logos-co/logos-membership-allocation-crates/blob/a91fb8af6bcaf1030672a2476600fca95c97bb39/crates/service/src/engine.rs#L212-L308)). Any module on the host can therefore
+  turn an allowlisted allocator into an open one. Run it on a host of its own, with only the funds you
+  mean to give away.
 
 ### Superseded: liblogos_rln_module + liblogos_lez_rln_module
 
-Both are still in the catalog (logos-rln-modules `d9f8b3d`, published 2026-10-14), and nothing in
+Both are still in the catalog (logos-rln-modules `d9f8b3d`, published 2026-10-14), but the release repo
+dropped their source on 2026-12-03
+([#156](https://github.com/logos-co/logos-modules-release/pull/156)), so expect no new versions. Nothing in
 this release uses them: no module depends on `liblogos_rln_module`, and only
 `liblogos_rln_module` depends on `liblogos_lez_rln_module` (registry `requiredBy`). Delivery 0.4.0
 calls `rln_module` by name, so the old pair does nothing for a delivery node. Their built-in
@@ -600,8 +647,8 @@ migrate to. The contract surface is the same as `rln_module`'s minus `ensure_mem
   instances).
 - **No Windows.** `delivery_module`, `libp2p_module`, `rln_lez_module` and
   `membership_allocation_client_module` have no Windows build, so neither delivery, chat nor the
-  RLN chain can run there, although `chat_module`, `chat_ui`, `delivery_demo` and `rln_module`
-  publish Windows packages.
+  RLN chain can run there, although `chat_module`, `chat_ui`, `delivery_demo`, `rln_module` and
+  `membership_allocation_module` publish Windows packages.
 - `delivery_module` with `pluginKadDiscovery` turns gossipsub off on the shared libp2p node unless
   `LIBP2P_MODULE_CONFIG` sets `mountGossipsub`, so a module that relies on libp2p gossipsub on the
   same host must set it there.

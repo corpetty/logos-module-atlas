@@ -1,9 +1,9 @@
 # Stack: Logos Blockchain (Bedrock L1) + Logos Execution Zone (LEZ L2)
 
-**Pinned at:** Basecamp 0.4.1 (`eb28eda`); amm_module 0.3.1 (`42deec6`), amm_ui 0.3.1 (`42deec6`), blockchain_module 0.4.2 (`4822de2`), blockchain_ui 0.4.1 (`317d288`), lez_core 0.8.0 (`bffb708`), lez_explorer_ui 1.4.1 (`fdeb13d`), lez_indexer_module 1.2.1 (`87463b1`), lez_wallet_ui 1.4.0 (`c25746c`), logos_execution_zone 1.0.0 (`01ceef1`), oracle_module 0.1.0 (`543563a`), token_module 0.1.1 (`42deec6`), token_ui 0.1.1 (`42deec6`).
+**Pinned at:** Basecamp 0.4.1 (`eb28eda`); amm_module 0.3.1 (`42deec6`), amm_ui 0.3.1 (`42deec6`), blockchain_module 0.4.2 (`4822de2`), blockchain_ui 0.4.2 (`f7c937b`), lez_core 0.8.0 (`bffb708`), lez_explorer_ui 1.4.1 (`fdeb13d`), lez_indexer_module 1.2.1 (`87463b1`), lez_wallet_ui 1.4.0 (`c25746c`), logos_execution_zone 1.0.0 (`01ceef1`), oracle_module 0.1.0 (`543563a`), token_module 0.1.1 (`42deec6`), token_ui 0.1.1 (`42deec6`).
 
 Twelve catalog packages from the `logos-blockchain` org, as shipped in the default catalog
-`logos-co/logos-modules-release` (index 2026-12-05T12:25Z). Since the 2026-11-04 revision of this page
+`logos-co/logos-modules-release` (index 2026-12-08T12:27Z). Since the 2026-11-04 revision of this page
 the L1 node and the LEZ wallet line both moved to their 0.4 releases. `lez_core` jumped from 0.5.1 to **0.8.0**
 (LEZ v0.4.1): it now embeds a **LEZ sequencer**, encrypts the wallet under a password, charges fees,
 and changed almost every signature. `lez_explorer_ui` dropped `lez_indexer_module` and reads through that embedded
@@ -24,8 +24,8 @@ Three independent chains of modules sit here. They share no process state and ta
 
 `logos_execution_zone` 1.0.0 is in the index but is an accidental re-release of the pre-rename
 `lez_core` from June 2026. Do not use it (see [§logos_execution_zone](#logos_execution_zone-superseded)).
-The RLN modules (`rln_module`, `rln_lez_module`, `membership_allocation_client_module`) belong to the messaging
-stack. `rln_lez_module` reads the LEZ chain and sends registration and funding transactions with a wallet of its
+The RLN modules (`rln_module`, `rln_lez_module`, `membership_allocation_client_module`, `membership_allocation_module`)
+belong to the messaging stack. `rln_lez_module` reads the LEZ chain and sends registration and funding transactions with a wallet of its
 own, not through `lez_core`; see [messaging.md](messaging.md).
 
 Source was read at the commits the catalog pins (`registry.json` → `source.commit`). The AMM, token and oracle
@@ -41,7 +41,7 @@ wrappers were followed to `logos-blockchain/lez-programs@543563a`, and `lez_core
 | module | type | role | holds keys? | depends on (manifest) | catalog version |
 |---|---|---|---|---|---|
 | `blockchain_module` | core | Bedrock L1 node + node wallet, PoW, channel deposits | **yes**: node `keystore.yaml` (ed25519 + zk) | — | 0.4.2 |
-| `blockchain_ui` | ui_qml | node onboarding, dashboard, wallet, mining, rewards, LEZ channel deposit | no (drives the module; can copy the keystore) | `blockchain_module >=0.4.0` | 0.4.1 |
+| `blockchain_ui` | ui_qml | node onboarding, dashboard, wallet, mining, rewards, LEZ channel deposit | no (drives the module; can copy the keystore) | `blockchain_module >=0.4.0` | 0.4.2 |
 | `lez_core` | core | LEZ wallet (accounts, transfers with fees and dry runs, generic/private txs, program deploy, bridge withdraw) and an embedded LEZ sequencer with block/tx/account queries | **yes**: BIP39-derived key tree in `storage.json` (encrypted when a password is given); a channel signing key in its sequencer home | — | 0.8.0 |
 | `lez_wallet_ui` | ui_qml | LEZ wallet app (password, accounts, 6 transfer rails with fee edits and simulation, withdraw) | no (mnemonic shown once) | `lez_core >=0.8.0` | 1.4.0 |
 | `lez_indexer_module` | core | LEZ channel indexer (RocksDB), JSON query API, on LEZ v0.3.1; no consumer in the catalog | no | — | 1.2.1 |
@@ -558,7 +558,7 @@ again (not from inside the event handler — the node runtime panics). Blocks mi
 lost; backfill with `get_blocks`.
 
 Trust: the node's wallet signs with keys from `keystore.yaml` next to the user config
-(`blockchain_ui` locates and backs it up, [BlockchainBackend.cpp#L1556-L1580](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/BlockchainBackend.cpp#L1556-L1580)).
+(`blockchain_ui` locates and backs it up, [BlockchainBackend.cpp#L1565-L1589](https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/src/BlockchainBackend.cpp#L1565-L1589)).
 `wallet_transfer_funds`, `channel_deposit*`, `pow_claim`, `add_key`/`remove_key` are ungated —
 any module that can call `blockchain_module` can move node funds or rewrite a keystore at a path it
 names. `show_config` redacts secrets. The node also serves an HTTP API at `http_addr` (`localhost:8080` in
@@ -573,8 +573,18 @@ A Rust client crate (`rust-client/`, `BlockchainModuleClient`) lives in the same
 
 ## `blockchain_ui`
 
-Repo `logos-blockchain/logos-blockchain-ui@317d288` (0.4.1, 2026-12-02). Contract [src/BlockchainBackend.rep](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/BlockchainBackend.rep#L1-L269).
-0.4.1 is four fixes and a release commit on top of 0.4.0 ([compare](https://github.com/logos-blockchain/logos-blockchain-ui/compare/2e79265...317d288)); its manifest changed only its version:
+Repo `logos-blockchain/logos-blockchain-ui@f7c937b` (0.4.2, published 2026-12-08). Contract [src/BlockchainBackend.rep](https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/src/BlockchainBackend.rep#L1-L269).
+
+**0.4.2 runs its backend as a core module** ([#107](https://github.com/logos-blockchain/logos-blockchain-ui/commit/93c7bcc),
+[compare](https://github.com/logos-blockchain/logos-blockchain-ui/compare/317d288...f7c937b)). It is the first catalog app to do so:
+
+- `"backend": "module"` in [metadata.json#L9](https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/metadata.json#L9) makes the backend
+  the core module `blockchain_ui_backend`, in place of a `ui-host` plugin. It needs Basecamp 0.4.0 or later, and Basecamp
+  lets only the app's own view (and `intents_module`) call it ([platform.md](platform.md)). Drive the node through `blockchain_module`, not through this app.
+- The `.rep` contract and the dependency range did not change.
+- Onboarding's keys step waits for the key listing instead of opening on "0 key(s)", and every page now fits a phone's width.
+
+0.4.1 was four fixes and a release commit on top of 0.4.0 ([compare](https://github.com/logos-blockchain/logos-blockchain-ui/compare/2e79265...317d288)); its manifest changed only its version:
 
 - **Auto-claim can be switched on, and Claim pays the account shown**
   ([57c4e1d](https://github.com/logos-blockchain/logos-blockchain-ui/commit/57c4e1d), [logos-basecamp#602](https://github.com/logos-co/logos-basecamp/issues/602)).
@@ -585,12 +595,12 @@ Repo `logos-blockchain/logos-blockchain-ui@317d288` (0.4.1, 2026-12-02). Contrac
 - **Reset the database.** `resetDatabase(path)` stops the node (even one this app did not start), deletes the
   database folder the confirmation named and starts the node again, which re-syncs. The keystore and config stay. It
   deletes only a `db*` folder that holds RocksDB files and neither the config nor the keystore, and only while
-  Settings still shows that folder ([BlockchainBackend.cpp#L3460-L3524](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/BlockchainBackend.cpp#L3460-L3524),
+  Settings still shows that folder ([BlockchainBackend.cpp#L3467-L3531](https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/src/BlockchainBackend.cpp#L3467-L3531),
   [49977d4](https://github.com/logos-blockchain/logos-blockchain-ui/commit/49977d4)). A damaged database now sets `databaseDamaged` and reads "Chain database corrupted",
   pointing at Settings → Reset the database.
 - **Two more refused-config states:** `ConfigKeystoreMissing` (the keystore is not at `expectedKeystorePath`) and
   `ConfigNewer` (written by a newer node; `preUpgradeBackupPath` names the pre-upgrade copy if it is beside it)
-  ([ConfigUpgradeDialog.qml#L14-L31](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/qml/dialogs/ConfigUpgradeDialog.qml#L14-L31)).
+  ([ConfigUpgradeDialog.qml#L14-L31](https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/src/qml/dialogs/ConfigUpgradeDialog.qml#L14-L31)).
 - Accounts list alphabetically, `accountBalances` holds the balances read so far, and the dashboard shows total stake
   ([341a92f](https://github.com/logos-blockchain/logos-blockchain-ui/commit/341a92f), [d3dbedf](https://github.com/logos-blockchain/logos-blockchain-ui/commit/d3dbedf)).
 
@@ -599,15 +609,15 @@ it reads 0.4.0's per-era `get_time_info`, declares `blockchain_module >=0.4.0`, 
 peers and sets the LEZ channel id**: four multiaddrs on `65.109.51.37` and `"lez_channel_id": "0404…04"`
 ([metadata.json#L11-L18](https://github.com/logos-blockchain/logos-blockchain-ui/blob/2e79265609370e6ce04440b3ab744ed9144294d1/metadata.json#L11-L18)).
 0.3.5 had shipped both empty, which hid Quick start. With peers, the welcome screen offers Quick start again
-([OnboardingView.qml#L54-L59](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/qml/views/OnboardingView.qml#L54-L59)),
+([OnboardingView.qml#L55-L60](https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/src/qml/views/OnboardingView.qml#L55-L60)),
 and the deposit view presets the channel. Both values are read from the module's own metadata
-([BlockchainBackend.cpp#L1582-L1615](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/BlockchainBackend.cpp#L1582-L1615)).
+([BlockchainBackend.cpp#L1591-L1624](https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/src/BlockchainBackend.cpp#L1591-L1624)).
 That the published `.lgx` matches the source `metadata.json` is **unverified** (the package was not downloaded).
 Since 0.3.5 the app has no config update flow of its own: the node upgrades a config from the previous release
 when it starts, and an older one offers a fresh start
 ([#104](https://github.com/logos-blockchain/logos-blockchain-ui/commit/46e37ea)).
-Persists UI state in `QSettings("Logos","BlockchainUI")` (with `LOGOS_USER_DIR` set, in `<dir>/BlockchainUI/settings.ini` instead: [BlockchainBackend.cpp#L132-L149](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/BlockchainBackend.cpp#L132-L149)). Calls `modules_state.module_record`
-for the node PID without declaring it ([BlockchainBackend.cpp#L1405-L1467](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/BlockchainBackend.cpp#L1405-L1467)).
+Persists UI state in `QSettings("Logos","BlockchainUI")` (with `LOGOS_USER_DIR` set, in `<dir>/BlockchainUI/settings.ini` instead: [BlockchainBackend.cpp#L133-L150](https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/src/BlockchainBackend.cpp#L133-L150)). Calls `modules_state.module_record`
+for the node PID without declaring it ([BlockchainBackend.cpp#L1414-L1476](https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/src/BlockchainBackend.cpp#L1414-L1476)).
 
 ---
 
@@ -767,7 +777,7 @@ What it calls: `lez_core` for `account_id_from_base58`, `get_account_public`, `l
   is left with a dangling sequencer when anyone stops or restarts it (read from source).
 - **Patch releases that break.** `blockchain_module` 0.3.4 removed four methods in a patch release, and `lez_core` 0.5.1 changed
   `create_new`/`open`/`send_generic_*` in another. Do not trust a patch-level range to be compatible.
-- **Which channel is LEZ testnet?** In Basecamp 0.4.0 the UIs agree: `blockchain_ui` 0.4.1 (like 0.4.0) ships `lez_channel_id`
+- **Which channel is LEZ testnet?** In Basecamp 0.4.0 the UIs agree: `blockchain_ui` 0.4.2 (like 0.4.0 and 0.4.1) ships `lez_channel_id`
   `0404…04` and `lez_explorer_ui` 1.4.1 defaults to `0404…04` ([478a05e](https://github.com/logos-blockchain/lez-explorer-ui/commit/478a05e),
   2026-11-28). Before that the values were `0101…01` and `0303…03`, and the unused indexer's sample is still `8301…01`.
   That `0404…04` is the channel the sequencer at `testnet.lez.logos.co` serves is **unverified**.

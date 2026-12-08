@@ -5,22 +5,22 @@
 
 | | |
 |---|---|
-| Type | `ui_qml` · qml |
+| Type | `ui_qml` · qml+c++ |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `blockchain` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.4.1** (released 2026-12-02) · all: 0.4.1, 0.4.0, 0.3.5, 0.3.2, 0.3.1, 0.3.0, 0.2.1, 0.2.1-rc.3, 0.2.0, 0.1.3-rc.13, 0.0.999 |
+| Catalog version | **0.4.2** (released 2026-12-08) · all: 0.4.2, 0.4.1, 0.4.0, 0.3.5, 0.3.2, 0.3.1, 0.3.0, 0.2.1, 0.2.1-rc.3, 0.2.0, 0.1.3-rc.13, 0.0.999 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [blockchain_ui-v0.4.1](https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.1/blockchain_ui-0.4.1.lgx) · sha256 `3068f01a253b2410…` |
-| Source | [logos-blockchain/logos-blockchain-ui@317d288](https://github.com/logos-blockchain/logos-blockchain-ui/tree/317d288960c9626a41d08dad9e6deab84ee650b0) |
-| Pinned by | logos-co/logos-modules-release@9e37201ea422 submodules/logos-blockchain-ui (tag blockchain_ui-v0.4.1) |
+| Package | [blockchain_ui-v0.4.2](https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.2/blockchain_ui-0.4.2.lgx) · sha256 `381ce093652b3ce7…` |
+| Source | [logos-blockchain/logos-blockchain-ui@f7c937b](https://github.com/logos-blockchain/logos-blockchain-ui/tree/f7c937bc4bfec02ba78f221187667c7207ac0399) |
+| Pinned by | logos-co/logos-modules-release@23241a0c9721 submodules/logos-blockchain-ui (tag blockchain_ui-v0.4.2) |
 | Depends on | [`blockchain_module`](../blockchain_module/README.md) `>=0.4.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/BlockchainBackend.rep`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/BlockchainBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/BlockchainBackend.rep`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/src/BlockchainBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/README.md)
 
 ## API at a glance
 
@@ -131,5 +131,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-blockchain/logos-blockchain-ui/317d288960c9626a41d08dad9e6deab84ee650b0#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install blockchain_ui --version 0.4.1`
+- Contract from source: `nix build 'github:logos-blockchain/logos-blockchain-ui/f7c937bc4bfec02ba78f221187667c7207ac0399#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install blockchain_ui --version 0.4.2`

@@ -42,6 +42,7 @@
     "delivery_module": "messaging", "chat_module": "messaging", "chat_ui": "messaging", "delivery_demo": "messaging",
     "libp2p_module": "messaging", "liblogos_rln_module": "messaging", "liblogos_lez_rln_module": "messaging",
     "rln_module": "messaging", "rln_lez_module": "messaging", "membership_allocation_client_module": "messaging",
+    "membership_allocation_module": "messaging",
 
     "storage_module": "storage", "storage_ui": "storage",
 
