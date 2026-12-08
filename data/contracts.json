@@ -168,6 +168,12 @@
     "ref": "github:logos-co/logos-membership-allocation-client-module/e9cef12455b577088a485142e41e65a564047f15#lidl"
   },
   {
+    "name": "membership_allocation_module",
+    "status": "ok",
+    "commit": "677b965f89172282db289536d63271d75c617f74",
+    "ref": "github:logos-co/logos-membership-allocation-module/677b965f89172282db289536d63271d75c617f74#lidl"
+  },
+  {
     "name": "modules_state",
     "status": "ok",
     "commit": "726c4b755e78bd8ac131fb57a37294da11e03e7b",

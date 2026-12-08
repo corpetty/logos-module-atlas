@@ -1,6 +1,6 @@
 # Logos Module Atlas
 
-> AI-readable registry of every Logos module available in Logos Basecamp 0.4.1 (latest release): 7 bundled in the app, 74 installable from its default catalog. Each module has a card, its canonical LIDL contract, and its annotated interface source, all pinned to the exact source commit that was released.
+> AI-readable registry of every Logos module available in Logos Basecamp 0.4.1 (latest release): 7 bundled in the app, 75 installable from its default catalog. Each module has a card, its canonical LIDL contract, and its annotated interface source, all pinned to the exact source commit that was released.
 
 Start with AGENTS.md for how to use this repo. registry.json is the machine-readable form of everything below.
 
@@ -29,7 +29,7 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
 - [amm_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/amm_ui/README.md): ui_qml 0.3.1 — Trade tokens and provide liquidity on the Logos DEX.
 - [blockchain_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/blockchain_module/README.md): core 0.4.2 — Logos blockchain node for logos-core
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/blockchain_module/blockchain_module.lidl
-- [blockchain_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/blockchain_ui/README.md): ui_qml 0.4.1 — Blockchain UI module for the Logos application
+- [blockchain_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/blockchain_ui/README.md): ui_qml 0.4.2 — Blockchain UI module for the Logos application
 - [lez_core](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/lez_core/README.md): core 0.8.0 — Logos Execution Zone Core Module for Logos Core
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/lez_core/lez_core.lidl
 - [lez_explorer_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/lez_explorer_ui/README.md): ui_qml 1.4.1 — Logos Execution Zone Block Explorer
@@ -40,6 +40,8 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/logos_execution_zone/logos_execution_zone.lidl
 - [membership_allocation_client_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/membership_allocation_client_module/README.md): core 0.3.3 — RLN membership allocation client: requests a membership from an allocator over a libp2p node of its own, with auth produced by pluggable auth_vector modules
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/membership_allocation_client_module/membership_allocation_client_module.lidl
+- [membership_allocation_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/membership_allocation_module/README.md): core 0.1.0 — RLN membership allocator: serves membership registration requests over libp2p, authenticates them with its built-in auth vectors or a verifier module and registers them through rln_lez_module
+  - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/membership_allocation_module/membership_allocation_module.lidl
 - [oracle_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/oracle_module/README.md): core 0.1.0 — Universal Logos core module for canonical oracle prices and TWAP feeds
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/oracle_module/oracle_module.lidl
 - [rln_lez_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/rln_lez_module/README.md): core 6.3.0 — RLN registry provider (LEZ chain reads + registration/funding txs)

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T15:34:48+00:00",
+  "generatedAt": "2026-12-08T18:17:37+00:00",
   "scope": "Every module the latest Logos Basecamp release makes available: bundled in the app, or installable from its default catalog.",
   "basecamp": {
     "tag": "0.4.1",
@@ -18,8 +18,8 @@
       "name": "logos-modules-official",
       "displayName": "Logos Official",
       "indexUrl": "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json",
-      "indexGeneratedAt": "2026-12-05T12:25:13Z",
-      "packageCount": 74
+      "indexGeneratedAt": "2026-12-08T12:27:26Z",
+      "packageCount": 75
     }
   ],
   "stacks": {
@@ -913,7 +913,7 @@
       "description": "Blockchain UI module for the Logos application",
       "type": "ui_qml",
       "interface": null,
-      "language": "qml",
+      "language": "qml+c++",
       "category": "blockchain",
       "stack": "blockchain-lez",
       "availability": {
@@ -924,8 +924,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.4.1",
+        "latest": "0.4.2",
         "versions": [
+          "0.4.2",
           "0.4.1",
           "0.4.0",
           "0.3.5",
@@ -938,12 +939,12 @@
           "0.1.3-rc.13",
           "0.0.999"
         ],
-        "releasedAt": "2026-12-02T18:30:42Z",
-        "publisherRef": "blockchain_ui-v0.4.1",
-        "catalogCommit": "9e37201ea422d1bf9261b14e068185a3300ab7e3",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.1/blockchain_ui-0.4.1.lgx",
-        "sha256": "3068f01a253b24105863a417dd2c1bfb4a8640a8f0ce9cca931dffe8ebeb6ab4",
-        "size": 13945187,
+        "releasedAt": "2026-12-08T08:40:44Z",
+        "publisherRef": "blockchain_ui-v0.4.2",
+        "catalogCommit": "23241a0c9721534c652a91b0ef2ae2e3ee0ec0bb",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.2/blockchain_ui-0.4.2.lgx",
+        "sha256": "381ce093652b3ce7f4e41e4b3961a9d6c1a93bdf94328a52676838e0ff57d8a1",
+        "size": 13824378,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -952,10 +953,10 @@
       },
       "source": {
         "repo": "logos-blockchain/logos-blockchain-ui",
-        "commit": "317d288960c9626a41d08dad9e6deab84ee650b0",
+        "commit": "f7c937bc4bfec02ba78f221187667c7207ac0399",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@9e37201ea422 submodules/logos-blockchain-ui (tag blockchain_ui-v0.4.1)",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-ui/tree/317d288960c9626a41d08dad9e6deab84ee650b0"
+        "pinnedBy": "logos-co/logos-modules-release@23241a0c9721 submodules/logos-blockchain-ui (tag blockchain_ui-v0.4.2)",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-ui/tree/f7c937bc4bfec02ba78f221187667c7207ac0399"
       },
       "dependencies": [
         {
@@ -972,13 +973,13 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/BlockchainBackend.rep",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/BlockchainBackend.rep",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/src/BlockchainBackend.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/README.md"
+          "url": "https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/README.md"
         }
       ],
       "qmlView": null,
@@ -2685,6 +2686,88 @@
       "notes": false
     },
     {
+      "name": "membership_allocation_module",
+      "displayName": null,
+      "description": "RLN membership allocator: serves membership registration requests over libp2p, authenticates them with its built-in auth vectors or a verifier module and registers them through rln_lez_module",
+      "type": "core",
+      "interface": "cdylib",
+      "language": "rust",
+      "category": "blockchain",
+      "stack": "blockchain-lez",
+      "availability": {
+        "bundledInBasecamp": false,
+        "bundledVersion": null,
+        "inDefaultCatalog": true
+      },
+      "catalog": {
+        "repository": "Logos Official",
+        "catalogRepo": "logos-co/logos-modules-release",
+        "latest": "0.1.0",
+        "versions": [
+          "0.1.0"
+        ],
+        "releasedAt": "2026-12-08T08:41:04Z",
+        "publisherRef": "membership_allocation_module-v0.1.0",
+        "catalogCommit": "23241a0c9721534c652a91b0ef2ae2e3ee0ec0bb",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_module-v0.1.0/membership_allocation_module-0.1.0.lgx",
+        "sha256": "13a663991696ce132e7e2dcac4113373c9fc82a9984bcb9e5d846c9101d0acd8",
+        "size": 23230721,
+        "variants": [
+          "darwin-arm64",
+          "linux-amd64",
+          "linux-arm64",
+          "windows-x86_64"
+        ]
+      },
+      "source": {
+        "repo": "logos-co/logos-membership-allocation-module",
+        "commit": "677b965f89172282db289536d63271d75c617f74",
+        "subdir": "",
+        "pinnedBy": "logos-co/logos-modules-release@23241a0c9721 submodules/logos-membership-allocation-module (tag membership_allocation_module-v0.1.0)",
+        "url": "https://github.com/logos-co/logos-membership-allocation-module/tree/677b965f89172282db289536d63271d75c617f74"
+      },
+      "dependencies": [
+        {
+          "name": "libp2p_module",
+          "version": null
+        },
+        {
+          "name": "rln_lez_module",
+          "version": null
+        }
+      ],
+      "requiredBy": [],
+      "concurrency": null,
+      "capabilities": [],
+      "provides": [],
+      "uses": [],
+      "card": "modules/membership_allocation_module/README.md",
+      "interfaceSource": null,
+      "docs": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/logos-co/logos-membership-allocation-module/blob/677b965f89172282db289536d63271d75c617f74/README.md"
+        }
+      ],
+      "qmlView": null,
+      "contract": {
+        "file": "membership_allocation_module.lidl",
+        "builtFrom": "677b965f89172282db289536d63271d75c617f74",
+        "stale": false
+      },
+      "api": {
+        "methods": [
+          {
+            "name": "serve",
+            "signature": "serve(args_json: tstr) -> tstr",
+            "summary": "Mount the allocation protocol and serve inbound requests."
+          }
+        ],
+        "events": []
+      },
+      "notes": false
+    },
+    {
       "name": "oracle_module",
       "displayName": null,
       "description": "Universal Logos core module for canonical oracle prices and TWAP feeds",
@@ -2855,6 +2938,7 @@
       },
       "dependencies": [],
       "requiredBy": [
+        "membership_allocation_module",
         "rln_module"
       ],
       "concurrency": "multi",
@@ -14572,7 +14656,8 @@
       },
       "dependencies": [],
       "requiredBy": [
-        "accounts_ui"
+        "accounts_ui",
+        "membership_allocation_module"
       ],
       "concurrency": null,
       "capabilities": [],

@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-blockchain/logos-blockchain-ui@317d288960c9:src/BlockchainBackend.rep
-// https://github.com/logos-blockchain/logos-blockchain-ui/blob/317d288960c9626a41d08dad9e6deab84ee650b0/src/BlockchainBackend.rep
+// Extracted by logos-module-atlas from logos-blockchain/logos-blockchain-ui@f7c937bc4bfe:src/BlockchainBackend.rep
+// https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/src/BlockchainBackend.rep
 
 class BlockchainBackend
 {
