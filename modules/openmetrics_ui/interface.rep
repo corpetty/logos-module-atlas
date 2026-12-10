@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/openmetrics-ui@d21264d0acd6:src/openmetrics_ui.rep
-// https://github.com/logos-co/openmetrics-ui/blob/d21264d0acd6b698957f4a9e161e78d66d0d4e1e/src/openmetrics_ui.rep
+// Extracted by logos-module-atlas from logos-co/openmetrics-ui@70cf40cb14ab:src/openmetrics_ui.rep
+// https://github.com/logos-co/openmetrics-ui/blob/70cf40cb14ab42006ccb842da558695b0c79e7b6/src/openmetrics_ui.rep
 
 class OpenmetricsUi
 {

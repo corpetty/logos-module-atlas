@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T18:24:43+00:00",
+  "generatedAt": "2026-12-10T22:41:35+00:00",
   "scope": "Every module the latest Logos Basecamp release makes available: bundled in the app, or installable from its default catalog.",
   "basecamp": {
     "tag": "0.4.1",
@@ -18,7 +18,7 @@
       "name": "logos-modules-official",
       "displayName": "Logos Official",
       "indexUrl": "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json",
-      "indexGeneratedAt": "2026-12-08T12:27:26Z",
+      "indexGeneratedAt": "2026-12-10T18:27:40Z",
       "packageCount": 75
     }
   ],
@@ -11046,8 +11046,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.4.0",
+        "latest": "0.4.1",
         "versions": [
+          "0.4.1",
           "0.4.0",
           "0.3.0",
           "0.2.2",
@@ -11055,12 +11056,12 @@
           "0.2.0",
           "0.1.1"
         ],
-        "releasedAt": "2026-11-28T21:15:08Z",
-        "publisherRef": "chat_module-v0.4.0",
-        "catalogCommit": "635395f0c871da3aef3f5a7a36928214d95611cc",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.0/chat_module-0.4.0.lgx",
-        "sha256": "d572864f7640792ccda4feb46d11f5e166bc39bfdc8c3301014478ebdea54241",
-        "size": 62153307,
+        "releasedAt": "2026-12-10T15:54:21Z",
+        "publisherRef": "chat_module-v0.4.1",
+        "catalogCommit": "c94d5adb3b590b16a23bfdf4572c960594246616",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.1/chat_module-0.4.1.lgx",
+        "sha256": "3628ba19c1cc9392cdf94a9baaba329a71da90257b5b189a1fb35fc984d9954f",
+        "size": 62151984,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -11070,10 +11071,10 @@
       },
       "source": {
         "repo": "logos-co/logos-chat-module",
-        "commit": "2d1bb98a1876b614df6601fe6182e83b0da943da",
+        "commit": "164f51092824ae5a3b06a6496b199cbeae7a13d1",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@635395f0c871 submodules/logos-chat-module (tag chat_module-v0.4.0)",
-        "url": "https://github.com/logos-co/logos-chat-module/tree/2d1bb98a1876b614df6601fe6182e83b0da943da"
+        "pinnedBy": "logos-co/logos-modules-release@c94d5adb3b59 submodules/logos-chat-module (tag chat_module-v0.4.1)",
+        "url": "https://github.com/logos-co/logos-chat-module/tree/164f51092824ae5a3b06a6496b199cbeae7a13d1"
       },
       "dependencies": [
         {
@@ -11092,35 +11093,35 @@
       "interfaceSource": {
         "file": "interface.lidl",
         "from": "rust-lib/chat_module.lidl",
-        "url": "https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/chat_module.lidl",
+        "url": "https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/rust-lib/chat_module.lidl",
         "lang": "lidl"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/README.md"
+          "url": "https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/README.md"
         },
         {
           "path": "docs/index.rst",
-          "url": "https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/docs/index.rst"
+          "url": "https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/docs/index.rst"
         },
         {
           "path": "docs/pages/api_reference.rst",
-          "url": "https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/docs/pages/api_reference.rst"
+          "url": "https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/docs/pages/api_reference.rst"
         },
         {
           "path": "docs/pages/internal.rst",
-          "url": "https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/docs/pages/internal.rst"
+          "url": "https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/docs/pages/internal.rst"
         },
         {
           "path": "docs/pages/logging.md",
-          "url": "https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/docs/pages/logging.md"
+          "url": "https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/docs/pages/logging.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "chat_module.lidl",
-        "builtFrom": "2d1bb98a1876b614df6601fe6182e83b0da943da",
+        "builtFrom": "164f51092824ae5a3b06a6496b199cbeae7a13d1",
         "stale": false
       },
       "api": {
@@ -11283,8 +11284,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.4.0",
+        "latest": "0.4.1",
         "versions": [
+          "0.4.1",
           "0.4.0",
           "0.3.0",
           "0.2.2",
@@ -11292,12 +11294,12 @@
           "0.2.0",
           "0.1.1"
         ],
-        "releasedAt": "2026-11-28T21:10:51Z",
-        "publisherRef": "chat_ui-v0.4.0",
-        "catalogCommit": "635395f0c871da3aef3f5a7a36928214d95611cc",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.4.0/chat_ui-0.4.0.lgx",
-        "sha256": "57d989400e5a8200774f9662dd244509326ca9a188d2397521befc5119a66f2f",
-        "size": 15996876,
+        "releasedAt": "2026-12-10T15:54:47Z",
+        "publisherRef": "chat_ui-v0.4.1",
+        "catalogCommit": "c94d5adb3b590b16a23bfdf4572c960594246616",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.4.1/chat_ui-0.4.1.lgx",
+        "sha256": "f77d43edfebbc3a1274d9d2f3effa395e63f3203888eb5204912481e2f67d257",
+        "size": 15999992,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -11307,10 +11309,10 @@
       },
       "source": {
         "repo": "logos-co/logos-chat-ui",
-        "commit": "c7f928a6250266b1a173bd116ea9a0c439326fd9",
+        "commit": "0399b0d26ccc4f1d383df9b721284a30ca007c02",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@635395f0c871 submodules/logos-chat-ui (tag chat_ui-v0.4.0)",
-        "url": "https://github.com/logos-co/logos-chat-ui/tree/c7f928a6250266b1a173bd116ea9a0c439326fd9"
+        "pinnedBy": "logos-co/logos-modules-release@c94d5adb3b59 submodules/logos-chat-ui (tag chat_ui-v0.4.1)",
+        "url": "https://github.com/logos-co/logos-chat-ui/tree/0399b0d26ccc4f1d383df9b721284a30ca007c02"
       },
       "dependencies": [
         {
@@ -11331,17 +11333,17 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/ChatBackend.rep",
-        "url": "https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/src/ChatBackend.rep",
+        "url": "https://github.com/logos-co/logos-chat-ui/blob/0399b0d26ccc4f1d383df9b721284a30ca007c02/src/ChatBackend.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/README.md"
+          "url": "https://github.com/logos-co/logos-chat-ui/blob/0399b0d26ccc4f1d383df9b721284a30ca007c02/README.md"
         },
         {
           "path": "docs/two-instance-exchange.md",
-          "url": "https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/docs/two-instance-exchange.md"
+          "url": "https://github.com/logos-co/logos-chat-ui/blob/0399b0d26ccc4f1d383df9b721284a30ca007c02/docs/two-instance-exchange.md"
         }
       ],
       "qmlView": null,
@@ -11565,17 +11567,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.4.0",
+        "latest": "0.4.1",
         "versions": [
+          "0.4.1",
           "0.4.0",
           "0.3.0"
         ],
-        "releasedAt": "2026-12-01T01:54:53Z",
-        "publisherRef": "delivery_demo-v0.4.0",
-        "catalogCommit": "f0365e513d1e6b970f8ad451b042e53fc387ea13",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/delivery_demo-v0.4.0/delivery_demo-0.4.0.lgx",
-        "sha256": "75f4960e4b8f96b5d74c186a1afc2d4e0ca12374b467ba7eca4f006d9412484f",
-        "size": 15061466,
+        "releasedAt": "2026-12-10T15:55:09Z",
+        "publisherRef": "delivery_demo-v0.4.1",
+        "catalogCommit": "c94d5adb3b590b16a23bfdf4572c960594246616",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/delivery_demo-v0.4.1/delivery_demo-0.4.1.lgx",
+        "sha256": "8acff4dc2e53484ec7bbc6ffd2e10d1105359f336814eaef0928835f2bcc4003",
+        "size": 15082831,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -11585,10 +11588,10 @@
       },
       "source": {
         "repo": "logos-co/logos-delivery-demo",
-        "commit": "3e30f808cc7dfd4629fcbb8f766e132895ac3c7d",
+        "commit": "1c5099f2c80198127898950af9324e948d357dd4",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@f0365e513d1e submodules/logos-delivery-demo (tag delivery_demo-v0.4.0)",
-        "url": "https://github.com/logos-co/logos-delivery-demo/tree/3e30f808cc7dfd4629fcbb8f766e132895ac3c7d"
+        "pinnedBy": "logos-co/logos-modules-release@c94d5adb3b59 submodules/logos-delivery-demo (tag delivery_demo-v0.4.1)",
+        "url": "https://github.com/logos-co/logos-delivery-demo/tree/1c5099f2c80198127898950af9324e948d357dd4"
       },
       "dependencies": [
         {
@@ -11609,13 +11612,13 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/delivery_demo.rep",
-        "url": "https://github.com/logos-co/logos-delivery-demo/blob/3e30f808cc7dfd4629fcbb8f766e132895ac3c7d/src/delivery_demo.rep",
+        "url": "https://github.com/logos-co/logos-delivery-demo/blob/1c5099f2c80198127898950af9324e948d357dd4/src/delivery_demo.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-delivery-demo/blob/3e30f808cc7dfd4629fcbb8f766e132895ac3c7d/README.md"
+          "url": "https://github.com/logos-co/logos-delivery-demo/blob/1c5099f2c80198127898950af9324e948d357dd4/README.md"
         }
       ],
       "qmlView": null,
@@ -11854,8 +11857,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.4.0",
+        "latest": "0.4.1",
         "versions": [
+          "0.4.1",
           "0.4.0",
           "0.3.3",
           "0.3.2",
@@ -11866,24 +11870,25 @@
           "0.1.3",
           "0.1.2"
         ],
-        "releasedAt": "2026-12-01T01:57:28Z",
-        "publisherRef": "delivery_module-v0.4.0",
-        "catalogCommit": "f0365e513d1e6b970f8ad451b042e53fc387ea13",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.0/delivery_module-0.4.0.lgx",
-        "sha256": "4000ccab1ffbca271aa33a45c1a2f2805188cad159bdc651b609e10b981e04ae",
-        "size": 86668522,
+        "releasedAt": "2026-12-10T15:55:37Z",
+        "publisherRef": "delivery_module-v0.4.1",
+        "catalogCommit": "c94d5adb3b590b16a23bfdf4572c960594246616",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/delivery_module-v0.4.1/delivery_module-0.4.1.lgx",
+        "sha256": "1ce7390343a960a981d80a0f580e1c900066a1d698e10ba384307cdb26db1bbd",
+        "size": 115913363,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
-          "linux-arm64"
+          "linux-arm64",
+          "windows-x86_64"
         ]
       },
       "source": {
         "repo": "logos-co/logos-delivery-module",
-        "commit": "acfe1027050fd5eb9e6283daec77ba41634a5473",
+        "commit": "087f04a349b6e2c16ba1790246cd6dbea31cf02e",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@f0365e513d1e submodules/logos-delivery-module (tag delivery_module-v0.4.0)",
-        "url": "https://github.com/logos-co/logos-delivery-module/tree/acfe1027050fd5eb9e6283daec77ba41634a5473"
+        "pinnedBy": "logos-co/logos-modules-release@c94d5adb3b59 submodules/logos-delivery-module (tag delivery_module-v0.4.1)",
+        "url": "https://github.com/logos-co/logos-delivery-module/tree/087f04a349b6e2c16ba1790246cd6dbea31cf02e"
       },
       "dependencies": [
         {
@@ -11904,59 +11909,59 @@
       "interfaceSource": {
         "file": "interface.h",
         "from": "src/delivery_module_plugin.h",
-        "url": "https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/src/delivery_module_plugin.h",
+        "url": "https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/src/delivery_module_plugin.h",
         "lang": "h"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/README.md"
+          "url": "https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/README.md"
         },
         {
           "path": "docs/index.rst",
-          "url": "https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/index.rst"
+          "url": "https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/docs/index.rst"
         },
         {
           "path": "docs/pages/api-layers.rst",
-          "url": "https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/api-layers.rst"
+          "url": "https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/docs/pages/api-layers.rst"
         },
         {
           "path": "docs/pages/api_reference.rst",
-          "url": "https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/api_reference.rst"
+          "url": "https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/docs/pages/api_reference.rst"
         },
         {
           "path": "docs/pages/architecture.md",
-          "url": "https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/architecture.md"
+          "url": "https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/docs/pages/architecture.md"
         },
         {
           "path": "docs/pages/internal.rst",
-          "url": "https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/internal.rst"
+          "url": "https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/docs/pages/internal.rst"
         },
         {
           "path": "docs/pages/networks.md",
-          "url": "https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/networks.md"
+          "url": "https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/docs/pages/networks.md"
         },
         {
           "path": "docs/pages/query-node.md",
-          "url": "https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/query-node.md"
+          "url": "https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/docs/pages/query-node.md"
         },
         {
           "path": "docs/pages/rln.md",
-          "url": "https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/rln.md"
+          "url": "https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/docs/pages/rln.md"
         },
         {
           "path": "docs/pages/run-node.md",
-          "url": "https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/run-node.md"
+          "url": "https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/docs/pages/run-node.md"
         },
         {
           "path": "docs/pages/versioning.md",
-          "url": "https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/docs/pages/versioning.md"
+          "url": "https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/docs/pages/versioning.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "delivery_module.lidl",
-        "builtFrom": "acfe1027050fd5eb9e6283daec77ba41634a5473",
+        "builtFrom": "087f04a349b6e2c16ba1790246cd6dbea31cf02e",
         "stale": false
       },
       "api": {
@@ -15770,16 +15775,17 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.1.0",
+        "latest": "0.1.1",
         "versions": [
+          "0.1.1",
           "0.1.0"
         ],
-        "releasedAt": "2026-12-02T12:46:36Z",
-        "publisherRef": "openmetrics_ui-v0.1.0",
-        "catalogCommit": "596f6c0a433700dc6284e31493c4ff4dc3e4641d",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/openmetrics_ui-v0.1.0/openmetrics_ui-0.1.0.lgx",
-        "sha256": "d15de79912878bbf7908a129e3c1f22946c2ba00148530f61221124428f0d460",
-        "size": 14815661,
+        "releasedAt": "2026-12-10T15:56:01Z",
+        "publisherRef": "openmetrics_ui-v0.1.1",
+        "catalogCommit": "c94d5adb3b590b16a23bfdf4572c960594246616",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/openmetrics_ui-v0.1.1/openmetrics_ui-0.1.1.lgx",
+        "sha256": "bea99126a15a4a3ee8a0a6a67a0687fa1129735db732e9272b184a75df9d05be",
+        "size": 14810669,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -15789,10 +15795,10 @@
       },
       "source": {
         "repo": "logos-co/openmetrics-ui",
-        "commit": "d21264d0acd6b698957f4a9e161e78d66d0d4e1e",
+        "commit": "70cf40cb14ab42006ccb842da558695b0c79e7b6",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@596f6c0a4337 submodules/openmetrics-ui (tag openmetrics_ui-v0.1.0)",
-        "url": "https://github.com/logos-co/openmetrics-ui/tree/d21264d0acd6b698957f4a9e161e78d66d0d4e1e"
+        "pinnedBy": "logos-co/logos-modules-release@c94d5adb3b59 submodules/openmetrics-ui (tag openmetrics_ui-v0.1.1)",
+        "url": "https://github.com/logos-co/openmetrics-ui/tree/70cf40cb14ab42006ccb842da558695b0c79e7b6"
       },
       "dependencies": [
         {
@@ -15809,13 +15815,13 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/openmetrics_ui.rep",
-        "url": "https://github.com/logos-co/openmetrics-ui/blob/d21264d0acd6b698957f4a9e161e78d66d0d4e1e/src/openmetrics_ui.rep",
+        "url": "https://github.com/logos-co/openmetrics-ui/blob/70cf40cb14ab42006ccb842da558695b0c79e7b6/src/openmetrics_ui.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/openmetrics-ui/blob/d21264d0acd6b698957f4a9e161e78d66d0d4e1e/README.md"
+          "url": "https://github.com/logos-co/openmetrics-ui/blob/70cf40cb14ab42006ccb842da558695b0c79e7b6/README.md"
         }
       ],
       "qmlView": null,

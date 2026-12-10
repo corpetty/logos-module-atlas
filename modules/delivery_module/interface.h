@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-delivery-module@acfe1027050f:src/delivery_module_plugin.h
-// https://github.com/logos-co/logos-delivery-module/blob/acfe1027050fd5eb9e6283daec77ba41634a5473/src/delivery_module_plugin.h
+// Extracted by logos-module-atlas from logos-co/logos-delivery-module@087f04a349b6:src/delivery_module_plugin.h
+// https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/src/delivery_module_plugin.h
 
 #pragma once
 

@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [messaging](../../stacks/messaging.md) · category `chat` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.4.0** (released 2026-11-28) · all: 0.4.0, 0.3.0, 0.2.2, 0.2.1, 0.2.0, 0.1.1 |
+| Catalog version | **0.4.1** (released 2026-12-10) · all: 0.4.1, 0.4.0, 0.3.0, 0.2.2, 0.2.1, 0.2.0, 0.1.1 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [chat_ui-v0.4.0](https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.4.0/chat_ui-0.4.0.lgx) · sha256 `57d989400e5a8200…` |
-| Source | [logos-co/logos-chat-ui@c7f928a](https://github.com/logos-co/logos-chat-ui/tree/c7f928a6250266b1a173bd116ea9a0c439326fd9) |
-| Pinned by | logos-co/logos-modules-release@635395f0c871 submodules/logos-chat-ui (tag chat_ui-v0.4.0) |
+| Package | [chat_ui-v0.4.1](https://github.com/logos-co/logos-modules-release/releases/download/chat_ui-v0.4.1/chat_ui-0.4.1.lgx) · sha256 `f77d43edfebbc3a1…` |
+| Source | [logos-co/logos-chat-ui@0399b0d](https://github.com/logos-co/logos-chat-ui/tree/0399b0d26ccc4f1d383df9b721284a30ca007c02) |
+| Pinned by | logos-co/logos-modules-release@c94d5adb3b59 submodules/logos-chat-ui (tag chat_ui-v0.4.1) |
 | Depends on | [`chat_module`](../chat_module/README.md) `>=0.4.0`, [`delivery_module`](../delivery_module/README.md) `>=0.4.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/ChatBackend.rep`](https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/src/ChatBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/ChatBackend.rep`](https://github.com/logos-co/logos-chat-ui/blob/0399b0d26ccc4f1d383df9b721284a30ca007c02/src/ChatBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/README.md), [`docs/two-instance-exchange.md`](https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/docs/two-instance-exchange.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-chat-ui/blob/0399b0d26ccc4f1d383df9b721284a30ca007c02/README.md), [`docs/two-instance-exchange.md`](https://github.com/logos-co/logos-chat-ui/blob/0399b0d26ccc4f1d383df9b721284a30ca007c02/docs/two-instance-exchange.md)
 
 ## API at a glance
 
@@ -71,5 +71,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-chat-ui/c7f928a6250266b1a173bd116ea9a0c439326fd9#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install chat_ui --version 0.4.0`
+- Contract from source: `nix build 'github:logos-co/logos-chat-ui/0399b0d26ccc4f1d383df9b721284a30ca007c02#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install chat_ui --version 0.4.1`

@@ -1,5 +1,5 @@
-; Extracted by logos-module-atlas from logos-co/logos-chat-module@2d1bb98a1876:rust-lib/chat_module.lidl
-; https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/chat_module.lidl
+; Extracted by logos-module-atlas from logos-co/logos-chat-module@164f51092824:rust-lib/chat_module.lidl
+; https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/rust-lib/chat_module.lidl
 
 ; chat_module — e2e-encrypted chat over delivery_module. Contract consumed by
 ; the UI (logos-chat-ui) to generate its typed client.
@@ -13,7 +13,7 @@
 ;
 ; The record types below are the contract's source of truth for wire shapes.
 module chat_module {
-  version "0.4.0"
+  version "0.4.1"
   description "Chat module for Logos: e2e-encrypted conversations over delivery_module."
   category "chat"
   depends [delivery_module]

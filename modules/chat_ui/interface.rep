@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-chat-ui@c7f928a62502:src/ChatBackend.rep
-// https://github.com/logos-co/logos-chat-ui/blob/c7f928a6250266b1a173bd116ea9a0c439326fd9/src/ChatBackend.rep
+// Extracted by logos-module-atlas from logos-co/logos-chat-ui@0399b0d26ccc:src/ChatBackend.rep
+// https://github.com/logos-co/logos-chat-ui/blob/0399b0d26ccc4f1d383df9b721284a30ca007c02/src/ChatBackend.rep
 
 class ChatBackend
 {

@@ -1,6 +1,6 @@
 # Stack: Platform modules (bundled in Basecamp 0.4.1) + catalog utilities
 
-**Pinned at:** Basecamp 0.4.1 (`eb28eda`); accounts_ui 0.4.1 (`4d51051`), app_manager_ui 1.0.0 (`84d5546`), capability_module 1.0.0 (`0edae0e`), intents_module 0.1.0 (`76b1901`), modules_state 0.1.0 (`726c4b7`), openmetrics 0.1.2 (`802012a`), openmetrics_ui 0.1.0 (`d21264d`), package_downloader 1.0.0 (`cd3a504`), package_manager 1.0.0 (`a1a5cab`), package_manager_ui 1.0.0 (`ce1e3c6`), tor_module 0.2.0 (`8a2ff25`), tor_ui 0.2.0 (`c1b65f3`).
+**Pinned at:** Basecamp 0.4.1 (`eb28eda`); accounts_ui 0.4.1 (`4d51051`), app_manager_ui 1.0.0 (`84d5546`), capability_module 1.0.0 (`0edae0e`), intents_module 0.1.0 (`76b1901`), modules_state 0.1.0 (`726c4b7`), openmetrics 0.1.2 (`802012a`), openmetrics_ui 0.1.1 (`70cf40c`), package_downloader 1.0.0 (`cd3a504`), package_manager 1.0.0 (`a1a5cab`), package_manager_ui 1.0.0 (`ce1e3c6`), tor_module 0.2.0 (`8a2ff25`), tor_ui 0.2.0 (`c1b65f3`).
 
 What every Logos module runs next to. Basecamp 0.4.1 (tag `0.4.1` = `eb28eda`, published 2026-12-04)
 bakes eight packages into the app image. This doc covers seven of them, plus five catalog packages.
@@ -20,7 +20,7 @@ The eighth, `storage_module` (3.1.0, also in the catalog), is covered in `stacks
   `intents_module`.
 - Catalog utilities:
   - **openmetrics**: Prometheus scrape endpoint.
-  - **openmetrics_ui**: local Prometheus and Grafana, new.
+  - **openmetrics_ui**: local Prometheus and Grafana.
   - **accounts_ui**: AccountLog identity app with its own key vault. It now publishes on LEZ.
   - **tor_module** and **tor_ui**: Arti in-process, new.
 
@@ -31,13 +31,14 @@ Of the bundled modules only the two installer apps moved. The rest is in the app
   ([Trust.cpp#L16-L26](https://github.com/logos-co/basecamp-installer-common/blob/2d471bfa94e1f4a82e48cb4f568c627563c8942e/src/Trust.cpp#L16-L26), [#615](https://github.com/logos-co/logos-basecamp/pull/615)). A package signed with the
   revoked key counts as a failed signature: the install dialog marks it invalid and offers only Cancel,
   unless the package is already installed ([Trust.cpp#L436-L472](https://github.com/logos-co/basecamp-installer-common/blob/2d471bfa94e1f4a82e48cb4f568c627563c8942e/src/Trust.cpp#L436-L472)).
-  Nine versions in the catalog (index 2026-12-08T12:27Z) carry the revoked key. On 0.4.1 that blocked a
+  Nine versions in the catalog (index 2026-12-10T18:27Z) carry the revoked key. On 0.4.1 that blocked a
   fresh install of the DEX, token and oracle packages, whose latest
   releases were signed. On 2026-12-04, the day 0.4.1 shipped, the DEX and token were re-released unchanged and unsigned
   (`amm_module`/`amm_ui` 0.3.1, `token_module`/`token_ui` 0.1.1,
   [lez-programs#500](https://github.com/logos-blockchain/lez-programs/pull/500)), so they install after the
   unsigned warning. `oracle_module` 0.1.0 still cannot be newly installed. The first releases signed with the
-  new key came on 2026-12-08: `blockchain_ui` 0.4.2 and `membership_allocation_module` 0.1.0. 0.4.1 trusts
+  new key came on 2026-12-08 (`blockchain_ui` 0.4.2, `membership_allocation_module` 0.1.0) and 2026-12-10
+  (`delivery_module`, `chat_module`, `chat_ui` and `delivery_demo` 0.4.1, `openmetrics_ui` 0.1.1). 0.4.1 trusts
   that key, unless the user deleted Logos from the keyring. Basecamp 0.4.0 knows only the old key, so there the same packages should
   show as an untrusted publisher copying Logos's name ([0.4.0's Trust.cpp#L16-L23](https://github.com/logos-co/basecamp-installer-common/blob/bd00a22e549a1bac940ee5e3c3b4830f1ad09774/src/Trust.cpp#L16-L23)). All of this was read from the source and
   **not run**. The catalog's `logos-repo.json` now trusts only the new key
@@ -46,11 +47,12 @@ Of the bundled modules only the two installer apps moved. The rest is in the app
   submodules), `QML`, `Qt.labs.folderlistmodel` and `Qt.labs.qmlmodels`
   ([AllowedQtModules.h#L18-L29](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/restricted/AllowedQtModules.h#L18-L29), [#609](https://github.com/logos-co/logos-basecamp/pull/609)).
   Any other Qt module is "not installed", whether a file imports it or `Qt.createQmlObject` does, and
-  the app no longer ships QtWebView or QtWebEngine. Of the catalog's 27 `ui_qml` apps only
-  `openmetrics_ui` is affected: its embedded browser builds a `WebView` at run time, so on 0.4.1 it
-  falls back to "embedded browser unavailable"
+  the app no longer ships QtWebView or QtWebEngine. Of the release's 27 `ui_qml` apps (25 in the
+  catalog, two bundled) only `openmetrics_ui` 0.1.0 was affected: its embedded browser builds a
+  `WebView` at run time, so on 0.4.1 it falls back to "embedded browser unavailable"
   ([Main.qml#L110-L116](https://github.com/logos-co/openmetrics-ui/blob/d21264d0acd6b698957f4a9e161e78d66d0d4e1e/src/qml/Main.qml#L110-L116)).
-  The others import only allowlisted modules outside their tests (checked by grep at each pinned commit).
+  0.1.1 drops the embedded view. The others import only allowlisted modules outside their tests
+  (checked by grep at each pinned commit).
 - **App Manager and Package Manager say why a version can't be installed** ("Can't upgrade", "Not
   available", and the reason) instead of offering an action that Basecamp's dialog then refused
   ([app_manager_ui 0affd87](https://github.com/logos-co/logos-app-manager-ui/commit/0affd87),
@@ -106,7 +108,7 @@ them:
 | `package_manager_ui` | ui_qml, `"backend": "module"` | Package Manager app; backend `package_manager_ui_backend` | no | `package_manager`, `package_downloader` | 1.0.0, bundled `logos-package-manager-ui@ce1e3c6` |
 | `app_manager_ui` | ui_qml, `"backend": "module"` | App Manager app (apps: install, upgrade, remove); provides `apps.install`, `apps.search` | no | `package_manager`, `package_downloader` | 1.0.0, bundled `logos-app-manager-ui@84d5546` |
 | `openmetrics` | core | OpenMetrics `/metrics` HTTP endpoint scraping listed modules | no | interface dep `metrics_source` | catalog 0.1.2 (`openmetrics-module@802012a`) |
-| `openmetrics_ui` | ui_qml | "Metrics": finds every module with metrics, runs local Prometheus + Grafana | no (Grafana `admin`/`admin`) | `openmetrics` | catalog 0.1.0 (`openmetrics-ui@d21264d`), released 2026-12-02 |
+| `openmetrics_ui` | ui_qml, `"backend": "module"` | "Metrics": finds every module with metrics, runs local Prometheus + Grafana; backend `openmetrics_ui_backend` | no (Grafana `admin`/`admin`) | `openmetrics` | catalog 0.1.1 (`openmetrics-ui@70cf40c`), released 2026-12-10 |
 | `accounts_ui` | ui_qml | create/import/observe Logos accounts, publish AccountLogs to the LEZ account registry | **yes**: scrypt-sealed vault, one file per account | `lez_core`, `libp2p_module` | catalog 0.4.1 (`logos-accounts-ui@4d51051`); darwin-arm64, linux-amd64, linux-arm64 only |
 | `tor_module` | core (rust cdylib, `concurrency: single`) | Arti in-process: HTTP over IPC per caller, loopback SOCKS port (on by default, 127.0.0.1:9250); management gated to `tor_ui` | no keys (Arti guard state + directory cache only) | — | catalog 0.2.0 (`logos-tor-module@8a2ff25`) |
 | `tor_ui` | ui_qml | Tor app: status, apps using Tor, usage, SOCKS toggle, Reconnect, Forget Tor's data, log; provides `tor.manage` | no | `tor_module ~0.2.0` | catalog 0.2.0 (`logos-tor-ui@c1b65f3`) |
@@ -188,16 +190,27 @@ size, sha256, rootHash, manifest, icon?, signature?}`. `manifest` is the package
 (`name, version, type, category, main{variant: file}, dependencies, hashes{root, variants,
 variants/<v>}, manifestVersion, view?, provides?…`).
 
-The 2026-12-08T12:27Z snapshot has 75 packages and 222 versions:
-- 69 versions add `logos:<network>:<cid>` URLs: 65 on `logos.dev` and 52 on `logos.test`.
-- 11 versions carry a `signature`. Two are by the new Logos key: blockchain_ui 0.4.2 and
-  membership_allocation_module 0.1.0. Nine are by the revoked one: delivery_module 0.3.3, blockchain_module
+The 2026-12-10T18:27Z snapshot has 75 packages and 227 versions:
+- 74 versions add `logos:<network>:<cid>` URLs: 70 on `logos.dev` and 57 on `logos.test`.
+- 16 versions carry a `signature`. Seven are by the new Logos key: blockchain_ui 0.4.2,
+  membership_allocation_module 0.1.0, delivery_module, chat_module, chat_ui and delivery_demo 0.4.1,
+  and openmetrics_ui 0.1.1. Nine are by the revoked one: delivery_module 0.3.3, blockchain_module
   0.3.4, blockchain_ui 0.3.5, eth_rpc_ui 0.1.1, token_module and token_ui 0.1.0, oracle_module 0.1.0, and
   amm_module and amm_ui 0.3.0.
-- Three packages' latest releases are signed: those two, and `oracle_module` 0.1.0 with the revoked key.
-  The other 72 are unsigned, which Basecamp 0.4.0's release notes acknowledge ("Packages aren't signed yet").
+- Eight packages' latest releases are signed: those seven, and `oracle_module` 0.1.0 with the revoked key.
+  The other 67 are unsigned, which Basecamp 0.4.0's release notes acknowledge ("Packages aren't signed yet").
   The AMM and token packages' latest releases were signed too until 2026-12-04, when they were re-released
   unsigned because Basecamp 0.4.1 treats the revoked signatures as failed (above).
+- **Basecamp 0.4.2 will refuse them.** Its rc.2 (2026-12-10, not released) installs a package under
+  the name of any package in Logos's catalogue, or of an app's `<name>_backend`, only if a Logos key
+  signed it, from any catalogue or a local file
+  ([release notes](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2-rc.2),
+  [#643](https://github.com/logos-co/logos-basecamp/pull/643)). An unsigned release in Logos's own
+  catalogue is refused as well, as "Logos hasn't signed this release yet"
+  ([installer-common#23](https://github.com/logos-co/basecamp-installer-common/pull/23)). That is why
+  the 2026-12-10 releases above exist. After this index, the catalog merged new versions of 63 more
+  packages for Jenkins to build and sign ([#167](https://github.com/logos-co/logos-modules-release/pull/167), [#168](https://github.com/logos-co/logos-modules-release/pull/168),
+  [#169](https://github.com/logos-co/logos-modules-release/pull/169), [#170](https://github.com/logos-co/logos-modules-release/pull/170)).
 
 **Publishing pipeline** (`logos-co/logos-modules-release`, [README#L143-L181](https://github.com/logos-co/logos-modules-release/blob/23241a0c9721534c652a91b0ef2ae2e3ee0ec0bb/README.md#L143-L181)):
 each module is a git submodule. On every merge to `main` a Jenkins pipeline releases any
@@ -208,10 +221,12 @@ key, and publishes release `<name>-v<version>` with the `.lgx` and a `sidecar.js
 
 While Jenkins is down, a "temporary" GitHub Actions fallback publishes the same release
 **unsigned**, because the key exists only in Jenkins. A version already published is skipped, so an
-unsigned fallback release stays unsigned until someone re-releases it. Jenkins looks to be running again:
-the two releases of 2026-12-08 are signed and were published by `logos-infra-bot`, where the fallback's are
-by `github-actions[bot]`. The README says to re-release every fallback version once Jenkins is back; as of
-that day's index none had been.
+unsigned fallback release stays unsigned until someone re-releases it. Jenkins is running again:
+the releases of 2026-12-08 and 2026-12-10 are signed and were published by `logos-infra-bot`, where the
+fallback's are by `github-actions[bot]`. The README says to re-release every fallback version once Jenkins
+is back. Because a published version is skipped, a re-release needs a new version number: on 2026-12-10
+`delivery_module` 0.4.1 republished 0.4.0's code, signed, and `chat_module` 0.4.1 did the same for its
+0.4.0.
 
 The rolling `index` release is regenerated on each published release, by dispatch, and every 6 h
 ([rebuild-index.yml#L14-L26](https://github.com/logos-co/logos-modules-release/blob/7e2acd3e696c93e54dd0ba29849e3792b61e92d6/.github/workflows/rebuild-index.yml#L14-L26)).
@@ -966,23 +981,30 @@ registers as `<app>_backend`, and only its view, `core` and `intents_module` may
 - The HTTP daemon is started without a bind address, i.e. on all interfaces, unauthenticated
   ([openmetrics_impl.cpp#L94-L98](https://github.com/logos-co/openmetrics-module/blob/802012aabbc63e24755251e0b1419769dda68715/src/openmetrics_impl.cpp#L94-L98)).
 
-**openmetrics_ui** (new, catalog 0.1.0; [README#L16-L36](https://github.com/logos-co/openmetrics-ui/blob/d21264d0acd6b698957f4a9e161e78d66d0d4e1e/README.md#L16-L36)).
-A `ui_qml` app ("Metrics") whose backend runs in the UI host. When the tab opens:
+**openmetrics_ui** (catalog 0.1.1; [README#L16-L37](https://github.com/logos-co/openmetrics-ui/blob/70cf40cb14ab42006ccb842da558695b0c79e7b6/README.md#L16-L37)).
+A `ui_qml` app ("Metrics"). Since 0.1.1 its backend runs as the core module `openmetrics_ui_backend`
+([metadata.json#L10](https://github.com/logos-co/openmetrics-ui/blob/70cf40cb14ab42006ccb842da558695b0c79e7b6/metadata.json#L10)), not in the UI host, so it needs Basecamp 0.4.0 or
+later. When the tab opens:
 - It lists `ready` modules through `modules_state` and **calls every one of them**,
   `collectOpenMetricsText()` then `collectMetrics()`, to find which answer with the right shape. It
   re-checks every 5 s
-  ([openmetrics_ui_backend.cpp#L394-L421](https://github.com/logos-co/openmetrics-ui/blob/d21264d0acd6b698957f4a9e161e78d66d0d4e1e/src/openmetrics_ui_backend.cpp#L394-L421)).
+  ([openmetrics_ui_backend.cpp#L401-L428](https://github.com/logos-co/openmetrics-ui/blob/70cf40cb14ab42006ccb842da558695b0c79e7b6/src/openmetrics_ui_backend.cpp#L401-L428)).
 - It restarts `openmetrics` with that set on port 9464, or the next free one
-  ([L460-L475](https://github.com/logos-co/openmetrics-ui/blob/d21264d0acd6b698957f4a9e161e78d66d0d4e1e/src/openmetrics_ui_backend.cpp#L460-L475)).
+  ([L467-L482](https://github.com/logos-co/openmetrics-ui/blob/70cf40cb14ab42006ccb842da558695b0c79e7b6/src/openmetrics_ui_backend.cpp#L467-L482)).
 - It runs Prometheus (9465) and Grafana (9466) as child processes bound to 127.0.0.1. Grafana
   allows anonymous read and has `admin`/`admin`.
 - On first run it **downloads Prometheus 3.16.0 (GitHub) and Grafana OSS 13.3.2
   (`dl.grafana.com`) with `curl`**, about 550 MB. It unpacks them with `tar` and executes them,
   with no checksum or signature check
-  ([L533-L631](https://github.com/logos-co/openmetrics-ui/blob/d21264d0acd6b698957f4a9e161e78d66d0d4e1e/src/openmetrics_ui_backend.cpp#L533-L631)).
+  ([L540-L638](https://github.com/logos-co/openmetrics-ui/blob/70cf40cb14ab42006ccb842da558695b0c79e7b6/src/openmetrics_ui_backend.cpp#L540-L638)).
   `OPENMETRICS_UI_PROMETHEUS` / `_GRAFANA`, or the tools on `PATH`, skip the download.
+- **Open in browser** opens a dashboard in the system browser: the backend runs `open`, `xdg-open` or
+  `rundll32` on a Grafana URL whose dashboard id it checks against `[A-Za-z0-9_-]+`
+  ([openmetrics_ui_backend.cpp#L201-L217](https://github.com/logos-co/openmetrics-ui/blob/70cf40cb14ab42006ccb842da558695b0c79e7b6/src/openmetrics_ui_backend.cpp#L201-L217)). 0.1.0's
+  embedded web view is gone.
 - Its data lives in `~/.local/share/logos/openmetrics_ui` (macOS
-  `~/Library/Application Support/logos/openmetrics_ui`), outside Basecamp's `<base>`.
+  `~/Library/Application Support/logos/openmetrics_ui`), outside Basecamp's `<base>`. If that folder
+  can't be created, 0.1.1 falls back to the module's own data folder; 0.1.0 used a shared temp dir.
 - Its README still says `openmetrics` is not in the release catalog; it is (0.1.2).
 
 **accounts_ui** (catalog 0.4.1; [README#L24-L67](https://github.com/logos-co/logos-accounts-ui/blob/4d510512d2701428b251c471d1cf615d0d127cda/README.md#L24-L67)).
@@ -1057,12 +1079,13 @@ module and no `provides`, so other modules cannot call it.
 ## Gotchas & open questions
 
 - **Signatures now block more than they protect.** The catalog's `trustedSigners` names the new Logos
-  key, which has signed two packages so far (since 2026-12-08). Nine older versions, among them the latest
+  key, which has signed seven packages so far (since 2026-12-08). Nine older versions, among them the latest
   `oracle_module`, carry the revoked key, which Basecamp 0.4.1 treats as a failed signature. The policy is still `warn`,
   so an unsigned package installs after a warning while one with a revoked signature does not. That is
   why the AMM and token packages were re-released unsigned on 2026-12-04. Integrity rests on HTTPS, GitHub releases, `rootHash` binding of file to
   index, and since 0.4.0 Basecamp's approved-plan checks and launch-time re-hash. Releases from the
-  GitHub Actions fallback are unsigned by design.
+  GitHub Actions fallback are unsigned by design. Basecamp 0.4.2 will refuse every unsigned release
+  under a Logos name (above), so until each is re-released signed, it installs on 0.4.1 and not on 0.4.2.
 - **Installing code is now gated in Basecamp, not elsewhere.** Basecamp 0.4.0 closes
   `package_manager` / `package_downloader` to every module but its own. Under `logoscore`, a
   standalone runner, or a host that doesn't register those rules, any loaded module can still

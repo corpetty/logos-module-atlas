@@ -56,14 +56,14 @@
   {
     "name": "chat_module",
     "status": "ok",
-    "commit": "2d1bb98a1876b614df6601fe6182e83b0da943da",
-    "ref": "github:logos-co/logos-chat-module/2d1bb98a1876b614df6601fe6182e83b0da943da#lidl"
+    "commit": "164f51092824ae5a3b06a6496b199cbeae7a13d1",
+    "ref": "github:logos-co/logos-chat-module/164f51092824ae5a3b06a6496b199cbeae7a13d1#lidl"
   },
   {
     "name": "delivery_module",
     "status": "ok",
-    "commit": "acfe1027050fd5eb9e6283daec77ba41634a5473",
-    "ref": "github:logos-co/logos-delivery-module/acfe1027050fd5eb9e6283daec77ba41634a5473#lidl"
+    "commit": "087f04a349b6e2c16ba1790246cd6dbea31cf02e",
+    "ref": "github:logos-co/logos-delivery-module/087f04a349b6e2c16ba1790246cd6dbea31cf02e#lidl"
   },
   {
     "name": "eth_rpc_module",
