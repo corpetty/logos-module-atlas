@@ -122,7 +122,7 @@ repos and remain under their terms. Each one names its source repo and commit.
 ## Modules
 
 <!-- registry:start -->
-_Generated 2026-12-08 from Basecamp [0.4.1](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-12-08T12:27)._
+_Generated 2026-12-10 from Basecamp [0.4.1](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-12-10T18:27)._
 
 ### [Blockchain & LEZ](stacks/blockchain-lez.md)
 
@@ -192,10 +192,10 @@ _Generated 2026-12-08 from Basecamp [0.4.1](https://github.com/logos-co/logos-ba
 
 | Module | Type | Version | Where | Contract | Description |
 |---|---|---|---|---|---|
-| [`chat_module`](modules/chat_module/README.md) | core | 0.4.0 | catalog | [lidl](modules/chat_module/chat_module.lidl) | Chat module for Logos |
-| [`chat_ui`](modules/chat_ui/README.md) | ui_qml | 0.4.0 | catalog | — | Chat App for Logos - Private messaging interface |
-| [`delivery_demo`](modules/delivery_demo/README.md) | ui_qml | 0.4.0 | catalog | — | Educational UI demo for logos-delivery-module: subscribe to content topics, send and receive messages, see which delivery_module API call… |
-| [`delivery_module`](modules/delivery_module/README.md) | core | 0.4.0 | catalog | [lidl](modules/delivery_module/delivery_module.lidl) | Logos Delivery Module - High-level message-delivery API |
+| [`chat_module`](modules/chat_module/README.md) | core | 0.4.1 | catalog | [lidl](modules/chat_module/chat_module.lidl) | Chat module for Logos |
+| [`chat_ui`](modules/chat_ui/README.md) | ui_qml | 0.4.1 | catalog | — | Chat App for Logos - Private messaging interface |
+| [`delivery_demo`](modules/delivery_demo/README.md) | ui_qml | 0.4.1 | catalog | — | Educational UI demo for logos-delivery-module: subscribe to content topics, send and receive messages, see which delivery_module API call… |
+| [`delivery_module`](modules/delivery_module/README.md) | core | 0.4.1 | catalog | [lidl](modules/delivery_module/delivery_module.lidl) | Logos Delivery Module - High-level message-delivery API |
 | [`liblogos_lez_rln_module`](modules/liblogos_lez_rln_module/README.md) | core | 5.1.0 | catalog | [lidl](modules/liblogos_lez_rln_module/liblogos_lez_rln_module.lidl) | RLN registry provider (LEZ chain reads + registration/funding txs) |
 | [`liblogos_rln_module`](modules/liblogos_rln_module/README.md) | core | 0.12.0 | catalog | [lidl](modules/liblogos_rln_module/liblogos_rln_module.lidl) | Registry-agnostic RLN membership management (RLN-MEMBERSHIP-MANAGEMENT) |
 | [`libp2p_module`](modules/libp2p_module/README.md) | core | 1.1.1 | catalog | [lidl](modules/libp2p_module/libp2p_module.lidl) | Libp2p network protocol module for Logos |
@@ -228,7 +228,7 @@ _Generated 2026-12-08 from Basecamp [0.4.1](https://github.com/logos-co/logos-ba
 | [`capability_module`](modules/capability_module/README.md) | core | 1.0.0 | bundled | [lidl](modules/capability_module/capability_module.lidl) | Coordinates permissions between modules |
 | [`modules_state`](modules/modules_state/README.md) | core | 0.1.0 | bundled | [lidl](modules/modules_state/modules_state.lidl) | Read-only registry of module lifecycle state |
 | [`openmetrics`](modules/openmetrics/README.md) | core | 0.1.2 | catalog | [lidl](modules/openmetrics/openmetrics.lidl) | Serves an OpenMetrics /metrics endpoint by scraping modules that implement collectMetrics() |
-| [`openmetrics_ui`](modules/openmetrics_ui/README.md) | ui_qml | 0.1.0 | catalog | — | Prometheus + Grafana for Logos modules: scrapes every loaded module through openmetrics and shows Grafana dashboards, with a Logos Delive… |
+| [`openmetrics_ui`](modules/openmetrics_ui/README.md) | ui_qml | 0.1.1 | catalog | — | Prometheus + Grafana for Logos modules: scrapes every loaded module through openmetrics and shows Grafana dashboards, with a Logos Delive… |
 | [`package_downloader`](modules/package_downloader/README.md) | core | 1.0.0 | bundled | [lidl](modules/package_downloader/package_downloader.lidl) | Online package catalog and download service |
 | [`package_manager`](modules/package_manager/README.md) | core | 1.0.0 | bundled | [lidl](modules/package_manager/package_manager.lidl) | Plugin manager for the Logos system |
 | [`package_manager_ui`](modules/package_manager_ui/README.md) | ui_qml | 1.0.0 | bundled | — | Package Manager UI plugin for managing plugins and packages |

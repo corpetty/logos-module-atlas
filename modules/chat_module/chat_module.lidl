@@ -1,5 +1,5 @@
 module chat_module {
-  version "0.4.0"
+  version "0.4.1"
   description "Chat module for Logos: e2e-encrypted conversations over delivery_module."
   category "chat"
   depends [delivery_module]

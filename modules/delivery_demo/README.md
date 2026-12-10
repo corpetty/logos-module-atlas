@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [messaging](../../stacks/messaging.md) · category `messaging` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.4.0** (released 2026-12-01) · all: 0.4.0, 0.3.0 |
+| Catalog version | **0.4.1** (released 2026-12-10) · all: 0.4.1, 0.4.0, 0.3.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [delivery_demo-v0.4.0](https://github.com/logos-co/logos-modules-release/releases/download/delivery_demo-v0.4.0/delivery_demo-0.4.0.lgx) · sha256 `75f4960e4b8f96b5…` |
-| Source | [logos-co/logos-delivery-demo@3e30f80](https://github.com/logos-co/logos-delivery-demo/tree/3e30f808cc7dfd4629fcbb8f766e132895ac3c7d) |
-| Pinned by | logos-co/logos-modules-release@f0365e513d1e submodules/logos-delivery-demo (tag delivery_demo-v0.4.0) |
+| Package | [delivery_demo-v0.4.1](https://github.com/logos-co/logos-modules-release/releases/download/delivery_demo-v0.4.1/delivery_demo-0.4.1.lgx) · sha256 `8acff4dc2e53484e…` |
+| Source | [logos-co/logos-delivery-demo@1c5099f](https://github.com/logos-co/logos-delivery-demo/tree/1c5099f2c80198127898950af9324e948d357dd4) |
+| Pinned by | logos-co/logos-modules-release@c94d5adb3b59 submodules/logos-delivery-demo (tag delivery_demo-v0.4.1) |
 | Depends on | [`delivery_module`](../delivery_module/README.md), [`rln_module`](../rln_module/README.md) |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/delivery_demo.rep`](https://github.com/logos-co/logos-delivery-demo/blob/3e30f808cc7dfd4629fcbb8f766e132895ac3c7d/src/delivery_demo.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/delivery_demo.rep`](https://github.com/logos-co/logos-delivery-demo/blob/1c5099f2c80198127898950af9324e948d357dd4/src/delivery_demo.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-delivery-demo/blob/3e30f808cc7dfd4629fcbb8f766e132895ac3c7d/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-delivery-demo/blob/1c5099f2c80198127898950af9324e948d357dd4/README.md)
 
 ## API at a glance
 
@@ -74,5 +74,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-delivery-demo/3e30f808cc7dfd4629fcbb8f766e132895ac3c7d#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install delivery_demo --version 0.4.0`
+- Contract from source: `nix build 'github:logos-co/logos-delivery-demo/1c5099f2c80198127898950af9324e948d357dd4#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install delivery_demo --version 0.4.1`

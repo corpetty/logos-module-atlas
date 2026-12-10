@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [platform](../../stacks/platform.md) · category `monitoring` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.0** (released 2026-12-02) · all: 0.1.0 |
+| Catalog version | **0.1.1** (released 2026-12-10) · all: 0.1.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [openmetrics_ui-v0.1.0](https://github.com/logos-co/logos-modules-release/releases/download/openmetrics_ui-v0.1.0/openmetrics_ui-0.1.0.lgx) · sha256 `d15de79912878bbf…` |
-| Source | [logos-co/openmetrics-ui@d21264d](https://github.com/logos-co/openmetrics-ui/tree/d21264d0acd6b698957f4a9e161e78d66d0d4e1e) |
-| Pinned by | logos-co/logos-modules-release@596f6c0a4337 submodules/openmetrics-ui (tag openmetrics_ui-v0.1.0) |
+| Package | [openmetrics_ui-v0.1.1](https://github.com/logos-co/logos-modules-release/releases/download/openmetrics_ui-v0.1.1/openmetrics_ui-0.1.1.lgx) · sha256 `bea99126a15a4a3e…` |
+| Source | [logos-co/openmetrics-ui@70cf40c](https://github.com/logos-co/openmetrics-ui/tree/70cf40cb14ab42006ccb842da558695b0c79e7b6) |
+| Pinned by | logos-co/logos-modules-release@c94d5adb3b59 submodules/openmetrics-ui (tag openmetrics_ui-v0.1.1) |
 | Depends on | [`openmetrics`](../openmetrics/README.md) |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/openmetrics_ui.rep`](https://github.com/logos-co/openmetrics-ui/blob/d21264d0acd6b698957f4a9e161e78d66d0d4e1e/src/openmetrics_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/openmetrics_ui.rep`](https://github.com/logos-co/openmetrics-ui/blob/70cf40cb14ab42006ccb842da558695b0c79e7b6/src/openmetrics_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/platform.md](../../stacks/platform.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/openmetrics-ui/blob/d21264d0acd6b698957f4a9e161e78d66d0d4e1e/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/openmetrics-ui/blob/70cf40cb14ab42006ccb842da558695b0c79e7b6/README.md)
 
 ## API at a glance
 
@@ -42,5 +42,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/openmetrics-ui/d21264d0acd6b698957f4a9e161e78d66d0d4e1e#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install openmetrics_ui --version 0.1.0`
+- Contract from source: `nix build 'github:logos-co/openmetrics-ui/70cf40cb14ab42006ccb842da558695b0c79e7b6#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install openmetrics_ui --version 0.1.1`

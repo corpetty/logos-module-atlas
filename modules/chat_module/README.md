@@ -8,20 +8,20 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [messaging](../../stacks/messaging.md) · category `chat` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.4.0** (released 2026-11-28) · all: 0.4.0, 0.3.0, 0.2.2, 0.2.1, 0.2.0, 0.1.1 |
+| Catalog version | **0.4.1** (released 2026-12-10) · all: 0.4.1, 0.4.0, 0.3.0, 0.2.2, 0.2.1, 0.2.0, 0.1.1 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [chat_module-v0.4.0](https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.0/chat_module-0.4.0.lgx) · sha256 `d572864f7640792c…` |
-| Source | [logos-co/logos-chat-module@2d1bb98](https://github.com/logos-co/logos-chat-module/tree/2d1bb98a1876b614df6601fe6182e83b0da943da) |
-| Pinned by | logos-co/logos-modules-release@635395f0c871 submodules/logos-chat-module (tag chat_module-v0.4.0) |
+| Package | [chat_module-v0.4.1](https://github.com/logos-co/logos-modules-release/releases/download/chat_module-v0.4.1/chat_module-0.4.1.lgx) · sha256 `3628ba19c1cc9392…` |
+| Source | [logos-co/logos-chat-module@164f510](https://github.com/logos-co/logos-chat-module/tree/164f51092824ae5a3b06a6496b199cbeae7a13d1) |
+| Pinned by | logos-co/logos-modules-release@c94d5adb3b59 submodules/logos-chat-module (tag chat_module-v0.4.1) |
 | Depends on | [`delivery_module`](../delivery_module/README.md) `>=0.4.0` |
 | Required by | [`chat_ui`](../chat_ui/README.md) |
 
 ## Read these first
 
 1. **Contract** — [`chat_module.lidl`](chat_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`rust-lib/chat_module.lidl`](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/rust-lib/chat_module.lidl). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`rust-lib/chat_module.lidl`](https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/rust-lib/chat_module.lidl). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/README.md), [`docs/index.rst`](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/docs/index.rst), [`docs/pages/api_reference.rst`](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/docs/pages/api_reference.rst), [`docs/pages/internal.rst`](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/docs/pages/internal.rst), [`docs/pages/logging.md`](https://github.com/logos-co/logos-chat-module/blob/2d1bb98a1876b614df6601fe6182e83b0da943da/docs/pages/logging.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/README.md), [`docs/index.rst`](https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/docs/index.rst), [`docs/pages/api_reference.rst`](https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/docs/pages/api_reference.rst), [`docs/pages/internal.rst`](https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/docs/pages/internal.rst), [`docs/pages/logging.md`](https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/docs/pages/logging.md)
 
 ## API at a glance
 
@@ -61,5 +61,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["chat_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-chat-module/2d1bb98a1876b614df6601fe6182e83b0da943da#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install chat_module --version 0.4.0`
+- Contract from source: `nix build 'github:logos-co/logos-chat-module/164f51092824ae5a3b06a6496b199cbeae7a13d1#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install chat_module --version 0.4.1`

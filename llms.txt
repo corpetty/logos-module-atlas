@@ -121,11 +121,11 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
 
 ## Modules: Messaging
 
-- [chat_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/chat_module/README.md): core 0.4.0 — Chat module for Logos
+- [chat_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/chat_module/README.md): core 0.4.1 — Chat module for Logos
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/chat_module/chat_module.lidl
-- [chat_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/chat_ui/README.md): ui_qml 0.4.0 — Chat App for Logos - Private messaging interface
-- [delivery_demo](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/delivery_demo/README.md): ui_qml 0.4.0 — Educational UI demo for logos-delivery-module: subscribe to content topics, send and receive messages, see which delivery_module API calls back each interaction.
-- [delivery_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/delivery_module/README.md): core 0.4.0 — Logos Delivery Module - High-level message-delivery API
+- [chat_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/chat_ui/README.md): ui_qml 0.4.1 — Chat App for Logos - Private messaging interface
+- [delivery_demo](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/delivery_demo/README.md): ui_qml 0.4.1 — Educational UI demo for logos-delivery-module: subscribe to content topics, send and receive messages, see which delivery_module API calls back each interaction.
+- [delivery_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/delivery_module/README.md): core 0.4.1 — Logos Delivery Module - High-level message-delivery API
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/delivery_module/delivery_module.lidl
 - [liblogos_lez_rln_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/liblogos_lez_rln_module/README.md): core 5.1.0 — RLN registry provider (LEZ chain reads + registration/funding txs)
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/liblogos_lez_rln_module/liblogos_lez_rln_module.lidl
@@ -166,7 +166,7 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/modules_state/modules_state.lidl
 - [openmetrics](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/openmetrics/README.md): core 0.1.2 — Serves an OpenMetrics /metrics endpoint by scraping modules that implement collectMetrics()
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/openmetrics/openmetrics.lidl
-- [openmetrics_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/openmetrics_ui/README.md): ui_qml 0.1.0 — Prometheus + Grafana for Logos modules: scrapes every loaded module through openmetrics and shows Grafana dashboards, with a Logos Delivery dashboard out of the box.
+- [openmetrics_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/openmetrics_ui/README.md): ui_qml 0.1.1 — Prometheus + Grafana for Logos modules: scrapes every loaded module through openmetrics and shows Grafana dashboards, with a Logos Delivery dashboard out of the box.
 - [package_downloader](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/package_downloader/README.md): core 1.0.0 — Online package catalog and download service
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/package_downloader/package_downloader.lidl
 - [package_manager](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/package_manager/README.md): core 1.0.0 — Plugin manager for the Logos system
