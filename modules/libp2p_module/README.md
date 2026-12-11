@@ -8,11 +8,11 @@
 | Type | `core` · interface `universal` · c++ |
 | Stack | [messaging](../../stacks/messaging.md) · category `protocol` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **1.1.1** (released 2026-12-01) · all: 1.1.1, 1.1.0, 1.0.0 |
+| Catalog version | **1.1.2** (released 2026-12-11) · all: 1.1.2, 1.1.1, 1.1.0, 1.0.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [libp2p_module-v1.1.1](https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx) · sha256 `bf09d190a40711e0…` |
-| Source | [logos-co/logos-libp2p-module@6327594](https://github.com/logos-co/logos-libp2p-module/tree/63275942f125c3fd77d4842e137bea2a8cded665) |
-| Pinned by | logos-co/logos-modules-release@f0365e513d1e submodules/logos-libp2p-module (tag libp2p_module-v1.1.1) |
+| Package | [libp2p_module-v1.1.2](https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.2/libp2p_module-1.1.2.lgx) · sha256 `26aae89d3449c1e2…` |
+| Source | [logos-co/logos-libp2p-module@8c21539](https://github.com/logos-co/logos-libp2p-module/tree/8c21539f6e4a1692f1f04abc483d0a0e61868d74) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-libp2p-module (tag libp2p_module-v1.1.2) |
 | Depends on | — |
 | Required by | [`accounts_ui`](../accounts_ui/README.md), [`membership_allocation_module`](../membership_allocation_module/README.md) |
 
@@ -20,7 +20,7 @@
 
 1. **Contract** — [`libp2p_module.lidl`](libp2p_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
 2. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-libp2p-module/blob/63275942f125c3fd77d4842e137bea2a8cded665/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-libp2p-module/blob/8c21539f6e4a1692f1f04abc483d0a0e61868d74/README.md)
 
 ## API at a glance
 
@@ -93,5 +93,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["libp2p_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-libp2p-module/63275942f125c3fd77d4842e137bea2a8cded665#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install libp2p_module --version 1.1.1`
+- Contract from source: `nix build 'github:logos-co/logos-libp2p-module/8c21539f6e4a1692f1f04abc483d0a0e61868d74#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install libp2p_module --version 1.1.2`

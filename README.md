@@ -122,28 +122,28 @@ repos and remain under their terms. Each one names its source repo and commit.
 ## Modules
 
 <!-- registry:start -->
-_Generated 2026-12-10 from Basecamp [0.4.1](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-12-10T18:27)._
+_Generated 2026-12-11 from Basecamp [0.4.2](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-12-11T18:27)._
 
 ### [Bitcoin wallet](stacks/bitcoin-wallet.md)
 
 | Module | Type | Version | Where | Contract | Description |
 |---|---|---|---|---|---|
-| [`bitcoin_node_module`](modules/bitcoin_node_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/bitcoin_node_module/bitcoin_node_module.lidl) | The Bitcoin wallet's sources per network: Kyoto peers, Electrum servers, and your node (in Logos or over RPC). Tor per source through one… |
-| [`bitcoin_wallet_backend`](modules/bitcoin_wallet_backend/README.md) | core | 0.2.0 | catalog | [lidl](modules/bitcoin_wallet_backend/bitcoin_wallet_backend.lidl) | Bitcoin wallet coordinator: custodian roles, the wallet registry, the wallet core's jobs under backend ids, sends from request to settlem… |
-| [`bitcoin_wallet_cli`](modules/bitcoin_wallet_cli/README.md) | core | 0.2.0 | catalog | [lidl](modules/bitcoin_wallet_cli/bitcoin_wallet_cli.lidl) | Headless Bitcoin wallet sessions for logosctl: relays to bitcoin_wallet_backend as itself, prompts when a send awaits approval in evm_sig… |
-| [`bitcoin_wallet_core_module`](modules/bitcoin_wallet_core_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/bitcoin_wallet_core_module/bitcoin_wallet_core_module.lidl) | Bitcoin wallet engine: BDK, watch-only, its database encrypted under its own key for the wallet from signer_manager_module once the perso… |
-| [`bitcoin_wallet_ui`](modules/bitcoin_wallet_ui/README.md) | ui_qml | 0.2.0 | catalog | — | The Bitcoin wallet: the confirmed balance and what is still on its way, sends approved in the signer app, a fresh receive address with a … |
-| [`bitcoind_module`](modules/bitcoind_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/bitcoind_module/bitcoind_module.lidl) | Runs a Bitcoin node (Bitcoin Core) in-process and serves the wallet Core's RPC over Logos IPC: per-network config, start, stop, flush, st… |
-| [`bitcoind_ui`](modules/bitcoind_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Run and manage a local Bitcoin node (Bitcoin Core): sync progress, peers, per-network settings, sending your transactions over Tor, the T… |
+| [`bitcoin_node_module`](modules/bitcoin_node_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/bitcoin_node_module/bitcoin_node_module.lidl) | The Bitcoin wallet's sources per network: Kyoto peers, Electrum servers, and your node (in Logos or over RPC). Tor per source through one… |
+| [`bitcoin_wallet_backend`](modules/bitcoin_wallet_backend/README.md) | core | 0.2.1 | catalog | [lidl](modules/bitcoin_wallet_backend/bitcoin_wallet_backend.lidl) | Bitcoin wallet coordinator: custodian roles, the wallet registry, the wallet core's jobs under backend ids, sends from request to settlem… |
+| [`bitcoin_wallet_cli`](modules/bitcoin_wallet_cli/README.md) | core | 0.2.1 | catalog | [lidl](modules/bitcoin_wallet_cli/bitcoin_wallet_cli.lidl) | Headless Bitcoin wallet sessions for logosctl: relays to bitcoin_wallet_backend as itself, prompts when a send awaits approval in evm_sig… |
+| [`bitcoin_wallet_core_module`](modules/bitcoin_wallet_core_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/bitcoin_wallet_core_module/bitcoin_wallet_core_module.lidl) | Bitcoin wallet engine: BDK, watch-only, its database encrypted under its own key for the wallet from signer_manager_module once the perso… |
+| [`bitcoin_wallet_ui`](modules/bitcoin_wallet_ui/README.md) | ui_qml | 0.2.1 | catalog | — | The Bitcoin wallet: the confirmed balance and what is still on its way, sends approved in the signer app, a fresh receive address with a … |
+| [`bitcoind_module`](modules/bitcoind_module/README.md) | core | 0.2.2 | catalog | [lidl](modules/bitcoind_module/bitcoind_module.lidl) | Runs a Bitcoin node (Bitcoin Core) in-process and serves the wallet Core's RPC over Logos IPC: per-network config, start, stop, flush, st… |
+| [`bitcoind_ui`](modules/bitcoind_ui/README.md) | ui_qml | 0.2.1 | catalog | — | Run and manage a local Bitcoin node (Bitcoin Core): sync progress, peers, per-network settings, sending your transactions over Tor, the T… |
 
 ### [Blockchain & LEZ](stacks/blockchain-lez.md)
 
 | Module | Type | Version | Where | Contract | Description |
 |---|---|---|---|---|---|
-| [`amm_module`](modules/amm_module/README.md) | core | 0.3.1 | catalog | [lidl](modules/amm_module/amm_module.lidl) | Core module for the Logos DEX (AMM) — on-chain pool resolution, swaps, and liquidity. |
-| [`amm_ui`](modules/amm_ui/README.md) | ui_qml | 0.3.1 | catalog | — | Trade tokens and provide liquidity on the Logos DEX. |
-| [`blockchain_module`](modules/blockchain_module/README.md) | core | 0.4.2 | catalog | [lidl](modules/blockchain_module/blockchain_module.lidl) | Logos blockchain node for logos-core |
-| [`blockchain_ui`](modules/blockchain_ui/README.md) | ui_qml | 0.4.2 | catalog | — | Blockchain UI module for the Logos application |
+| [`amm_module`](modules/amm_module/README.md) | core | 0.3.2 | catalog | [lidl](modules/amm_module/amm_module.lidl) | Core module for the Logos DEX (AMM) — on-chain pool resolution, swaps, and liquidity. |
+| [`amm_ui`](modules/amm_ui/README.md) | ui_qml | 0.3.2 | catalog | — | Trade tokens and provide liquidity on the Logos DEX. |
+| [`blockchain_module`](modules/blockchain_module/README.md) | core | 0.4.3 | catalog | [lidl](modules/blockchain_module/blockchain_module.lidl) | Logos blockchain node for logos-core |
+| [`blockchain_ui`](modules/blockchain_ui/README.md) | ui_qml | 0.4.3 | catalog | — | Blockchain UI module for the Logos application |
 | [`lez_core`](modules/lez_core/README.md) | core | 0.8.0 | catalog | [lidl](modules/lez_core/lez_core.lidl) | Logos Execution Zone Core Module for Logos Core |
 | [`lez_explorer_ui`](modules/lez_explorer_ui/README.md) | ui_qml | 1.4.1 | catalog | — | Logos Execution Zone Block Explorer |
 | [`lez_indexer_module`](modules/lez_indexer_module/README.md) | core | 1.2.1 | catalog | [lidl](modules/lez_indexer_module/lez_indexer_module.lidl) | Logos Execution Zone Indexer Module for Logos Core |
@@ -157,23 +157,23 @@ _Generated 2026-12-10 from Basecamp [0.4.1](https://github.com/logos-co/logos-ba
 
 | Module | Type | Version | Where | Contract | Description |
 |---|---|---|---|---|---|
-| [`beacon_api_module`](modules/beacon_api_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/beacon_api_module/beacon_api_module.lidl) | Proxyable, fail-closed Ethereum Beacon API client. Per-chain consensus-layer provider lists with failover; serves the light-client routes… |
-| [`eth_rpc_module`](modules/eth_rpc_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/eth_rpc_module/eth_rpc_module.lidl) | Proxyable, fail-closed Ethereum JSON-RPC client. Per-chain config (endpoint + proxy); RPC calls keyed by chainId. socks5h/Tor-ready. |
-| [`eth_rpc_ui`](modules/eth_rpc_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Device-wide JSON-RPC endpoints and light-client verified routing, shared by every Logos wallet on this device. |
-| [`eth_wallet_backend`](modules/eth_wallet_backend/README.md) | core | 0.2.0 | catalog | [lidl](modules/eth_wallet_backend/eth_wallet_backend.lidl) | EVM wallet composer over reusable chain, asset, token, account, fee, and transaction-sender modules, with multi-chain balances and activity. |
-| [`eth_wallet_ui`](modules/eth_wallet_ui/README.md) | ui_qml | 0.2.0 | catalog | — | View EVM assets and activity across enabled networks, and send on an explicitly selected chain. Holds no key material. |
-| [`evm_assets_module`](modules/evm_assets_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/evm_assets_module/evm_assets_module.lidl) | Reusable native and ERC-20 asset rows, balances, transfer building, and transaction-history decoration. |
-| [`evm_keystore_cli`](modules/evm_keystore_cli/README.md) | core | 0.2.0 | catalog | [lidl](modules/evm_keystore_cli/evm_keystore_cli.lidl) | Headless custodian for keystore_module and signer_manager_module: creates, imports, exports and deletes accounts, and decides apps' reque… |
-| [`evm_keystore_ui`](modules/evm_keystore_ui/README.md) | ui_qml | 0.2.0 | catalog | — | The one place accounts are created, imported, exported and deleted. Every other surface only reads which accounts exist. |
-| [`evm_signer_cli`](modules/evm_signer_cli/README.md) | core | 0.2.1 | catalog | [lidl](modules/evm_signer_cli/evm_signer_cli.lidl) | Headless approver for signer_manager_module: shows what a module asked to sign, in the manager's own words, over `logosctl watch`, and ta… |
-| [`evm_signer_ui`](modules/evm_signer_ui/README.md) | ui_qml | 0.2.1 | catalog | — | The signing approval surface, and where wallets are unlocked: shows what a module asked to sign, in the signer manager's own words, and u… |
-| [`fee_module`](modules/fee_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/fee_module/fee_module.lidl) | EIP-1559 fee suggestion for EVM chains: slow/normal/fast tiers derived from eth_feeHistory, with custom overrides. |
-| [`keystore_module`](modules/keystore_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/keystore_module/keystore_module.lidl) | Keystore: scrypt vaults, BIP39/BIP32 HD derivation, secp256k1 signing. No network; private keys never leave the module. |
-| [`token_list_module`](modules/token_list_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/token_list_module/token_list_module.lidl) | Reusable EVM token catalogue, enabled snapshots, pinned assets and paged picker. Proxyable, fail-closed. |
+| [`beacon_api_module`](modules/beacon_api_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/beacon_api_module/beacon_api_module.lidl) | Proxyable, fail-closed Ethereum Beacon API client. Per-chain consensus-layer provider lists with failover; serves the light-client routes… |
+| [`eth_rpc_module`](modules/eth_rpc_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/eth_rpc_module/eth_rpc_module.lidl) | Proxyable, fail-closed Ethereum JSON-RPC client. Per-chain config (endpoint + proxy); RPC calls keyed by chainId. socks5h/Tor-ready. |
+| [`eth_rpc_ui`](modules/eth_rpc_ui/README.md) | ui_qml | 0.2.1 | catalog | — | Device-wide JSON-RPC endpoints and light-client verified routing, shared by every Logos wallet on this device. |
+| [`eth_wallet_backend`](modules/eth_wallet_backend/README.md) | core | 0.2.1 | catalog | [lidl](modules/eth_wallet_backend/eth_wallet_backend.lidl) | EVM wallet composer over reusable chain, asset, token, account, fee, and transaction-sender modules, with multi-chain balances and activity. |
+| [`eth_wallet_ui`](modules/eth_wallet_ui/README.md) | ui_qml | 0.2.1 | catalog | — | View EVM assets and activity across enabled networks, and send on an explicitly selected chain. Holds no key material. |
+| [`evm_assets_module`](modules/evm_assets_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/evm_assets_module/evm_assets_module.lidl) | Reusable native and ERC-20 asset rows, balances, transfer building, and transaction-history decoration. |
+| [`evm_keystore_cli`](modules/evm_keystore_cli/README.md) | core | 0.2.1 | catalog | [lidl](modules/evm_keystore_cli/evm_keystore_cli.lidl) | Headless custodian for keystore_module and signer_manager_module: creates, imports, exports and deletes accounts, and decides apps' reque… |
+| [`evm_keystore_ui`](modules/evm_keystore_ui/README.md) | ui_qml | 0.2.1 | catalog | — | The one place accounts are created, imported, exported and deleted. Every other surface only reads which accounts exist. |
+| [`evm_signer_cli`](modules/evm_signer_cli/README.md) | core | 0.2.2 | catalog | [lidl](modules/evm_signer_cli/evm_signer_cli.lidl) | Headless approver for signer_manager_module: shows what a module asked to sign, in the manager's own words, over `logosctl watch`, and ta… |
+| [`evm_signer_ui`](modules/evm_signer_ui/README.md) | ui_qml | 0.2.2 | catalog | — | The signing approval surface, and where wallets are unlocked: shows what a module asked to sign, in the signer manager's own words, and u… |
+| [`fee_module`](modules/fee_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/fee_module/fee_module.lidl) | EIP-1559 fee suggestion for EVM chains: slow/normal/fast tiers derived from eth_feeHistory, with custom overrides. |
+| [`keystore_module`](modules/keystore_module/README.md) | core | 0.2.2 | catalog | [lidl](modules/keystore_module/keystore_module.lidl) | Keystore: scrypt vaults, BIP39/BIP32 HD derivation, secp256k1 signing. No network; private keys never leave the module. |
+| [`token_list_module`](modules/token_list_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/token_list_module/token_list_module.lidl) | Reusable EVM token catalogue, enabled snapshots, pinned assets and paged picker. Proxyable, fail-closed. |
 | [`token_list_ui`](modules/token_list_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Device-wide token catalogue and enabled set: built-in defaults, extra list URLs, custom tokens, and the ERC-20s shared by every Logos wal… |
-| [`tx_sender_module`](modules/tx_sender_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/tx_sender_module/tx_sender_module.lidl) | The one EVM transaction sender on the device: one nonce ledger, call bundles approved as one decision through the signer manager, ordered… |
+| [`tx_sender_module`](modules/tx_sender_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/tx_sender_module/tx_sender_module.lidl) | The one EVM transaction sender on the device: one nonce ledger, call bundles approved as one decision through the signer manager, ordered… |
 | [`uniswap_backend`](modules/uniswap_backend/README.md) | core | 0.2.0 | catalog | [lidl](modules/uniswap_backend/uniswap_backend.lidl) | The Uniswap app's backend: quotes, swaps and swap history composed from reusable EVM chain, token, asset, account, fee, quote and sender … |
-| [`uniswap_module`](modules/uniswap_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/uniswap_module/uniswap_module.lidl) | Uniswap price oracle + swap router: V2/V3/V4 token prices (best-rate, Multicall3-batched) and V2/V3 swap building. Multi-chain, configura… |
+| [`uniswap_module`](modules/uniswap_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/uniswap_module/uniswap_module.lidl) | Uniswap price oracle + swap router: V2/V3/V4 token prices (best-rate, Multicall3-batched) and V2/V3 swap building. Multi-chain, configura… |
 | [`uniswap_ui`](modules/uniswap_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Swap EVM assets on Uniswap. A view over uniswap_backend, which composes the reusable EVM modules. |
 | [`verified_proxy_module`](modules/verified_proxy_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/verified_proxy_module/verified_proxy_module.lidl) | Light-client-verified Ethereum JSON-RPC, wrapping nimbus libverifproxy |
 | [`verified_proxy_ui`](modules/verified_proxy_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Configure and operate the light-client-verified Ethereum proxy |
@@ -182,9 +182,9 @@ _Generated 2026-12-10 from Basecamp [0.4.1](https://github.com/logos-co/logos-ba
 
 | Module | Type | Version | Where | Contract | Description |
 |---|---|---|---|---|---|
-| [`keycard_module`](modules/keycard_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/keycard_module/keycard_module.lidl) | Keycard signer: the accounts the person offered from a bare Keycard in a smart-card reader, and the hashes the signer manager computes, s… |
-| [`keycard_shell_module`](modules/keycard_shell_module/README.md) | core | 0.2.0 | catalog | [lidl](modules/keycard_shell_module/keycard_shell_module.lidl) | Keycard Shell signer: the accounts the person offered from a Keycard Shell over USB, and each request signed on the Shell's own screen. H… |
-| [`keycard_ui`](modules/keycard_ui/README.md) | ui_qml | 0.2.0 | catalog | — | Keycard wallets and accounts through a smart-card reader or Keycard Shell over USB. |
+| [`keycard_module`](modules/keycard_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/keycard_module/keycard_module.lidl) | Keycard signer: the accounts the person offered from a bare Keycard in a smart-card reader, and the hashes the signer manager computes, s… |
+| [`keycard_shell_module`](modules/keycard_shell_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/keycard_shell_module/keycard_shell_module.lidl) | Keycard Shell signer: the accounts the person offered from a Keycard Shell over USB, and each request signed on the Shell's own screen. H… |
+| [`keycard_ui`](modules/keycard_ui/README.md) | ui_qml | 0.2.1 | catalog | — | Keycard wallets and accounts through a smart-card reader or Keycard Shell over USB. |
 | [`signer_manager_module`](modules/signer_manager_module/README.md) | core | 0.2.1 | catalog | [lidl](modules/signer_manager_module/signer_manager_module.lidl) | Signer manager: takes signature requests, shows them through the signer app, and has each account's signer sign. Holds no keys. |
 
 ### [Messaging](stacks/messaging.md)
@@ -197,7 +197,7 @@ _Generated 2026-12-10 from Basecamp [0.4.1](https://github.com/logos-co/logos-ba
 | [`delivery_module`](modules/delivery_module/README.md) | core | 0.4.1 | catalog | [lidl](modules/delivery_module/delivery_module.lidl) | Logos Delivery Module - High-level message-delivery API |
 | [`liblogos_lez_rln_module`](modules/liblogos_lez_rln_module/README.md) | core | 5.1.0 | catalog | [lidl](modules/liblogos_lez_rln_module/liblogos_lez_rln_module.lidl) | RLN registry provider (LEZ chain reads + registration/funding txs) |
 | [`liblogos_rln_module`](modules/liblogos_rln_module/README.md) | core | 0.12.0 | catalog | [lidl](modules/liblogos_rln_module/liblogos_rln_module.lidl) | Registry-agnostic RLN membership management (RLN-MEMBERSHIP-MANAGEMENT) |
-| [`libp2p_module`](modules/libp2p_module/README.md) | core | 1.1.1 | catalog | [lidl](modules/libp2p_module/libp2p_module.lidl) | Libp2p network protocol module for Logos |
+| [`libp2p_module`](modules/libp2p_module/README.md) | core | 1.1.2 | catalog | [lidl](modules/libp2p_module/libp2p_module.lidl) | Libp2p network protocol module for Logos |
 | [`membership_allocation_client_module`](modules/membership_allocation_client_module/README.md) | core | 0.3.3 | catalog | [lidl](modules/membership_allocation_client_module/membership_allocation_client_module.lidl) | RLN membership allocation client: requests a membership from an allocator over a libp2p node of its own, with auth produced by pluggable … |
 | [`membership_allocation_module`](modules/membership_allocation_module/README.md) | core | 0.1.0 | catalog | [lidl](modules/membership_allocation_module/membership_allocation_module.lidl) | RLN membership allocator: serves membership registration requests over libp2p, authenticates them with its built-in auth vectors or a ver… |
 | [`rln_lez_module`](modules/rln_lez_module/README.md) | core | 6.3.0 | catalog | [lidl](modules/rln_lez_module/rln_lez_module.lidl) | RLN registry provider (LEZ chain reads + registration/funding txs) |

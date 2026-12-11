@@ -1,12 +1,14 @@
 # Storage stack
 
-**Pinned at:** storage_module 3.1.0 (`bded2b2`), storage_ui 3.1.0 (`c6fc695`); Basecamp 0.4.1
-(`eb28eda`).
+**Pinned at:** storage_module 3.1.0 (`bded2b2`), storage_ui 3.1.0 (`c6fc695`); Basecamp 0.4.2
+(`12e3506`).
 
-Scope: Logos Basecamp 0.4.1 (2026-12-04). `storage_module` 3.1.0 is **bundled** in Basecamp
-(flake input `logos-storage-module/v3.1.0`, locked to `bded2b2`, consumed by the bundled package downloader,
-[basecamp flake.nix L40-L41](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/flake.nix#L40-L41))
-and is also in the default catalog at the same version and commit; `storage_ui` 3.1.0 comes from the
+Scope: Logos Basecamp 0.4.2 (2026-12-11). `storage_module` 3.1.1 is **bundled** in Basecamp
+(flake input `logos-storage-module/v3.1.1`, locked to `4ec6b55`, consumed by the bundled package downloader,
+[basecamp flake.nix L40-L41](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/flake.nix#L40-L41)).
+The default catalog still has 3.1.0 (`bded2b2`), which this doc reads: 3.1.1's one change is that the
+first start copies the old data when the move to the persistence folder crosses filesystems
+([#127](https://github.com/logos-co/logos-storage-module/pull/127)). `storage_ui` 3.1.0 comes from the
 catalog. Since 3.0.2 the module moved its config and data into the host's per-instance directory,
 dropped the compiled-in Mix relay lists for service discovery, added a naming service and
 `nodeConfig()`, and moved libstorage from `v0.5.3` to `v0.6.0` (now through nim-ffi). Sources read at
@@ -35,7 +37,7 @@ to that node. The catalog's `urls` include entries of the form `logos:logos.dev:
 GitHub URL: `logos:<network>:<cid>`, a storage download the downloader takes only when the
 `network` in the storage module's saved config equals `<network>`; otherwise it skips the entry
 (logging to stderr) and uses the HTTPS URL
-([storage_fetcher.cpp L181-L205](https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/src/storage_fetcher.cpp#L181-L205),
+([storage_fetcher.cpp L279-L303](https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/src/storage_fetcher.cpp#L279-L303),
 the downloader commit Basecamp 0.4.0 locks).
 
 ## Modules
@@ -51,9 +53,11 @@ Platforms: darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 for both. Repo
 and Sphinx docs ([docs/index.rst](https://github.com/logos-co/logos-storage-module/blob/bded2b231ca5ad57ddb2dc68e0d085f078f3752b/docs/index.rst)).
 
 `storage_module` is the one module Basecamp 0.4.0 ships that a catalog package may replace from any
-publisher: every other bundled name is reserved for Logos-signed packages
-([InstallTrust.h L66-L77](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/utils/InstallTrust.h#L66-L77),
-[InstallTrust.cpp L77-L80](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/utils/InstallTrust.cpp#L77-L80)).
+publisher: every other bundled name is reserved for Logos-signed packages. In 0.4.2 that holds only
+where Logos's catalogue doesn't list it; with Logos's catalogue, as in every build Logos publishes,
+only a Logos-signed copy installs
+([InstallTrust.h L87-L99](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/utils/InstallTrust.h#L87-L99),
+[InstallTrust.cpp L124-L127](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/utils/InstallTrust.cpp#L124-L127)).
 
 ## Dependency / call direction
 
@@ -250,42 +254,42 @@ Basecamp 0.4.0 bundles `package_downloader` `cd3a504` (was `7b0ca8b`), which cha
 comes up:
 
 - Basecamp still loads `storage_module` at startup as an installed optional of `package_downloader`
-  ([main.cpp L631-L636](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L631-L636),
-  [L690-L697](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/main.cpp#L690-L697)).
+  ([main.cpp L636-L641](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/main.cpp#L636-L641),
+  [L695-L702](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/main.cpp#L695-L702)).
 - `package_downloader.start()` no longer brings the node up. The node starts on the first download
-  from a `logos:` URL, which waits up to 90 s for it, or sooner through `startStorage()`: now, or once
+  from a `logos:` URL, which waits up to 10 s for it (90 s before Basecamp 0.4.2), or sooner through `startStorage()`: now, or once
   `storage_module` is ready, and again whenever `storage_module` comes back. Under download source
   `http` the node is never started and `startStorage()` is refused. `getStorageState()` →
   `{state: off|waiting|idle|starting|running|failed, error}` and the `storageStateChanged` event report
   the downloader's view
-  ([impl.h L54-L69](https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/src/package_downloader_impl.h#L54-L69),
-  [L96-L111](https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/src/package_downloader_impl.h#L96-L111)).
+  ([impl.h L61-L76](https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/src/package_downloader_impl.h#L61-L76),
+  [L103-L118](https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/src/package_downloader_impl.h#L103-L118)).
 - Starting the node is still `isRunning` → `loadConfigOrDefault` → `init` (a `false` is read as
   "another consumer made the context") → `start` → `isRunning`
-  ([storage_node.cpp L23-L77](https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/src/storage_node.cpp#L23-L77)).
+  ([storage_node.cpp L23-L77](https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/src/storage_node.cpp#L23-L77)).
   Package downloads use `isPrivate=false` and `advertise=false`: the node neither announces nor
   serves the packages it fetched
-  ([storage_fetcher_factory.cpp L14-L20](https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/src/storage_fetcher_factory.cpp#L14-L20)).
+  ([storage_fetcher_factory.cpp L14-L20](https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/src/storage_fetcher_factory.cpp#L14-L20)).
 - Which `logos:<network>:` URLs are usable follows the `network` of the storage module's **saved**
   config (`loadConfigOrDefault()`), read only while `storage_module` is ready, with a missing
   `network` read as `logos.test`
-  ([storage_node.cpp L79-L115](https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/src/storage_node.cpp#L79-L115)).
+  ([storage_node.cpp L79-L115](https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/src/storage_node.cpp#L79-L115)).
   `catalogChanged` now also fires on each successful `storageStart` and when `storage_module`
   becomes ready or goes away.
 - Basecamp starts the downloader as soon as it is loaded and then calls `startStorage()`, **except
   on first run**, where nothing starts until onboarding picks a download source
-  ([PackageCoordinator.cpp L316-L367](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PackageCoordinator.cpp#L316-L367),
-  [L1858-L1899](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PackageCoordinator.cpp#L1858-L1899)).
+  ([PackageCoordinator.cpp L321-L372](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/PackageCoordinator.cpp#L321-L372),
+  [L1976-L2017](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/PackageCoordinator.cpp#L1976-L2017)).
   Quick setup picks `any` (Logos Storage, then GitHub); the advanced step lets the person tick
   GitHub and/or Logos Storage, giving `any`, `logos` or `http`
-  ([OnboardingDownloadsStep.qml L11-L18](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/src/Basecamp/Shell/OnboardingDownloadsStep.qml#L11-L18),
-  [OnboardingView.qml L118-L126](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/src/Basecamp/Shell/OnboardingView.qml#L118-L126)).
+  ([OnboardingDownloadsStep.qml L11-L18](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/src/Basecamp/Shell/OnboardingDownloadsStep.qml#L11-L18),
+  [OnboardingView.qml L118-L126](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/src/Basecamp/Shell/OnboardingView.qml#L118-L126)).
   Settings can change it later.
 - Under `http`, Basecamp **unloads `storage_module`** unless `storage_ui` or another loaded module
   that depends on it is using it; switching back loads it again and calls `startStorage()`. "Retry"
   reloads `storage_module` and restarts the downloader
-  ([PackageCoordinator.cpp L1783-L1847](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PackageCoordinator.cpp#L1783-L1847),
-  [L1901-L1976](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/app/PackageCoordinator.cpp#L1901-L1976)).
+  ([PackageCoordinator.cpp L1901-L1965](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/PackageCoordinator.cpp#L1901-L1965),
+  [L2019-L2094](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/PackageCoordinator.cpp#L2019-L2094)).
 
 ## storage_ui
 
@@ -348,10 +352,16 @@ and its view calls `start()` when it opens on a node that is not running
 
 ## Gotchas & open questions
 
+- **Not installable from the catalog on Basecamp 0.4.2.** The catalog's `storage_module` and
+  `storage_ui` 3.1.0 are unsigned, and 0.4.2 installs a package under a Logos name only if Logos
+  signed it, so the Storage app can't be installed there until it is re-released signed. The bundled
+  module is unaffected. [logos-modules-release#167](https://github.com/logos-co/logos-modules-release/pull/167)
+  moved the pins to `storage_module` 3.1.1 and `storage_ui` 3.2.0 on 2026-12-10; neither is in the
+  2026-12-11 index. Read from the source, **not run**.
 - Shared state: one node per host. Your config is ignored if the downloader already ran `init`;
   your `init` rewrites `config.json` for every consumer in the host.
 - `storage_ui` "Stop" destroys the shared context. The Basecamp 0.4.0 doctest
-  [basecamp-storage-download](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/doctests/basecamp-storage-download.test.yaml)
+  [basecamp-storage-download](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/doctests/basecamp-storage-download.test.yaml)
   checks that the next install after such a stop starts the node again (`loadConfigOrDefault` →
   `init` → `start` on a fresh context) and still downloads over Logos Storage, and that with
   `storage_module` unloaded the install falls back to HTTPS (doctest-derived, not run here).
@@ -379,5 +389,5 @@ and its view calls `start()` when it opens on a node that is not running
 - A saved `codex.dev` network is erased by the v4 migration, leaving no `network` and no bootstrap
   nodes, so that node joins nothing until reconfigured; the downloader reads the missing
   `network` as `logos.test` (code-derived).
-- Basecamp 0.4.0's flake pins `logos-storage-module/v3.1.0` and `flake.lock` resolves it to
-  `bded2b2`, equal to the catalog's commit, so bundled and catalog copies are the same build.
+- Basecamp 0.4.0 and 0.4.1 bundle `logos-storage-module/v3.1.0` (`bded2b2`), the catalog's commit.
+  0.4.2 bundles 3.1.1 (`4ec6b55`), so on 0.4.2 the bundled copy is newer than the catalog's 3.1.0.

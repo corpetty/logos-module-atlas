@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-bitcoin-wallet-core-module@e80fa5e2b29a:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-bitcoin-wallet-core-module@d8815535e7c8:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/glue.rs
 
 pub trait BitcoinWalletCoreModule: Send + Sync + 'static {
     /// `{ ok, version, crates }`.

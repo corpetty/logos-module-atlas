@@ -1,5 +1,5 @@
 module eth_wallet_backend {
-  version "0.2.0"
+  version "0.2.1"
   depends []
 
   method list_networks() -> tstr description "Enabled chains selected by the device scope, each carrying its current verdict.\n`{ ok, scope, networks: [{ chainId, name, nativeSymbol, testnet, rpcUrl,\nverifiedProxyMode, verifiedProxy }] }`.\n`rpcUrl`, `verifiedProxyMode` and `verifiedProxy` all come from `eth_rpc_module`, which\nowns them. All three are read-only here — a device-wide store shared with every wallet\non the machine is configured in the `eth_rpc_ui` app, not from inside one wallet.\n\nAnswers within a fixed budget however slow `eth_rpc` is. A network whose reads did\nnot fit reports `verifiedProxyMode: \"unknown\"` and an empty `rpcUrl`."

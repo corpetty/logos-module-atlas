@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [key-custody](../../stacks/key-custody.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
+| Catalog version | **0.2.1** (released 2026-12-11) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [keycard_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/keycard_ui-v0.2.0/keycard_ui-0.2.0.lgx) · sha256 `40290f19de57342e…` |
-| Source | [logos-co/logos-keycard-ui@4ab5170](https://github.com/logos-co/logos-keycard-ui/tree/4ab5170215cb59d5d2e20344766f76dbc137210e) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-keycard-ui (tag keycard_ui-v0.2.0) |
-| Depends on | [`keycard_module`](../keycard_module/README.md) `~0.2.0`, [`keycard_shell_module`](../keycard_shell_module/README.md) `~0.2.0`, [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.0` |
+| Package | [keycard_ui-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/keycard_ui-v0.2.1/keycard_ui-0.2.1.lgx) · sha256 `61a9663debb9afb5…` |
+| Source | [logos-co/logos-keycard-ui@4927236](https://github.com/logos-co/logos-keycard-ui/tree/49272364d02e5d4730a4a64902f35ffd8d9fe396) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-keycard-ui (tag keycard_ui-v0.2.1) |
+| Depends on | [`keycard_module`](../keycard_module/README.md) `~0.2.1`, [`keycard_shell_module`](../keycard_shell_module/README.md) `~0.2.0`, [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/keycard_ui.rep`](https://github.com/logos-co/logos-keycard-ui/blob/4ab5170215cb59d5d2e20344766f76dbc137210e/src/keycard_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/keycard_ui.rep`](https://github.com/logos-co/logos-keycard-ui/blob/49272364d02e5d4730a4a64902f35ffd8d9fe396/src/keycard_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/key-custody.md](../../stacks/key-custody.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-keycard-ui/blob/4ab5170215cb59d5d2e20344766f76dbc137210e/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-keycard-ui/blob/4ab5170215cb59d5d2e20344766f76dbc137210e/docs/specs.md), [`docs/adr/0029-keycard-depends-on-signer-manager.md`](https://github.com/logos-co/logos-keycard-ui/blob/4ab5170215cb59d5d2e20344766f76dbc137210e/docs/adr/0029-keycard-depends-on-signer-manager.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-keycard-ui/blob/49272364d02e5d4730a4a64902f35ffd8d9fe396/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-keycard-ui/blob/49272364d02e5d4730a4a64902f35ffd8d9fe396/docs/specs.md), [`docs/adr/0029-keycard-depends-on-signer-manager.md`](https://github.com/logos-co/logos-keycard-ui/blob/49272364d02e5d4730a4a64902f35ffd8d9fe396/docs/adr/0029-keycard-depends-on-signer-manager.md)
 
 ## API at a glance
 
@@ -30,6 +30,7 @@
 | `lastError` | `lastError: QString` | property (read-only) |
 | `cardsJson` | `cardsJson: QString` | property (read-only) |
 | `readersJson` | `readersJson: QString` | property (read-only) |
+| `readerServiceJson` | `readerServiceJson: QString` | property (read-only) |
 | `accountsJson` | `accountsJson: QString` | property (read-only) |
 | `cardGroupsJson` | `cardGroupsJson: QString` | property (read-only) |
 | `walletsJson` | `walletsJson: QString` | property (read-only) |
@@ -53,6 +54,8 @@
 | `unblockPin` | `unblockPin(QString reader, QString puk, QString newPin) -> bool` | slot |
 | `trustCard` | `trustCard(QString reader, QString identity) -> bool` | slot |
 | `forgetCard` | `forgetCard(QString identity) -> bool` | slot |
+| `askUnlock` | `askUnlock()` | slot |
+| `unlockAskJson` | `unlockAskJson: QString` | property (read-only) |
 
 ## App-to-app intents
 
@@ -61,5 +64,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-keycard-ui/4ab5170215cb59d5d2e20344766f76dbc137210e#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install keycard_ui --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-keycard-ui/49272364d02e5d4730a4a64902f35ffd8d9fe396#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install keycard_ui --version 0.2.1`

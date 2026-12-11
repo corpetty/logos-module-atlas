@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [key-custody](../../stacks/key-custody.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
+| Catalog version | **0.2.1** (released 2026-12-11) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [keycard_shell_module-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/keycard_shell_module-v0.2.0/keycard_shell_module-0.2.0.lgx) · sha256 `5289db0ad08b3230…` |
-| Source | [logos-co/logos-keycard-shell-module@a6db30e](https://github.com/logos-co/logos-keycard-shell-module/tree/a6db30ea90751a8df0201274459d82112890ade9) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-keycard-shell-module (tag keycard_shell_module-v0.2.0) |
+| Package | [keycard_shell_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/keycard_shell_module-v0.2.1/keycard_shell_module-0.2.1.lgx) · sha256 `c17bfbade8f4dc79…` |
+| Source | [logos-co/logos-keycard-shell-module@099d33c](https://github.com/logos-co/logos-keycard-shell-module/tree/099d33c3670fe0f4de335b081b8981b017b49bef) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-keycard-shell-module (tag keycard_shell_module-v0.2.1) |
 | Depends on | — |
 | Required by | [`keycard_ui`](../keycard_ui/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`keycard_shell_module.lidl`](keycard_shell_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-keycard-shell-module/blob/a6db30ea90751a8df0201274459d82112890ade9/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-keycard-shell-module/blob/099d33c3670fe0f4de335b081b8981b017b49bef/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/key-custody.md](../../stacks/key-custody.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-keycard-shell-module/blob/a6db30ea90751a8df0201274459d82112890ade9/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-keycard-shell-module/blob/a6db30ea90751a8df0201274459d82112890ade9/docs/specs.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-keycard-shell-module/blob/099d33c3670fe0f4de335b081b8981b017b49bef/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-keycard-shell-module/blob/099d33c3670fe0f4de335b081b8981b017b49bef/docs/specs.md)
 
 ## API at a glance
 
@@ -56,5 +56,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["keycard_shell_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-keycard-shell-module/a6db30ea90751a8df0201274459d82112890ade9#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install keycard_shell_module --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-keycard-shell-module/099d33c3670fe0f4de335b081b8981b017b49bef#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install keycard_shell_module --version 0.2.1`

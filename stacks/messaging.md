@@ -1,12 +1,12 @@
 # Messaging stack
 
 **Pinned at:** delivery_module 0.4.1 (`087f04a`), chat_module 0.4.1 (`164f510`), chat_ui 0.4.1
-(`0399b0d`), delivery_demo 0.4.1 (`1c5099f`), libp2p_module 1.1.1 (`6327594`), rln_module 0.20.0
+(`0399b0d`), delivery_demo 0.4.1 (`1c5099f`), libp2p_module 1.1.2 (`8c21539`), rln_module 0.20.0
 (`3ecb3ee`), rln_lez_module 6.3.0 (`215be96`), membership_allocation_client_module 0.3.3 (`e9cef12`),
 membership_allocation_module 0.1.0 (`677b965`), liblogos_rln_module 0.12.0 (`d9f8b3d`), liblogos_lez_rln_module 5.1.0 (`d9f8b3d`).
 
-Scope: Logos Basecamp 0.4.1 (`eb28eda`, 2026-12-04) and its default catalog
-`logos-co/logos-modules-release` (index of 2026-12-10). All source facts below were read at the
+Scope: Logos Basecamp 0.4.2 (`12e3506`, 2026-12-11) and its default catalog
+`logos-co/logos-modules-release` (index of 2026-12-11). All source facts below were read at the
 commits pinned in `registry.json` (`source.commit`); links are commit-pinned. "Unverified" = read in
 code/docs but not exercised at runtime.
 
@@ -43,6 +43,15 @@ other nodes' memberships; an ordinary node does not need it. Proofs are attached
 `membership_allocation_client_module`, which it needs through `rln_module`, do not. So nothing in this
 stack runs on Windows from the catalog, even though several of its modules publish a Windows package.
 
+**On Basecamp 0.4.2 only `libp2p_module` installs from the catalog today.** 0.4.2 installs a package
+under a Logos name only if Logos signed it, dependencies included. `rln_module` 0.20.0, `rln_lez_module`
+6.3.0 and `membership_allocation_client_module` 0.3.3 are unsigned, so `delivery_module` (which requires
+`rln_module`) is refused, and with it `chat_module`, `chat_ui`, `delivery_demo` and
+`membership_allocation_module`, though each is signed itself. The catalog queued a signed 6.3.1 of
+`rln_lez_module` on 2026-12-10 ([#167](https://github.com/logos-co/logos-modules-release/pull/167)); no re-release of `rln_module` or
+`membership_allocation_client_module` was queued. On 0.4.1 all of them install after the unsigned
+warning. Read from the index and source, **not run**; see [platform.md](platform.md).
+
 ## Modules
 
 | module | type / interface | role | depends on (metadata.json) | catalog version | pinned source |
@@ -51,7 +60,7 @@ stack runs on Windows from the catalog, even though several of its modules publi
 | [`chat_module`](../modules/chat_module/README.md) | core / cdylib (Rust, LIDL) | e2e chat (DirectV1, GroupV3) over delivery; persistent account | `delivery_module >=0.4.0` | 0.4.1 | logos-chat-module `164f510` (v0.4.1) |
 | [`chat_ui`](../modules/chat_ui/README.md) | ui_qml (C++ backend as core module `chat_ui_backend` + QML, .rep) | Chat app UI | `chat_module >=0.4.0`, `delivery_module >=0.4.0` | 0.4.1 | logos-chat-ui `0399b0d` (v0.4.1) |
 | [`delivery_demo`](../modules/delivery_demo/README.md) | ui_qml (backend as core module `delivery_demo_backend`) | educational playground for every delivery call | `delivery_module`, `rln_module` (unversioned) | 0.4.1 | logos-delivery-demo `1c5099f` (v0.4.1) |
-| [`libp2p_module`](../modules/libp2p_module/README.md) | core / universal | nim-libp2p node: peers, streams, gossipsub, kad DHT, service discovery | none | 1.1.1 | logos-libp2p-module `6327594` (v1.1.1) |
+| [`libp2p_module`](../modules/libp2p_module/README.md) | core / universal | nim-libp2p node: peers, streams, gossipsub, kad DHT, service discovery | none | 1.1.2 | logos-libp2p-module `8c21539` (v1.1.2; 1.1.1's code, released again to be signed) |
 | [`rln_module`](../modules/rln_module/README.md) | core / cdylib (Rust, zerokit) | RLN membership management, provisioning, proof gen/verify, encrypted keystore | `rln_lez_module`, `membership_allocation_client_module` (unversioned) | 0.20.0 | logos-rln-module `3ecb3ee` |
 | [`rln_lez_module`](../modules/rln_lez_module/README.md) | core / cdylib (Rust, LEZ `core_ffi`) | RLN registry provider: LEZ chain reads, Register tx, its own wallet | none | 6.3.0 | logos-rln-lez-module `215be96` |
 | [`membership_allocation_client_module`](../modules/membership_allocation_client_module/README.md) | core / cdylib (Rust + nim-libp2p) | asks a membership allocator for an RLN membership over a libp2p node of its own | none | 0.3.3 | logos-membership-allocation-client-module `e9cef12` |
@@ -443,19 +452,19 @@ v0.4.1. Since 0.4.1 its backend runs as the core module `delivery_demo_backend`
 
 Standalone nim-libp2p node, one per host, created with defaults at load. Config via env
 `LIBP2P_MODULE_CONFIG` (inline JSON or path) or `createNode(configJson)` before `start`; schema
-in [metadata.json L18-L58](https://github.com/logos-co/logos-libp2p-module/blob/63275942f125c3fd77d4842e137bea2a8cded665/metadata.json#L18-L58)
+in [metadata.json L18-L58](https://github.com/logos-co/logos-libp2p-module/blob/8c21539f6e4a1692f1f04abc483d0a0e61868d74/metadata.json#L18-L58)
 (`addrs`, `bootstrapNodes`, `transport` tcp|quic, `privKey`, `mountGossipsub`, `mountKad`,
 `mountServiceDiscovery`, NAT/relay flags, gossipsub queue/size limits). API groups
-([plugin.h L180-L255](https://github.com/logos-co/logos-libp2p-module/blob/63275942f125c3fd77d4842e137bea2a8cded665/src/plugin.h#L180-L255)):
+([plugin.h L180-L255](https://github.com/logos-co/logos-libp2p-module/blob/8c21539f6e4a1692f1f04abc483d0a0e61868d74/src/plugin.h#L180-L255)):
 peers (`connectPeer`, `connectedPeers`, `pingPeer`), streams, a JSON custom-protocol bridge
 (`mountProtocol`, `protocolRequest{peerId,proto,requestB64,…}` → `{responseB64}`,
-`protocolAcceptStream` polling: [README L148-L194](https://github.com/logos-co/logos-libp2p-module/blob/63275942f125c3fd77d4842e137bea2a8cded665/README.md#L148-L194)),
+`protocolAcceptStream` polling: [README L148-L194](https://github.com/logos-co/logos-libp2p-module/blob/8c21539f6e4a1692f1f04abc483d0a0e61868d74/README.md#L148-L194)),
 gossipsub (`gossipsubPublish(topic, data)`, `gossipsubSubscribe`, `gossipsubNextMessage(topic,
 timeoutMs)` polling), kad DHT, service discovery (`disco*`), peerstore. **Since 1.1.1** `start`
 returns once the node listens and the Kademlia bootstrap continues in the background; call
 `kadWaitBootstrap(timeoutMs)` to wait for it (a timeout fails the call and leaves the bootstrap
 running; `timeoutMs` ≤ 0 means the default 10 s)
-([README L132-L137](https://github.com/logos-co/logos-libp2p-module/blob/63275942f125c3fd77d4842e137bea2a8cded665/README.md#L132-L137)).
+([README L132-L137](https://github.com/logos-co/logos-libp2p-module/blob/8c21539f6e4a1692f1f04abc483d0a0e61868d74/README.md#L132-L137)).
 Push events `gossipsubMessage {topic,data}` and `protocolStream {streamId,proto,peerId}` are
 emitted but still **not declared in the LIDL**, so typed clients get no `on_*` accessor (use
 generic `on(name)`). `delivery_module` with `pluginKadDiscovery` configures and shares this same
@@ -670,7 +679,7 @@ migrate to. The contract surface is the same as `rln_module`'s minus `ensure_mem
   same host must set it there.
 - `libp2p_module` gossipsub events serialise the payload as a JSON string; a non-UTF-8 payload
   appears to throw in `dump()` and be dropped before it is queued or emitted
-  ([callbacks.cpp L175-L196](https://github.com/logos-co/logos-libp2p-module/blob/63275942f125c3fd77d4842e137bea2a8cded665/src/callbacks.cpp#L175-L196)),
+  ([callbacks.cpp L175-L196](https://github.com/logos-co/logos-libp2p-module/blob/8c21539f6e4a1692f1f04abc483d0a0e61868d74/src/callbacks.cpp#L175-L196)),
   unverified; base64 your data.
 - Open: no host-owned delivery lifecycle yet (chat TODO,
   [actions.rs L440-L444](https://github.com/logos-co/logos-chat-module/blob/164f51092824ae5a3b06a6496b199cbeae7a13d1/rust-lib/src/actions.rs#L440-L444));

@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-package-downloader-module@cd3a5049cdad:src/package_downloader_impl.h
-// https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/src/package_downloader_impl.h
+// Extracted by logos-module-atlas from logos-co/logos-package-downloader-module@7a0131ed98e8:src/package_downloader_impl.h
+// https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/src/package_downloader_impl.h
 
 #pragma once
 
@@ -54,6 +54,13 @@ public:
     LogosList getCatalog();
     LogosList getCatalogForRepo(const std::string& repoUrlOrName);
 
+    // The names only Logos publishes under: every package Logos's own index
+    // lists with a release of its own, and each of its apps' `<name>_backend`.
+    // Learned whenever that index is read; turning Logos's catalog off or
+    // removing it with none known reads it first. Saved with the repositories,
+    // and they only grow. Empty until read, and before start().
+    LogosList getLogosNames();
+
     // Download source: the transports downloads may use. "any" (Logos
     // Storage, then HTTP), "logos" (Logos Storage only) or "http" (HTTP only),
     // persisted with the repositories. getCatalog() marks each version the
@@ -104,7 +111,7 @@ public:
     // "stopped" or "running", and stateChanged reports each change.
     //
     // The storage node starts when a download from a logos: url needs it,
-    // which waits up to 90 s for it; so does the next one after a failed start
+    // which waits up to 10 s for it; so does the next one after a failed start
     // or a stop. startStorage(), after start(), brings it up sooner: now, or
     // once storage_module is ready, and again whenever storage_module comes
     // back, until stop(). Refused under "http".

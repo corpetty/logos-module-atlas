@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-bitcoin-wallet-backend@207aca3dcf4d:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-bitcoin-wallet-backend@7de31b9b056e:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/rust-lib/src/glue.rs
 
 pub trait BitcoinWalletBackendModule: Send + Sync + 'static {
     /// CUSTODIAN. Replaces the custodian set, `{ custodians }`: total (`{}` is nobody), unknown

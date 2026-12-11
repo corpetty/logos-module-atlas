@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [key-custody](../../stacks/key-custody.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
+| Catalog version | **0.2.1** (released 2026-12-11) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [keycard_module-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/keycard_module-v0.2.0/keycard_module-0.2.0.lgx) · sha256 `d9dd0a29fefb1eb8…` |
-| Source | [logos-co/logos-keycard-module@b7d385c](https://github.com/logos-co/logos-keycard-module/tree/b7d385c4418ed23795316af297afd9f964d62e9b) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-keycard-module (tag keycard_module-v0.2.0) |
+| Package | [keycard_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/keycard_module-v0.2.1/keycard_module-0.2.1.lgx) · sha256 `0a50e80c72c3022f…` |
+| Source | [logos-co/logos-keycard-module@b810e62](https://github.com/logos-co/logos-keycard-module/tree/b810e623bc93045a1eb3379a94c807a304a70a37) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-keycard-module (tag keycard_module-v0.2.1) |
 | Depends on | — |
 | Required by | [`keycard_ui`](../keycard_ui/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`keycard_module.lidl`](keycard_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-keycard-module/blob/b7d385c4418ed23795316af297afd9f964d62e9b/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-keycard-module/blob/b810e623bc93045a1eb3379a94c807a304a70a37/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/key-custody.md](../../stacks/key-custody.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-keycard-module/blob/b7d385c4418ed23795316af297afd9f964d62e9b/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-keycard-module/blob/b7d385c4418ed23795316af297afd9f964d62e9b/docs/specs.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-keycard-module/blob/b810e623bc93045a1eb3379a94c807a304a70a37/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-keycard-module/blob/b810e623bc93045a1eb3379a94c807a304a70a37/docs/specs.md)
 
 ## API at a glance
 
@@ -39,7 +39,7 @@
 | `unlock_key_result` | `unlock_key_result(job: tstr) -> tstr` | `{ ok, job, key }`, once: the job forgets it. |
 | `cancel_unlock_key` | `cancel_unlock_key(job: tstr) -> tstr` |  |
 | `cards` | `cards() -> tstr` | The readers holding a card, and what each card tells before its PIN: `{ ok, cards: [{ reader, version?, initialized?, keyUid?, secureChannel?, pinRetries?, taproot?, identity?, trustedByPerson?, paired, error?, untrus… |
-| `readers` | `readers() -> tstr` | Every connected reader, empty or not: `{ ok, readers: [{ reader, card }] }`. |
+| `readers` | `readers() -> tstr` | Every connected reader, empty or not, and why there may be none: `{ ok, readers: [{ reader, card }], service, os: { platform, id, idLike, ostree } }`. |
 | `administer` | `administer(params_json: tstr) -> tstr` | Physical card administration; see README for the strict action schema. |
 | `card_groups` | `card_groups() -> tstr` | Remembered cards with local names and their offered accounts: `{ ok, groups: [...] }`. |
 | `account_previews` | `account_previews(accounts_json: tstr) -> tstr` | Public account address previews, in input order; no card access or stored changes. |
@@ -64,5 +64,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["keycard_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-keycard-module/b7d385c4418ed23795316af297afd9f964d62e9b#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install keycard_module --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-keycard-module/b810e623bc93045a1eb3379a94c807a304a70a37#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install keycard_module --version 0.2.1`

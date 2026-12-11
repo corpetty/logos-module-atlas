@@ -1,5 +1,5 @@
 module bitcoind_module {
-  version "0.2.1"
+  version "0.2.2"
   description "Runs a Bitcoin node (Bitcoin Core) in-process and serves the wallet Core's RPC over Logos IPC: per-network config, start, stop, flush, status, rpc and log tail. By default it sends its own transactions over the Tor that comes with Logos (private broadcast), while it syncs directly."
   category "wallet"
   depends []

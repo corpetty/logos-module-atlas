@@ -8,20 +8,20 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.1** (released 2026-11-28) · all: 0.2.1, 0.1.0 |
+| Catalog version | **0.2.2** (released 2026-12-11) · all: 0.2.2, 0.2.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [keystore_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/keystore_module-v0.2.1/keystore_module-0.2.1.lgx) · sha256 `2a4dca90c3e910ae…` |
-| Source | [logos-co/logos-evm-keystore-module@de0b8a1](https://github.com/logos-co/logos-evm-keystore-module/tree/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-evm-keystore-module (tag keystore_module-v0.2.1) |
+| Package | [keystore_module-v0.2.2](https://github.com/logos-co/logos-modules-release/releases/download/keystore_module-v0.2.2/keystore_module-0.2.2.lgx) · sha256 `64014fc458e7f665…` |
+| Source | [logos-co/logos-evm-keystore-module@9b92401](https://github.com/logos-co/logos-evm-keystore-module/tree/9b924019f751a92ef844d7b08ccf2695e3a7e93b) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-keystore-module (tag keystore_module-v0.2.2) |
 | Depends on | — |
 | Required by | [`eth_wallet_backend`](../eth_wallet_backend/README.md), [`evm_keystore_cli`](../evm_keystore_cli/README.md), [`evm_keystore_ui`](../evm_keystore_ui/README.md), [`signer_manager_module`](../signer_manager_module/README.md), [`uniswap_backend`](../uniswap_backend/README.md) |
 
 ## Read these first
 
 1. **Contract** — [`keystore_module.lidl`](keystore_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-keystore-module/blob/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-keystore-module/blob/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-evm-keystore-module/blob/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3/docs/specs.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/docs/specs.md)
 
 ## API at a glance
 
@@ -108,5 +108,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["keystore_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-evm-keystore-module/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install keystore_module --version 0.2.1`
+- Contract from source: `nix build 'github:logos-co/logos-evm-keystore-module/9b924019f751a92ef844d7b08ccf2695e3a7e93b#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install keystore_module --version 0.2.2`

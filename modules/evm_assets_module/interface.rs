@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-evm-assets-module@8d6a71c7a66f:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-evm-assets-module/blob/8d6a71c7a66fc906c8cf967c4c4ce2245da1dcec/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-evm-assets-module@ff48baf8b812:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-evm-assets-module/blob/ff48baf8b812aec3c4a1536ac17e1fa10d3840e6/rust-lib/src/glue.rs
 
 pub trait EvmAssetsModule: Send + Sync + 'static {
     /// Native currency followed by the given ERC-20 descriptors, as asset rows.

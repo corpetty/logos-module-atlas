@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-evm-keystore-module@de0b8a11634c:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-evm-keystore-module/blob/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-evm-keystore-module@9b924019f751:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/rust-lib/src/glue.rs
 
 /// The keystore module's IPC contract. Each non-defaulted method is a callable
 /// module method. Private keys never appear in any signature — only addresses,
@@ -8,8 +8,8 @@ pub trait KeystoreModule: Send + 'static {
     /// Name who holds the three roles: `{ approvers?, custodians?, managers? }` → `{ ok,
     /// approvers, custodians, managers }`. TOTAL — a role the document does not name is held by
     /// nobody — and it takes effect at once, on a module that has been serving the built-in
-    /// defaults (`evm_signer_ui`, `evm_keystore_ui`, `signer_manager_module`) since it loaded. A
-    /// malformed document is refused and the roles in force are left untouched.
+    /// defaults (`evm_signer_ui`, `evm_keystore_ui_backend`, `signer_manager_module`) since it
+    /// loaded. A malformed document is refused and the roles in force are left untouched.
     ///
     /// UNGATED, deliberately and for now: any caller can name itself custodian and then
     /// mutate the keystore. Protecting it is deferred, not refuted — see docs/specs.md.

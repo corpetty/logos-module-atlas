@@ -1,5 +1,5 @@
 module keycard_module {
-  version "0.2.0"
+  version "0.2.1"
   depends []
 
   method signer_info() -> tstr
@@ -13,7 +13,7 @@ module keycard_module {
   method unlock_key_result(job: tstr) -> tstr description "`{ ok, job, key }`, once: the job forgets it."
   method cancel_unlock_key(job: tstr) -> tstr
   method cards() -> tstr description "The readers holding a card, and what each card tells before its PIN:\n`{ ok, cards: [{ reader, version?, initialized?, keyUid?, secureChannel?, pinRetries?, taproot?, identity?, trustedByPerson?, paired, error?, untrusted? }] }`."
-  method readers() -> tstr description "Every connected reader, empty or not: `{ ok, readers: [{ reader, card }] }`."
+  method readers() -> tstr description "Every connected reader, empty or not, and why there may be none:\n`{ ok, readers: [{ reader, card }], service, os: { platform, id, idLike, ostree } }`. `service` is\n`ok`, `not_installed` (Linux: no pcsc-lite on the host), `not_loadable` (Linux: its library doesn't\nload), `not_running` (no pcscd answers) or\n`not_allowed` (pcscd refuses this process: not started from the active desktop session)."
   method administer(params_json: tstr) -> tstr description "Physical card administration; see README for the strict action schema. Secrets are transient."
   method card_groups() -> tstr description "Remembered cards with local names and their offered accounts: `{ ok, groups: [...] }`."
   method account_previews(accounts_json: tstr) -> tstr description "Public account address previews, in input order; no card access or stored changes."

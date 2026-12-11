@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-blockchain/lez-programs@42deec667390:apps/amm/src/AmmUiBackend.rep
-// https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/apps/amm/src/AmmUiBackend.rep
+// Extracted by logos-module-atlas from logos-blockchain/lez-programs@d0db0a27bd59:apps/amm/src/AmmUiBackend.rep
+// https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/amm/src/AmmUiBackend.rep
 
 // QtRO view contract for the AMM UI backend. PROPs auto-sync to every QML
 // replica; SLOTs are the async surface QML calls via logos.watch(...).

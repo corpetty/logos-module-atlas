@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [bitcoin-wallet](../../stacks/bitcoin-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
+| Catalog version | **0.2.1** (released 2026-12-11) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [bitcoin_wallet_core_module-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_core_module-v0.2.0/bitcoin_wallet_core_module-0.2.0.lgx) · sha256 `3d9859412ccb58f5…` |
-| Source | [logos-co/logos-bitcoin-wallet-core-module@e80fa5e](https://github.com/logos-co/logos-bitcoin-wallet-core-module/tree/e80fa5e2b29a91320627333ed7e563a08f442f10) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-bitcoin-wallet-core-module (tag bitcoin_wallet_core_module-v0.2.0) |
+| Package | [bitcoin_wallet_core_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_core_module-v0.2.1/bitcoin_wallet_core_module-0.2.1.lgx) · sha256 `adc9ec5acd176659…` |
+| Source | [logos-co/logos-bitcoin-wallet-core-module@d881553](https://github.com/logos-co/logos-bitcoin-wallet-core-module/tree/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-bitcoin-wallet-core-module (tag bitcoin_wallet_core_module-v0.2.1) |
 | Depends on | [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.0` |
 | Required by | [`bitcoin_wallet_backend`](../bitcoin_wallet_backend/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`bitcoin_wallet_core_module.lidl`](bitcoin_wallet_core_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/bitcoin-wallet.md](../../stacks/bitcoin-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md)
 
 ## API at a glance
 
@@ -62,5 +62,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["bitcoin_wallet_core_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-bitcoin-wallet-core-module/e80fa5e2b29a91320627333ed7e563a08f442f10#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install bitcoin_wallet_core_module --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-bitcoin-wallet-core-module/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install bitcoin_wallet_core_module --version 0.2.1`

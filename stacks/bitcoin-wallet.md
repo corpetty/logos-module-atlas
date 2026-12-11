@@ -1,28 +1,30 @@
 # Bitcoin wallet stack
 
-**Pinned at:** Basecamp 0.4.1 (`eb28eda`); bitcoin_node_module 0.2.0 (`680bda0`), bitcoin_wallet_backend 0.2.0 (`207aca3`), bitcoin_wallet_cli 0.2.0 (`568d3a5`), bitcoin_wallet_core_module 0.2.0 (`e80fa5e`), bitcoin_wallet_ui 0.2.0 (`d73847a`), bitcoind_module 0.2.1 (`12f359e`), bitcoind_ui 0.2.0 (`b2b036a`).
+**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11), catalog index 2026-12-11T18:27Z; bitcoin_node_module 0.2.1 (`536d205`), bitcoin_wallet_backend 0.2.1 (`7de31b9`), bitcoin_wallet_cli 0.2.1 (`6c00ae1`), bitcoin_wallet_core_module 0.2.1 (`d881553`), bitcoin_wallet_ui 0.2.1 (`58d51e9`), bitcoind_module 0.2.2 (`b791c5b`), bitcoind_ui 0.2.1 (`6d45080`).
 
-Seven catalog packages, none bundled in Basecamp 0.4.1, all published to the default catalog on
-2026-11-28 (the first release of each; no 0.1.x was ever published). Every claim below was read at
-the commits in `registry.json`, not at HEAD, and links go to the source at that commit.
+Seven catalog packages, none bundled in Basecamp 0.4.2, all first published to the default catalog
+on 2026-11-28 (no 0.1.x was ever published) and re-released signed on 2026-12-11. On Basecamp
+0.4.2 only `bitcoind_module` and `bitcoind_ui` can be installed from the catalog (§12). Every claim
+below was read at the commits in `registry.json`, not at HEAD, and links go to the source at that
+commit.
 **unverified** or **inferred** marks anything not confirmed in code or not exercised.
 
 The stack meets three other stacks at its edge. Signing, wallet opening and every module's data
 keys go through `signer_manager_module` 0.2.1 (`152c96d`, [key-custody.md](key-custody.md)). The
 person creates and restores accounts in the keys app (`evm_keystore_ui`) and unlocks, allows opens
-and approves sends in the Signer app (`evm_signer_ui` 0.2.1 `4b4b196`, or `evm_signer_cli`
+and approves sends in the Signer app (`evm_signer_ui` 0.2.2 `56c343b`, or `evm_signer_cli`
 headless), both in [evm-wallet.md](evm-wallet.md). Network sources reach Tor through `tor_module`
 0.2.0 (`8a2ff25`, [platform.md](platform.md)). This doc describes those only at the boundary.
 
 | catalog name | repo @ pinned commit |
 |---|---|
-| `bitcoin_wallet_core_module` | [logos-bitcoin-wallet-core-module@e80fa5e](https://github.com/logos-co/logos-bitcoin-wallet-core-module/tree/e80fa5e2b29a91320627333ed7e563a08f442f10) |
-| `bitcoin_wallet_backend` | [logos-bitcoin-wallet-backend@207aca3](https://github.com/logos-co/logos-bitcoin-wallet-backend/tree/207aca3dcf4d51ddbbde990a3efb928cee517b23) |
-| `bitcoin_node_module` | [logos-bitcoin-node-module@680bda0](https://github.com/logos-co/logos-bitcoin-node-module/tree/680bda0715d1da4377354e88aaee5933f292dc87) |
-| `bitcoind_module` | [logos-bitcoind-module@12f359e](https://github.com/logos-co/logos-bitcoind-module/tree/12f359e087bec3a2b113ea6396dbbe263e35bcb5) |
-| `bitcoind_ui` | [logos-bitcoind-ui@b2b036a](https://github.com/logos-co/logos-bitcoind-ui/tree/b2b036a4a1e15118590b30b8cf5a13bff63371d5) |
-| `bitcoin_wallet_ui` | [logos-bitcoin-wallet-ui@d73847a](https://github.com/logos-co/logos-bitcoin-wallet-ui/tree/d73847a771b05c28a3c4a8410ba096b33b5f779d) |
-| `bitcoin_wallet_cli` | [logos-bitcoin-wallet-cli@568d3a5](https://github.com/logos-co/logos-bitcoin-wallet-cli/tree/568d3a5d3f6eaf5734a5f148b6fc5d85b8635484) |
+| `bitcoin_wallet_core_module` | [logos-bitcoin-wallet-core-module@d881553](https://github.com/logos-co/logos-bitcoin-wallet-core-module/tree/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6) |
+| `bitcoin_wallet_backend` | [logos-bitcoin-wallet-backend@7de31b9](https://github.com/logos-co/logos-bitcoin-wallet-backend/tree/7de31b9b056ea17c0feaaa08f9b20e92aff5f930) |
+| `bitcoin_node_module` | [logos-bitcoin-node-module@536d205](https://github.com/logos-co/logos-bitcoin-node-module/tree/536d20583d465df6e5b67985a5ab98d395a7539c) |
+| `bitcoind_module` | [logos-bitcoind-module@b791c5b](https://github.com/logos-co/logos-bitcoind-module/tree/b791c5b3c88d327528dc69135bb9b14428f9307a) |
+| `bitcoind_ui` | [logos-bitcoind-ui@6d45080](https://github.com/logos-co/logos-bitcoind-ui/tree/6d45080af1f1597b35272512b4baa6cf1923756f) |
+| `bitcoin_wallet_ui` | [logos-bitcoin-wallet-ui@58d51e9](https://github.com/logos-co/logos-bitcoin-wallet-ui/tree/58d51e910f4c1c4918e926b2bc469e9bbb83ada8) |
+| `bitcoin_wallet_cli` | [logos-bitcoin-wallet-cli@6c00ae1](https://github.com/logos-co/logos-bitcoin-wallet-cli/tree/6c00ae174f09585b5b2994e6d405abc1cad83581) |
 | (build input) | [logos-bitcoin-core-nix@bcd7a5f](https://github.com/logos-co/logos-bitcoin-core-nix/tree/bcd7a5f353193048bdf375b01d05bad570b2b7c5): Bitcoin Core 31.3 as `libbitcoind_c`, pinned by bitcoind_module's `flake.lock` |
 
 ## 1. Design in one paragraph
@@ -38,12 +40,13 @@ servers) feeds one validated header chain, and every server answer is checked ag
 sees it ([L68-L104][c-readme-authority], [L403-L441][c-readme-checks]).
 `bitcoin_wallet_backend` (Rust) is the coordinator every surface should use: one custodian role,
 a sealed wallet registry, and every send from request to settlement. **Any named module may request
-a send; a person approves it in the Signer app** ([backend README L1-L32][b-readme-roles]).
+a send; a person approves it in the Signer app** ([backend README L1-L34][b-readme-roles]).
 `bitcoin_node_module` (Rust) owns each network's sources, the Tor setting and Kyoto's peer books,
 and answers a route table per role; it carries no wallet traffic ([node README L1-L10][n-readme-top]).
 `bitcoind_module` (C++) runs Bitcoin Core 31.3 in-process and serves an allowlist of its RPC over
-Logos IPC ([bitcoind README L1-L38][d-readme-api]). Surfaces: `bitcoin_wallet_ui` (the app, default
-custodian), `bitcoind_ui` (the node app) and `bitcoin_wallet_cli` (headless relay for `logosctl`).
+Logos IPC ([bitcoind README L1-L38][d-readme-api]). Surfaces: `bitcoin_wallet_ui` (the app, whose
+backend, the core module `bitcoin_wallet_ui_backend`, is the default custodian), `bitcoind_ui` (the
+node app) and `bitcoin_wallet_cli` (headless relay for `logosctl`).
 Unlike the Monero stack, the review step governs **signing**, not only broadcast: nothing in this
 stack can sign.
 
@@ -55,13 +58,14 @@ stack can sign.
 | `bitcoin_wallet_backend` | core / cdylib (Rust) | custodian gate, sealed registry and send records, relays source settings | No; its own data keys for its sealed files | `bitcoin_wallet_core_module ~0.2.0`, `bitcoin_node_module ~0.2.0`; `interface_dependencies` `wallets` (bound to `signer_manager_module` at runtime) |
 | `bitcoin_node_module` | core / cdylib (Rust) | per-network sources, Use Tor for, route table, Kyoto peer books, health probes | No; stores remote-RPC credentials owner-only | `tor_module ~0.2.0`; optional `bitcoind_module ~0.2.0` |
 | `bitcoind_module` | core / universal (C++) | Bitcoin Core 31.3 in-process: config, start/stop, status, `rpc()` allowlist, log | No (`-disablewallet`) | none; optional `tor_module ~0.2.0` |
-| `bitcoin_wallet_ui` | ui_qml | the wallet app; default custodian; uses `wallets.unlock`, `evm.signing.approve`, `evm.accounts.manage`, `tor.manage`, `bitcoin.node.configure` | No (no signing secret crosses its `.rep`) | `bitcoin_wallet_backend ~0.2.0`, `signer_manager_module ~0.2.0` |
-| `bitcoind_ui` | ui_qml | node manager; provides `bitcoin.node.configure` (handoff) | No | `bitcoind_module ~0.2.0` |
+| `bitcoin_wallet_ui` | ui_qml, `"backend": "module"` | the wallet app; its backend `bitcoin_wallet_ui_backend` is the default custodian and asks, through `intents_module`, for `wallets.unlock`, `evm.signing.approve`, `evm.accounts.manage`, `tor.manage`, `bitcoin.node.configure` | No (no signing secret crosses its `.rep`) | `bitcoin_wallet_backend ~0.2.1`, `signer_manager_module ~0.2.0`; `interface_dependencies` `intents` |
+| `bitcoind_ui` | ui_qml, `"backend": "module"` | node manager; provides `bitcoin.node.configure` (handoff), answered only by its backend `bitcoind_ui_backend` through `intents_module` | No | `bitcoind_module ~0.2.0`; `interface_dependencies` `intents` |
 | `bitcoin_wallet_cli` | core / cdylib (Rust) | headless relay of backend methods for `logosctl`; `prompt` events for sends awaiting approval | No; never handles a password | `bitcoin_wallet_backend ~0.2.0` |
 
 Every range resolves against the catalog (`signer_manager_module` is 0.2.1, `bitcoind_module`
-0.2.1, the rest 0.2.0). The derived `.lidl` of the Rust modules prints `depends []` although
-`metadata.json` declares dependencies. Two calls are **not declared**: the core calls
+0.2.2, the rest 0.2.1), though on Basecamp 0.4.2 an unsigned match blocks the install (§12). The
+derived `.lidl` of the Rust modules prints `depends []` although `metadata.json` declares
+dependencies. Two calls are **not declared**: the core calls
 `bitcoin_node_module` (`route_table`, `report_peers`, `source_credentials`) and `bitcoind_module`
 (`rpc`) by name ([core glue.rs L420-L486][c-glue-ipc]), and the backend reaches the signer manager
 only through `interface_dependencies` ([glue.rs L243-L246][b-glue-manager]). See §8 for what that
@@ -71,7 +75,7 @@ means under `--access-policy enforce`.
 
 ```mermaid
 flowchart LR
-  WUI["bitcoin_wallet_ui (ui_qml)<br/>default custodian"] -->|lp calls| BE["bitcoin_wallet_backend<br/>custodian gate, registry, sends"]
+  WUI["bitcoin_wallet_ui (ui_qml)<br/>its backend bitcoin_wallet_ui_backend<br/>is the default custodian"] -->|"lp calls (from the backend)"| BE["bitcoin_wallet_backend<br/>custodian gate, registry, sends"]
   CLI["bitcoin_wallet_cli"] -->|"as itself (custodian once enrolled)"| BE
   X["another module"] -->|"request_send, reads"| BE
   X -.->|"ungated: build_send, close_wallet, reads"| CORE
@@ -83,9 +87,9 @@ flowchart LR
   WUI -->|"roster, wallets"| SM
   SM --> SIG["keystore_module / Keycard signers"]
   SUI["evm_signer_ui (Signer app)<br/>approver"] -->|"approve, approve_access"| SM
-  WUI -.->|"intents wallets.unlock, evm.signing.approve"| SUI
-  WUI -.->|"intent evm.accounts.manage"| KUI["evm_keystore_ui (keys app)"]
-  WUI -.->|"intent bitcoin.node.configure"| DUI["bitcoind_ui (ui_qml)"]
+  WUI -.->|"intents via intents_module: wallets.unlock, evm.signing.approve"| SUI
+  WUI -.->|"intent via intents_module: evm.accounts.manage"| KUI["evm_keystore_ui (keys app)"]
+  WUI -.->|"intent via intents_module: bitcoin.node.configure"| DUI["bitcoind_ui (ui_qml)"]
   DUI --> BD["bitcoind_module<br/>Bitcoin Core 31.3 in-process"]
   CORE -->|"rpc() over IPC (your node in Logos)"| BD
   NODE -->|"local_node: status()"| BD
@@ -107,7 +111,7 @@ harvests peers.
 | Signing password, device PIN | typed in the Signer app | no module in this stack ([UI README L297-L303][u-readme-secrets]) |
 | Account descriptors and xpub | the core's memory while the wallet is open; on disk only inside the encrypted database (a `strings` scan of the files finds none, [core README L977-L992][c-readme-spike4]) | the backend through the core's `descriptors()`; custodians through the backend's `descriptors()` (a call result, never an event). They reveal the wallet's whole history |
 | Wallet database key | the core's memory; derived by the signer manager as `HKDF(seed key, module ‖ scope ‖ generation)` with scope `wallet/<roster key>` | only the core: `data_key` answers the caller's own keys ([core README L28-L35][c-readme-storage], [signer manager specs L224-L262][sm-specs-wallets]) |
-| Backend's sealed files (`wallets.sealed.json`, `sends.sealed.json`) | keys from `data_key` scopes `wallets` and `sends` | only the backend ([backend README L125-L151][b-readme-data]) |
+| Backend's sealed files (`wallets.sealed.json`, `sends.sealed.json`) | keys from `data_key` scopes `wallets` and `sends` | only the backend ([backend README L138-L164][b-readme-data]) |
 | Remote node RPC username and password | `bitcoin_sources.json`, owner-only | only the core (`source_credentials`); `get_sources` says `hasCredentials` ([node README L46-L48][n-readme-sources]) |
 | Core RPC cookie | `.cookie` in the network's data directory, owner-only, only while `exposeRpc` is on | any program running as the user ([bitcoind README L270-L285][d-readme-expose]) |
 
@@ -118,12 +122,13 @@ when the manager restarts or the wallet is opened again ([L1027-L1028][c-readme-
 
 ## 5. What is gated, and by what
 
-**Capabilities: none.** Every module in this stack declares `"capabilities": []` and none checks
-`capability_module`. **Inter-module access policy:** Basecamp 0.4.0's `--access-policy` is still
-**off by default**, so any loaded module may call any other
-([Basecamp README L421-L464][bc-policy]). The gates below are the modules' own checks of the
-host-pushed caller (`logos_rust_sdk::current_caller()`). Gated methods refuse the host anchor
-(`logosctl`) unless a test-only `callers.json` sets `allowHost`; ungated methods and
+**Capabilities: none.** Every core module in this stack declares `"capabilities": []`, the two
+apps declare none, and none checks `capability_module`. **Inter-module access policy:** Basecamp
+0.4.2's `--access-policy` is still **off by default**, so any loaded module may call any other
+([Basecamp README L439-L482][bc-policy]). An app's backend running as a core module is the
+exception: only its own view and `intents_module` may call it. The gates below are the modules'
+own checks of the host-pushed caller (`logos_rust_sdk::current_caller()`). Gated methods refuse the
+host anchor (`logosctl`) unless a test-only `callers.json` sets `allowHost`; ungated methods and
 `bitcoind_module` answer it.
 
 **Human approval** is the real boundary. Two things need a person in the Signer app:
@@ -140,18 +145,29 @@ host-pushed caller (`logos_rust_sdk::current_caller()`). Gated methods refuse th
 | backend only (`bitcoin_wallet_backend`) | jobs `sign_and_broadcast`, `cancel_send`, `abandon_send`, `set_birthday`, `set_gap_limit`; `addresses`, `set_address_label`, `descriptors`, `clear_suspect`, `reload_routes` |
 | **anyone** | jobs `open_wallet`, `close_wallet`, `build_send`, `bump_fee`, `rebroadcast`; `status`, `balance`, `next_address`, `current_address`, `utxos`, `history`, `fee_rates`, `address_valid`, `sources_status`, `exposure`, `preview`, `list_wallets`, job reads (with the receipt) |
 
-**Backend gate** ([gate.rs L132-L198][b-gate]). Refusals are exactly `{"ok":false,"error":"not authorized"}`.
+**Backend gate** ([gate.rs L162-L228][b-gate]). Refusals are exactly `{"ok":false,"error":"not authorized"}`.
 
 | gate | methods | default holders |
 |---|---|---|
-| custodian | `configure`, `set_active_network`, `open_wallet`, `close_wallet`, `descriptors`, `set_birthday`, `set_gap_limit`, `receive_addresses`, `set_address_label`, `set_sources`, `set_source`, `set_proxy`, `set_tor_use`, `set_local_sends`, `set_own_peers`, `peer_list`, `clear_suspect`, `rebroadcast`, `abandon_send` | `["bitcoin_wallet_ui"]` |
+| custodian | `configure`, `set_active_network`, `open_wallet`, `close_wallet`, `descriptors`, `set_birthday`, `set_gap_limit`, `receive_addresses`, `set_address_label`, `set_sources`, `set_source`, `set_proxy`, `set_tor_use`, `set_local_sends`, `set_own_peers`, `peer_list`, `clear_suspect`, `rebroadcast`, `abandon_send` | `["bitcoin_wallet_ui_backend"]` |
 | any named module | `request_send`, `request_fee_bump` | — |
 | the requester or a custodian | `cancel_send` (an unknown id is refused like a foreign one, so ids can't be probed) | — |
 | ungated | `caller_identity`, `list_networks`, `list_wallets`, `job_status`, `wallet_status`, `balances`, `history`, `receive_address`, `current_address`, `fee_rates`, `address_valid`, `format_btc`, `parse_btc`, `sources`, `source_health`, `probe`, `exposure`, `send_status`, `list_sends` | — |
 
 `configure` is **custodian-only** here (in the Monero backend it is ungated), total (`{}` leaves
 nobody), refuses unknown keys and is saved to `roles.json`; an unreadable `roles.json` means
-nobody. There is no approver role ([backend README L12-L32][b-readme-roles]).
+nobody. There is no approver role ([backend README L12-L34][b-readme-roles]).
+
+**Since 0.2.1 the default custodian is the app's backend, not its view.** The wallet app runs its
+backend as the core module `bitcoin_wallet_ui_backend`, which calls as itself; `bitcoin_wallet_ui`
+is now refused like any other caller. A `roles.json` saved by 0.2.0 names `bitcoin_wallet_ui`; 0.2.1
+reads that entry as `bitcoin_wallet_ui_backend` and logs the file's path until the file is edited
+or `configure` rewrites it ([gate.rs L6-L12, L119-L143][b-gate-roles], [backend README
+L36-L45][b-readme-upgrade]). Backend 0.2.0 refuses the 0.2.1 app's custodian calls (its reads still
+work), which is why the app needs `~0.2.1` ([UI README L318-L331][u-readme-backend]). On Basecamp
+0.4.2 a package under an app's `<name>_backend` name installs only if a Logos key signed it
+([#643](https://github.com/logos-co/logos-basecamp/pull/643)), so an unsigned package can no
+longer take the custodian's name (read from the release notes, not run).
 
 **Node module gate** ([gate.rs L1-L62][n-gate], [glue.rs L141-L217][n-glue-gate]): reads are open
 (`get_sources`, `source_health`, `probe`, `peer_list`, `local_node`, `config_status`); every change
@@ -203,16 +219,16 @@ All backend methods return a **JSON string** `{ "ok": true, … }` or `{ "ok": f
 Amounts are decimal strings of satoshis, each with a `…Btc` twin; `format_btc` and `parse_btc` are
 exact and refuse more than 8 decimals. Long operations answer a backend `jobId` (`job_status`); the
 core's receipts never leave the backend. A busy core answers empty amounts, **never zero**
-([backend README L190-L220][b-readme-else]). Full signatures: [backend glue.rs L27-L153][b-glue-trait].
+([backend README L203-L233][b-readme-else]). Full signatures: [backend glue.rs L27-L153][b-glue-trait].
 
 **Networks.** `mainnet`, `testnet4`, `signet`, and `regtest` when the backend, core and node module
 each hold a `regtest.json`. The backend's active network **defaults to `mainnet`**
 ([glue.rs L478-L481][b-glue-default]) and persists in `settings.json`. `set_active_network` is
 custodian-only, refused with `wallet_open`, `send_open` or `busy`, and queued while a close settles
-([backend README L153-L159][b-readme-switch]).
+([backend README L166-L172][b-readme-switch]).
 
 **Create / restore.** Not in this stack. Accounts are created and restored in the keys app
-(`evm_keystore_ui`, which the wallet app raises with `evm.accounts.manage`); device accounts come
+(`evm_keystore_ui`, which the wallet app asks for with `evm.accounts.manage`); device accounts come
 from the Keycard signers. Families: `bitcoin` (native segwit, `wpkh`) and `bitcoin_taproot` (`tr`).
 What a restore needs here is a **birthday**: `open_wallet`'s `birthday` (a height, or `YYYY-MM-DD`
 mapped to a height 288 blocks below), else one kept from an earlier open, else the family's
@@ -221,14 +237,14 @@ is the only place it is kept ([core README L40-L52][c-readme-birthday]). `set_bi
 { height })` (custodian, a job) sets one later and rescans. `gapLimit` (20 to 1000, default 20)
 sets how far past the last used address scans look; `set_gap_limit` changes it.
 
-**Open** ([backend README L34-L74][b-readme-open], [core README L11-L27][c-readme-open]):
+**Open** ([backend README L47-L87][b-readme-open], [core README L11-L27][c-readme-open]):
 1. `open_wallet({ group? | family?, network?, birthday?, gapLimit?, label? })` (custodian) →
    `{ ok, jobId }`. Refused while a wallet is open. The backend tells the node module the wallet is
    open (`set_wallet_open`), which locks that network's source settings until it closes.
 2. The core calls `request_open`; `wallet_status` shows `state: "awaiting_open"` and
-   `openHandle: "sma_…"`. The app raises `wallets.unlock` with `{ openHandle }`
-   ([QML L713][u-qml-unlock]); the Signer app unlocks the wallet if needed, then asks the person to
-   allow the open.
+   `openHandle: "sma_…"`. The app's backend asks for `wallets.unlock` with `{ openHandle }` through
+   `intents_module` ([app backend L1280-L1283][u-be-unlock]); the Signer app unlocks the wallet if
+   needed, then asks the person to allow the open.
 3. On consent the core fetches `{ group, family, chain, network, external, internal, fingerprint, seed }`,
    asks `data_key` for its database key, opens or creates the database, and runs a full scan.
    `job_status` → `{ group, family, network, created, reset, fingerprint, birthday, needsBirthday, gapLimit }`.
@@ -255,7 +271,7 @@ confirmed|waiting|unchecked|pending|sent|replaced`. **Kyoto has no mempool view*
 incoming payment shows as `pending` only from a history server (an Electrum server with History on)
 or your node ([core README L296-L304][c-readme-kyoto-bcast]).
 
-**Send** ([backend README L76-L123][b-readme-sends], [core README L460-L492][c-readme-sends],
+**Send** ([backend README L89-L136][b-readme-sends], [core README L460-L492][c-readme-sends],
 [sign_and_broadcast engine.rs L963-L1073][c-engine-sign]):
 1. `request_send({ recipients: [{ address, amountSat | amountBtc }], feeRate? | target?, sendMax?, smallChangeToFee? })`
    (any named module; 1 to 100 recipients; an address may be a BIP21 URI; `target` is `fast`,
@@ -263,8 +279,11 @@ or your node ([core README L296-L304][c-readme-kyoto-bcast]).
 2. `preparing`: the core builds an unsigned PSBT from confirmed coins only and locks its inputs.
    Amounts below the address's dust limit fail with code `dust` (`address_valid`'s `dustSat`).
 3. `awaiting_approval`: `send_status` carries `approvalHandle: "smh_…"` and a `summary` (recipients,
-   change, fee, total, warnings). The app raises `evm.signing.approve` with `{ handle }`
-   ([QML L740][u-qml-approve]).
+   change, fee, total, warnings). The app's backend asks for `evm.signing.approve` with `{ handle }`
+   through `intents_module` ([app backend L1290-L1293][u-be-approve]). Basecamp puts such an ask in
+   front of the person at once only just after a click in the app, so one that follows the slow
+   open or build may wait unseen until Ask again; the Signer app also shows the open and the send
+   itself ([UI README L355-L366][u-readme-intents]).
 4. `committing`: the core collects the signed PSBT, checks the unsigned transaction is the one it
    built, verifies every signature over sighashes it computes itself, finalizes, stores the record as
    `broadcasting`, then broadcasts through the `broadcast` role.
@@ -305,7 +324,7 @@ Peer lists are compiled in, unsigned and marked provisional ([L208-L226][n-readm
 - `none`: everything direct; `tor_module` is never asked.
 
 The app asks once per network before the first account there; the backend does not enforce that, and
-the 0.2.0 CLI cannot call `set_tor_use`. Your own node at an address keeps its own Tor switch in every
+the 0.2.1 CLI cannot call `set_tor_use`. Your own node at an address keeps its own Tor switch in every
 mode; a server on your own network is always reached directly.
 
 **Claim: "fail-closed: a source routed through Tor never falls back to a direct connection."**
@@ -360,8 +379,10 @@ relay them. Additions only, so the generated clients still load.
 Under `--access-policy enforce` the undeclared calls in §2 (core → node module and `bitcoind_module`,
 backend → signer manager) would be refused by the rule "a module may only call the modules it
 declares as dependencies" (**inferred**, not exercised): the core would get no routes and fail closed,
-and the backend would never open its sealed files. Basecamp's own `ui_qml` limitation under `enforce`
-applies too ([Basecamp README L456-L464][bc-policy]).
+and the backend would never open its sealed files. Basecamp's own limitations under `enforce` apply
+too: views are not in the derived allow-list, and for an app whose backend is a core module (both
+apps here) the derived rule for `<app>_backend` drops the view until it connects
+([Basecamp README L473-L482][bc-policy]).
 
 ## 9. Platforms
 
@@ -383,8 +404,9 @@ methods take and return `tstr`, so a JSON document arrives double-encoded. Check
 
 **metadata.json.** `"dependencies": [{"name": "bitcoin_wallet_backend", "version": "~0.2.0"}]`
 pulls the core, the node module, `signer_manager_module`, `keystore_module` and `tor_module`. It
-does **not** pull `bitcoin_wallet_ui` (the default custodian), the Signer app or the keys app:
-without the Signer app nobody can allow an open or approve a send. See
+does **not** pull `bitcoin_wallet_ui` (whose backend is the default custodian), the Signer app or
+the keys app: without the Signer app nobody can allow an open or approve a send. On Basecamp 0.4.2
+this dependency cannot be installed from the catalog yet (§12). See
 [guides/calling-official-modules.md](../guides/calling-official-modules.md) and
 [guides/compatibility.md](../guides/compatibility.md).
 
@@ -403,9 +425,13 @@ first unused address again (`fresh: false`), so a module minting one address per
 limit after 20 unpaid invoices. Under Kyoto alone you see a payment only once it confirms.
 
 **Sending.** `request_send(…)`, then follow `send_status` or `send_status_changed`. At
-`awaiting_approval`, raise `evm.signing.approve` with `{ handle: approvalHandle }` from your ui_qml
-(declare `"uses": [{"intent": "evm.signing.approve"}]`), or rely on the Signer app, which claims the
-head of its queue itself while it is loaded ([evm_signer_ui backend L259, L378-L396][su-autoack]).
+`awaiting_approval`, ask for `evm.signing.approve` with `{ handle: approvalHandle }` through
+`intents_module` (`request`, then `result` or the `settled` event) from your app's backend, and
+declare `"uses": [{"intent": "evm.signing.approve"}]`, as the Bitcoin wallet app 0.2.1 does. The
+Signer app 0.2.2 answers only from its backend through `intents_module`: its view no longer answers
+Basecamp's QML intent path, so a view's `logos.request` gets no answer from it (read from the
+source, not run). Or rely on the Signer app, which claims the head of its queue itself while its
+backend is loaded ([evm_signer_ui backend L284, L502-L522][su-autoack]).
 Expect `send sN is still open: one send at a time per wallet` ([sends.rs L405-L417][b-sends-one])
 when the person is mid-send. You may `cancel_send` only your own requests
 ([glue.rs L1534-L1600][b-glue-send]). Treat `unknown` as possibly broadcast; never resend from other
@@ -448,8 +474,37 @@ catalog on 2026-11-28: about seven weeks from new repository to catalog. The Zca
 `logos-bitcoin-core-nix` (the build input above), `logos-bitcoin-peer-list` (the crawler that writes
 the compiled-in peer lists), `logos-bitcoin-privacy-tests` and `logos-bitcoin-windows-tests`.
 
+On 2026-12-11 all seven were re-released, signed with Logos's new key: 0.2.1, and 0.2.2 for
+`bitcoind_module`. The node module, the CLI and `bitcoind_module` change only their version number,
+so that the release could be signed; the core also refreshes two crates in its lock for RustSec
+advisories. The backend admits the app's backend instead of its view (§5). Both apps run their
+backend as a core module, ask for or answer intents only through `intents_module`, and fit a
+phone's width; they build with logos-module-builder 0.4.0 (`c1572d8`), the other five with
+`76f0a7e`.
+
 ## 12. Known gaps and gotchas
 
+- **Basecamp 0.4.2 installs only `bitcoind_module` and `bitcoind_ui` from the catalog.** 0.4.2
+  installs a package under a Logos name only if Logos signed it, dependencies included
+  ([#643](https://github.com/logos-co/logos-basecamp/pull/643),
+  [installer-common#23](https://github.com/logos-co/basecamp-installer-common/pull/23)). All seven
+  releases are signed, but `bitcoin_node_module` needs `tor_module ~0.2.0` and the core needs
+  `signer_manager_module ~0.2.0`, whose only releases (`tor_module` 0.2.0, `signer_manager_module`
+  0.2.1) are unsigned; so the backend, the CLI and the wallet app cannot be installed either. The
+  Signer app 0.2.2 and the keys app 0.2.1 need `signer_manager_module ~0.2.2`, which the catalog
+  doesn't have. Until those are re-released signed, 0.4.2 installs the wallet only as a developer
+  build (`nix run .#bin-bundle-dir-dev-portable` at tag 0.4.2, with its own data folder), which
+  installs such packages whoever signed them. `bitcoind_module` installed without `tor_module`
+  starts with private broadcast `unavailable`, so `rpc("sendrawtransaction")` goes out the ordinary
+  way (**inferred**). Read from the index and source, not run. Neither app calls
+  `Qt.openUrlExternally` or loads native code through a qmldir, so 0.4.2's other app limits change
+  nothing here.
+- **Upgrade the apps together.** The wallet app 0.2.1 needs backend 0.2.1, and its asks go only
+  through `intents_module`: providers that still answer only on Basecamp's QML intent path, such
+  as the Signer app 0.2.1 and `tor_ui` 0.2.0 (the catalog's only Tor app), don't answer it
+  ([UI README L355-L366][u-readme-intents]). `bitcoind_ui` 0.2.1 answers `bitcoin.node.configure`
+  only from its backend, so an app asking from its view gets no answer
+  ([bitcoind_ui README L87-L91][du-readme-intents]).
 - **The person, not the role gate, is the boundary.** The core's `open_wallet`, `close_wallet`
   and `build_send` are ungated, `bitcoind_module` has no gate, the CLI is a confused deputy once
   enrolled, and the signer manager's `configure` is ungated. Nothing here signs without a person
@@ -469,74 +524,80 @@ the compiled-in peer lists), `logos-bitcoin-privacy-tests` and `logos-bitcoin-wi
   the same machine ([bitcoind_ui README L56-L59][du-readme-expose]).
 - Upstream wording lags the code: the core and backend READMEs still name the keys app's
   `keystore.accounts.open` intent for opens, and `bitcoin_wallet_ui`'s catalog description says the
-  keystore handles "opening approval"; the app at `d73847a` raises the Signer app's
-  `wallets.unlock` with `{ openHandle }` ([UI README L38-L42][u-readme-open]).
+  keystore handles "opening approval"; the app at `58d51e9` asks for the Signer app's
+  `wallets.unlock` with `{ openHandle }` ([UI README L38-L42][u-readme-open]), from its backend
+  through `intents_module`.
 - Open: whether Basecamp loads the Signer app's backend (and so its auto-claim) before the person
   opens it; whether a remote `rpc` node operator can link the blocks the wallet reads to it.
 
 ## References (pinned)
 
-[c-readme-open]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md#L3-L27
-[c-readme-storage]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md#L28-L35
-[c-readme-birthday]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md#L40-L58
-[c-readme-authority]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md#L68-L104
-[c-readme-kyoto-tor]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md#L204-L233
-[c-readme-kyoto-bcast]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md#L296-L304
-[c-readme-checks]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md#L403-L458
-[c-readme-sends]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md#L460-L492
-[c-readme-api]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md#L494-L534
-[c-readme-callers]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md#L545-L548
-[c-readme-spike4]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md#L977-L992
-[c-readme-notyet]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md#L1015-L1030
-[c-gate]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/rust-lib/src/gate.rs#L1-L49
-[c-backend-only]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/rust-lib/src/engine.rs#L57-L59
-[c-glue-gate]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/rust-lib/src/glue.rs#L113-L235
-[c-glue-ipc]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/rust-lib/src/glue.rs#L420-L486
-[c-manager]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/rust-lib/src/manager.rs#L57-L134
-[c-engine-build]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/rust-lib/src/engine.rs#L926-L1214
-[c-engine-sign]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/rust-lib/src/engine.rs#L963-L1073
-[c-preview]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/rust-lib/src/send.rs#L168-L215
-[c-routes-down]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/rust-lib/src/routes.rs#L261-L300
-[b-readme-roles]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/README.md#L1-L32
-[b-readme-open]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/README.md#L34-L74
-[b-readme-sends]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/README.md#L76-L123
-[b-readme-data]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/README.md#L125-L151
-[b-readme-switch]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/README.md#L153-L159
-[b-readme-else]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/README.md#L190-L220
-[b-gate]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/rust-lib/src/gate.rs#L132-L198
-[b-glue-trait]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/rust-lib/src/glue.rs#L27-L153
-[b-glue-manager]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/rust-lib/src/glue.rs#L243-L246
-[b-glue-default]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/rust-lib/src/glue.rs#L478-L481
-[b-glue-send]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/rust-lib/src/glue.rs#L1534-L1600
-[b-sends-one]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/rust-lib/src/sends.rs#L405-L417
-[n-readme-top]: https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/README.md#L1-L10
-[n-readme-sources]: https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/README.md#L12-L56
-[n-readme-defaults]: https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/README.md#L58-L88
-[n-readme-toruse]: https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/README.md#L122-L152
-[n-readme-sends]: https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/README.md#L154-L171
-[n-readme-peers]: https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/README.md#L208-L226
-[n-gate]: https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/rust-lib/src/gate.rs#L1-L62
-[n-glue-gate]: https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/rust-lib/src/glue.rs#L141-L217
-[n-store-default]: https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/rust-lib/src/store.rs#L105-L107
-[n-unrouted]: https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/rust-lib/src/node.rs#L320-L333
-[d-readme-api]: https://github.com/logos-co/logos-bitcoind-module/blob/12f359e087bec3a2b113ea6396dbbe263e35bcb5/README.md#L1-L38
-[d-readme-private]: https://github.com/logos-co/logos-bitcoind-module/blob/12f359e087bec3a2b113ea6396dbbe263e35bcb5/README.md#L79-L210
-[d-readme-lost]: https://github.com/logos-co/logos-bitcoind-module/blob/12f359e087bec3a2b113ea6396dbbe263e35bcb5/README.md#L240-L264
-[d-readme-expose]: https://github.com/logos-co/logos-bitcoind-module/blob/12f359e087bec3a2b113ea6396dbbe263e35bcb5/README.md#L270-L285
-[d-impl-rpc]: https://github.com/logos-co/logos-bitcoind-module/blob/12f359e087bec3a2b113ea6396dbbe263e35bcb5/src/bitcoind_module_impl.h#L70-L74
-[d-allowlist]: https://github.com/logos-co/logos-bitcoind-module/blob/12f359e087bec3a2b113ea6396dbbe263e35bcb5/src/rpc_allowlist.h#L1-L33
-[du-readme-disk]: https://github.com/logos-co/logos-bitcoind-ui/blob/b2b036a4a1e15118590b30b8cf5a13bff63371d5/README.md#L42-L44
-[du-readme-expose]: https://github.com/logos-co/logos-bitcoind-ui/blob/b2b036a4a1e15118590b30b8cf5a13bff63371d5/README.md#L56-L59
-[u-readme-open]: https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/d73847a771b05c28a3c4a8410ba096b33b5f779d/README.md#L38-L42
-[u-readme-secrets]: https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/d73847a771b05c28a3c4a8410ba096b33b5f779d/README.md#L297-L303
-[u-qml-unlock]: https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/d73847a771b05c28a3c4a8410ba096b33b5f779d/qml/BitcoinWalletView.qml#L713
-[u-qml-approve]: https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/d73847a771b05c28a3c4a8410ba096b33b5f779d/qml/BitcoinWalletView.qml#L740
-[l-glue-open]: https://github.com/logos-co/logos-bitcoin-wallet-cli/blob/568d3a5d3f6eaf5734a5f148b6fc5d85b8635484/rust-lib/src/glue.rs#L280-L300
+[c-readme-open]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L3-L27
+[c-readme-storage]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L28-L35
+[c-readme-birthday]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L40-L58
+[c-readme-authority]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L68-L104
+[c-readme-kyoto-tor]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L204-L233
+[c-readme-kyoto-bcast]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L296-L304
+[c-readme-checks]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L403-L458
+[c-readme-sends]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L460-L492
+[c-readme-api]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L494-L534
+[c-readme-callers]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L545-L548
+[c-readme-spike4]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L977-L992
+[c-readme-notyet]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L1015-L1030
+[c-gate]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/gate.rs#L1-L49
+[c-backend-only]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/engine.rs#L57-L59
+[c-glue-gate]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/glue.rs#L113-L235
+[c-glue-ipc]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/glue.rs#L420-L486
+[c-manager]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/manager.rs#L57-L134
+[c-engine-build]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/engine.rs#L926-L1214
+[c-engine-sign]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/engine.rs#L963-L1073
+[c-preview]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/send.rs#L168-L215
+[c-routes-down]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/routes.rs#L261-L300
+[b-readme-roles]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/README.md#L1-L34
+[b-readme-upgrade]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/README.md#L36-L45
+[b-readme-open]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/README.md#L47-L87
+[b-readme-sends]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/README.md#L89-L136
+[b-readme-data]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/README.md#L138-L164
+[b-readme-switch]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/README.md#L166-L172
+[b-readme-else]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/README.md#L203-L233
+[b-gate]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/rust-lib/src/gate.rs#L162-L228
+[b-gate-roles]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/rust-lib/src/gate.rs#L6-L143
+[b-glue-trait]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/rust-lib/src/glue.rs#L27-L153
+[b-glue-manager]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/rust-lib/src/glue.rs#L243-L246
+[b-glue-default]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/rust-lib/src/glue.rs#L478-L481
+[b-glue-send]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/rust-lib/src/glue.rs#L1534-L1600
+[b-sends-one]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/rust-lib/src/sends.rs#L405-L417
+[n-readme-top]: https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/README.md#L1-L10
+[n-readme-sources]: https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/README.md#L12-L56
+[n-readme-defaults]: https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/README.md#L58-L88
+[n-readme-toruse]: https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/README.md#L122-L152
+[n-readme-sends]: https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/README.md#L154-L171
+[n-readme-peers]: https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/README.md#L208-L226
+[n-gate]: https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/rust-lib/src/gate.rs#L1-L62
+[n-glue-gate]: https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/rust-lib/src/glue.rs#L141-L217
+[n-store-default]: https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/rust-lib/src/store.rs#L105-L107
+[n-unrouted]: https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/rust-lib/src/node.rs#L320-L333
+[d-readme-api]: https://github.com/logos-co/logos-bitcoind-module/blob/b791c5b3c88d327528dc69135bb9b14428f9307a/README.md#L1-L38
+[d-readme-private]: https://github.com/logos-co/logos-bitcoind-module/blob/b791c5b3c88d327528dc69135bb9b14428f9307a/README.md#L79-L210
+[d-readme-lost]: https://github.com/logos-co/logos-bitcoind-module/blob/b791c5b3c88d327528dc69135bb9b14428f9307a/README.md#L240-L264
+[d-readme-expose]: https://github.com/logos-co/logos-bitcoind-module/blob/b791c5b3c88d327528dc69135bb9b14428f9307a/README.md#L270-L285
+[d-impl-rpc]: https://github.com/logos-co/logos-bitcoind-module/blob/b791c5b3c88d327528dc69135bb9b14428f9307a/src/bitcoind_module_impl.h#L70-L74
+[d-allowlist]: https://github.com/logos-co/logos-bitcoind-module/blob/b791c5b3c88d327528dc69135bb9b14428f9307a/src/rpc_allowlist.h#L1-L33
+[du-readme-disk]: https://github.com/logos-co/logos-bitcoind-ui/blob/6d45080af1f1597b35272512b4baa6cf1923756f/README.md#L42-L44
+[du-readme-expose]: https://github.com/logos-co/logos-bitcoind-ui/blob/6d45080af1f1597b35272512b4baa6cf1923756f/README.md#L56-L59
+[du-readme-intents]: https://github.com/logos-co/logos-bitcoind-ui/blob/6d45080af1f1597b35272512b4baa6cf1923756f/README.md#L87-L91
+[u-readme-open]: https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/README.md#L38-L42
+[u-readme-secrets]: https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/README.md#L297-L303
+[u-readme-backend]: https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/README.md#L318-L331
+[u-readme-intents]: https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/README.md#L355-L366
+[u-be-unlock]: https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/src/bitcoin_wallet_ui_backend.cpp#L1280-L1283
+[u-be-approve]: https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/src/bitcoin_wallet_ui_backend.cpp#L1290-L1293
+[l-glue-open]: https://github.com/logos-co/logos-bitcoin-wallet-cli/blob/6c00ae174f09585b5b2994e6d405abc1cad83581/rust-lib/src/glue.rs#L280-L300
 [sm-specs-flow]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L17-L49
 [sm-specs-configure]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L71-L90
 [sm-specs-psbt]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L191-L222
 [sm-specs-wallets]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L224-L262
 [sm-specs-terms]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L345-L359
 [sm-psbt]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/psbt.rs#L232-L287
-[su-autoack]: https://github.com/logos-co/logos-evm-signer-ui/blob/4b4b196b7b9750a04bdf6f9c012bd29f2ba5fa3b/src/evm_signer_ui_backend.cpp#L259-L396
-[bc-policy]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/README.md#L421-L464
+[su-autoack]: https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/src/evm_signer_ui_backend.cpp#L284-L522
+[bc-policy]: https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/README.md#L439-L482

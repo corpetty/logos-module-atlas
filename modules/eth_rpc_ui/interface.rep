@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-eth-rpc-ui@37338abc43f3:src/eth_rpc_ui.rep
-// https://github.com/logos-co/logos-eth-rpc-ui/blob/37338abc43f3ed7ce6741a7b25c1546f9d13b684/src/eth_rpc_ui.rep
+// Extracted by logos-module-atlas from logos-co/logos-eth-rpc-ui@97cf673ac27d:src/eth_rpc_ui.rep
+// https://github.com/logos-co/logos-eth-rpc-ui/blob/97cf673ac27d6353dc87b868db59cafa23ff9c57/src/eth_rpc_ui.rep
 
 // The QML-facing surface of eth_rpc_module's per-chain configuration.
 //
@@ -69,6 +69,12 @@ class EthRpcUi
     SLOT(void removeBeaconProvider(int chainId, QString id))
     // A live light-client fetch. Async: it can take the chain's whole beacon timeout.
     SLOT(void testBeaconProvider(int chainId, QString id))
+
+    // Ask whoever provides evm.verified_routing.operate (the Verified Proxy app) to take over,
+    // through intents_module. How it went: { n, state: asking | waiting | ok | error, error? },
+    // `error` in intents_module's codes.
+    SLOT(void askOperateVerifiedRouting())
+    PROP(QString routingJson="{}" READONLY)
     // Writes all three. An empty proxy clears it.
     SLOT(void setBeaconTransport(int chainId, QString proxy, bool proxyRequired, int timeoutSecs))
 }

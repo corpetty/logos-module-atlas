@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-evm-keystore-cli@c6db2ad320f6:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-evm-keystore-cli/blob/c6db2ad320f6e14d938d63d5d3fe4977ec909ca5/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-evm-keystore-cli@992547e92fdd:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-evm-keystore-cli/blob/992547e92fddce55a5156b1b1636fea51520d549/rust-lib/src/glue.rs
 
 pub trait EvmKeystoreCliModule: Send + Sync + 'static {
     /// `{ ok, held, identity, approvers, custodians, hint, manager_held, manager_hint }`.

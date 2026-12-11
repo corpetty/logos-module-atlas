@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-keycard-shell-module@a6db30ea9075:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-keycard-shell-module/blob/a6db30ea90751a8df0201274459d82112890ade9/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-keycard-shell-module@099d33c3670f:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-keycard-shell-module/blob/099d33c3670fe0f4de335b081b8981b017b49bef/rust-lib/src/glue.rs
 
 pub trait KeycardShellModule: Send + Sync + 'static {
     // ── logos.signer/1 ──────────────────────────────────────────────────

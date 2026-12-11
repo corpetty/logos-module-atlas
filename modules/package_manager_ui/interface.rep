@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-package-manager-ui@ce1e3c611c7f:src/package_manager_ui.rep
-// https://github.com/logos-co/logos-package-manager-ui/blob/ce1e3c611c7f95dcaf30b9a63e75bfc811975d17/src/package_manager_ui.rep
+// Extracted by logos-module-atlas from logos-co/logos-package-manager-ui@11ab4734d2ff:src/package_manager_ui.rep
+// https://github.com/logos-co/logos-package-manager-ui/blob/11ab4734d2ffd19540e3e6168033bfbfcb070665/src/package_manager_ui.rep
 
 #include <QVariantMap>
 #include <QStringList>
@@ -111,7 +111,9 @@ class PackageManagerUi
     PROP(int availableHereCount READONLY)
     PROP(QString hostVariant READONLY)
     PROP(int repositoryCount READONLY)
+    PROP(QStringList unreachableRepositories READONLY)
     PROP(QVariantMap repositoryLabels READONLY)
+    PROP(QVariantMap repositoryIndexSources READONLY)
     PROP(QString sortRole)
     PROP(int sortOrder)
 

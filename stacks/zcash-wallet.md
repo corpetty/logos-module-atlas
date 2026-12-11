@@ -1,9 +1,9 @@
 # Zcash wallet stack
 
-**Pinned at:** Basecamp 0.4.1 (`eb28eda`); zcash_node_module 0.2.0 (`0e0d6b7`), zcash_wallet_backend 0.2.0 (`d49db93`), zcash_wallet_cli 0.2.0 (`c211533`), zcash_wallet_core_module 0.2.0 (`75d8218`), zcash_wallet_ui 0.2.0 (`908ba4c`), zebrad_module 0.2.0 (`ab43ad3`), zebrad_ui 0.2.0 (`3b4f4e9`).
+**Pinned at:** Basecamp 0.4.2 (`12e3506`); zcash_node_module 0.2.0 (`0e0d6b7`), zcash_wallet_backend 0.2.0 (`d49db93`), zcash_wallet_cli 0.2.0 (`c211533`), zcash_wallet_core_module 0.2.0 (`75d8218`), zcash_wallet_ui 0.2.0 (`908ba4c`), zebrad_module 0.2.0 (`ab43ad3`), zebrad_ui 0.2.0 (`3b4f4e9`).
 
 Seven catalog packages, all `0.2.0`, all published to the default catalog on 2026-11-28
-(logos-modules-release `89362e3`, tags `<name>-v0.2.0`). None is bundled in Basecamp 0.4.1. This is
+(logos-modules-release `89362e3`, tags `<name>-v0.2.0`). None is bundled in Basecamp 0.4.2. This is
 the first version of any of them in a catalog. Every pinned commit was also its repository's HEAD
 on 2026-12-02. Written 2026-12-02 from the source at these commits:
 
@@ -482,6 +482,12 @@ closes the current one without asking; watch `wallet_state_changed` and check `n
 
 ## 11. Known gaps and gotchas
 
+- **Not installable on Basecamp 0.4.2 yet.** All seven packages are unsigned 0.2.0 releases, and so is
+  `tor_module` 0.2.0, which the node and core modules require. 0.4.2 installs a package under a Logos
+  name only if Logos signed it, so none of them installs there; on 0.4.1 they install after the
+  unsigned warning. On 2026-12-10 the catalog queued signed 0.2.1 releases of all seven and of
+  `tor_module`/`tor_ui` ([#169](https://github.com/logos-co/logos-modules-release/pull/169)); they are not in the 2026-12-11 index. Read from the
+  index and source, **not run**; see [platform.md](platform.md).
 - **Default routing downloads blocks directly** (`identifying`), despite "sync over Tor" in the core's
   description (§6).
 - **`zebrad_module` is ungated**: any module can stop the node, move its data directory or expose an
@@ -526,7 +532,7 @@ closes the current one without asking; watch `wallet_state_changed` and check `n
 [zebra-nix]: https://github.com/logos-co/logos-zebra-nix/tree/fce53354081bf026dbab0f300a61a9719014b6c1
 [zd-8]: https://github.com/logos-co/logos-zebrad-module/commit/0f18649616772cb1bddf13f2be147b1bdf6b9705
 [zd-open]: https://github.com/logos-co/logos-zebrad-module/commit/ab43ad345ea9d89ceb08750f46621389262eb508
-[bc-policy]: https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/README.md#L421-L434
+[bc-policy]: https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/README.md#L439-L452
 
 [c-readme]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/README.md
 [c-readme-top]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/README.md#L3-L20

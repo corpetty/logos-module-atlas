@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [bitcoin-wallet](../../stacks/bitcoin-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
+| Catalog version | **0.2.1** (released 2026-12-11) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [bitcoin_wallet_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_ui-v0.2.0/bitcoin_wallet_ui-0.2.0.lgx) · sha256 `61c22458247efbd9…` |
-| Source | [logos-co/logos-bitcoin-wallet-ui@d73847a](https://github.com/logos-co/logos-bitcoin-wallet-ui/tree/d73847a771b05c28a3c4a8410ba096b33b5f779d) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-bitcoin-wallet-ui (tag bitcoin_wallet_ui-v0.2.0) |
-| Depends on | [`bitcoin_wallet_backend`](../bitcoin_wallet_backend/README.md) `~0.2.0`, [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.0` |
+| Package | [bitcoin_wallet_ui-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_ui-v0.2.1/bitcoin_wallet_ui-0.2.1.lgx) · sha256 `ef7bc81955f2f631…` |
+| Source | [logos-co/logos-bitcoin-wallet-ui@58d51e9](https://github.com/logos-co/logos-bitcoin-wallet-ui/tree/58d51e910f4c1c4918e926b2bc469e9bbb83ada8) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-bitcoin-wallet-ui (tag bitcoin_wallet_ui-v0.2.1) |
+| Depends on | [`bitcoin_wallet_backend`](../bitcoin_wallet_backend/README.md) `~0.2.1`, [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/bitcoin_wallet_ui.rep`](https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/d73847a771b05c28a3c4a8410ba096b33b5f779d/src/bitcoin_wallet_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/bitcoin_wallet_ui.rep`](https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/src/bitcoin_wallet_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/bitcoin-wallet.md](../../stacks/bitcoin-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/d73847a771b05c28a3c4a8410ba096b33b5f779d/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/README.md)
 
 ## API at a glance
 
@@ -57,6 +57,12 @@
 | `sendRequestId` | `sendRequestId: QString` | property (read-only) |
 | `sendStatusJson` | `sendStatusJson: QString` | property (read-only) |
 | `sendError` | `sendError: QString` | property (read-only) |
+| `accountsAskJson` | `accountsAskJson: QString` | property (read-only) |
+| `openAskJson` | `openAskJson: QString` | property (read-only) |
+| `unlockAskJson` | `unlockAskJson: QString` | property (read-only) |
+| `signingAskJson` | `signingAskJson: QString` | property (read-only) |
+| `torAskJson` | `torAskJson: QString` | property (read-only) |
+| `nodeAskJson` | `nodeAskJson: QString` | property (read-only) |
 | `refresh` | `refresh()` | slot |
 | `clearAndRefresh` | `clearAndRefresh()` | slot |
 | `setActiveNetwork` | `setActiveNetwork(QString network)` | slot |
@@ -93,6 +99,12 @@
 | `refreshSources` | `refreshSources()` | slot |
 | `probeSource` | `probeSource(QString sourceId)` | slot |
 | `descriptors` | `descriptors() -> QString` | slot |
+| `askAccountsManage` | `askAccountsManage()` | slot |
+| `askOpenApproval` | `askOpenApproval(QString openHandle)` | slot |
+| `askUnlockWallets` | `askUnlockWallets(QString walletIdsJson)` | slot |
+| `askSigningApproval` | `askSigningApproval(QString approvalHandle)` | slot |
+| `askTorManage` | `askTorManage()` | slot |
+| `askNodeConfigure` | `askNodeConfigure(QString network)` | slot |
 
 ## App-to-app intents
 
@@ -104,5 +116,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-bitcoin-wallet-ui/d73847a771b05c28a3c4a8410ba096b33b5f779d#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install bitcoin_wallet_ui --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-bitcoin-wallet-ui/58d51e910f4c1c4918e926b2bc469e9bbb83ada8#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install bitcoin_wallet_ui --version 0.2.1`

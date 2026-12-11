@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-bitcoind-module@12f359e087be:src/bitcoind_module_impl.h
-// https://github.com/logos-co/logos-bitcoind-module/blob/12f359e087bec3a2b113ea6396dbbe263e35bcb5/src/bitcoind_module_impl.h
+// Extracted by logos-module-atlas from logos-co/logos-bitcoind-module@b791c5b3c88d:src/bitcoind_module_impl.h
+// https://github.com/logos-co/logos-bitcoind-module/blob/b791c5b3c88d327528dc69135bb9b14428f9307a/src/bitcoind_module_impl.h
 
 #pragma once
 

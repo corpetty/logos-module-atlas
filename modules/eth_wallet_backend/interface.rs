@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-eth-wallet-backend@23b6423b25f9:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-eth-wallet-backend/blob/23b6423b25f9b367e6eb709d6fc30e9e25a9496f/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-eth-wallet-backend@cdc1f2fca6d6:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-eth-wallet-backend/blob/cdc1f2fca6d6c3fe5987d600d389acf40143fb11/rust-lib/src/glue.rs
 
 pub trait EthWalletBackendModule: Send + Sync + 'static {
     /// Enabled chains selected by the device scope, each carrying its current verdict.

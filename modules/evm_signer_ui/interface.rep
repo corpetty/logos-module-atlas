@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-evm-signer-ui@4b4b196b7b97:src/evm_signer_ui.rep
-// https://github.com/logos-co/logos-evm-signer-ui/blob/4b4b196b7b9750a04bdf6f9c012bd29f2ba5fa3b/src/evm_signer_ui.rep
+// Extracted by logos-module-atlas from logos-co/logos-evm-signer-ui@56c343b74500:src/evm_signer_ui.rep
+// https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/src/evm_signer_ui.rep
 
 // QtRO view contract for the signer UI.
 //
@@ -59,6 +59,10 @@ class EvmSignerUi
     PROP(bool renderedSignerExplicit=false READONLY)
     // Approved, and its device is waiting for the person: nothing more to do here until it answers.
     PROP(bool renderedSigning=false READONLY)
+    // Approve's call got no answer (it failed or timed out): whether the manager approved the
+    // request on screen isn't known. Cleared when that request leaves the screen, is shown again,
+    // is approved again, or shows as signing.
+    PROP(bool approveUnknown=false READONLY)
 
     // Requests signed without being shown, inside an unlock the person granted that way:
     // `[{ handle, requester, account, ageMs }]`.
@@ -147,8 +151,10 @@ class EvmSignerUi
     SLOT(bool lockWallets(QString seedsJson))
     // A wallet's ways in, `[["device"], ["password:p_…"]]`, with what a new way needs.
     SLOT(bool setRule(QString seed, QString waysJson, QString holder, QString secret, QString passwordsJson))
-    // New keys for a wallet; `newIndex` also moves it to its next unlock key.
-    SLOT(bool changeKeys(QString seed, bool newIndex, QString holder, QString secret, QString passwordsJson))
+    // New keys for a wallet; `newIndex` also moves it to its next unlock key. `generation` is the
+    // wallet's key generation the person saw (`walletsJson`): keys are made only from it, so a
+    // repeated click makes them once.
+    SLOT(bool changeKeys(QString seed, bool newIndex, QString holder, QString secret, QString passwordsJson, int generation))
     // A wallet's public name, and its private one (empty clears it).
     SLOT(bool setNames(QString seed, QString name, QString privateName))
     // A new named password: its id, or empty when refused.
@@ -160,6 +166,17 @@ class EvmSignerUi
     SLOT(bool showOpen(QString handle))
     SLOT(bool consentOpen(QString handle, QString bundleId, QString group))
     SLOT(bool rejectOpen(QString handle))
+
+    // ── Intents delivered by intents_module ─────────────────────────────
+    //
+    // A `wallets.unlock` waiting for the person: the wallet to unlock now, the open beside it and
+    // how many of the asked wallets come after it, `{ seed, openHandle, after }`; `{}` when none.
+    PROP(QString unlockAskJson="{}" READONLY)
+    // The person closed the Unlock sheet that ask brought up for `seed`, or skipped that wallet.
+    SLOT(void unlockAskClosed(QString seed))
+    SLOT(void unlockAskSkipped(QString seed))
+    // An `evm.signing.approve` put its request on screen.
+    SIGNAL(approvalRequested(QString handle))
 
     // A device step ended: the wallet is unlocked (or the rule or keys changed), or it isn't.
     SIGNAL(unlockEnded(QString seed, bool ok))

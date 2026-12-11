@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
+| Catalog version | **0.2.1** (released 2026-12-11) · all: 0.2.1, 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [tx_sender_module-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/tx_sender_module-v0.2.0/tx_sender_module-0.2.0.lgx) · sha256 `dadddcfa9a7bc458…` |
-| Source | [logos-co/logos-evm-tx-sender-module@f1754c3](https://github.com/logos-co/logos-evm-tx-sender-module/tree/f1754c3b13c7c580ee449116ba8982ca193e114d) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-evm-tx-sender-module (tag tx_sender_module-v0.2.0) |
+| Package | [tx_sender_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/tx_sender_module-v0.2.1/tx_sender_module-0.2.1.lgx) · sha256 `2ef7fc1d5449c55a…` |
+| Source | [logos-co/logos-evm-tx-sender-module@37629bb](https://github.com/logos-co/logos-evm-tx-sender-module/tree/37629bbee2f5c27e3475807493df5fe23ec04193) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-tx-sender-module (tag tx_sender_module-v0.2.1) |
 | Depends on | [`eth_rpc_module`](../eth_rpc_module/README.md) `~0.2.0`, [`fee_module`](../fee_module/README.md) `~0.2.0`, [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.0` |
 | Required by | [`eth_wallet_backend`](../eth_wallet_backend/README.md), [`eth_wallet_ui`](../eth_wallet_ui/README.md), [`uniswap_backend`](../uniswap_backend/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`tx_sender_module.lidl`](tx_sender_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-tx-sender-module/blob/f1754c3b13c7c580ee449116ba8982ca193e114d/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-tx-sender-module/blob/37629bbee2f5c27e3475807493df5fe23ec04193/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-tx-sender-module/blob/f1754c3b13c7c580ee449116ba8982ca193e114d/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-tx-sender-module/blob/37629bbee2f5c27e3475807493df5fe23ec04193/README.md)
 
 ## API at a glance
 
@@ -47,5 +47,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["tx_sender_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-evm-tx-sender-module/f1754c3b13c7c580ee449116ba8982ca193e114d#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install tx_sender_module --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-evm-tx-sender-module/37629bbee2f5c27e3475807493df5fe23ec04193#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install tx_sender_module --version 0.2.1`

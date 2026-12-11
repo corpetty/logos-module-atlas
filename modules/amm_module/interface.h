@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-blockchain/lez-programs@42deec667390:modules/amm/src/amm_module_impl.h
-// https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/modules/amm/src/amm_module_impl.h
+// Extracted by logos-module-atlas from logos-blockchain/lez-programs@d0db0a27bd59:modules/amm/src/amm_module_impl.h
+// https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/amm/src/amm_module_impl.h
 
 #pragma once
 

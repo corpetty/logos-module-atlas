@@ -1,8 +1,8 @@
 # Monero wallet stack
 
-**Pinned at:** Basecamp 0.4.1 (`eb28eda`); monero_node_module 0.2.0 (`179c0a8`), monero_wallet_backend 0.2.0 (`34f2c86`), monero_wallet_cli 0.2.0 (`f1ea8a4`), monero_wallet_core_module 0.2.0 (`590f065`), monero_wallet_ui 0.2.0 (`c90c102`), monerod_module 0.2.0 (`b921a3f`), monerod_ui 0.2.0 (`1068ae8`).
+**Pinned at:** Basecamp 0.4.2 (`12e3506`); monero_node_module 0.2.0 (`179c0a8`), monero_wallet_backend 0.2.0 (`34f2c86`), monero_wallet_cli 0.2.0 (`f1ea8a4`), monero_wallet_core_module 0.2.0 (`590f065`), monero_wallet_ui 0.2.0 (`c90c102`), monerod_module 0.2.0 (`b921a3f`), monerod_ui 0.2.0 (`1068ae8`).
 
-Seven catalog packages, none bundled in Basecamp 0.4.1, all `0.2.0`, published 2026-11-28 (the
+Seven catalog packages, none bundled in Basecamp 0.4.2, all `0.2.0`, published 2026-11-28 (the
 previous release, 0.1.1, was 2026-10-07). What 0.2.0 changed from 0.1.1:
 
 - **"Use Tor for"** (`all`, `identifying` or `none`, per network) now decides where wallet2
@@ -178,7 +178,7 @@ by anyone.
 **Inter-module access.** Basecamp's `--access-policy` is still **off by default** (0.4.0 restricts
 only `package_manager` and `package_downloader`): any loaded module may call any other. With
 `enforce`, a module may call only what its `metadata.json` declares
-([Basecamp README L421-482](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/README.md#L421-L482)).
+([Basecamp README L421-482](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/README.md#L439-L500)).
 `monerod_module` calls `tor_module` by name without declaring it, so under `enforce` that call
 should be refused and `txProxy` falls back to `127.0.0.1:9250` (inferred, not run). Whether the
 derived allow-list admits the node module's *optional* `monerod_module` is unverified.
@@ -415,13 +415,13 @@ its password sheet, and answers `ok:true` only when *that* wallet ends up open; 
 "another wallet is already open", "a different wallet was opened", wrong password and similar
 provider errors reach you as `failed`; no wallet app installed ⇒ `unavailable`
 ([QML L147-162, L290-301](https://github.com/logos-co/logos-monero-wallet-ui/blob/c90c10293153e33de183d76e1604e8cb86bb892e/qml/MoneroWalletView.qml#L147-L301),
-[intent error codes](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md#L158-L181)).
+[intent error codes](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/docs/app-to-app-intents.md#L158-L181)).
 Requires `"uses": [{"intent": "monero.wallet.unlock"}]` (objects, not strings) in the ui_qml
 `metadata.json`. Get wallet names from `list_wallets()`. `monero.accounts.manage` (handoff) just
 brings wallet management up. The wallet UI provides these on the screens' (QML) intent path;
 Basecamp 0.4.0's new `intents_module` path for app backends and core modules sees only its own
 providers, so ask from your `ui_qml`, not from your core module
-([intents doc L327-350](https://github.com/logos-co/logos-basecamp/blob/eb28eda096c3759eb34ab0d22556370bc8986360/docs/app-to-app-intents.md#L327-L350)).
+([intents doc L327-350](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/docs/app-to-app-intents.md#L327-L350)).
 
 **Unlocking yourself (custodian).** Requires enrolment (§4) and passes the password as a plain
 string arg your UI → your module → backend → core, across process boundaries for out-of-process
@@ -556,6 +556,12 @@ While any wallet is open, "Use Tor for" and `localSends` are locked on every net
 
 ## 8. Gotchas and open questions
 
+- **Not installable on Basecamp 0.4.2 yet.** All seven packages are unsigned 0.2.0 releases, and so is
+  `tor_module` 0.2.0, which the node module requires. 0.4.2 installs a package under a Logos name only if Logos signed
+  it, so none of them installs there; on 0.4.1 they install after the unsigned warning. On 2026-12-10
+  the catalog queued signed 0.2.1 releases of all seven and of `tor_module`/`tor_ui`
+  ([#169](https://github.com/logos-co/logos-modules-release/pull/169)); they are not in the 2026-12-11 index. Read from the index and source,
+  **not run**; see [platform.md](platform.md).
 - **Role gate is not a security boundary** against co-loaded modules (§4): the core is ungated,
   `configure` is ungated, `set_node_config` on the node module is ungated, `txHandle`s are
   sequential and receipt-free. Treat "a module that can reach `monero_wallet_core_module` while a
