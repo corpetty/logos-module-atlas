@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-bitcoin-wallet-cli@568d3a5d3f6e:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-bitcoin-wallet-cli/blob/568d3a5d3f6eaf5734a5f148b6fc5d85b8635484/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-bitcoin-wallet-cli@6c00ae174f09:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-bitcoin-wallet-cli/blob/6c00ae174f09585b5b2994e6d405abc1cad83581/rust-lib/src/glue.rs
 
 pub trait BitcoinWalletCliModule: Send + Sync + 'static {
     /// `{ ok, enrolled, identity, custodians, rolesFile, awaiting, fix, beyondGap }`: whether the backend

@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-evm-signer-cli@2cb46d8d2a84:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-evm-signer-cli/blob/2cb46d8d2a8456afa01b26906ffb206d064e26ec/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-evm-signer-cli@ade6b0db238b:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-evm-signer-cli/blob/ade6b0db238b8ac5614fe83e21a4538d498abc61/rust-lib/src/glue.rs
 
 pub trait EvmSignerCliModule: Send + Sync + 'static {
     /// `{ ok, held, identity, approvers, custodians, rendered, pending_count, last_error, hint }`.

@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-evm-uniswap-module@2755021f53d3:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-evm-uniswap-module/blob/2755021f53d38c192edffcd67877f5a4e90e2fe0/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-evm-uniswap-module@e7f93898b682:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-evm-uniswap-module/blob/e7f93898b682a776f5db49d8b28203731e952447/rust-lib/src/glue.rs
 
 pub trait UniswapModule: Send + Sync + 'static {
     /// Add or override a chain's Uniswap config (JSON of `ChainUniswap`).

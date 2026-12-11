@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.1** (released 2026-11-28) · all: 0.2.1, 0.1.0 |
+| Catalog version | **0.2.2** (released 2026-12-11) · all: 0.2.2, 0.2.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [evm_signer_ui-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/evm_signer_ui-v0.2.1/evm_signer_ui-0.2.1.lgx) · sha256 `65b996bfd7b22cc0…` |
-| Source | [logos-co/logos-evm-signer-ui@4b4b196](https://github.com/logos-co/logos-evm-signer-ui/tree/4b4b196b7b9750a04bdf6f9c012bd29f2ba5fa3b) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-evm-signer-ui (tag evm_signer_ui-v0.2.1) |
-| Depends on | [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.0` |
+| Package | [evm_signer_ui-v0.2.2](https://github.com/logos-co/logos-modules-release/releases/download/evm_signer_ui-v0.2.2/evm_signer_ui-0.2.2.lgx) · sha256 `69baba8cc9ee7edf…` |
+| Source | [logos-co/logos-evm-signer-ui@56c343b](https://github.com/logos-co/logos-evm-signer-ui/tree/56c343b7450051fc89b79f5ad7c1a1abc90e17d1) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-signer-ui (tag evm_signer_ui-v0.2.2) |
+| Depends on | [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.2` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/evm_signer_ui.rep`](https://github.com/logos-co/logos-evm-signer-ui/blob/4b4b196b7b9750a04bdf6f9c012bd29f2ba5fa3b/src/evm_signer_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/evm_signer_ui.rep`](https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/src/evm_signer_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-signer-ui/blob/4b4b196b7b9750a04bdf6f9c012bd29f2ba5fa3b/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-evm-signer-ui/blob/4b4b196b7b9750a04bdf6f9c012bd29f2ba5fa3b/docs/specs.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/docs/specs.md)
 
 ## API at a glance
 
@@ -38,6 +38,7 @@
 | `renderedSignersJson` | `renderedSignersJson: QString` | property (read-only) |
 | `renderedSignerExplicit` | `renderedSignerExplicit: bool` | property (read-only) |
 | `renderedSigning` | `renderedSigning: bool` | property (read-only) |
+| `approveUnknown` | `approveUnknown: bool` | property (read-only) |
 | `unattendedJson` | `unattendedJson: QString` | property (read-only) |
 | `renderLines` | `renderLines: QStringList` | property (read-only) |
 | `claimLines` | `claimLines: QStringList` | property (read-only) |
@@ -66,7 +67,7 @@
 | `cancelUnlock` | `cancelUnlock() -> bool` | slot |
 | `lockWallets` | `lockWallets(QString seedsJson) -> bool` | slot |
 | `setRule` | `setRule(QString seed, QString waysJson, QString holder, QString secret, QString passwordsJson) -> bool` | slot |
-| `changeKeys` | `changeKeys(QString seed, bool newIndex, QString holder, QString secret, QString passwordsJson) -> bool` | slot |
+| `changeKeys` | `changeKeys(QString seed, bool newIndex, QString holder, QString secret, QString passwordsJson, int generation) -> bool` | slot |
 | `setNames` | `setNames(QString seed, QString name, QString privateName) -> bool` | slot |
 | `createPassword` | `createPassword(QString name, QString password) -> QString` | slot |
 | `renamePassword` | `renamePassword(QString id, QString name) -> bool` | slot |
@@ -75,9 +76,13 @@
 | `showOpen` | `showOpen(QString handle) -> bool` | slot |
 | `consentOpen` | `consentOpen(QString handle, QString bundleId, QString group) -> bool` | slot |
 | `rejectOpen` | `rejectOpen(QString handle) -> bool` | slot |
+| `unlockAskJson` | `unlockAskJson: QString` | property (read-only) |
+| `unlockAskClosed` | `unlockAskClosed(QString seed)` | slot |
+| `unlockAskSkipped` | `unlockAskSkipped(QString seed)` | slot |
 
 | Event | Payload | Summary |
 |---|---|---|
+| `approvalRequested` | `approvalRequested(QString handle)` | signal |
 | `unlockEnded` | `unlockEnded(QString seed, bool ok)` | signal |
 | `openSettled` | `openSettled(QString handle, QString state)` | signal |
 | `settled` | `settled(QString handle, QString state)` | signal |
@@ -89,5 +94,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-evm-signer-ui/4b4b196b7b9750a04bdf6f9c012bd29f2ba5fa3b#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install evm_signer_ui --version 0.2.1`
+- Contract from source: `nix build 'github:logos-co/logos-evm-signer-ui/56c343b7450051fc89b79f5ad7c1a1abc90e17d1#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install evm_signer_ui --version 0.2.2`

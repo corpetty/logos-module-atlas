@@ -1,5 +1,5 @@
 module bitcoin_wallet_cli {
-  version "0.2.0"
+  version "0.2.1"
   depends []
 
   method status() -> tstr description "`{ ok, enrolled, identity, custodians, rolesFile, awaiting, fix, beyondGap }`: whether the backend\nholds this module as a custodian, the sends awaiting approval, the exact fix when it doesn't, and\nthe open wallet's coins past its gap limit, `{ count, sat, btc, note }` (null without one)."

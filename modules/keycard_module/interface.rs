@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-keycard-module@b7d385c4418e:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-keycard-module/blob/b7d385c4418ed23795316af297afd9f964d62e9b/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-keycard-module@b810e623bc93:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-keycard-module/blob/b810e623bc93045a1eb3379a94c807a304a70a37/rust-lib/src/glue.rs
 
 pub trait KeycardModule: Send + Sync + 'static {
     // ── logos.signer/1 ──────────────────────────────────────────────────
@@ -21,7 +21,11 @@ pub trait KeycardModule: Send + Sync + 'static {
     /// The readers holding a card, and what each card tells before its PIN:
     /// `{ ok, cards: [{ reader, version?, initialized?, keyUid?, secureChannel?, pinRetries?, taproot?, identity?, trustedByPerson?, paired, error?, untrusted? }] }`.
     fn cards(&self) -> String;
-    /// Every connected reader, empty or not: `{ ok, readers: [{ reader, card }] }`.
+    /// Every connected reader, empty or not, and why there may be none:
+    /// `{ ok, readers: [{ reader, card }], service, os: { platform, id, idLike, ostree } }`. `service` is
+    /// `ok`, `not_installed` (Linux: no pcsc-lite on the host), `not_loadable` (Linux: its library doesn't
+    /// load), `not_running` (no pcscd answers) or
+    /// `not_allowed` (pcscd refuses this process: not started from the active desktop session).
     fn readers(&self) -> String;
     /// Physical card administration; see README for the strict action schema. Secrets are transient.
     fn administer(&self, params_json: String) -> String;

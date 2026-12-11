@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-bitcoin-node-module@680bda0715d1:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-bitcoin-node-module@536d20583d46:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/rust-lib/src/glue.rs
 
 pub trait BitcoinNodeModule: Send + Sync + 'static {
     /// `{ ok, networks }`: mainnet, testnet4 and signet, and regtest when the instance directory

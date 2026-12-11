@@ -12,6 +12,7 @@ module package_downloader {
   method refreshCatalog() -> {tstr: any}
   method getCatalog() -> [any]
   method getCatalogForRepo(repoUrlOrName: tstr) -> [any]
+  method getLogosNames() -> [any]
   method getDownloadSource() -> tstr
   method setDownloadSource(source: tstr) -> {tstr: any}
   method getStorageState() -> {tstr: any}

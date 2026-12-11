@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
+| Catalog version | **0.2.1** (released 2026-12-11) · all: 0.2.1, 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [eth_wallet_backend-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_backend-v0.2.0/eth_wallet_backend-0.2.0.lgx) · sha256 `0f353c4f4a150338…` |
-| Source | [logos-co/logos-eth-wallet-backend@23b6423](https://github.com/logos-co/logos-eth-wallet-backend/tree/23b6423b25f9b367e6eb709d6fc30e9e25a9496f) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-eth-wallet-backend (tag eth_wallet_backend-v0.2.0) |
+| Package | [eth_wallet_backend-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_backend-v0.2.1/eth_wallet_backend-0.2.1.lgx) · sha256 `1376100896df1b53…` |
+| Source | [logos-co/logos-eth-wallet-backend@cdc1f2f](https://github.com/logos-co/logos-eth-wallet-backend/tree/cdc1f2fca6d6c3fe5987d600d389acf40143fb11) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-eth-wallet-backend (tag eth_wallet_backend-v0.2.1) |
 | Depends on | [`eth_rpc_module`](../eth_rpc_module/README.md) `~0.2.0`, [`fee_module`](../fee_module/README.md) `~0.2.0`, [`keystore_module`](../keystore_module/README.md) `~0.2.0`, [`token_list_module`](../token_list_module/README.md) `~0.2.0`, [`evm_assets_module`](../evm_assets_module/README.md) `~0.2.0`, [`tx_sender_module`](../tx_sender_module/README.md) `~0.2.0`, [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.0` |
 | Required by | [`eth_wallet_ui`](../eth_wallet_ui/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`eth_wallet_backend.lidl`](eth_wallet_backend.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-eth-wallet-backend/blob/23b6423b25f9b367e6eb709d6fc30e9e25a9496f/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-eth-wallet-backend/blob/cdc1f2fca6d6c3fe5987d600d389acf40143fb11/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-eth-wallet-backend/blob/23b6423b25f9b367e6eb709d6fc30e9e25a9496f/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-eth-wallet-backend/blob/cdc1f2fca6d6c3fe5987d600d389acf40143fb11/README.md)
 
 ## API at a glance
 
@@ -69,5 +69,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["eth_wallet_backend"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-eth-wallet-backend/23b6423b25f9b367e6eb709d6fc30e9e25a9496f#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install eth_wallet_backend --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-eth-wallet-backend/cdc1f2fca6d6c3fe5987d600d389acf40143fb11#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install eth_wallet_backend --version 0.2.1`

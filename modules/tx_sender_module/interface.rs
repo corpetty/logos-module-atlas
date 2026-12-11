@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-evm-tx-sender-module@f1754c3b13c7:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-evm-tx-sender-module/blob/f1754c3b13c7c580ee449116ba8982ca193e114d/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-evm-tx-sender-module@37629bbee2f5:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-evm-tx-sender-module/blob/37629bbee2f5c27e3475807493df5fe23ec04193/rust-lib/src/glue.rs
 
 pub trait TxSenderModule: Send + Sync + 'static {
     /// Price a bundle of calls without doing anything: one `fee_module` bundle estimate,

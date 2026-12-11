@@ -1,5 +1,5 @@
 module beacon_api_module {
-  version "0.2.0"
+  version "0.2.1"
   depends []
 
   method init_defaults() -> tstr description "Seed the built-in providers, per provider and only where absent; a default the user\nremoved is never re-added. Any consumer may call it, any number of times.\n`{ ok, applied, seeded: { \"<chainId>\": [id, ...] } }`."

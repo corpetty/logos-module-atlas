@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
+| Catalog version | **0.2.1** (released 2026-12-11) · all: 0.2.1, 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [evm_keystore_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/evm_keystore_ui-v0.2.0/evm_keystore_ui-0.2.0.lgx) · sha256 `d2b92c7b108491ab…` |
-| Source | [logos-co/logos-evm-keystore-ui@f192df8](https://github.com/logos-co/logos-evm-keystore-ui/tree/f192df8e9f06797dee865c9ca98c49ce7262cfce) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-evm-keystore-ui (tag evm_keystore_ui-v0.2.0) |
-| Depends on | [`keystore_module`](../keystore_module/README.md) `~0.2.0`, [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.0` |
+| Package | [evm_keystore_ui-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/evm_keystore_ui-v0.2.1/evm_keystore_ui-0.2.1.lgx) · sha256 `7a3f42b5763b9782…` |
+| Source | [logos-co/logos-evm-keystore-ui@55148fa](https://github.com/logos-co/logos-evm-keystore-ui/tree/55148fa6351288beeee300626cdee11d89f6ba60) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-keystore-ui (tag evm_keystore_ui-v0.2.1) |
+| Depends on | [`keystore_module`](../keystore_module/README.md) `~0.2.2`, [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.2` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/evm_keystore_ui.rep`](https://github.com/logos-co/logos-evm-keystore-ui/blob/f192df8e9f06797dee865c9ca98c49ce7262cfce/src/evm_keystore_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/evm_keystore_ui.rep`](https://github.com/logos-co/logos-evm-keystore-ui/blob/55148fa6351288beeee300626cdee11d89f6ba60/src/evm_keystore_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-keystore-ui/blob/f192df8e9f06797dee865c9ca98c49ce7262cfce/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-keystore-ui/blob/55148fa6351288beeee300626cdee11d89f6ba60/README.md)
 
 ## API at a glance
 
@@ -57,7 +57,7 @@
 | `approveAccess` | `approveAccess(QString handle, QString bundleId, QString group, QString password) -> bool` | slot |
 | `forgetDeviceWallet` | `forgetDeviceWallet(QString signer, QString account) -> bool` | slot |
 | `rejectAccess` | `rejectAccess(QString handle) -> bool` | slot |
-| `dismissAccess` | `dismissAccess()` | slot |
+| `dismissAccess` | `dismissAccess(QString handle)` | slot |
 | `closeWallet` | `closeWallet(QString module, QString group) -> bool` | slot |
 | `generateMnemonic` | `generateMnemonic(int words) -> QString` | slot |
 | `previewSource` | `previewSource(QString paramsJson) -> QString` | slot |
@@ -89,6 +89,12 @@
 | `deleteAccount` | `deleteAccount(QString address, QString password) -> bool` | slot |
 | `deleteBitcoinAccount` | `deleteBitcoinAccount(QString group, QString password) -> bool` | slot |
 | `changeWalletPassword` | `changeWalletPassword(QString seed, QString passwordsJson, QString newPassword) -> QString` | slot |
+| `askUnlock` | `askUnlock()` | slot |
+| `unlockAskJson` | `unlockAskJson: QString` | property (read-only) |
+
+| Event | Payload | Summary |
+|---|---|---|
+| `accessRequested` | `accessRequested(QString handle)` | signal |
 
 ## App-to-app intents
 
@@ -98,5 +104,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-evm-keystore-ui/f192df8e9f06797dee865c9ca98c49ce7262cfce#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install evm_keystore_ui --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-evm-keystore-ui/55148fa6351288beeee300626cdee11d89f6ba60#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install evm_keystore_ui --version 0.2.1`

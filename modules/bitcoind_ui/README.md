@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
+| Catalog version | **0.2.1** (released 2026-12-11) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [bitcoind_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/bitcoind_ui-v0.2.0/bitcoind_ui-0.2.0.lgx) · sha256 `b8a727a0e3dd3586…` |
-| Source | [logos-co/logos-bitcoind-ui@b2b036a](https://github.com/logos-co/logos-bitcoind-ui/tree/b2b036a4a1e15118590b30b8cf5a13bff63371d5) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-bitcoind-ui (tag bitcoind_ui-v0.2.0) |
+| Package | [bitcoind_ui-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/bitcoind_ui-v0.2.1/bitcoind_ui-0.2.1.lgx) · sha256 `4fd96ca8afb279ed…` |
+| Source | [logos-co/logos-bitcoind-ui@6d45080](https://github.com/logos-co/logos-bitcoind-ui/tree/6d45080af1f1597b35272512b4baa6cf1923756f) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-bitcoind-ui (tag bitcoind_ui-v0.2.1) |
 | Depends on | [`bitcoind_module`](../bitcoind_module/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/BitcoindBackend.rep`](https://github.com/logos-co/logos-bitcoind-ui/blob/b2b036a4a1e15118590b30b8cf5a13bff63371d5/src/BitcoindBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/BitcoindBackend.rep`](https://github.com/logos-co/logos-bitcoind-ui/blob/6d45080af1f1597b35272512b4baa6cf1923756f/src/BitcoindBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-bitcoind-ui/blob/b2b036a4a1e15118590b30b8cf5a13bff63371d5/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-bitcoind-ui/blob/6d45080af1f1597b35272512b4baa6cf1923756f/README.md)
 
 ## API at a glance
 
@@ -40,5 +40,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-bitcoind-ui/b2b036a4a1e15118590b30b8cf5a13bff63371d5#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install bitcoind_ui --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-bitcoind-ui/6d45080af1f1597b35272512b4baa6cf1923756f#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install bitcoind_ui --version 0.2.1`

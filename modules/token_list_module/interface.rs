@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-evm-token-list-module@5750f54c42bc:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-evm-token-list-module/blob/5750f54c42bcdf836eb263af10e2898f9ef4714b/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-evm-token-list-module@c73dce545378:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-evm-token-list-module/blob/c73dce545378008ee9d08a91e5c4fa9f5e4433af/rust-lib/src/glue.rs
 
 pub trait TokenListModule: Send + Sync + 'static {
     /// Set configuration: `{ listUrls?, proxy?, proxyRequired?, refreshSecs?,

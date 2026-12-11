@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.1** (released 2026-11-28) · all: 0.2.1, 0.1.0 |
+| Catalog version | **0.2.2** (released 2026-12-11) · all: 0.2.2, 0.2.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [evm_signer_cli-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/evm_signer_cli-v0.2.1/evm_signer_cli-0.2.1.lgx) · sha256 `d0bb0ede6b049470…` |
-| Source | [logos-co/logos-evm-signer-cli@2cb46d8](https://github.com/logos-co/logos-evm-signer-cli/tree/2cb46d8d2a8456afa01b26906ffb206d064e26ec) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-evm-signer-cli (tag evm_signer_cli-v0.2.1) |
+| Package | [evm_signer_cli-v0.2.2](https://github.com/logos-co/logos-modules-release/releases/download/evm_signer_cli-v0.2.2/evm_signer_cli-0.2.2.lgx) · sha256 `413664b40b41115a…` |
+| Source | [logos-co/logos-evm-signer-cli@ade6b0d](https://github.com/logos-co/logos-evm-signer-cli/tree/ade6b0db238b8ac5614fe83e21a4538d498abc61) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-signer-cli (tag evm_signer_cli-v0.2.2) |
 | Depends on | [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.0` |
 | Required by | — |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`evm_signer_cli.lidl`](evm_signer_cli.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-signer-cli/blob/2cb46d8d2a8456afa01b26906ffb206d064e26ec/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-signer-cli/blob/ade6b0db238b8ac5614fe83e21a4538d498abc61/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-signer-cli/blob/2cb46d8d2a8456afa01b26906ffb206d064e26ec/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-signer-cli/blob/ade6b0db238b8ac5614fe83e21a4538d498abc61/README.md)
 
 ## API at a glance
 
@@ -64,5 +64,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["evm_signer_cli"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-evm-signer-cli/2cb46d8d2a8456afa01b26906ffb206d064e26ec#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install evm_signer_cli --version 0.2.1`
+- Contract from source: `nix build 'github:logos-co/logos-evm-signer-cli/ade6b0db238b8ac5614fe83e21a4538d498abc61#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install evm_signer_cli --version 0.2.2`

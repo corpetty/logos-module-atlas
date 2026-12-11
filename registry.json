@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T22:35:01+00:00",
+  "generatedAt": "2026-12-11T23:28:16+00:00",
   "scope": "Every module the latest Logos Basecamp release makes available: bundled in the app, or installable from its default catalog.",
   "basecamp": {
-    "tag": "0.4.1",
-    "name": "0.4.1",
-    "publishedAt": "2026-12-04T12:56:41Z",
-    "url": "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.1",
-    "commit": "eb28eda096c3759eb34ab0d22556370bc8986360"
+    "tag": "0.4.2",
+    "name": "0.4.2",
+    "publishedAt": "2026-12-11T19:32:59Z",
+    "url": "https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2",
+    "commit": "12e35064e0342d8be94341efe8768a4fcddb9f19"
   },
   "defaultRepositoryUrl": "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json",
-  "defaultRepositoryUrlSource": "logos-co/logos-package-downloader@a1ba7810feee1c352bc1cef33f378d14f66104ab",
+  "defaultRepositoryUrlSource": "logos-co/logos-package-downloader@cbd930afc6154520edb38f1706d94bbe693b58d6",
   "catalogs": [
     {
       "url": "https://raw.githubusercontent.com/logos-co/logos-modules-release/refs/heads/main/logos-repo.json",
@@ -18,7 +18,7 @@
       "name": "logos-modules-official",
       "displayName": "Logos Official",
       "indexUrl": "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json",
-      "indexGeneratedAt": "2026-12-10T18:27:40Z",
+      "indexGeneratedAt": "2026-12-11T18:27:27Z",
       "packageCount": 75
     }
   ],
@@ -66,18 +66,19 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.3.1",
+        "latest": "0.3.2",
         "versions": [
+          "0.3.2",
           "0.3.1",
           "0.3.0",
           "0.1.0"
         ],
-        "releasedAt": "2026-12-04T16:53:08Z",
-        "publisherRef": "amm_module-v0.3.1",
-        "catalogCommit": "23241a0c9721534c652a91b0ef2ae2e3ee0ec0bb",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/amm_module-v0.3.1/amm_module-0.3.1.lgx",
-        "sha256": "f313801642ade3c83ee0523c0fae551b7bffc438a9579ca0518562f7ef9bccc3",
-        "size": 14437569,
+        "releasedAt": "2026-12-11T11:25:43Z",
+        "publisherRef": "amm_module-v0.3.2",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/amm_module-v0.3.2/amm_module-0.3.2.lgx",
+        "sha256": "034d14eb6341f6b3862d5d1408b746e9c1ca4db505b26c103e908d2fd50b4ce6",
+        "size": 14438142,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -86,17 +87,17 @@
       },
       "source": {
         "repo": "logos-blockchain/lez-programs",
-        "commit": "42deec6673905f6516e427defa768e1bba2f1c8f",
+        "commit": "d0db0a27bd5955343ae464af3f7e161391aaf32d",
         "subdir": "modules/amm",
-        "pinnedBy": "logos-co/logos-modules-release@23241a0c9721 submodules/logos-amm-module (tag amm_module-v0.3.1)",
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-amm-module (tag amm_module-v0.3.2)",
         "wrapper": {
           "repo": "logos-blockchain/logos-amm-module",
-          "commit": "b098adba8cd86a7f29a26413efbf62b24b817456",
+          "commit": "bffd3e457582abe35f103a26a3e4c328e80a605d",
           "subdir": "",
           "flakeInput": "lez_programs",
-          "url": "https://github.com/logos-blockchain/logos-amm-module/tree/b098adba8cd86a7f29a26413efbf62b24b817456"
+          "url": "https://github.com/logos-blockchain/logos-amm-module/tree/bffd3e457582abe35f103a26a3e4c328e80a605d"
         },
-        "url": "https://github.com/logos-blockchain/lez-programs/tree/42deec6673905f6516e427defa768e1bba2f1c8f/modules/amm"
+        "url": "https://github.com/logos-blockchain/lez-programs/tree/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/amm"
       },
       "dependencies": [
         {
@@ -115,19 +116,19 @@
       "interfaceSource": {
         "file": "interface.h",
         "from": "modules/amm/src/amm_module_impl.h",
-        "url": "https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/modules/amm/src/amm_module_impl.h",
+        "url": "https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/amm/src/amm_module_impl.h",
         "lang": "h"
       },
       "docs": [
         {
           "path": "modules/amm/README.md",
-          "url": "https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/modules/amm/README.md"
+          "url": "https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/amm/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "amm_module.lidl",
-        "builtFrom": "42deec6673905f6516e427defa768e1bba2f1c8f",
+        "builtFrom": "d0db0a27bd5955343ae464af3f7e161391aaf32d",
         "stale": false
       },
       "api": {
@@ -264,18 +265,19 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.3.1",
+        "latest": "0.3.2",
         "versions": [
+          "0.3.2",
           "0.3.1",
           "0.3.0",
           "0.1.0"
         ],
-        "releasedAt": "2026-12-04T16:35:01Z",
-        "publisherRef": "amm_ui-v0.3.1",
-        "catalogCommit": "23241a0c9721534c652a91b0ef2ae2e3ee0ec0bb",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/amm_ui-v0.3.1/amm_ui-0.3.1.lgx",
-        "sha256": "617d796b5a1fef69421e11aa8e8e147002df02d9a9df9060b76e7f9b39271a98",
-        "size": 13857975,
+        "releasedAt": "2026-12-11T11:38:03Z",
+        "publisherRef": "amm_ui-v0.3.2",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/amm_ui-v0.3.2/amm_ui-0.3.2.lgx",
+        "sha256": "0c57c3a8af63fddd73d88207ba4b1fcb45f2795b0298667c73e2b0a9781f52f9",
+        "size": 13858139,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -284,17 +286,17 @@
       },
       "source": {
         "repo": "logos-blockchain/lez-programs",
-        "commit": "42deec6673905f6516e427defa768e1bba2f1c8f",
+        "commit": "d0db0a27bd5955343ae464af3f7e161391aaf32d",
         "subdir": "apps/amm",
-        "pinnedBy": "logos-co/logos-modules-release@23241a0c9721 submodules/logos-amm-ui-module (tag amm_ui-v0.3.1)",
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-amm-ui-module (tag amm_ui-v0.3.2)",
         "wrapper": {
           "repo": "logos-blockchain/logos-amm-ui-module",
-          "commit": "5b469bf34d3b2c6e86cf6d79575f2c6bc1ef96c2",
+          "commit": "95cdbbe60febdaae95ac8f25fd0cc06bc8346c1a",
           "subdir": "",
           "flakeInput": "lez_programs",
-          "url": "https://github.com/logos-blockchain/logos-amm-ui-module/tree/5b469bf34d3b2c6e86cf6d79575f2c6bc1ef96c2"
+          "url": "https://github.com/logos-blockchain/logos-amm-ui-module/tree/95cdbbe60febdaae95ac8f25fd0cc06bc8346c1a"
         },
-        "url": "https://github.com/logos-blockchain/lez-programs/tree/42deec6673905f6516e427defa768e1bba2f1c8f/apps/amm"
+        "url": "https://github.com/logos-blockchain/lez-programs/tree/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/amm"
       },
       "dependencies": [
         {
@@ -315,13 +317,13 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "apps/amm/src/AmmUiBackend.rep",
-        "url": "https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/apps/amm/src/AmmUiBackend.rep",
+        "url": "https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/amm/src/AmmUiBackend.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "apps/amm/README.md",
-          "url": "https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/apps/amm/README.md"
+          "url": "https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/amm/README.md"
         }
       ],
       "qmlView": "apps/amm/qml/Main.qml",
@@ -584,8 +586,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.4.2",
+        "latest": "0.4.3",
         "versions": [
+          "0.4.3",
           "0.4.2",
           "0.4.0",
           "0.3.7",
@@ -603,12 +606,12 @@
           "0.1.3-rc.13",
           "0.0.999"
         ],
-        "releasedAt": "2026-12-04T13:55:43Z",
-        "publisherRef": "blockchain_module-v0.4.2",
-        "catalogCommit": "a1a26e713e7f7c8788a305ae79b67a01edb8c3d7",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_module-v0.4.2/blockchain_module-0.4.2.lgx",
-        "sha256": "46a3300e4ffa0ef069b372f0137fe92c883a7d834dcbab11e6d1039589d61c65",
-        "size": 151161985,
+        "releasedAt": "2026-12-11T12:47:21Z",
+        "publisherRef": "blockchain_module-v0.4.3",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_module-v0.4.3/blockchain_module-0.4.3.lgx",
+        "sha256": "382b15ebcc47bf2f5e31df15e8427e38b70a25d1ca8b614db35797bb728fe0c6",
+        "size": 151161310,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -617,10 +620,10 @@
       },
       "source": {
         "repo": "logos-blockchain/logos-blockchain-module",
-        "commit": "4822de20295f5aeb6db44736c6ee3cc9f0dde17c",
+        "commit": "b25d786222bec65849fc5f2ed276c5e8791be3f7",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@a1a26e713e7f submodules/logos-blockchain-module (tag blockchain_module-v0.4.2)",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-module/tree/4822de20295f5aeb6db44736c6ee3cc9f0dde17c"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-blockchain-module (tag blockchain_module-v0.4.3)",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-module/tree/b25d786222bec65849fc5f2ed276c5e8791be3f7"
       },
       "dependencies": [],
       "requiredBy": [
@@ -634,19 +637,19 @@
       "interfaceSource": {
         "file": "interface.lidl",
         "from": "blockchain_module.lidl",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/4822de20295f5aeb6db44736c6ee3cc9f0dde17c/blockchain_module.lidl",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/b25d786222bec65849fc5f2ed276c5e8791be3f7/blockchain_module.lidl",
         "lang": "lidl"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/4822de20295f5aeb6db44736c6ee3cc9f0dde17c/README.md"
+          "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/b25d786222bec65849fc5f2ed276c5e8791be3f7/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "blockchain_module.lidl",
-        "builtFrom": "4822de20295f5aeb6db44736c6ee3cc9f0dde17c",
+        "builtFrom": "b25d786222bec65849fc5f2ed276c5e8791be3f7",
         "stale": false
       },
       "api": {
@@ -924,8 +927,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.4.2",
+        "latest": "0.4.3",
         "versions": [
+          "0.4.3",
           "0.4.2",
           "0.4.1",
           "0.4.0",
@@ -939,12 +943,12 @@
           "0.1.3-rc.13",
           "0.0.999"
         ],
-        "releasedAt": "2026-12-08T08:40:44Z",
-        "publisherRef": "blockchain_ui-v0.4.2",
-        "catalogCommit": "23241a0c9721534c652a91b0ef2ae2e3ee0ec0bb",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.2/blockchain_ui-0.4.2.lgx",
-        "sha256": "381ce093652b3ce7f4e41e4b3961a9d6c1a93bdf94328a52676838e0ff57d8a1",
-        "size": 13824378,
+        "releasedAt": "2026-12-11T12:47:39Z",
+        "publisherRef": "blockchain_ui-v0.4.3",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.3/blockchain_ui-0.4.3.lgx",
+        "sha256": "ef763b7377cf195bbb9b97de33dc4f284769010b00a54f9ce99b1e8044b3004a",
+        "size": 13913977,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -953,33 +957,46 @@
       },
       "source": {
         "repo": "logos-blockchain/logos-blockchain-ui",
-        "commit": "f7c937bc4bfec02ba78f221187667c7207ac0399",
+        "commit": "98a371064f8fb7efcb4c3cc81e6454d5825d0ac3",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@23241a0c9721 submodules/logos-blockchain-ui (tag blockchain_ui-v0.4.2)",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-ui/tree/f7c937bc4bfec02ba78f221187667c7207ac0399"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-blockchain-ui (tag blockchain_ui-v0.4.3)",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-ui/tree/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3"
       },
       "dependencies": [
         {
           "name": "blockchain_module",
-          "version": ">=0.4.0"
+          "version": "~0.4.0"
         }
       ],
       "requiredBy": [],
       "concurrency": null,
       "capabilities": [],
-      "provides": [],
-      "uses": [],
+      "provides": [
+        {
+          "intent": "blockchain.bridge",
+          "handoff": true
+        },
+        {
+          "intent": "blockchain.receive_address"
+        }
+      ],
+      "uses": [
+        {
+          "intent": "lez.choose_deposit_account",
+          "cardinality": "single"
+        }
+      ],
       "card": "modules/blockchain_ui/README.md",
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/BlockchainBackend.rep",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/src/BlockchainBackend.rep",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/src/BlockchainBackend.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-blockchain/logos-blockchain-ui/blob/f7c937bc4bfec02ba78f221187667c7207ac0399/README.md"
+          "url": "https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/README.md"
         }
       ],
       "qmlView": null,
@@ -1388,6 +1405,41 @@
           {
             "name": "getNotes",
             "signature": "getNotes(QString walletAddressHex, QString optionalTipHex) -> QVariantMap",
+            "summary": "slot"
+          },
+          {
+            "name": "getChannelState",
+            "signature": "getChannelState(QString channelIdHex) -> QVariantMap",
+            "summary": "slot"
+          },
+          {
+            "name": "bridgeState",
+            "signature": "bridgeState: QVariantMap",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "bridgeToLez",
+            "signature": "bridgeToLez(QString fromKeyHex, QString amount, QString depositCodeBase58, QString toLabel) -> QVariantMap",
+            "summary": "slot"
+          },
+          {
+            "name": "noteLimits",
+            "signature": "noteLimits: QVariantMap",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "combineState",
+            "signature": "combineState: QVariantMap",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "watchNoteLimit",
+            "signature": "watchNoteLimit(QString addressHex)",
+            "summary": "slot"
+          },
+          {
+            "name": "combineNotes",
+            "signature": "combineNotes(QString addressHex) -> QVariantMap",
             "summary": "slot"
           },
           {
@@ -3671,16 +3723,17 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0"
         ],
-        "releasedAt": "2026-11-28T14:21:54Z",
-        "publisherRef": "beacon_api_module-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/beacon_api_module-v0.2.0/beacon_api_module-0.2.0.lgx",
-        "sha256": "61e7715362011ae418ad35f9000791945e57420bcd4beb709d3d02dcdb2af1b0",
-        "size": 29091682,
+        "releasedAt": "2026-12-11T13:23:52Z",
+        "publisherRef": "beacon_api_module-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/beacon_api_module-v0.2.1/beacon_api_module-0.2.1.lgx",
+        "sha256": "ca8cabc12fa6b3df9f26d7676367c1ba2d9640896a506f92b14bcc17b9d132ba",
+        "size": 29092167,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -3690,10 +3743,10 @@
       },
       "source": {
         "repo": "logos-co/logos-evm-beacon-api-module",
-        "commit": "d0ac27ddbed65089a54e45a5c7b805891c4c0e47",
+        "commit": "5914fdbb53622f6e1cee173d4ff01b9061fdb057",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-evm-beacon-api-module (tag beacon_api_module-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-evm-beacon-api-module/tree/d0ac27ddbed65089a54e45a5c7b805891c4c0e47"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-beacon-api-module (tag beacon_api_module-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-evm-beacon-api-module/tree/5914fdbb53622f6e1cee173d4ff01b9061fdb057"
       },
       "dependencies": [],
       "requiredBy": [
@@ -3709,23 +3762,23 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-evm-beacon-api-module/blob/d0ac27ddbed65089a54e45a5c7b805891c4c0e47/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-evm-beacon-api-module/blob/5914fdbb53622f6e1cee173d4ff01b9061fdb057/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-evm-beacon-api-module/blob/d0ac27ddbed65089a54e45a5c7b805891c4c0e47/README.md"
+          "url": "https://github.com/logos-co/logos-evm-beacon-api-module/blob/5914fdbb53622f6e1cee173d4ff01b9061fdb057/README.md"
         },
         {
           "path": "docs/specs.md",
-          "url": "https://github.com/logos-co/logos-evm-beacon-api-module/blob/d0ac27ddbed65089a54e45a5c7b805891c4c0e47/docs/specs.md"
+          "url": "https://github.com/logos-co/logos-evm-beacon-api-module/blob/5914fdbb53622f6e1cee173d4ff01b9061fdb057/docs/specs.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "beacon_api_module.lidl",
-        "builtFrom": "d0ac27ddbed65089a54e45a5c7b805891c4c0e47",
+        "builtFrom": "5914fdbb53622f6e1cee173d4ff01b9061fdb057",
         "stale": false
       },
       "api": {
@@ -3823,16 +3876,17 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0"
         ],
-        "releasedAt": "2026-11-28T14:00:34Z",
-        "publisherRef": "bitcoin_node_module-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_node_module-v0.2.0/bitcoin_node_module-0.2.0.lgx",
-        "sha256": "04091b7ae33288044dacaee6c5865e53788cf5b2a914694de3f3f9eb7339b39c",
-        "size": 27067124,
+        "releasedAt": "2026-12-11T11:38:23Z",
+        "publisherRef": "bitcoin_node_module-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_node_module-v0.2.1/bitcoin_node_module-0.2.1.lgx",
+        "sha256": "5712a493a6d015350df019c822efbb75cc3d21d191009250b8b76e9f97bcd93a",
+        "size": 27066770,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -3842,10 +3896,10 @@
       },
       "source": {
         "repo": "logos-co/logos-bitcoin-node-module",
-        "commit": "680bda0715d1da4377354e88aaee5933f292dc87",
+        "commit": "536d20583d465df6e5b67985a5ab98d395a7539c",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-bitcoin-node-module (tag bitcoin_node_module-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-bitcoin-node-module/tree/680bda0715d1da4377354e88aaee5933f292dc87"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-bitcoin-node-module (tag bitcoin_node_module-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-bitcoin-node-module/tree/536d20583d465df6e5b67985a5ab98d395a7539c"
       },
       "dependencies": [
         {
@@ -3864,19 +3918,19 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-bitcoin-node-module/blob/680bda0715d1da4377354e88aaee5933f292dc87/README.md"
+          "url": "https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "bitcoin_node_module.lidl",
-        "builtFrom": "680bda0715d1da4377354e88aaee5933f292dc87",
+        "builtFrom": "536d20583d465df6e5b67985a5ab98d395a7539c",
         "stale": false
       },
       "api": {
@@ -4019,16 +4073,17 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0"
         ],
-        "releasedAt": "2026-11-28T13:57:25Z",
-        "publisherRef": "bitcoin_wallet_backend-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_backend-v0.2.0/bitcoin_wallet_backend-0.2.0.lgx",
-        "sha256": "66d8d2e5bf1d3967e209b284472ec58dfef485c279607fc74995fde78107e27d",
-        "size": 20912018,
+        "releasedAt": "2026-12-11T11:53:22Z",
+        "publisherRef": "bitcoin_wallet_backend-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_backend-v0.2.1/bitcoin_wallet_backend-0.2.1.lgx",
+        "sha256": "69cadfb809e5bcdda4e5918c6d1ee5d606e9cee563e7d20580ef6f89c5554a4d",
+        "size": 20913933,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -4038,10 +4093,10 @@
       },
       "source": {
         "repo": "logos-co/logos-bitcoin-wallet-backend",
-        "commit": "207aca3dcf4d51ddbbde990a3efb928cee517b23",
+        "commit": "7de31b9b056ea17c0feaaa08f9b20e92aff5f930",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-bitcoin-wallet-backend (tag bitcoin_wallet_backend-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-bitcoin-wallet-backend/tree/207aca3dcf4d51ddbbde990a3efb928cee517b23"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-bitcoin-wallet-backend (tag bitcoin_wallet_backend-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-bitcoin-wallet-backend/tree/7de31b9b056ea17c0feaaa08f9b20e92aff5f930"
       },
       "dependencies": [
         {
@@ -4065,19 +4120,19 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/207aca3dcf4d51ddbbde990a3efb928cee517b23/README.md"
+          "url": "https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "bitcoin_wallet_backend.lidl",
-        "builtFrom": "207aca3dcf4d51ddbbde990a3efb928cee517b23",
+        "builtFrom": "7de31b9b056ea17c0feaaa08f9b20e92aff5f930",
         "stale": false
       },
       "api": {
@@ -4345,16 +4400,17 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0"
         ],
-        "releasedAt": "2026-11-28T14:12:15Z",
-        "publisherRef": "bitcoin_wallet_cli-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_cli-v0.2.0/bitcoin_wallet_cli-0.2.0.lgx",
-        "sha256": "5a528dc4c773cdffc3c6352d6ef5dfb28c8ae3760c0d9127787c51dcdb45583e",
-        "size": 17916622,
+        "releasedAt": "2026-12-11T11:53:41Z",
+        "publisherRef": "bitcoin_wallet_cli-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_cli-v0.2.1/bitcoin_wallet_cli-0.2.1.lgx",
+        "sha256": "4957c9c6f5ff49b93abd81a2487abdf2d67c04ca9fe0be0d2eca52d21db39a37",
+        "size": 17916976,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -4364,10 +4420,10 @@
       },
       "source": {
         "repo": "logos-co/logos-bitcoin-wallet-cli",
-        "commit": "568d3a5d3f6eaf5734a5f148b6fc5d85b8635484",
+        "commit": "6c00ae174f09585b5b2994e6d405abc1cad83581",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-bitcoin-wallet-cli (tag bitcoin_wallet_cli-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-bitcoin-wallet-cli/tree/568d3a5d3f6eaf5734a5f148b6fc5d85b8635484"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-bitcoin-wallet-cli (tag bitcoin_wallet_cli-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-bitcoin-wallet-cli/tree/6c00ae174f09585b5b2994e6d405abc1cad83581"
       },
       "dependencies": [
         {
@@ -4384,19 +4440,19 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-bitcoin-wallet-cli/blob/568d3a5d3f6eaf5734a5f148b6fc5d85b8635484/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-bitcoin-wallet-cli/blob/6c00ae174f09585b5b2994e6d405abc1cad83581/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-bitcoin-wallet-cli/blob/568d3a5d3f6eaf5734a5f148b6fc5d85b8635484/README.md"
+          "url": "https://github.com/logos-co/logos-bitcoin-wallet-cli/blob/6c00ae174f09585b5b2994e6d405abc1cad83581/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "bitcoin_wallet_cli.lidl",
-        "builtFrom": "568d3a5d3f6eaf5734a5f148b6fc5d85b8635484",
+        "builtFrom": "6c00ae174f09585b5b2994e6d405abc1cad83581",
         "stale": false
       },
       "api": {
@@ -4629,16 +4685,17 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0"
         ],
-        "releasedAt": "2026-11-28T14:16:08Z",
-        "publisherRef": "bitcoin_wallet_core_module-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_core_module-v0.2.0/bitcoin_wallet_core_module-0.2.0.lgx",
-        "sha256": "3d9859412ccb58f59fb44bd3fe6316d6825dd95dec6e9ea75d1be630e9df613c",
-        "size": 73933881,
+        "releasedAt": "2026-12-11T11:54:02Z",
+        "publisherRef": "bitcoin_wallet_core_module-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_core_module-v0.2.1/bitcoin_wallet_core_module-0.2.1.lgx",
+        "sha256": "adc9ec5acd176659e89c6ba5a2d98d8d7fc7030aa3805ad1efa0f6d6bc2da5c3",
+        "size": 73936320,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -4648,10 +4705,10 @@
       },
       "source": {
         "repo": "logos-co/logos-bitcoin-wallet-core-module",
-        "commit": "e80fa5e2b29a91320627333ed7e563a08f442f10",
+        "commit": "d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-bitcoin-wallet-core-module (tag bitcoin_wallet_core_module-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-bitcoin-wallet-core-module/tree/e80fa5e2b29a91320627333ed7e563a08f442f10"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-bitcoin-wallet-core-module (tag bitcoin_wallet_core_module-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-bitcoin-wallet-core-module/tree/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6"
       },
       "dependencies": [
         {
@@ -4670,19 +4727,19 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/e80fa5e2b29a91320627333ed7e563a08f442f10/README.md"
+          "url": "https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "bitcoin_wallet_core_module.lidl",
-        "builtFrom": "e80fa5e2b29a91320627333ed7e563a08f442f10",
+        "builtFrom": "d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6",
         "stale": false
       },
       "api": {
@@ -4845,16 +4902,17 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0"
         ],
-        "releasedAt": "2026-11-28T13:53:47Z",
-        "publisherRef": "bitcoin_wallet_ui-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_ui-v0.2.0/bitcoin_wallet_ui-0.2.0.lgx",
-        "sha256": "61c22458247efbd986f302d0185450fca5c7b7be697f72a6b9df0645f401a88b",
-        "size": 15919363,
+        "releasedAt": "2026-12-11T12:46:15Z",
+        "publisherRef": "bitcoin_wallet_ui-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoin_wallet_ui-v0.2.1/bitcoin_wallet_ui-0.2.1.lgx",
+        "sha256": "ef7bc81955f2f63131c8e3eb7061cb0021820a2cde762e6a46e8ed38d90e3f0f",
+        "size": 15987180,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -4864,15 +4922,15 @@
       },
       "source": {
         "repo": "logos-co/logos-bitcoin-wallet-ui",
-        "commit": "d73847a771b05c28a3c4a8410ba096b33b5f779d",
+        "commit": "58d51e910f4c1c4918e926b2bc469e9bbb83ada8",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-bitcoin-wallet-ui (tag bitcoin_wallet_ui-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-bitcoin-wallet-ui/tree/d73847a771b05c28a3c4a8410ba096b33b5f779d"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-bitcoin-wallet-ui (tag bitcoin_wallet_ui-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-bitcoin-wallet-ui/tree/58d51e910f4c1c4918e926b2bc469e9bbb83ada8"
       },
       "dependencies": [
         {
           "name": "bitcoin_wallet_backend",
-          "version": "~0.2.0"
+          "version": "~0.2.1"
         },
         {
           "name": "signer_manager_module",
@@ -4909,13 +4967,13 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/bitcoin_wallet_ui.rep",
-        "url": "https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/d73847a771b05c28a3c4a8410ba096b33b5f779d/src/bitcoin_wallet_ui.rep",
+        "url": "https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/src/bitcoin_wallet_ui.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/d73847a771b05c28a3c4a8410ba096b33b5f779d/README.md"
+          "url": "https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/README.md"
         }
       ],
       "qmlView": "qml/BitcoinWalletView.qml",
@@ -5074,6 +5132,36 @@
           {
             "name": "sendError",
             "signature": "sendError: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "accountsAskJson",
+            "signature": "accountsAskJson: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "openAskJson",
+            "signature": "openAskJson: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "unlockAskJson",
+            "signature": "unlockAskJson: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "signingAskJson",
+            "signature": "signingAskJson: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "torAskJson",
+            "signature": "torAskJson: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "nodeAskJson",
+            "signature": "nodeAskJson: QString",
             "summary": "property (read-only)"
           },
           {
@@ -5255,6 +5343,36 @@
             "name": "descriptors",
             "signature": "descriptors() -> QString",
             "summary": "slot"
+          },
+          {
+            "name": "askAccountsManage",
+            "signature": "askAccountsManage()",
+            "summary": "slot"
+          },
+          {
+            "name": "askOpenApproval",
+            "signature": "askOpenApproval(QString openHandle)",
+            "summary": "slot"
+          },
+          {
+            "name": "askUnlockWallets",
+            "signature": "askUnlockWallets(QString walletIdsJson)",
+            "summary": "slot"
+          },
+          {
+            "name": "askSigningApproval",
+            "signature": "askSigningApproval(QString approvalHandle)",
+            "summary": "slot"
+          },
+          {
+            "name": "askTorManage",
+            "signature": "askTorManage()",
+            "summary": "slot"
+          },
+          {
+            "name": "askNodeConfigure",
+            "signature": "askNodeConfigure(QString network)",
+            "summary": "slot"
           }
         ],
         "events": []
@@ -5278,16 +5396,17 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.1",
+        "latest": "0.2.2",
         "versions": [
+          "0.2.2",
           "0.2.1"
         ],
-        "releasedAt": "2026-11-28T14:16:05Z",
-        "publisherRef": "bitcoind_module-v0.2.1",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoind_module-v0.2.1/bitcoind_module-0.2.1.lgx",
-        "sha256": "b3c4e7b52c6e58e272caee4dfe0a6abf0f80ba6e0aa0827354e7e64b9dad5db4",
-        "size": 38098720,
+        "releasedAt": "2026-12-11T12:46:35Z",
+        "publisherRef": "bitcoind_module-v0.2.2",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoind_module-v0.2.2/bitcoind_module-0.2.2.lgx",
+        "sha256": "0d389d3c2dff734a7245556124be26e5bbfcd7933d4674e65afabd57d3d5c401",
+        "size": 38099224,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -5297,10 +5416,10 @@
       },
       "source": {
         "repo": "logos-co/logos-bitcoind-module",
-        "commit": "12f359e087bec3a2b113ea6396dbbe263e35bcb5",
+        "commit": "b791c5b3c88d327528dc69135bb9b14428f9307a",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-bitcoind-module (tag bitcoind_module-v0.2.1)",
-        "url": "https://github.com/logos-co/logos-bitcoind-module/tree/12f359e087bec3a2b113ea6396dbbe263e35bcb5"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-bitcoind-module (tag bitcoind_module-v0.2.2)",
+        "url": "https://github.com/logos-co/logos-bitcoind-module/tree/b791c5b3c88d327528dc69135bb9b14428f9307a"
       },
       "dependencies": [],
       "requiredBy": [
@@ -5314,19 +5433,19 @@
       "interfaceSource": {
         "file": "interface.h",
         "from": "src/bitcoind_module_impl.h",
-        "url": "https://github.com/logos-co/logos-bitcoind-module/blob/12f359e087bec3a2b113ea6396dbbe263e35bcb5/src/bitcoind_module_impl.h",
+        "url": "https://github.com/logos-co/logos-bitcoind-module/blob/b791c5b3c88d327528dc69135bb9b14428f9307a/src/bitcoind_module_impl.h",
         "lang": "h"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-bitcoind-module/blob/12f359e087bec3a2b113ea6396dbbe263e35bcb5/README.md"
+          "url": "https://github.com/logos-co/logos-bitcoind-module/blob/b791c5b3c88d327528dc69135bb9b14428f9307a/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "bitcoind_module.lidl",
-        "builtFrom": "12f359e087bec3a2b113ea6396dbbe263e35bcb5",
+        "builtFrom": "b791c5b3c88d327528dc69135bb9b14428f9307a",
         "stale": false
       },
       "api": {
@@ -5409,16 +5528,17 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0"
         ],
-        "releasedAt": "2026-11-28T14:06:13Z",
-        "publisherRef": "bitcoind_ui-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoind_ui-v0.2.0/bitcoind_ui-0.2.0.lgx",
-        "sha256": "b8a727a0e3dd358679145bc382a0ea713e24eb2474236738381505018271aa83",
-        "size": 14708696,
+        "releasedAt": "2026-12-11T12:46:54Z",
+        "publisherRef": "bitcoind_ui-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/bitcoind_ui-v0.2.1/bitcoind_ui-0.2.1.lgx",
+        "sha256": "4fd96ca8afb279edefd6cca9ee0532a88e62930eeb3dd92fb1709cd5b1f0c5d6",
+        "size": 14836004,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -5428,10 +5548,10 @@
       },
       "source": {
         "repo": "logos-co/logos-bitcoind-ui",
-        "commit": "b2b036a4a1e15118590b30b8cf5a13bff63371d5",
+        "commit": "6d45080af1f1597b35272512b4baa6cf1923756f",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-bitcoind-ui (tag bitcoind_ui-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-bitcoind-ui/tree/b2b036a4a1e15118590b30b8cf5a13bff63371d5"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-bitcoind-ui (tag bitcoind_ui-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-bitcoind-ui/tree/6d45080af1f1597b35272512b4baa6cf1923756f"
       },
       "dependencies": [
         {
@@ -5461,13 +5581,13 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/BitcoindBackend.rep",
-        "url": "https://github.com/logos-co/logos-bitcoind-ui/blob/b2b036a4a1e15118590b30b8cf5a13bff63371d5/src/BitcoindBackend.rep",
+        "url": "https://github.com/logos-co/logos-bitcoind-ui/blob/6d45080af1f1597b35272512b4baa6cf1923756f/src/BitcoindBackend.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-bitcoind-ui/blob/b2b036a4a1e15118590b30b8cf5a13bff63371d5/README.md"
+          "url": "https://github.com/logos-co/logos-bitcoind-ui/blob/6d45080af1f1597b35272512b4baa6cf1923756f/README.md"
         }
       ],
       "qmlView": null,
@@ -5530,17 +5650,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:22:26Z",
-        "publisherRef": "eth_rpc_module-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_module-v0.2.0/eth_rpc_module-0.2.0.lgx",
-        "sha256": "859984056a6e482367336c2ea63cd5f32fc5f1b9157545fab120b382da333d8c",
-        "size": 29790573,
+        "releasedAt": "2026-12-11T13:24:12Z",
+        "publisherRef": "eth_rpc_module-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_module-v0.2.1/eth_rpc_module-0.2.1.lgx",
+        "sha256": "727b9b8b319742e69d2d8ba3acc688d00f31cf37e9fdcb7114a2dbb553184f8b",
+        "size": 30190316,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -5550,10 +5671,10 @@
       },
       "source": {
         "repo": "logos-co/logos-evm-eth-rpc-module",
-        "commit": "9590ff37ab4a93f579fb71a3de35cff9139633ac",
+        "commit": "46ff432dbd639350a9b5354f9aa88f133f113a66",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-evm-eth-rpc-module (tag eth_rpc_module-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-evm-eth-rpc-module/tree/9590ff37ab4a93f579fb71a3de35cff9139633ac"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-eth-rpc-module (tag eth_rpc_module-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-evm-eth-rpc-module/tree/46ff432dbd639350a9b5354f9aa88f133f113a66"
       },
       "dependencies": [],
       "requiredBy": [
@@ -5573,23 +5694,23 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-evm-eth-rpc-module/blob/9590ff37ab4a93f579fb71a3de35cff9139633ac/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-evm-eth-rpc-module/blob/46ff432dbd639350a9b5354f9aa88f133f113a66/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-evm-eth-rpc-module/blob/9590ff37ab4a93f579fb71a3de35cff9139633ac/README.md"
+          "url": "https://github.com/logos-co/logos-evm-eth-rpc-module/blob/46ff432dbd639350a9b5354f9aa88f133f113a66/README.md"
         },
         {
           "path": "docs/specs.md",
-          "url": "https://github.com/logos-co/logos-evm-eth-rpc-module/blob/9590ff37ab4a93f579fb71a3de35cff9139633ac/docs/specs.md"
+          "url": "https://github.com/logos-co/logos-evm-eth-rpc-module/blob/46ff432dbd639350a9b5354f9aa88f133f113a66/docs/specs.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "eth_rpc_module.lidl",
-        "builtFrom": "9590ff37ab4a93f579fb71a3de35cff9139633ac",
+        "builtFrom": "46ff432dbd639350a9b5354f9aa88f133f113a66",
         "stale": false
       },
       "api": {
@@ -5782,18 +5903,19 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0",
           "0.1.1",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:18:23Z",
-        "publisherRef": "eth_rpc_ui-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_ui-v0.2.0/eth_rpc_ui-0.2.0.lgx",
-        "sha256": "42423718c1ce947f533659ec602f1d9d7820c05db67e999c0358250171a6065a",
-        "size": 14643579,
+        "releasedAt": "2026-12-11T12:47:57Z",
+        "publisherRef": "eth_rpc_ui-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/eth_rpc_ui-v0.2.1/eth_rpc_ui-0.2.1.lgx",
+        "sha256": "19ac779c69c1d866ac9ebbfe453fa4f98531ee83098019f772e2635388273554",
+        "size": 15103263,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -5803,10 +5925,10 @@
       },
       "source": {
         "repo": "logos-co/logos-eth-rpc-ui",
-        "commit": "37338abc43f3ed7ce6741a7b25c1546f9d13b684",
+        "commit": "97cf673ac27d6353dc87b868db59cafa23ff9c57",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-eth-rpc-ui (tag eth_rpc_ui-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-eth-rpc-ui/tree/37338abc43f3ed7ce6741a7b25c1546f9d13b684"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-eth-rpc-ui (tag eth_rpc_ui-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-eth-rpc-ui/tree/97cf673ac27d6353dc87b868db59cafa23ff9c57"
       },
       "dependencies": [
         {
@@ -5837,13 +5959,13 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/eth_rpc_ui.rep",
-        "url": "https://github.com/logos-co/logos-eth-rpc-ui/blob/37338abc43f3ed7ce6741a7b25c1546f9d13b684/src/eth_rpc_ui.rep",
+        "url": "https://github.com/logos-co/logos-eth-rpc-ui/blob/97cf673ac27d6353dc87b868db59cafa23ff9c57/src/eth_rpc_ui.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-eth-rpc-ui/blob/37338abc43f3ed7ce6741a7b25c1546f9d13b684/README.md"
+          "url": "https://github.com/logos-co/logos-eth-rpc-ui/blob/97cf673ac27d6353dc87b868db59cafa23ff9c57/README.md"
         }
       ],
       "qmlView": null,
@@ -5975,6 +6097,16 @@
             "summary": "slot"
           },
           {
+            "name": "askOperateVerifiedRouting",
+            "signature": "askOperateVerifiedRouting()",
+            "summary": "slot"
+          },
+          {
+            "name": "routingJson",
+            "signature": "routingJson: QString",
+            "summary": "property (read-only)"
+          },
+          {
             "name": "setBeaconTransport",
             "signature": "setBeaconTransport(int chainId, QString proxy, bool proxyRequired, int timeoutSecs)",
             "summary": "slot"
@@ -6001,17 +6133,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:18:55Z",
-        "publisherRef": "eth_wallet_backend-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_backend-v0.2.0/eth_wallet_backend-0.2.0.lgx",
-        "sha256": "0f353c4f4a150338a75a25b52d35118cdc7b6cab2e7707af4862427ecd079d39",
-        "size": 21729318,
+        "releasedAt": "2026-12-11T13:22:51Z",
+        "publisherRef": "eth_wallet_backend-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_backend-v0.2.1/eth_wallet_backend-0.2.1.lgx",
+        "sha256": "1376100896df1b53b5edf9c7a49f0a8afaef1fd93eb7856c3de394fdcdf4eb25",
+        "size": 21729388,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -6021,10 +6154,10 @@
       },
       "source": {
         "repo": "logos-co/logos-eth-wallet-backend",
-        "commit": "23b6423b25f9b367e6eb709d6fc30e9e25a9496f",
+        "commit": "cdc1f2fca6d6c3fe5987d600d389acf40143fb11",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-eth-wallet-backend (tag eth_wallet_backend-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-eth-wallet-backend/tree/23b6423b25f9b367e6eb709d6fc30e9e25a9496f"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-eth-wallet-backend (tag eth_wallet_backend-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-eth-wallet-backend/tree/cdc1f2fca6d6c3fe5987d600d389acf40143fb11"
       },
       "dependencies": [
         {
@@ -6067,19 +6200,19 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-eth-wallet-backend/blob/23b6423b25f9b367e6eb709d6fc30e9e25a9496f/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-eth-wallet-backend/blob/cdc1f2fca6d6c3fe5987d600d389acf40143fb11/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-eth-wallet-backend/blob/23b6423b25f9b367e6eb709d6fc30e9e25a9496f/README.md"
+          "url": "https://github.com/logos-co/logos-eth-wallet-backend/blob/cdc1f2fca6d6c3fe5987d600d389acf40143fb11/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "eth_wallet_backend.lidl",
-        "builtFrom": "23b6423b25f9b367e6eb709d6fc30e9e25a9496f",
+        "builtFrom": "cdc1f2fca6d6c3fe5987d600d389acf40143fb11",
         "stale": false
       },
       "api": {
@@ -6277,17 +6410,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:21:35Z",
-        "publisherRef": "eth_wallet_ui-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_ui-v0.2.0/eth_wallet_ui-0.2.0.lgx",
-        "sha256": "a0351be30cfbd26d7f8e95f4f03c7a0b87a43a31b9939460efed98e259629a92",
-        "size": 15271260,
+        "releasedAt": "2026-12-11T13:23:11Z",
+        "publisherRef": "eth_wallet_ui-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/eth_wallet_ui-v0.2.1/eth_wallet_ui-0.2.1.lgx",
+        "sha256": "c7921ec785209e4ce713f69990518f3c0572f9945ab564501200606e71ca595b",
+        "size": 15896724,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -6297,10 +6431,10 @@
       },
       "source": {
         "repo": "logos-co/logos-eth-wallet-ui",
-        "commit": "6a436075feaf69da386e8223725aa42d4ac3b7e6",
+        "commit": "f2c22af1fb8e0ebd1cf53c5d8db017551ad88910",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-eth-wallet-ui (tag eth_wallet_ui-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-eth-wallet-ui/tree/6a436075feaf69da386e8223725aa42d4ac3b7e6"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-eth-wallet-ui (tag eth_wallet_ui-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-eth-wallet-ui/tree/f2c22af1fb8e0ebd1cf53c5d8db017551ad88910"
       },
       "dependencies": [
         {
@@ -6382,13 +6516,13 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/eth_wallet_ui.rep",
-        "url": "https://github.com/logos-co/logos-eth-wallet-ui/blob/6a436075feaf69da386e8223725aa42d4ac3b7e6/src/eth_wallet_ui.rep",
+        "url": "https://github.com/logos-co/logos-eth-wallet-ui/blob/f2c22af1fb8e0ebd1cf53c5d8db017551ad88910/src/eth_wallet_ui.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-eth-wallet-ui/blob/6a436075feaf69da386e8223725aa42d4ac3b7e6/README.md"
+          "url": "https://github.com/logos-co/logos-eth-wallet-ui/blob/f2c22af1fb8e0ebd1cf53c5d8db017551ad88910/README.md"
         }
       ],
       "qmlView": null,
@@ -6440,6 +6574,11 @@
             "summary": "property (read-only)"
           },
           {
+            "name": "networksKnown",
+            "signature": "networksKnown: bool",
+            "summary": "property (read-only)"
+          },
+          {
             "name": "verifiedProxyJson",
             "signature": "verifiedProxyJson: QString",
             "summary": "property (read-only)"
@@ -6447,6 +6586,11 @@
           {
             "name": "accountsJson",
             "signature": "accountsJson: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "accountsKnown",
+            "signature": "accountsKnown: bool",
             "summary": "property (read-only)"
           },
           {
@@ -6575,6 +6719,11 @@
             "summary": "property (read-only)"
           },
           {
+            "name": "sendSubmitting",
+            "signature": "sendSubmitting: bool",
+            "summary": "property (read-only)"
+          },
+          {
             "name": "quoteStale",
             "signature": "quoteStale: bool",
             "summary": "property (read-only)"
@@ -6602,6 +6751,26 @@
           {
             "name": "intentSendPricing",
             "signature": "intentSendPricing: bool",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "intentSendSubmitting",
+            "signature": "intentSendSubmitting: bool",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "handoffJson",
+            "signature": "handoffJson: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "unlockJson",
+            "signature": "unlockJson: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "approvalAskJson",
+            "signature": "approvalAskJson: QString",
             "summary": "property (read-only)"
           },
           {
@@ -6680,18 +6849,38 @@
             "summary": "slot"
           },
           {
-            "name": "reviewIntentSend",
-            "signature": "reviewIntentSend(QString requestJson)",
-            "summary": "slot"
-          },
-          {
             "name": "acceptIntentSend",
-            "signature": "acceptIntentSend()",
+            "signature": "acceptIntentSend(QString requestId)",
             "summary": "slot"
           },
           {
             "name": "declineIntentSend",
-            "signature": "declineIntentSend()",
+            "signature": "declineIntentSend(QString requestId)",
+            "summary": "slot"
+          },
+          {
+            "name": "askManageAccounts",
+            "signature": "askManageAccounts()",
+            "summary": "slot"
+          },
+          {
+            "name": "askConfigureRpc",
+            "signature": "askConfigureRpc()",
+            "summary": "slot"
+          },
+          {
+            "name": "askOperateVerifiedRouting",
+            "signature": "askOperateVerifiedRouting()",
+            "summary": "slot"
+          },
+          {
+            "name": "askConfigureTokenLists",
+            "signature": "askConfigureTokenLists()",
+            "summary": "slot"
+          },
+          {
+            "name": "askUnlockWallets",
+            "signature": "askUnlockWallets(QString paramsJson)",
             "summary": "slot"
           },
           {
@@ -6731,17 +6920,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:19:37Z",
-        "publisherRef": "evm_assets_module-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/evm_assets_module-v0.2.0/evm_assets_module-0.2.0.lgx",
-        "sha256": "026d3d2b5e1060471182501dbb9a40a524af6dfd04efa8827387639dab010c16",
-        "size": 18704292,
+        "releasedAt": "2026-12-11T13:23:32Z",
+        "publisherRef": "evm_assets_module-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/evm_assets_module-v0.2.1/evm_assets_module-0.2.1.lgx",
+        "sha256": "f6cb3257e2566647e7cb5b6993981c922672c399484e0c430dcef3255f2e5628",
+        "size": 18705827,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -6751,10 +6941,10 @@
       },
       "source": {
         "repo": "logos-co/logos-evm-assets-module",
-        "commit": "8d6a71c7a66fc906c8cf967c4c4ce2245da1dcec",
+        "commit": "ff48baf8b812aec3c4a1536ac17e1fa10d3840e6",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-evm-assets-module (tag evm_assets_module-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-evm-assets-module/tree/8d6a71c7a66fc906c8cf967c4c4ce2245da1dcec"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-assets-module (tag evm_assets_module-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-evm-assets-module/tree/ff48baf8b812aec3c4a1536ac17e1fa10d3840e6"
       },
       "dependencies": [
         {
@@ -6774,19 +6964,19 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-evm-assets-module/blob/8d6a71c7a66fc906c8cf967c4c4ce2245da1dcec/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-evm-assets-module/blob/ff48baf8b812aec3c4a1536ac17e1fa10d3840e6/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-evm-assets-module/blob/8d6a71c7a66fc906c8cf967c4c4ce2245da1dcec/README.md"
+          "url": "https://github.com/logos-co/logos-evm-assets-module/blob/ff48baf8b812aec3c4a1536ac17e1fa10d3840e6/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "evm_assets_module.lidl",
-        "builtFrom": "8d6a71c7a66fc906c8cf967c4c4ce2245da1dcec",
+        "builtFrom": "ff48baf8b812aec3c4a1536ac17e1fa10d3840e6",
         "stale": false
       },
       "api": {
@@ -6838,17 +7028,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:21:36Z",
-        "publisherRef": "evm_keystore_cli-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/evm_keystore_cli-v0.2.0/evm_keystore_cli-0.2.0.lgx",
-        "sha256": "9c6fdf8507d2fe241d89437752c8613584d2c694016a62a3ee11cfd907d64f74",
-        "size": 18432991,
+        "releasedAt": "2026-12-11T13:25:01Z",
+        "publisherRef": "evm_keystore_cli-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/evm_keystore_cli-v0.2.1/evm_keystore_cli-0.2.1.lgx",
+        "sha256": "74bb1a490b712e49248957670b7b46034e65338c3a591558d08416f243823382",
+        "size": 18433484,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -6858,10 +7049,10 @@
       },
       "source": {
         "repo": "logos-co/logos-evm-keystore-cli",
-        "commit": "c6db2ad320f6e14d938d63d5d3fe4977ec909ca5",
+        "commit": "992547e92fddce55a5156b1b1636fea51520d549",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-evm-keystore-cli (tag evm_keystore_cli-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-evm-keystore-cli/tree/c6db2ad320f6e14d938d63d5d3fe4977ec909ca5"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-keystore-cli (tag evm_keystore_cli-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-evm-keystore-cli/tree/992547e92fddce55a5156b1b1636fea51520d549"
       },
       "dependencies": [
         {
@@ -6882,19 +7073,19 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-evm-keystore-cli/blob/c6db2ad320f6e14d938d63d5d3fe4977ec909ca5/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-evm-keystore-cli/blob/992547e92fddce55a5156b1b1636fea51520d549/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-evm-keystore-cli/blob/c6db2ad320f6e14d938d63d5d3fe4977ec909ca5/README.md"
+          "url": "https://github.com/logos-co/logos-evm-keystore-cli/blob/992547e92fddce55a5156b1b1636fea51520d549/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "evm_keystore_cli.lidl",
-        "builtFrom": "c6db2ad320f6e14d938d63d5d3fe4977ec909ca5",
+        "builtFrom": "992547e92fddce55a5156b1b1636fea51520d549",
         "stale": false
       },
       "api": {
@@ -7166,17 +7357,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:23:13Z",
-        "publisherRef": "evm_keystore_ui-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/evm_keystore_ui-v0.2.0/evm_keystore_ui-0.2.0.lgx",
-        "sha256": "d2b92c7b108491abf8cfb790d3011c0b31580abd100e3e687934283a8c8a1983",
-        "size": 15748333,
+        "releasedAt": "2026-12-11T13:25:44Z",
+        "publisherRef": "evm_keystore_ui-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/evm_keystore_ui-v0.2.1/evm_keystore_ui-0.2.1.lgx",
+        "sha256": "7a3f42b5763b9782a160424f231ae03789064cbfc6a62cfc9ca89bd83cb957f9",
+        "size": 15908570,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -7186,19 +7378,19 @@
       },
       "source": {
         "repo": "logos-co/logos-evm-keystore-ui",
-        "commit": "f192df8e9f06797dee865c9ca98c49ce7262cfce",
+        "commit": "55148fa6351288beeee300626cdee11d89f6ba60",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-evm-keystore-ui (tag evm_keystore_ui-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-evm-keystore-ui/tree/f192df8e9f06797dee865c9ca98c49ce7262cfce"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-keystore-ui (tag evm_keystore_ui-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-evm-keystore-ui/tree/55148fa6351288beeee300626cdee11d89f6ba60"
       },
       "dependencies": [
         {
           "name": "keystore_module",
-          "version": "~0.2.0"
+          "version": "~0.2.2"
         },
         {
           "name": "signer_manager_module",
-          "version": "~0.2.0"
+          "version": "~0.2.2"
         }
       ],
       "requiredBy": [],
@@ -7231,13 +7423,13 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/evm_keystore_ui.rep",
-        "url": "https://github.com/logos-co/logos-evm-keystore-ui/blob/f192df8e9f06797dee865c9ca98c49ce7262cfce/src/evm_keystore_ui.rep",
+        "url": "https://github.com/logos-co/logos-evm-keystore-ui/blob/55148fa6351288beeee300626cdee11d89f6ba60/src/evm_keystore_ui.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-evm-keystore-ui/blob/f192df8e9f06797dee865c9ca98c49ce7262cfce/README.md"
+          "url": "https://github.com/logos-co/logos-evm-keystore-ui/blob/55148fa6351288beeee300626cdee11d89f6ba60/README.md"
         }
       ],
       "qmlView": null,
@@ -7400,7 +7592,7 @@
           },
           {
             "name": "dismissAccess",
-            "signature": "dismissAccess()",
+            "signature": "dismissAccess(QString handle)",
             "summary": "slot"
           },
           {
@@ -7557,9 +7749,25 @@
             "name": "changeWalletPassword",
             "signature": "changeWalletPassword(QString seed, QString passwordsJson, QString newPassword) -> QString",
             "summary": "slot"
+          },
+          {
+            "name": "askUnlock",
+            "signature": "askUnlock()",
+            "summary": "slot"
+          },
+          {
+            "name": "unlockAskJson",
+            "signature": "unlockAskJson: QString",
+            "summary": "property (read-only)"
           }
         ],
-        "events": []
+        "events": [
+          {
+            "name": "accessRequested",
+            "signature": "accessRequested(QString handle)",
+            "summary": "signal"
+          }
+        ]
       },
       "notes": false
     },
@@ -7580,17 +7788,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.1",
+        "latest": "0.2.2",
         "versions": [
+          "0.2.2",
           "0.2.1",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:24:03Z",
-        "publisherRef": "evm_signer_cli-v0.2.1",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/evm_signer_cli-v0.2.1/evm_signer_cli-0.2.1.lgx",
-        "sha256": "d0bb0ede6b0494702471cc8e679a16db51075d712110f2785068521fc1783943",
-        "size": 20666704,
+        "releasedAt": "2026-12-11T13:26:05Z",
+        "publisherRef": "evm_signer_cli-v0.2.2",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/evm_signer_cli-v0.2.2/evm_signer_cli-0.2.2.lgx",
+        "sha256": "413664b40b41115adf352fa2b61c6bd7fbf155600f237c28336d2e33549284e2",
+        "size": 20667009,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -7600,10 +7809,10 @@
       },
       "source": {
         "repo": "logos-co/logos-evm-signer-cli",
-        "commit": "2cb46d8d2a8456afa01b26906ffb206d064e26ec",
+        "commit": "ade6b0db238b8ac5614fe83e21a4538d498abc61",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-evm-signer-cli (tag evm_signer_cli-v0.2.1)",
-        "url": "https://github.com/logos-co/logos-evm-signer-cli/tree/2cb46d8d2a8456afa01b26906ffb206d064e26ec"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-signer-cli (tag evm_signer_cli-v0.2.2)",
+        "url": "https://github.com/logos-co/logos-evm-signer-cli/tree/ade6b0db238b8ac5614fe83e21a4538d498abc61"
       },
       "dependencies": [
         {
@@ -7620,19 +7829,19 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-evm-signer-cli/blob/2cb46d8d2a8456afa01b26906ffb206d064e26ec/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-evm-signer-cli/blob/ade6b0db238b8ac5614fe83e21a4538d498abc61/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-evm-signer-cli/blob/2cb46d8d2a8456afa01b26906ffb206d064e26ec/README.md"
+          "url": "https://github.com/logos-co/logos-evm-signer-cli/blob/ade6b0db238b8ac5614fe83e21a4538d498abc61/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "evm_signer_cli.lidl",
-        "builtFrom": "2cb46d8d2a8456afa01b26906ffb206d064e26ec",
+        "builtFrom": "ade6b0db238b8ac5614fe83e21a4538d498abc61",
         "stale": false
       },
       "api": {
@@ -7805,17 +8014,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.1",
+        "latest": "0.2.2",
         "versions": [
+          "0.2.2",
           "0.2.1",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:25:15Z",
-        "publisherRef": "evm_signer_ui-v0.2.1",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/evm_signer_ui-v0.2.1/evm_signer_ui-0.2.1.lgx",
-        "sha256": "65b996bfd7b22cc0df4b5fe2bc647a7ca852c592ee01b09f5699d8bcc2975721",
-        "size": 20682450,
+        "releasedAt": "2026-12-11T13:26:27Z",
+        "publisherRef": "evm_signer_ui-v0.2.2",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/evm_signer_ui-v0.2.2/evm_signer_ui-0.2.2.lgx",
+        "sha256": "69baba8cc9ee7edfdb4a1f3e2fd8c2cccdb90aaa5d316a172a3d8bacf6b75972",
+        "size": 20996722,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -7825,15 +8035,15 @@
       },
       "source": {
         "repo": "logos-co/logos-evm-signer-ui",
-        "commit": "4b4b196b7b9750a04bdf6f9c012bd29f2ba5fa3b",
+        "commit": "56c343b7450051fc89b79f5ad7c1a1abc90e17d1",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-evm-signer-ui (tag evm_signer_ui-v0.2.1)",
-        "url": "https://github.com/logos-co/logos-evm-signer-ui/tree/4b4b196b7b9750a04bdf6f9c012bd29f2ba5fa3b"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-signer-ui (tag evm_signer_ui-v0.2.2)",
+        "url": "https://github.com/logos-co/logos-evm-signer-ui/tree/56c343b7450051fc89b79f5ad7c1a1abc90e17d1"
       },
       "dependencies": [
         {
           "name": "signer_manager_module",
-          "version": "~0.2.0"
+          "version": "~0.2.2"
         }
       ],
       "requiredBy": [],
@@ -7880,17 +8090,17 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/evm_signer_ui.rep",
-        "url": "https://github.com/logos-co/logos-evm-signer-ui/blob/4b4b196b7b9750a04bdf6f9c012bd29f2ba5fa3b/src/evm_signer_ui.rep",
+        "url": "https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/src/evm_signer_ui.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-evm-signer-ui/blob/4b4b196b7b9750a04bdf6f9c012bd29f2ba5fa3b/README.md"
+          "url": "https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/README.md"
         },
         {
           "path": "docs/specs.md",
-          "url": "https://github.com/logos-co/logos-evm-signer-ui/blob/4b4b196b7b9750a04bdf6f9c012bd29f2ba5fa3b/docs/specs.md"
+          "url": "https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/docs/specs.md"
         }
       ],
       "qmlView": "qml/SignerView.qml",
@@ -7954,6 +8164,11 @@
           {
             "name": "renderedSigning",
             "signature": "renderedSigning: bool",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "approveUnknown",
+            "signature": "approveUnknown: bool",
             "summary": "property (read-only)"
           },
           {
@@ -8098,7 +8313,7 @@
           },
           {
             "name": "changeKeys",
-            "signature": "changeKeys(QString seed, bool newIndex, QString holder, QString secret, QString passwordsJson) -> bool",
+            "signature": "changeKeys(QString seed, bool newIndex, QString holder, QString secret, QString passwordsJson, int generation) -> bool",
             "summary": "slot"
           },
           {
@@ -8140,9 +8355,29 @@
             "name": "rejectOpen",
             "signature": "rejectOpen(QString handle) -> bool",
             "summary": "slot"
+          },
+          {
+            "name": "unlockAskJson",
+            "signature": "unlockAskJson: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "unlockAskClosed",
+            "signature": "unlockAskClosed(QString seed)",
+            "summary": "slot"
+          },
+          {
+            "name": "unlockAskSkipped",
+            "signature": "unlockAskSkipped(QString seed)",
+            "summary": "slot"
           }
         ],
         "events": [
+          {
+            "name": "approvalRequested",
+            "signature": "approvalRequested(QString handle)",
+            "summary": "signal"
+          },
           {
             "name": "unlockEnded",
             "signature": "unlockEnded(QString seed, bool ok)",
@@ -8179,17 +8414,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:19:42Z",
-        "publisherRef": "fee_module-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/fee_module-v0.2.0/fee_module-0.2.0.lgx",
-        "sha256": "610e7205f14d2d136f1413a01aba3d66e997b63136599870c557666c59164292",
-        "size": 18178742,
+        "releasedAt": "2026-12-11T13:24:38Z",
+        "publisherRef": "fee_module-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/fee_module-v0.2.1/fee_module-0.2.1.lgx",
+        "sha256": "cfbb014078a73faa37fd48e04cdfac6e02bf436dc84acb53fbb5e7d6ba70b15e",
+        "size": 18179341,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -8199,10 +8435,10 @@
       },
       "source": {
         "repo": "logos-co/logos-evm-fee-module",
-        "commit": "f2065e787eebcd7fa49f6cf6ab1dc39457cba981",
+        "commit": "f45862ffca2eec996e451e45c67cd544e4ec2807",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-evm-fee-module (tag fee_module-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-evm-fee-module/tree/f2065e787eebcd7fa49f6cf6ab1dc39457cba981"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-fee-module (tag fee_module-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-evm-fee-module/tree/f45862ffca2eec996e451e45c67cd544e4ec2807"
       },
       "dependencies": [
         {
@@ -8223,19 +8459,19 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-evm-fee-module/blob/f2065e787eebcd7fa49f6cf6ab1dc39457cba981/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-evm-fee-module/blob/f45862ffca2eec996e451e45c67cd544e4ec2807/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-evm-fee-module/blob/f2065e787eebcd7fa49f6cf6ab1dc39457cba981/README.md"
+          "url": "https://github.com/logos-co/logos-evm-fee-module/blob/f45862ffca2eec996e451e45c67cd544e4ec2807/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "fee_module.lidl",
-        "builtFrom": "f2065e787eebcd7fa49f6cf6ab1dc39457cba981",
+        "builtFrom": "f45862ffca2eec996e451e45c67cd544e4ec2807",
         "stale": false
       },
       "api": {
@@ -8277,16 +8513,17 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0"
         ],
-        "releasedAt": "2026-11-28T14:28:29Z",
-        "publisherRef": "keycard_module-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/keycard_module-v0.2.0/keycard_module-0.2.0.lgx",
-        "sha256": "d9dd0a29fefb1eb8c7abfe3d1f24b162b6db0fc72c5f3d6c86bd95bb610bf0e4",
-        "size": 29675954,
+        "releasedAt": "2026-12-11T15:05:52Z",
+        "publisherRef": "keycard_module-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/keycard_module-v0.2.1/keycard_module-0.2.1.lgx",
+        "sha256": "0a50e80c72c3022fbd785424dade5e59346d54d8cdbfe5904ab3acd000833c23",
+        "size": 29699373,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -8296,10 +8533,10 @@
       },
       "source": {
         "repo": "logos-co/logos-keycard-module",
-        "commit": "b7d385c4418ed23795316af297afd9f964d62e9b",
+        "commit": "b810e623bc93045a1eb3379a94c807a304a70a37",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-keycard-module (tag keycard_module-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-keycard-module/tree/b7d385c4418ed23795316af297afd9f964d62e9b"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-keycard-module (tag keycard_module-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-keycard-module/tree/b810e623bc93045a1eb3379a94c807a304a70a37"
       },
       "dependencies": [],
       "requiredBy": [
@@ -8313,23 +8550,23 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-keycard-module/blob/b7d385c4418ed23795316af297afd9f964d62e9b/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-keycard-module/blob/b810e623bc93045a1eb3379a94c807a304a70a37/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-keycard-module/blob/b7d385c4418ed23795316af297afd9f964d62e9b/README.md"
+          "url": "https://github.com/logos-co/logos-keycard-module/blob/b810e623bc93045a1eb3379a94c807a304a70a37/README.md"
         },
         {
           "path": "docs/specs.md",
-          "url": "https://github.com/logos-co/logos-keycard-module/blob/b7d385c4418ed23795316af297afd9f964d62e9b/docs/specs.md"
+          "url": "https://github.com/logos-co/logos-keycard-module/blob/b810e623bc93045a1eb3379a94c807a304a70a37/docs/specs.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "keycard_module.lidl",
-        "builtFrom": "b7d385c4418ed23795316af297afd9f964d62e9b",
+        "builtFrom": "b810e623bc93045a1eb3379a94c807a304a70a37",
         "stale": false
       },
       "api": {
@@ -8392,7 +8629,7 @@
           {
             "name": "readers",
             "signature": "readers() -> tstr",
-            "summary": "Every connected reader, empty or not: `{ ok, readers: [{ reader, card }] }`."
+            "summary": "Every connected reader, empty or not, and why there may be none: `{ ok, readers: [{ reader, card }], service, os: { platform, id, idLike, ostree } }`."
           },
           {
             "name": "administer",
@@ -8502,16 +8739,17 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0"
         ],
-        "releasedAt": "2026-11-28T14:25:57Z",
-        "publisherRef": "keycard_shell_module-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/keycard_shell_module-v0.2.0/keycard_shell_module-0.2.0.lgx",
-        "sha256": "5289db0ad08b32304a3874b4427f5e04a330ac097084529709e568f6344dddf6",
-        "size": 27357856,
+        "releasedAt": "2026-12-11T15:06:12Z",
+        "publisherRef": "keycard_shell_module-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/keycard_shell_module-v0.2.1/keycard_shell_module-0.2.1.lgx",
+        "sha256": "c17bfbade8f4dc794b1810b1214f50bc4edff75eaddb2e57942be1ad62573d7c",
+        "size": 27358375,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -8521,10 +8759,10 @@
       },
       "source": {
         "repo": "logos-co/logos-keycard-shell-module",
-        "commit": "a6db30ea90751a8df0201274459d82112890ade9",
+        "commit": "099d33c3670fe0f4de335b081b8981b017b49bef",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-keycard-shell-module (tag keycard_shell_module-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-keycard-shell-module/tree/a6db30ea90751a8df0201274459d82112890ade9"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-keycard-shell-module (tag keycard_shell_module-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-keycard-shell-module/tree/099d33c3670fe0f4de335b081b8981b017b49bef"
       },
       "dependencies": [],
       "requiredBy": [
@@ -8538,23 +8776,23 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-keycard-shell-module/blob/a6db30ea90751a8df0201274459d82112890ade9/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-keycard-shell-module/blob/099d33c3670fe0f4de335b081b8981b017b49bef/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-keycard-shell-module/blob/a6db30ea90751a8df0201274459d82112890ade9/README.md"
+          "url": "https://github.com/logos-co/logos-keycard-shell-module/blob/099d33c3670fe0f4de335b081b8981b017b49bef/README.md"
         },
         {
           "path": "docs/specs.md",
-          "url": "https://github.com/logos-co/logos-keycard-shell-module/blob/a6db30ea90751a8df0201274459d82112890ade9/docs/specs.md"
+          "url": "https://github.com/logos-co/logos-keycard-shell-module/blob/099d33c3670fe0f4de335b081b8981b017b49bef/docs/specs.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "keycard_shell_module.lidl",
-        "builtFrom": "a6db30ea90751a8df0201274459d82112890ade9",
+        "builtFrom": "099d33c3670fe0f4de335b081b8981b017b49bef",
         "stale": false
       },
       "api": {
@@ -8687,16 +8925,17 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0"
         ],
-        "releasedAt": "2026-11-28T14:28:37Z",
-        "publisherRef": "keycard_ui-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/keycard_ui-v0.2.0/keycard_ui-0.2.0.lgx",
-        "sha256": "40290f19de57342ea9518b520561122007735095457c1e12e14e4fbfa20632a0",
-        "size": 15487833,
+        "releasedAt": "2026-12-11T15:06:33Z",
+        "publisherRef": "keycard_ui-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/keycard_ui-v0.2.1/keycard_ui-0.2.1.lgx",
+        "sha256": "61a9663debb9afb51ecf9f8f223c2246da5fd0f111f11fccbcba0eef68ecc227",
+        "size": 15622928,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -8706,15 +8945,15 @@
       },
       "source": {
         "repo": "logos-co/logos-keycard-ui",
-        "commit": "4ab5170215cb59d5d2e20344766f76dbc137210e",
+        "commit": "49272364d02e5d4730a4a64902f35ffd8d9fe396",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-keycard-ui (tag keycard_ui-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-keycard-ui/tree/4ab5170215cb59d5d2e20344766f76dbc137210e"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-keycard-ui (tag keycard_ui-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-keycard-ui/tree/49272364d02e5d4730a4a64902f35ffd8d9fe396"
       },
       "dependencies": [
         {
           "name": "keycard_module",
-          "version": "~0.2.0"
+          "version": "~0.2.1"
         },
         {
           "name": "keycard_shell_module",
@@ -8744,21 +8983,21 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/keycard_ui.rep",
-        "url": "https://github.com/logos-co/logos-keycard-ui/blob/4ab5170215cb59d5d2e20344766f76dbc137210e/src/keycard_ui.rep",
+        "url": "https://github.com/logos-co/logos-keycard-ui/blob/49272364d02e5d4730a4a64902f35ffd8d9fe396/src/keycard_ui.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-keycard-ui/blob/4ab5170215cb59d5d2e20344766f76dbc137210e/README.md"
+          "url": "https://github.com/logos-co/logos-keycard-ui/blob/49272364d02e5d4730a4a64902f35ffd8d9fe396/README.md"
         },
         {
           "path": "docs/specs.md",
-          "url": "https://github.com/logos-co/logos-keycard-ui/blob/4ab5170215cb59d5d2e20344766f76dbc137210e/docs/specs.md"
+          "url": "https://github.com/logos-co/logos-keycard-ui/blob/49272364d02e5d4730a4a64902f35ffd8d9fe396/docs/specs.md"
         },
         {
           "path": "docs/adr/0029-keycard-depends-on-signer-manager.md",
-          "url": "https://github.com/logos-co/logos-keycard-ui/blob/4ab5170215cb59d5d2e20344766f76dbc137210e/docs/adr/0029-keycard-depends-on-signer-manager.md"
+          "url": "https://github.com/logos-co/logos-keycard-ui/blob/49272364d02e5d4730a4a64902f35ffd8d9fe396/docs/adr/0029-keycard-depends-on-signer-manager.md"
         }
       ],
       "qmlView": null,
@@ -8782,6 +9021,11 @@
           {
             "name": "readersJson",
             "signature": "readersJson: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "readerServiceJson",
+            "signature": "readerServiceJson: QString",
             "summary": "property (read-only)"
           },
           {
@@ -8898,6 +9142,16 @@
             "name": "forgetCard",
             "signature": "forgetCard(QString identity) -> bool",
             "summary": "slot"
+          },
+          {
+            "name": "askUnlock",
+            "signature": "askUnlock()",
+            "summary": "slot"
+          },
+          {
+            "name": "unlockAskJson",
+            "signature": "unlockAskJson: QString",
+            "summary": "property (read-only)"
           }
         ],
         "events": []
@@ -8921,17 +9175,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.1",
+        "latest": "0.2.2",
         "versions": [
+          "0.2.2",
           "0.2.1",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:23:11Z",
-        "publisherRef": "keystore_module-v0.2.1",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/keystore_module-v0.2.1/keystore_module-0.2.1.lgx",
-        "sha256": "2a4dca90c3e910aef08efd7d039bd4dfcba4de2c8c4f48552ef740260dc38ad7",
-        "size": 33376953,
+        "releasedAt": "2026-12-11T13:25:23Z",
+        "publisherRef": "keystore_module-v0.2.2",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/keystore_module-v0.2.2/keystore_module-0.2.2.lgx",
+        "sha256": "64014fc458e7f6659b9b0fd44bf1957cdc49972947dd9331de73a2fb6bd31ddd",
+        "size": 33376370,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -8941,10 +9196,10 @@
       },
       "source": {
         "repo": "logos-co/logos-evm-keystore-module",
-        "commit": "de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3",
+        "commit": "9b924019f751a92ef844d7b08ccf2695e3a7e93b",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-evm-keystore-module (tag keystore_module-v0.2.1)",
-        "url": "https://github.com/logos-co/logos-evm-keystore-module/tree/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-keystore-module (tag keystore_module-v0.2.2)",
+        "url": "https://github.com/logos-co/logos-evm-keystore-module/tree/9b924019f751a92ef844d7b08ccf2695e3a7e93b"
       },
       "dependencies": [],
       "requiredBy": [
@@ -8962,23 +9217,23 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-evm-keystore-module/blob/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-evm-keystore-module/blob/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3/README.md"
+          "url": "https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/README.md"
         },
         {
           "path": "docs/specs.md",
-          "url": "https://github.com/logos-co/logos-evm-keystore-module/blob/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3/docs/specs.md"
+          "url": "https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/docs/specs.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "keystore_module.lidl",
-        "builtFrom": "de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3",
+        "builtFrom": "9b924019f751a92ef844d7b08ccf2695e3a7e93b",
         "stale": false
       },
       "api": {
@@ -9750,17 +10005,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:25:27Z",
-        "publisherRef": "token_list_module-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/token_list_module-v0.2.0/token_list_module-0.2.0.lgx",
-        "sha256": "0620ba5d2a9e7e1d3fb4bf203a28c47690b3d503cfb013c8893bfb42236d7550",
-        "size": 29616487,
+        "releasedAt": "2026-12-11T15:04:50Z",
+        "publisherRef": "token_list_module-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/token_list_module-v0.2.1/token_list_module-0.2.1.lgx",
+        "sha256": "6f63aeceef4da25184941b6e180cfac7383683a40485a089177b9ae3abb8f445",
+        "size": 29616211,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -9770,10 +10026,10 @@
       },
       "source": {
         "repo": "logos-co/logos-evm-token-list-module",
-        "commit": "5750f54c42bcdf836eb263af10e2898f9ef4714b",
+        "commit": "c73dce545378008ee9d08a91e5c4fa9f5e4433af",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-evm-token-list-module (tag token_list_module-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-evm-token-list-module/tree/5750f54c42bcdf836eb263af10e2898f9ef4714b"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-token-list-module (tag token_list_module-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-evm-token-list-module/tree/c73dce545378008ee9d08a91e5c4fa9f5e4433af"
       },
       "dependencies": [],
       "requiredBy": [
@@ -9789,23 +10045,23 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-evm-token-list-module/blob/5750f54c42bcdf836eb263af10e2898f9ef4714b/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-evm-token-list-module/blob/c73dce545378008ee9d08a91e5c4fa9f5e4433af/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-evm-token-list-module/blob/5750f54c42bcdf836eb263af10e2898f9ef4714b/README.md"
+          "url": "https://github.com/logos-co/logos-evm-token-list-module/blob/c73dce545378008ee9d08a91e5c4fa9f5e4433af/README.md"
         },
         {
           "path": "docs/specs.md",
-          "url": "https://github.com/logos-co/logos-evm-token-list-module/blob/5750f54c42bcdf836eb263af10e2898f9ef4714b/docs/specs.md"
+          "url": "https://github.com/logos-co/logos-evm-token-list-module/blob/c73dce545378008ee9d08a91e5c4fa9f5e4433af/docs/specs.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "token_list_module.lidl",
-        "builtFrom": "5750f54c42bcdf836eb263af10e2898f9ef4714b",
+        "builtFrom": "c73dce545378008ee9d08a91e5c4fa9f5e4433af",
         "stale": false
       },
       "api": {
@@ -10107,17 +10363,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:25:07Z",
-        "publisherRef": "tx_sender_module-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/tx_sender_module-v0.2.0/tx_sender_module-0.2.0.lgx",
-        "sha256": "dadddcfa9a7bc458bfe2d37c95775b655c60638bbdd6f82b6a9ba5dd4b7681e3",
-        "size": 21975189,
+        "releasedAt": "2026-12-11T15:05:10Z",
+        "publisherRef": "tx_sender_module-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/tx_sender_module-v0.2.1/tx_sender_module-0.2.1.lgx",
+        "sha256": "2ef7fc1d5449c55a81f9d600a65a8b329c7672ad7f8532fdf1ffea5460810ee0",
+        "size": 21975610,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -10127,10 +10384,10 @@
       },
       "source": {
         "repo": "logos-co/logos-evm-tx-sender-module",
-        "commit": "f1754c3b13c7c580ee449116ba8982ca193e114d",
+        "commit": "37629bbee2f5c27e3475807493df5fe23ec04193",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-evm-tx-sender-module (tag tx_sender_module-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-evm-tx-sender-module/tree/f1754c3b13c7c580ee449116ba8982ca193e114d"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-tx-sender-module (tag tx_sender_module-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-evm-tx-sender-module/tree/37629bbee2f5c27e3475807493df5fe23ec04193"
       },
       "dependencies": [
         {
@@ -10159,19 +10416,19 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-evm-tx-sender-module/blob/f1754c3b13c7c580ee449116ba8982ca193e114d/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-evm-tx-sender-module/blob/37629bbee2f5c27e3475807493df5fe23ec04193/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-evm-tx-sender-module/blob/f1754c3b13c7c580ee449116ba8982ca193e114d/README.md"
+          "url": "https://github.com/logos-co/logos-evm-tx-sender-module/blob/37629bbee2f5c27e3475807493df5fe23ec04193/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "tx_sender_module.lidl",
-        "builtFrom": "f1754c3b13c7c580ee449116ba8982ca193e114d",
+        "builtFrom": "37629bbee2f5c27e3475807493df5fe23ec04193",
         "stale": false
       },
       "api": {
@@ -10454,17 +10711,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "versions": [
+          "0.2.1",
           "0.2.0",
           "0.1.0"
         ],
-        "releasedAt": "2026-11-28T14:25:08Z",
-        "publisherRef": "uniswap_module-v0.2.0",
-        "catalogCommit": "89362e38490de10724de5b84dfc3ffbde398afd8",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/uniswap_module-v0.2.0/uniswap_module-0.2.0.lgx",
-        "sha256": "b68b2cab34076bed85b651e106ad443e30ccddf4a1b329c7696797ed3976f504",
-        "size": 18857011,
+        "releasedAt": "2026-12-11T15:05:31Z",
+        "publisherRef": "uniswap_module-v0.2.1",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/uniswap_module-v0.2.1/uniswap_module-0.2.1.lgx",
+        "sha256": "43b3872469725400544838537e0758c8b418afb11eb7a408a74a21662006863b",
+        "size": 18856922,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -10474,10 +10732,10 @@
       },
       "source": {
         "repo": "logos-co/logos-evm-uniswap-module",
-        "commit": "2755021f53d38c192edffcd67877f5a4e90e2fe0",
+        "commit": "e7f93898b682a776f5db49d8b28203731e952447",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@89362e38490d submodules/logos-evm-uniswap-module (tag uniswap_module-v0.2.0)",
-        "url": "https://github.com/logos-co/logos-evm-uniswap-module/tree/2755021f53d38c192edffcd67877f5a4e90e2fe0"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-uniswap-module (tag uniswap_module-v0.2.1)",
+        "url": "https://github.com/logos-co/logos-evm-uniswap-module/tree/e7f93898b682a776f5db49d8b28203731e952447"
       },
       "dependencies": [
         {
@@ -10496,23 +10754,23 @@
       "interfaceSource": {
         "file": "interface.rs",
         "from": "rust-lib/src/glue.rs",
-        "url": "https://github.com/logos-co/logos-evm-uniswap-module/blob/2755021f53d38c192edffcd67877f5a4e90e2fe0/rust-lib/src/glue.rs",
+        "url": "https://github.com/logos-co/logos-evm-uniswap-module/blob/e7f93898b682a776f5db49d8b28203731e952447/rust-lib/src/glue.rs",
         "lang": "rs"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-evm-uniswap-module/blob/2755021f53d38c192edffcd67877f5a4e90e2fe0/README.md"
+          "url": "https://github.com/logos-co/logos-evm-uniswap-module/blob/e7f93898b682a776f5db49d8b28203731e952447/README.md"
         },
         {
           "path": "docs/specs.md",
-          "url": "https://github.com/logos-co/logos-evm-uniswap-module/blob/2755021f53d38c192edffcd67877f5a4e90e2fe0/docs/specs.md"
+          "url": "https://github.com/logos-co/logos-evm-uniswap-module/blob/e7f93898b682a776f5db49d8b28203731e952447/docs/specs.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "uniswap_module.lidl",
-        "builtFrom": "2755021f53d38c192edffcd67877f5a4e90e2fe0",
+        "builtFrom": "e7f93898b682a776f5db49d8b28203731e952447",
         "stale": false
       },
       "api": {
@@ -14634,18 +14892,19 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "1.1.1",
+        "latest": "1.1.2",
         "versions": [
+          "1.1.2",
           "1.1.1",
           "1.1.0",
           "1.0.0"
         ],
-        "releasedAt": "2026-12-01T02:53:26Z",
-        "publisherRef": "libp2p_module-v1.1.1",
-        "catalogCommit": "f0365e513d1e6b970f8ad451b042e53fc387ea13",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.1/libp2p_module-1.1.1.lgx",
-        "sha256": "bf09d190a40711e005e18e3142814ad4d3c0129c13748025d7575b0555e77e61",
-        "size": 35919367,
+        "releasedAt": "2026-12-11T15:06:56Z",
+        "publisherRef": "libp2p_module-v1.1.2",
+        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/libp2p_module-v1.1.2/libp2p_module-1.1.2.lgx",
+        "sha256": "26aae89d3449c1e2e8a76e83d08f635610a0bc2d74648a63112894323d6c7e0c",
+        "size": 35918824,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -14654,10 +14913,10 @@
       },
       "source": {
         "repo": "logos-co/logos-libp2p-module",
-        "commit": "63275942f125c3fd77d4842e137bea2a8cded665",
+        "commit": "8c21539f6e4a1692f1f04abc483d0a0e61868d74",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@f0365e513d1e submodules/logos-libp2p-module (tag libp2p_module-v1.1.1)",
-        "url": "https://github.com/logos-co/logos-libp2p-module/tree/63275942f125c3fd77d4842e137bea2a8cded665"
+        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-libp2p-module (tag libp2p_module-v1.1.2)",
+        "url": "https://github.com/logos-co/logos-libp2p-module/tree/8c21539f6e4a1692f1f04abc483d0a0e61868d74"
       },
       "dependencies": [],
       "requiredBy": [
@@ -14673,13 +14932,13 @@
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-libp2p-module/blob/63275942f125c3fd77d4842e137bea2a8cded665/README.md"
+          "url": "https://github.com/logos-co/logos-libp2p-module/blob/8c21539f6e4a1692f1f04abc483d0a0e61868d74/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "libp2p_module.lidl",
-        "builtFrom": "63275942f125c3fd77d4842e137bea2a8cded665",
+        "builtFrom": "8c21539f6e4a1692f1f04abc483d0a0e61868d74",
         "stale": false
       },
       "api": {
@@ -16529,7 +16788,7 @@
         "repo": "logos-co/logos-intents-module",
         "commit": "76b1901b9dd6d76991ba58c1bdae78708354a8b8",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-basecamp@0.4.1 flake.lock (logos-intents-module)",
+        "pinnedBy": "logos-co/logos-basecamp@0.4.2 flake.lock (logos-intents-module)",
         "url": "https://github.com/logos-co/logos-intents-module/tree/76b1901b9dd6d76991ba58c1bdae78708354a8b8"
       },
       "dependencies": [],
@@ -17159,7 +17418,7 @@
         "repo": "logos-co/logos-capability-module",
         "commit": "0edae0eed8f7475f8e48e0202388f968865b2736",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-basecamp@0.4.1 flake.lock (logos-capability-module)",
+        "pinnedBy": "logos-co/logos-basecamp@0.4.2 flake.lock (logos-capability-module)",
         "url": "https://github.com/logos-co/logos-capability-module/tree/0edae0eed8f7475f8e48e0202388f968865b2736"
       },
       "dependencies": [],
@@ -17230,7 +17489,7 @@
         "repo": "logos-co/logos-modules-state-module",
         "commit": "726c4b755e78bd8ac131fb57a37294da11e03e7b",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-basecamp@0.4.1 flake.lock (logos-modules-state-module)",
+        "pinnedBy": "logos-co/logos-basecamp@0.4.2 flake.lock (logos-modules-state-module)",
         "url": "https://github.com/logos-co/logos-modules-state-module/tree/726c4b755e78bd8ac131fb57a37294da11e03e7b"
       },
       "dependencies": [],
@@ -17549,10 +17808,10 @@
       "catalog": null,
       "source": {
         "repo": "logos-co/logos-package-downloader-module",
-        "commit": "cd3a5049cdad60b15ce189ea4300661b083d639d",
+        "commit": "7a0131ed98e8128b5ceafd1f86f684fa7a392773",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-basecamp@0.4.1 flake.lock (logos-package-downloader-module)",
-        "url": "https://github.com/logos-co/logos-package-downloader-module/tree/cd3a5049cdad60b15ce189ea4300661b083d639d"
+        "pinnedBy": "logos-co/logos-basecamp@0.4.2 flake.lock (logos-package-downloader-module)",
+        "url": "https://github.com/logos-co/logos-package-downloader-module/tree/7a0131ed98e8128b5ceafd1f86f684fa7a392773"
       },
       "dependencies": [],
       "requiredBy": [
@@ -17568,31 +17827,31 @@
       "interfaceSource": {
         "file": "interface.h",
         "from": "src/package_downloader_impl.h",
-        "url": "https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/src/package_downloader_impl.h",
+        "url": "https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/src/package_downloader_impl.h",
         "lang": "h"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/README.md"
+          "url": "https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/README.md"
         },
         {
           "path": "docs/index.md",
-          "url": "https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/docs/index.md"
+          "url": "https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/docs/index.md"
         },
         {
           "path": "docs/project.md",
-          "url": "https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/docs/project.md"
+          "url": "https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/docs/project.md"
         },
         {
           "path": "docs/spec.md",
-          "url": "https://github.com/logos-co/logos-package-downloader-module/blob/cd3a5049cdad60b15ce189ea4300661b083d639d/docs/spec.md"
+          "url": "https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/docs/spec.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "package_downloader.lidl",
-        "builtFrom": "cd3a5049cdad60b15ce189ea4300661b083d639d",
+        "builtFrom": "7a0131ed98e8128b5ceafd1f86f684fa7a392773",
         "stale": false
       },
       "api": {
@@ -17630,6 +17889,11 @@
           {
             "name": "getCatalogForRepo",
             "signature": "getCatalogForRepo(repoUrlOrName: tstr) -> [any]",
+            "summary": ""
+          },
+          {
+            "name": "getLogosNames",
+            "signature": "getLogosNames() -> [any]",
             "summary": ""
           },
           {
@@ -17732,7 +17996,7 @@
         "repo": "logos-co/logos-package-manager-module",
         "commit": "a1a5caba057fb55eb0b69efa0b18047c10ffbe47",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-basecamp@0.4.1 flake.lock (logos-package-manager-module)",
+        "pinnedBy": "logos-co/logos-basecamp@0.4.2 flake.lock (logos-package-manager-module)",
         "url": "https://github.com/logos-co/logos-package-manager-module/tree/a1a5caba057fb55eb0b69efa0b18047c10ffbe47"
       },
       "dependencies": [],
@@ -18044,10 +18308,10 @@
       "catalog": null,
       "source": {
         "repo": "logos-co/logos-package-manager-ui",
-        "commit": "ce1e3c611c7f95dcaf30b9a63e75bfc811975d17",
+        "commit": "11ab4734d2ffd19540e3e6168033bfbfcb070665",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-basecamp@0.4.1 flake.lock (logos-package-manager-ui)",
-        "url": "https://github.com/logos-co/logos-package-manager-ui/tree/ce1e3c611c7f95dcaf30b9a63e75bfc811975d17"
+        "pinnedBy": "logos-co/logos-basecamp@0.4.2 flake.lock (logos-package-manager-ui)",
+        "url": "https://github.com/logos-co/logos-package-manager-ui/tree/11ab4734d2ffd19540e3e6168033bfbfcb070665"
       },
       "dependencies": [
         {
@@ -18094,13 +18358,13 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/package_manager_ui.rep",
-        "url": "https://github.com/logos-co/logos-package-manager-ui/blob/ce1e3c611c7f95dcaf30b9a63e75bfc811975d17/src/package_manager_ui.rep",
+        "url": "https://github.com/logos-co/logos-package-manager-ui/blob/11ab4734d2ffd19540e3e6168033bfbfcb070665/src/package_manager_ui.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-package-manager-ui/blob/ce1e3c611c7f95dcaf30b9a63e75bfc811975d17/README.md"
+          "url": "https://github.com/logos-co/logos-package-manager-ui/blob/11ab4734d2ffd19540e3e6168033bfbfcb070665/README.md"
         }
       ],
       "qmlView": null,
@@ -18222,8 +18486,18 @@
             "summary": "property (read-only)"
           },
           {
+            "name": "unreachableRepositories",
+            "signature": "unreachableRepositories: QStringList",
+            "summary": "property (read-only)"
+          },
+          {
             "name": "repositoryLabels",
             "signature": "repositoryLabels: QVariantMap",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "repositoryIndexSources",
+            "signature": "repositoryIndexSources: QVariantMap",
             "summary": "property (read-only)"
           },
           {
@@ -18358,7 +18632,7 @@
       "stack": "storage",
       "availability": {
         "bundledInBasecamp": true,
-        "bundledVersion": "3.1.0",
+        "bundledVersion": "3.1.1",
         "inDefaultCatalog": true
       },
       "catalog": {

@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
+| Catalog version | **0.2.1** (released 2026-12-11) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [beacon_api_module-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/beacon_api_module-v0.2.0/beacon_api_module-0.2.0.lgx) · sha256 `61e7715362011ae4…` |
-| Source | [logos-co/logos-evm-beacon-api-module@d0ac27d](https://github.com/logos-co/logos-evm-beacon-api-module/tree/d0ac27ddbed65089a54e45a5c7b805891c4c0e47) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-evm-beacon-api-module (tag beacon_api_module-v0.2.0) |
+| Package | [beacon_api_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/beacon_api_module-v0.2.1/beacon_api_module-0.2.1.lgx) · sha256 `ca8cabc12fa6b3df…` |
+| Source | [logos-co/logos-evm-beacon-api-module@5914fdb](https://github.com/logos-co/logos-evm-beacon-api-module/tree/5914fdbb53622f6e1cee173d4ff01b9061fdb057) |
+| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-evm-beacon-api-module (tag beacon_api_module-v0.2.1) |
 | Depends on | — |
 | Required by | [`eth_rpc_ui`](../eth_rpc_ui/README.md), [`verified_proxy_module`](../verified_proxy_module/README.md), [`verified_proxy_ui`](../verified_proxy_ui/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`beacon_api_module.lidl`](beacon_api_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-beacon-api-module/blob/d0ac27ddbed65089a54e45a5c7b805891c4c0e47/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-evm-beacon-api-module/blob/5914fdbb53622f6e1cee173d4ff01b9061fdb057/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-beacon-api-module/blob/d0ac27ddbed65089a54e45a5c7b805891c4c0e47/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-evm-beacon-api-module/blob/d0ac27ddbed65089a54e45a5c7b805891c4c0e47/docs/specs.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-evm-beacon-api-module/blob/5914fdbb53622f6e1cee173d4ff01b9061fdb057/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-evm-beacon-api-module/blob/5914fdbb53622f6e1cee173d4ff01b9061fdb057/docs/specs.md)
 
 ## API at a glance
 
@@ -49,5 +49,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["beacon_api_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-evm-beacon-api-module/d0ac27ddbed65089a54e45a5c7b805891c4c0e47#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install beacon_api_module --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-evm-beacon-api-module/5914fdbb53622f6e1cee173d4ff01b9061fdb057#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install beacon_api_module --version 0.2.1`

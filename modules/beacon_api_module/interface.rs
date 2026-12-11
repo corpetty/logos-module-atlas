@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-evm-beacon-api-module@d0ac27ddbed6:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-evm-beacon-api-module/blob/d0ac27ddbed65089a54e45a5c7b805891c4c0e47/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-evm-beacon-api-module@5914fdbb5362:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-evm-beacon-api-module/blob/5914fdbb53622f6e1cee173d4ff01b9061fdb057/rust-lib/src/glue.rs
 
 pub trait BeaconApiModule: Send + Sync + 'static {
     /// Seed the built-in providers, per provider and only where absent; a default the user
