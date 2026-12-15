@@ -1,6 +1,6 @@
 # Key custody across chains
 
-**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11), catalog index of 2026-12-11 (2026-12-11T18:27Z). This stack: signer_manager_module 0.2.1 (`152c96d`), keycard_module 0.2.1 (`b810e62`), keycard_shell_module 0.2.1 (`099d33c`), keycard_ui 0.2.1 (`4927236`). Read for the cross-chain summary: keystore_module 0.2.2 (`9b92401`), tx_sender_module 0.2.1 (`37629bb`), evm_signer_ui 0.2.2 (`56c343b`), evm_signer_cli 0.2.2 (`ade6b0d`), bitcoin_wallet_core_module 0.2.1 (`d881553`), bitcoin_wallet_backend 0.2.1 (`7de31b9`), bitcoin_wallet_ui 0.2.1 (`58d51e9`), zcash_wallet_core_module 0.2.0 (`75d8218`), zcash_wallet_backend 0.2.0 (`d49db93`), zcash_wallet_ui 0.2.0 (`908ba4c`), monero_wallet_core_module 0.2.0 (`590f065`), monero_wallet_backend 0.2.0 (`34f2c86`), monero_wallet_ui 0.2.0 (`c90c102`), monero_wallet_cli 0.2.0 (`f1ea8a4`), lez_core 0.8.0 (`bffb708`).
+**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11), catalog index of 2026-12-15 (2026-12-15T00:46Z). This stack: signer_manager_module 0.2.2 (`8ed1bd9`), keycard_module 0.2.1 (`b810e62`), keycard_shell_module 0.2.1 (`099d33c`), keycard_ui 0.2.1 (`4927236`). Read for the cross-chain summary: keystore_module 0.2.2 (`9b92401`), tx_sender_module 0.2.1 (`37629bb`), evm_signer_ui 0.2.2 (`56c343b`), evm_signer_cli 0.2.2 (`ade6b0d`), bitcoin_wallet_core_module 0.2.1 (`d881553`), bitcoin_wallet_backend 0.2.1 (`7de31b9`), bitcoin_wallet_ui 0.2.1 (`58d51e9`), zcash_wallet_core_module 0.2.1 (`b2a0b13`), zcash_wallet_backend 0.2.1 (`8656e94`), zcash_wallet_ui 0.2.1 (`2db2e93`), monero_wallet_core_module 0.2.1 (`b23632c`), monero_wallet_backend 0.2.1 (`96916f1`), monero_wallet_ui 0.2.1 (`f7ed5df`), monero_wallet_cli 0.2.1 (`2552c9a`), lez_core 0.8.1 (`6f12c25`).
 
 Also read: [`logos-signer-interface`](https://github.com/logos-co/logos-signer-interface) at
 `d8cfff8`, the `signer.lidl` and `wallets.lidl` the signer manager is built against (its
@@ -19,38 +19,49 @@ should make.
 
 Read from the index, the release notes and the source, **not run**.
 
-- **Almost nothing here installs from the catalog.** Basecamp 0.4.2 installs a package under the
+- **Everything here installs from the catalog.** Basecamp 0.4.2 installs a package under the
   name of a catalog package, or of an app's `<app>_backend`, only if a Logos key signed it,
   dependencies included ([#643](https://github.com/logos-co/logos-basecamp/pull/643),
-  [installer-common#23](https://github.com/logos-co/basecamp-installer-common/pull/23)). The
-  catalog's only `signer_manager_module` is the unsigned 0.2.1, so everything that needs it is
-  refused: `keycard_ui`, `tx_sender_module`, `evm_signer_cli`, and the Bitcoin wallet's core,
-  backend, CLI and app. `evm_signer_ui` 0.2.2 and `evm_keystore_ui` 0.2.1 need
-  `signer_manager_module ~0.2.2`, which the catalog doesn't have at all. Of this stack only
-  `keystore_module`, `keycard_module` and `keycard_shell_module` install, and with no manager
-  nothing asks them to sign. The latest Zcash and Monero packages and `lez_core` 0.8.0 are unsigned
-  too, so no wallet on this page installs on 0.4.2 from the 2026-12-11 index. A developer build
-  (`nix run .#bin-bundle-dir-dev-portable` at tag 0.4.2) installs packages whoever signed them,
-  with its own data folder, but the Signer and keys apps there still need a `signer_manager_module`
-  0.2.2 built from source (**unverified**).
+  [installer-common#23](https://github.com/logos-co/basecamp-installer-common/pull/23)). In the
+  2026-12-15 index every package on this page has a latest release signed with the current key,
+  and so does every dependency it resolves to. `signer_manager_module` 0.2.2 is now published,
+  signed, so `evm_signer_ui` 0.2.2 and `evm_keystore_ui` 0.2.1, which need `~0.2.2`, install too.
+  The Zcash and Monero packages (0.2.1) and `lez_core` (0.8.1) were re-released signed. On the
+  2026-12-11 index the only manager was the unsigned 0.2.1, so nothing that needs it installed, and
+  no wallet on this page did. No developer build is needed for this stack any more.
 - **The apps' backends are core modules.** `keycard_ui` 0.2.1, `evm_signer_ui` 0.2.2,
-  `evm_keystore_ui` 0.2.1 and `bitcoin_wallet_ui` 0.2.1 set `"backend": "module"`: each app's
-  backend runs as the core module `<app>_backend` and calls under that name. The gates moved with
-  them, and each refuses the app's view like any other caller: `keycard_module` 0.2.1's
-  `administer` admits `keycard_ui_backend`
+  `evm_keystore_ui` 0.2.1, `bitcoin_wallet_ui` 0.2.1, `zcash_wallet_ui` 0.2.1 and
+  `monero_wallet_ui` 0.2.1 set `"backend": "module"`: each app's backend runs as the core module
+  `<app>_backend` and calls under that name. The gates moved with them, and each refuses the app's
+  view like any other caller: `keycard_module` 0.2.1's `administer` admits `keycard_ui_backend`
   ([admin.rs L15-L23](https://github.com/logos-co/logos-keycard-module/blob/b810e623bc93045a1eb3379a94c807a304a70a37/rust-lib/src/admin.rs#L15-L23)),
+  `signer_manager_module` 0.2.2's default approver is `evm_signer_ui_backend` and its default
+  custodian `evm_keystore_ui_backend`
+  ([gate.rs L4-L14](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/gate.rs#L4-L14)),
   `keystore_module` 0.2.2's default custodian is `evm_keystore_ui_backend`
   ([gate.rs L11-L15](https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/rust-lib/src/gate.rs#L11-L15)),
-  and `bitcoin_wallet_backend` 0.2.1's is `bitcoin_wallet_ui_backend`, reading a saved
-  `roles.json` that names `bitcoin_wallet_ui` as naming the backend
+  and `bitcoin_wallet_backend` 0.2.1's is `bitcoin_wallet_ui_backend`
   ([gate.rs L6-L12](https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/rust-lib/src/gate.rs#L6-L12)).
-  The manager is behind: see [Who may call what](#who-may-call-what).
+  `zcash_wallet_backend` 0.2.1 and `monero_wallet_backend` 0.2.1 give both their roles to
+  `zcash_wallet_ui_backend` and `monero_wallet_ui_backend`
+  ([zcash gate.rs L8-L17](https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/gate.rs#L8-L17),
+  [monero gate.rs L8-L23](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/rust-lib/src/gate.rs#L8-L23)).
+  The Bitcoin, Zcash and Monero backends read a saved `roles.json` that names the app's view as
+  naming its backend.
 - **Intents go through `intents_module`.** The Signer, keys and Keycard apps now answer
   `evm.signing.approve`, `wallets.unlock`, `keystore.accounts.open` and `evm.accounts.manage` only
   from their backends' `deliver()`. A request raised from QML gets no answer from the Signer, and
   Basecamp ends it as `timeout`
   ([evm_signer_ui specs.md L310-L342](https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/docs/specs.md#L310-L342)).
+  From 0.2.1 the Zcash and Monero apps do the same for their `*.wallet.unlock` and
+  `*.accounts.manage`
+  ([zcash_wallet_ui README L90-L103](https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/README.md#L90-L103),
+  [monero_wallet_ui README L93-L99](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/README.md#L93-L99)).
   See point 5 of [the shared model](#the-shared-model).
+- **Another module can put a Monero send in front of the person.** `monero_wallet_ui` 0.2.1
+  provides `monero.wallet.review_send { requestId }` for a send the asking module prepared itself,
+  and `monero_wallet_backend` 0.2.1 records who prepared each send and lets only that module or an
+  approver cancel it. See [Monero](#monero-monero-walletmd) below.
 - **Keycard on Linux** loads the host's pcsc-lite at runtime and says why no reader shows
   (`keycard_module` 0.2.1, below).
 
@@ -68,7 +79,7 @@ Read from the index, the release notes and the source, **not run**.
   manager. Zcash holds its own keys and does not use the manager.
 - **Wallet data is sealed per seed.** A module asks the manager for its own key to a wallet's
   data (`data_key`). The manager releases it once the person unlocks that wallet in the Signer app.
-- **LEZ encrypts its storage** under the wallet password when one is given (`lez_core` 0.8.0).
+- **LEZ encrypts its storage** under the wallet password when one is given (`lez_core` 0.8.1).
 - **Monero is unchanged in shape:** wallet2 in-process, password-based, no manager.
 
 ## What exists
@@ -78,11 +89,11 @@ Read from the index, the release notes and the source, **not run**.
 | Ethereum / EVM | [`keystore_module`](../modules/keystore_module/README.md) (scrypt files), or a Keycard / Keycard Shell | [`tx_sender_module`](../modules/tx_sender_module/README.md) for transactions; `signer_manager_module.request_approval` for messages, EIP-712 and digests | [`evm_signer_ui`](../modules/evm_signer_ui/README.md) (intent `evm.signing.approve`) | [`evm_signer_cli`](../modules/evm_signer_cli/README.md) + an operator | yes |
 | Bitcoin | the same signers: `keystore_module` (`import_bitcoin`), a Keycard, a Keycard Shell. [`bitcoin_wallet_core_module`](../modules/bitcoin_wallet_core_module/README.md) is watch-only | [`bitcoin_wallet_backend`](../modules/bitcoin_wallet_backend/README.md) (`request_send`) | `evm_signer_ui` (`evm.signing.approve` for the send, `wallets.unlock` to consent to an open) | `evm_signer_cli` | yes |
 | Zcash | [`zcash_wallet_core_module`](../modules/zcash_wallet_core_module/README.md): librustzcash, phrase sealed under the wallet password | [`zcash_wallet_backend`](../modules/zcash_wallet_backend/README.md) (`prepare_send` → `approve_send`) | [`zcash_wallet_ui`](../modules/zcash_wallet_ui/README.md) (no "review this send" intent) | [`zcash_wallet_cli`](../modules/zcash_wallet_cli/README.md) | **no** |
-| Monero | [`monero_wallet_core_module`](../modules/monero_wallet_core_module/README.md): wallet2 via monero_c, in-process | [`monero_wallet_backend`](../modules/monero_wallet_backend/README.md) (`prepare_send` → `confirm_send`) | [`monero_wallet_ui`](../modules/monero_wallet_ui/README.md) (no "review this send" intent) | [`monero_wallet_cli`](../modules/monero_wallet_cli/README.md) | **no** |
+| Monero | [`monero_wallet_core_module`](../modules/monero_wallet_core_module/README.md): wallet2 via monero_c, in-process | [`monero_wallet_backend`](../modules/monero_wallet_backend/README.md) (`prepare_send` → `confirm_send`) | [`monero_wallet_ui`](../modules/monero_wallet_ui/README.md) (intent `monero.wallet.review_send`, for a send the asking module prepared) | [`monero_wallet_cli`](../modules/monero_wallet_cli/README.md) | **no** |
 | LEZ | [`lez_core`](../modules/lez_core/README.md): BIP39 key tree, storage encrypted under a non-empty password | `lez_core` directly. One wallet per process, shared by every caller | **none**: no consent step; every spending method is ungated | n/a | **no** |
 
 All of these come from the default catalog; none is bundled in Basecamp, and on Basecamp 0.4.2
-none of the wallets installs from the 2026-12-11 index ([above](#what-changed-in-basecamp-042)).
+all of them install from the 2026-12-15 index ([above](#what-changed-in-basecamp-042)).
 A Keycard can hold EVM and Bitcoin keys only: Zcash, Monero and LEZ keep keys in their own core
 modules, so no hardware signer covers them in this release.
 
@@ -92,13 +103,13 @@ modules, so no hardware signer covers them in this release.
 through the Signer app, and has the account's **signer** sign. It holds no keys. It reads, renders
 and commits to every request, computes every digest itself, and checks every signature against
 the account's public material before anyone can collect a result
-([specs.md L5-L15](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L5-L15)).
+([specs.md L5-L15](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L5-L15)).
 Its approval API keeps `keystore_module`'s method names and shapes, so a requester or approver that
 moves to it changes only the module it calls.
 
 The contract is [`signer_manager_module.lidl`](../modules/signer_manager_module/signer_manager_module.lidl);
 the doc comments are in [`interface.rs`](../modules/signer_manager_module/interface.rs). The
-upstream reference is [`docs/specs.md`](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md).
+upstream reference is [`docs/specs.md`](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md).
 
 ### The signer abstraction: `logos.signer/1`
 
@@ -107,7 +118,7 @@ A signer is any module that implements
 `signer_info`, `signer_accounts`, `sign` / `sign_status` / `sign_result` / `cancel_sign`, the four
 `unlock_key*` calls, and the events `signer_accounts_changed`, `signer_changed` and `sign_progress`.
 The manager binds one client per configured name at runtime through its `interface_dependencies`
-([glue.rs L503-L530](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/glue.rs#L503-L530)).
+([glue.rs L503-L530](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/glue.rs#L503-L530)).
 
 `signer_info` says what the signer is
 ([interface.md L35-L46](https://github.com/logos-co/logos-signer-interface/blob/d8cfff84327c9b2b5cdb9702d1c4217cad567cee/docs/interface.md#L35-L46)):
@@ -122,44 +133,44 @@ That splits signers in two:
 
 A whole-request signer is refused a bare digest, a request of several legs, or a kind it doesn't
 list, before anyone is shown it
-([specs.md L384-L388](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L384-L388)).
+([specs.md L387-L391](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L387-L391)).
 Either way the signer answers with signatures only, and the manager builds the signed transaction,
 65-byte signature or PSBT itself.
 
-Defaults ([gate.rs L4-L10](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/gate.rs#L4-L10)):
+Defaults ([gate.rs L4-L14](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/gate.rs#L4-L14)):
 the signers are `keystore_module`, `keycard_shell_module`, `keycard_module`, in that order.
 `keystore_module` is a hard dependency; the two Keycard modules are `optional_dependencies`, loaded
 with the manager when installed. The QR signer (`qr_signer_module`) is not in this release and not
 a default. A signer gets 3 s to answer `signer_info` and 20 s for anything else
-([glue.rs L216-L218](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/glue.rs#L216-L218));
+([glue.rs L216-L218](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/glue.rs#L216-L218));
 one that doesn't answer offers nothing and rests for 30 s
-([specs.md L83-L87](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L83-L87)).
+([specs.md L86-L90](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L86-L90)).
 
 ### How a request reaches the signer app
 
-From [specs.md L17-L49](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L17-L49)
-and [glue.rs L650-L680](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/glue.rs#L650-L680):
+From [specs.md L17-L50](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L17-L50)
+and [glue.rs L650-L680](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/glue.rs#L650-L680):
 
 1. **Request.** A named module calls `request_approval(intent_json)` and gets `{ ok, handle,
    receipt, state: "offered" }` at once. The intent is `{ address | group, purpose?, legs }`. Legs
    are `tx` (`chain_id`, `tx`), `message` (`text`), `digest` (`digest`, `purpose`), `typed_data`
    and `psbt` (`network`, `psbt` in base64). An EVM request names `address`; a Bitcoin request
    names `group`, carries exactly one `psbt` leg and may bring the wallet's `xpub`
-   ([specs.md L191-L204](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L191-L204)).
+   ([specs.md L194-L207](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L194-L207)).
    The manager parses it once, finds every signer holding the account, and refuses here anything no
    holder can take. `approval_offered(handle)` fires.
 2. **Show.** The requester's app asks for `evm.signing.approve { handle }`, which opens
    `evm_signer_ui`. From 0.2.2 the Signer takes it only through `intents_module`, so the ask comes
-   from the requester's app backend ([the shared model](#the-shared-model), point 5). That app, the
-   configured approver, calls `pending` and `acknowledge(handle)`
-   and gets the manager's lines, the requester's claim kept apart from them, a `bundle_id`
-   commitment to echo back, the signer it goes to and what that signer `collects`, and every holder
-   of the account (`signers`, each with `canTake` and `why`). The person may pick another holder
-   with `choose_signer`.
+   from the requester's app backend ([the shared model](#the-shared-model), point 5). The Signer's
+   backend, `evm_signer_ui_backend`, the configured approver, calls `pending` and
+   `acknowledge(handle)` and gets the manager's lines, the requester's claim kept apart from them,
+   a `bundle_id` commitment to echo back, the signer it goes to and what that signer `collects`,
+   and every holder of the account (`signers`, each with `canTake` and `why`). The person may pick
+   another holder with `choose_signer`.
 3. **Approve.** `approve(handle, bundle_id, password)` re-derives the commitment, computes one
    digest per item (EIP-155/1559 transaction hashes, EIP-191, EIP-712, or BIP143/BIP341 sighashes),
    and calls the signer's `sign`, passing the password or PIN only when one was typed
-   ([glue.rs L807-L834](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/glue.rs#L807-L834)).
+   ([glue.rs L807-L834](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/glue.rs#L807-L834)).
    A device answers with a job: the record moves to `signing` (`approval_progress`) until the
    person confirms (`approved`), refuses on the device (`rejected`), or it fails (back on screen).
 4. **Check.** Every signature must recover to the EVM account, or verify against the key at that
@@ -170,19 +181,19 @@ and [glue.rs L650-L680](https://github.com/logos-co/logos-signer-manager-module/
    `signing`, `settled`), then `fetch_result` and `ack_result`. Events don't cover every terminal
    state, so poll.
 
-Limits ([approval.rs L31-L39](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/approval.rs#L31-L39)):
+Limits ([approval.rs L31-L39](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/approval.rs#L31-L39)):
 4 pending requests per requester and 16 in all; an intent of at most 64 KiB; an offer nobody
 acknowledges settles `expired_no_ack` after 60 s, with no deadline once claimed; a settled record is
 kept for 120 s. `message` text must be displayable and at most 8 KiB
-([evm.rs L101-L108](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/evm.rs#L101-L108)).
+([evm.rs L101-L108](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/evm.rs#L101-L108)).
 The commitment's domain tag is `logos-signer-manager-approval-v1`.
 
 **PSBTs are single-key only.** The manager refuses, before anything is shown, any input already
 signed, any taproot script path, and any input with a `redeem_script` or `witness_script`
-([psbt.rs L232-L249](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/psbt.rs#L232-L249)),
+([psbt.rs L232-L249](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/psbt.rs#L232-L249)),
 plus inputs the wallet can't sign, a native segwit input without its previous transaction, a
 sighash other than ALL (or DEFAULT for taproot), a coin spent twice, and a network mismatch
-([specs.md L206-L222](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L206-L222)).
+([specs.md L209-L225](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L209-L225)).
 It computes change and the fee itself. Multisig and partially signed PSBTs cannot go through it.
 
 ### One account, several signers
@@ -191,14 +202,14 @@ The same seed can sit in the keystore, a Keycard and a Shell. The manager groups
 the account is (an EVM address; for Bitcoin, a `btc_` hash over family, chain, chain code and
 public key) and ranks them: the keystore first, then connected devices (a reader before USB), then
 QR wallets, then devices that aren't connected; ties go by configured signer order
-([specs.md L146-L189](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L146-L189)).
+([specs.md L149-L192](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L149-L192)).
 `roster` lists each account once with every holder; `accounts` lists each under one holder. Neither
 carries an xpub. Only the keystore's copy of an account is ever unlocked for signing without a
 secret.
 
 ### Wallets, unlocks and data keys
 
-From [specs.md L224-L359](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L224-L359)
+From [specs.md L227-L362](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L227-L362)
 and [`wallets.lidl`](https://github.com/logos-co/logos-signer-interface/blob/d8cfff84327c9b2b5cdb9702d1c4217cad567cee/wallets.lidl):
 
 - **A wallet is a seed,** whichever signers hold it. The person unlocks it once per session in the
@@ -208,7 +219,7 @@ and [`wallets.lidl`](https://github.com/logos-co/logos-signer-interface/blob/d8c
 - **A module's data key** is `HKDF-SHA256(seed key, "logos/data/v1", module ‖ 0 ‖ scope ‖ 0 ‖
   generation)`. `data_key({ seed, scope, generation? })` answers the calling module's own key,
   by its runtime identity, or `code: "locked"`
-  ([glue.rs L1132-L1170](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/glue.rs#L1132-L1170)).
+  ([glue.rs L1132-L1170](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/glue.rs#L1132-L1170)).
   `seed: "profile"` gives a key for data of no wallet, open while any wallet is. Modules re-ask on
   `wallets_changed` and drop what they read on `wallets_locked`. The keystore's index, the Keycard
   modules' account lists and the Bitcoin core's database are all sealed this way.
@@ -227,10 +238,10 @@ and [`wallets.lidl`](https://github.com/logos-co/logos-signer-interface/blob/d8c
   each signature is still confirmed. With `confirm`, the approver approves with no password.
   Without it, a covered request is **signed as it arrives, unseen**: `signed_without_asking` fires
   and `unattended_signatures` lists it. `"*"` (any app) is accepted only with `confirm`
-  ([access.rs L87-L91](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/access.rs#L87-L91)).
+  ([access.rs L87-L91](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/access.rs#L87-L91)).
   A device account has nothing to unlock: `request_unlock` for it is refused. At start the manager
   locks every keystore account, since the terms it kept are gone
-  ([glue.rs L616-L636](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/glue.rs#L616-L636)).
+  ([glue.rs L616-L636](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/glue.rs#L616-L636)).
   A requester has at most two open or unlock requests pending; one nobody shows within 5 minutes
   expires.
 
@@ -238,41 +249,54 @@ and [`wallets.lidl`](https://github.com/logos-co/logos-signer-interface/blob/d8c
 
 The manager resolves the caller with `logos_rust_sdk::current_caller()` and admits only a plain
 `Module{name}` to any role
-([gate.rs L111-L114](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/gate.rs#L111-L114)).
+([gate.rs L115-L118](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/gate.rs#L115-L118)).
 The host anchor (`logosctl`, the shell) is never a named module. A refusal is always
 `{"ok":false,"error":"not authorized"}`, whether or not the handle exists. Tiers, from
-[specs.md L51-L69](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L51-L69),
+[specs.md L52-L70](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L52-L70),
 checked against `glue.rs`:
 
 | Who | Methods |
 |---|---|
 | anyone, the host anchor included | `accounts`, `signers`, `caller_identity`, and **`configure`** |
 | any named module | `request_approval` (then `approval_status`, `fetch_result`, `ack_result`, `cancel_approval` with the receipt), `roster`, `request_open`, `request_unlock`, `wallets`, `data_key` (its own keys only) |
-| a configured **approver** (default `evm_signer_ui`) | `pending`, `acknowledge`, `choose_signer`, `approval_signers`, `approve`, `reject`; the Signer app's wallet settings (`wallet_settings`, `unlock_wallet`, `unlock_progress`, `cancel_unlock`, `lock_wallets`, `set_rule`, `change_keys`, `set_names`, the `*_password` calls); consent to opens |
-| a configured **custodian** (default `evm_keystore_ui`, the keys app) | `open_accounts`, `unlock`, `lock`; opens and unlocks with a password |
+| a configured **approver** (default `evm_signer_ui_backend`, the Signer app's backend) | `pending`, `acknowledge`, `choose_signer`, `approval_signers`, `approve`, `reject`; the Signer app's wallet settings (`wallet_settings`, `unlock_wallet`, `unlock_progress`, `cancel_unlock`, `lock_wallets`, `set_rule`, `change_keys`, `set_names`, the `*_password` calls); consent to opens |
+| a configured **custodian** (default `evm_keystore_ui_backend`, the keys app's backend) | `open_accounts`, `unlock`, `lock`; opens and unlocks with a password |
 | approver or custodian | `access_requests`, `acknowledge_access`, `approve_access`, `reject_access`, `unlocked`, `unattended_signatures` |
 | a configured **signer** module | `enroll_seed`, and `name_seed` / `forget_seed` for a seed it holds |
 | the module a wallet is open for | `account_descriptors`, `close_account` for its own wallet |
 
 `configure({ approvers?, custodians?, signers? })` is **ungated, total and in memory only**
-([glue.rs L638-L648](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/glue.rs#L638-L648),
-[gate.rs L77-L87](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/gate.rs#L77-L87)).
+([glue.rs L638-L648](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/glue.rs#L638-L648),
+[gate.rs L81-L91](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/gate.rs#L81-L91)).
 A role or list it doesn't name is held by nobody, including `signers`. Nothing writes the roles to
 disk, so every restart brings back the defaults. `caller_identity()` returns `{ ok, kind,
 identity, approvers, custodians, signers }`, everything a `configure` must restate. Upstream calls
 the open `configure` a deferred exposure, adding that "a module that names itself a signer can
 refuse or stall a request"
-([specs.md L89-L91](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L89-L91)).
+([specs.md L92-L94](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L92-L94)).
 
-**The catalog's apps no longer match these defaults.** `evm_signer_ui` 0.2.2 and `evm_keystore_ui`
-0.2.1 call from their backends, as `evm_signer_ui_backend` and `evm_keystore_ui_backend`, and a
-0.2.1 manager refuses both. The Signer then says it is not the approver, shows no request and no
-wallet, and answers both its intents `bad_request`
+**The defaults are the apps' backends from 0.2.2.** `evm_signer_ui` 0.2.2 and `evm_keystore_ui`
+0.2.1 call from their backends, as `evm_signer_ui_backend` and `evm_keystore_ui_backend`.
+`signer_manager_module` 0.2.2 makes those the default approver and custodian and refuses the apps'
+views like any other caller
+([#25](https://github.com/logos-co/logos-signer-manager-module/pull/25),
+[gate.rs L4-L14](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/gate.rs#L4-L14)),
+which is why both apps require `~0.2.2`. A 0.2.1 manager refuses both backends: the Signer then
+says it is not the approver, shows no request and no wallet, and answers both its intents
+`bad_request`
 ([evm_signer_ui specs.md L26-L37](https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/docs/specs.md#L26-L37)).
-`signer_manager_module` 0.2.2 makes the two backends the default approver and custodian
-([#25](https://github.com/logos-co/logos-signer-manager-module/pull/25)), which is why both apps
-require `~0.2.2`. It is merged upstream but not in the catalog, so neither app can be installed.
-The rest of this page reads the manager at 0.2.1.
+The other way round, a Signer or keys app older than these calls from its view and gets nothing
+from a 0.2.2 manager. Nothing else changed from 0.2.1 to 0.2.2: the rest of the module is the same
+code. Unlike the Bitcoin, Zcash and Monero backends, the manager has no saved roles to carry over
+and maps no old view name to its backend: it writes only its unlock state to disk and reads no
+roles at load
+([glue.rs L616-L621](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/glue.rs#L616-L621)),
+so every restart brings the 0.2.2 defaults. A `configure` that still names `evm_signer_ui` or
+`evm_keystore_ui` takes both roles from the backends until the next restart, and `evm_signer_cli`
+0.2.2's own setup example does that
+([README L19-L20](https://github.com/logos-co/logos-evm-signer-cli/blob/ade6b0db238b8ac5614fe83e21a4538d498abc61/README.md#L19-L20)).
+Its `status().hint` restates the roles in force, so on a manager just started it names the
+backends. Read from the source, not run.
 
 The keystore, as a signer, gates its side: `sign`, `unlock`, `database_key` and the `unlock_key*`
 calls admit only a configured **manager** (default `signer_manager_module`), and `signer_accounts`
@@ -429,8 +453,8 @@ The manager and the Monero, Zcash and Bitcoin backends follow one pattern. Learn
    |---|---|---|
    | `signer_manager_module` | anyone | no (memory only) |
    | `keystore_module` | anyone | no |
-   | `monero_wallet_backend` | anyone ([glue.rs L516-L521](https://github.com/logos-co/logos-monero-wallet-backend/blob/34f2c86decec60d93df230653d2957f8432e74ee/rust-lib/src/glue.rs#L516-L521)) | read from `roles.json` at load |
-   | `zcash_wallet_backend` | the custodian ([glue.rs L519-L533](https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/glue.rs#L519-L533)) | yes, `roles.json` |
+   | `monero_wallet_backend` | anyone ([glue.rs L527-L532](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/rust-lib/src/glue.rs#L527-L532)) | read from `roles.json` at load |
+   | `zcash_wallet_backend` | the custodian ([glue.rs L519-L533](https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs#L519-L533)) | yes, `roles.json` |
    | `bitcoin_wallet_backend` | the custodian (one role; there is no approver) | yes, `roles.json` |
 
 3. **The runtime attests the caller, not the arguments.** `logos_rust_sdk::current_caller()` gives
@@ -442,14 +466,13 @@ The manager and the Monero, Zcash and Bitcoin backends follow one pattern. Learn
    one-time receipt) at once, never a result. Poll the status method until it is final.
 5. **Intents, not module calls, put a human in front of a request.** A core module passes the
    handle up to its app. Which side of the app asks depends on the provider. The Signer, keys and
-   Keycard apps, from their releases for 0.4.2, provide only through `intents_module`, so ask from
-   your app's backend (`"backend": "module"`) with `intents_module`'s `request(intent,
-   params_json)`. A request from QML (`logos.request(...)`) never reaches them, and Basecamp ends
-   it as `timeout`. Basecamp opens a catalog app's request only just after a click or key press in
-   that app's screen; one from a core module, which has no screen, waits unseen and expires after
-   30 min. So ask in response to the person's click
-   ([platform.md](platform.md#intents-between-modules--intents_module)). The Zcash and Monero apps
-   at their pins still provide on the QML path (see their pages). Declare intents in
+   Keycard apps, from their releases for 0.4.2, and the Zcash and Monero apps from 0.2.1, provide
+   only through `intents_module`, so ask from your app's backend (`"backend": "module"`) with
+   `intents_module`'s `request(intent, params_json)`. A request from QML (`logos.request(...)`)
+   never reaches them, and Basecamp ends it as `timeout`. Basecamp opens a catalog app's request
+   only just after a click or key press in that app's screen; one from a core module, which has no
+   screen, waits unseen and expires after 30 min. So ask in response to the person's click
+   ([platform.md](platform.md#intents-between-modules--intents_module)). Declare intents in
    `metadata.json` as objects (`"uses": [{ "intent": "evm.signing.approve" }]`) and bind
    `intents_module`'s contract under `interface_dependencies`, as `bitcoin_wallet_ui` 0.2.1 does
    ([metadata.json](https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/metadata.json)).
@@ -496,33 +519,61 @@ The core is watch-only (BDK) and "never takes a password, phrase or key"
 The Zcash wallet **does not use the signer manager** and has no hardware signer. Its only dependency
 is `tor_module` (optional `zebrad_module`). The core holds the keys: a 24-word phrase and a random
 database key, each sealed with age's scrypt recipient under the wallet password, and a SQLCipher
-database ([README L7-L20](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/README.md#L7-L20)).
+database ([README L7-L20](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/README.md#L7-L20)).
 It answers only `zcash_wallet_backend`. Any named module may `prepare_send`; an approver calls
 `approve_send(requestId, password)`, and only then does the core decrypt the phrase, prove, sign and
-broadcast ([backend README L28-L36](https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/README.md#L28-L36)).
-A preview lives 120 s; one send is open per wallet. There is no "review this send" intent, but a
-running `zcash_wallet_ui` adopts a send another module asked for when it isn't already showing one
-([zcash_wallet_ui_backend.cpp L238-L246](https://github.com/logos-co/logos-zcash-wallet-ui/blob/908ba4ca75340105c19906836aca126e81fc3c9e/src/zcash_wallet_ui_backend.cpp#L238-L246)).
+broadcast ([backend README L35-L43](https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/README.md#L35-L43)).
+A preview lives 120 s; one send is open per wallet. From 0.2.1 both roles default to the app's
+backend, `zcash_wallet_ui_backend`, and the view is refused; a saved `roles.json` that names
+`zcash_wallet_ui` is read as naming the backend
+([backend README L9-L11](https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/README.md#L9-L11),
+[L28-L31](https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/README.md#L28-L31)).
+There is still no "review this send" intent, but a running `zcash_wallet_ui` adopts a send another
+module asked for when it isn't already showing one
+([zcash_wallet_ui_backend.cpp L295-L303](https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/src/zcash_wallet_ui_backend.cpp#L295-L303)).
 
 ### Monero ([monero-wallet.md](monero-wallet.md))
 
-Unchanged in shape at 0.2.0. The core is wallet2 via monero_c, **in-process**; the password reaches
+Unchanged in shape at 0.2.1. The core is wallet2 via monero_c, **in-process**; the password reaches
 `openWallet` and is never persisted
-([README L7-L10](https://github.com/logos-co/logos-monero-wallet-core-module/blob/590f065f28716ff0a51ca2e0fbfde255b936e890/README.md#L7-L10)).
+([README L7-L10](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/README.md#L7-L10)).
 The backend's review "governs broadcast, not signing": the engine signs when it builds the preview
-([backend README L17-L18](https://github.com/logos-co/logos-monero-wallet-backend/blob/34f2c86decec60d93df230653d2957f8432e74ee/README.md#L17-L18)).
-`monero_wallet_ui` follows only the sends it started.
+([backend README L17-L18](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/README.md#L17-L18)).
+From 0.2.1 both roles default to the app's backend, `monero_wallet_ui_backend`, and the view is
+refused; a saved `roles.json` that names `monero_wallet_ui` is read as naming the backend
+([backend README L21-L28](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/README.md#L21-L28)).
+
+**A send another module prepared can now go before the person.** The backend records each send's
+`requester`, the module that called `prepare_send`, and reports it in `send_status` and
+`list_sends`. `cancel_send` is the requester's or an approver's, since request ids are sequential
+([backend README L38-L42](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/README.md#L38-L42),
+[gate.rs L167-L172](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/rust-lib/src/gate.rs#L167-L172)).
+`monero_wallet_ui` 0.2.1 provides `monero.wallet.review_send { requestId }`. It puts a send that
+is still preparing or previewed on its review sheet, "Prepared by <module>", only when the module
+that asks is the send's recorded requester; the person confirms or cancels there, and the requester
+never confirms
+([README L61-L85](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/README.md#L61-L85),
+[monero_wallet_ui_backend.cpp L675-L704](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/src/monero_wallet_ui_backend.cpp#L675-L704)).
+It answers ok `{ requestId, txids }` once broadcast, `cancelled`, or `failed`, and `failed` doesn't
+prove nothing went out. `monero.wallet.send { address, amount }` (a hand-off) only fills the Send
+tab for the person to review. The app follows no other module's send. Read from the source, not
+run.
+
+`forget_wallet(name)`, a custodian call, deletes a closed wallet's files through the core's new
+`deleteWallet`; the money stays on the chain, reachable only from the phrase or keys
+([backend README L30-L36](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/README.md#L30-L36)).
 
 ### LEZ ([blockchain-lez.md](blockchain-lez.md))
 
-`lez_core` 0.8.0 is built on `logos-execution-zone` v0.4.1. `create_new` and `open` pass the password
-to the wallet library
-([lez_core_module.cpp L1295-L1310](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.cpp#L1295-L1310)),
+`lez_core` 0.8.1 is 0.8.0 re-released signed, with no code change (its Windows build now
+publishes only the contract). It is built on `logos-execution-zone` v0.4.1. `create_new` and
+`open` pass the password to the wallet library
+([lez_core_module.cpp L1295-L1310](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.cpp#L1295-L1310)),
 which encrypts the storage under it (Argon2id, then AES-256-GCM) and leaves it plain for an empty one
 ([lifecycle.rs L125](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lez/core_ffi/src/wallet/lifecycle.rs#L125),
 [encryption.rs L80-L95](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lez/wallet/src/storage/encryption.rs#L80-L95)).
 The wallet UI notes the encryption arrived with `lez_core` 0.6
-([LEZWalletBackend.cpp L156](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.cpp#L156)). `lez_core` still has no roles, no
+([LEZWalletBackend.cpp L159](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.cpp#L159)). `lez_core` still has no roles, no
 approval and no per-caller scope: once a wallet is open, any module that can reach it can spend from
 it (`transfer_*`, `send_generic_*`, `bridge_withdraw`). Encryption protects the file, not the open
 wallet.
@@ -533,8 +584,8 @@ wallet.
 |---|---|---|---|---|
 | When signing happens | In `approve`, after the person types the password or PIN in the Signer app or confirms on a Shell; or unseen, inside an unlock granted "without asking" | Same as EVM (the manager) | In `approve_send`, with the wallet password | When the preview is **built**. Review gates the broadcast, not the signature |
 | Who sees the secret | Keystore password or Keycard PIN: typed in `evm_signer_ui`, passed through the manager to the signer. A Shell's PIN never leaves the Shell | Same as EVM | Wallet password: UI → backend → core | Wallet password: UI → backend → core |
-| Can a third party trigger a human review? | Yes: `evm.signing.approve { handle }`, asked through `intents_module` | Yes: the same intent with the core's `approvalHandle` | No intent. A running Zcash app picks it up if idle | **No.** The GUI follows only its own sends |
-| Can a third party create or open accounts? | No (custodian). Hand off with `evm.accounts.manage` | Opening needs the person's consent (`wallets.unlock { openHandle }`) | No (custodian). `zcash.accounts.manage`, `zcash.wallet.unlock { wallet }` | No (custodian). `monero.accounts.manage`, `monero.wallet.unlock { wallet }` |
+| Can a third party trigger a human review? | Yes: `evm.signing.approve { handle }`, asked through `intents_module` | Yes: the same intent with the core's `approvalHandle` | No intent. A running Zcash app picks it up if idle | Yes, for a send it prepared itself: `monero.wallet.review_send { requestId }`, asked through `intents_module` |
+| Can a third party create or open accounts? | No (custodian). Hand off with `evm.accounts.manage` | Opening needs the person's consent (`wallets.unlock { openHandle }`) | No (custodian). `zcash.accounts.manage`, `zcash.wallet.unlock { wallet }`, asked through `intents_module` | No (custodian). `monero.accounts.manage`, `monero.wallet.unlock { wallet }`, asked through `intents_module` |
 | Concurrency | 4 pending per requester, 16 in all (the manager) | Same, and one send open per wallet | One send open per wallet | One send in flight per wallet |
 | Expiry | 60 s if nobody claims it; none once claimed | Same | Preview expires after 120 s | Preview expires after 120 s |
 
@@ -573,7 +624,12 @@ modules**:
 - **Monero:** while a wallet is open, the core's `startJob("create_transaction")` and
   `startJob("commit_transaction", { txHandle })` check no caller and take no password, and
   `txHandle`s are sequential (`tx1`, `tx2`, …;
-  [wallet_runtime.cpp L805](https://github.com/logos-co/logos-monero-wallet-core-module/blob/590f065f28716ff0a51ca2e0fbfde255b936e890/src/wallet_runtime.cpp#L805)).
+  [wallet_runtime.cpp L805](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L805)).
+  From 0.2.1 the core's `deleteWallet(name)` checks no caller either, so any loaded module can
+  delete a wallet that isn't open, its `.keys` file included, though the backend keeps
+  `forget_wallet` for the custodian
+  ([wallet_runtime.cpp L1108-L1141](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L1108-L1141);
+  read from the source, not run).
 - **The `*_cli` relays don't check their own callers** (`evm_signer_cli`, `monero_wallet_cli`, read
   at their pins). Once an operator enrols one in a role, anyone can drive it, including
   `evm_signer_cli.confirm`, which approves a covered request with no password
@@ -581,10 +637,12 @@ modules**:
 - **What holds:** every signature is checked by the manager against the account before release, so
   a rogue signer or relay can refuse, stall or reorder, but not forge. The Zcash and Bitcoin
   backends gate `configure` to their custodian and keep roles on disk. The Bitcoin core admits only
-  its backend. On Basecamp 0.4.2 a package under a catalog package's name or an app's
-  `<app>_backend` installs only if Logos signed it, so a gate that checks such a name
-  (`keycard_ui_backend`, `signer_manager_module`, `bitcoin_wallet_backend`) can't be met by
-  installing a look-alike, except in a developer build. `configure` needs no name at all.
+  its backend. From 0.2.1 the Monero backend lets only a send's requester or an approver cancel it,
+  and the Monero app reviews a handed-over send only for the module that prepared it. On Basecamp
+  0.4.2 a package under a catalog package's name or an app's `<app>_backend` installs only if
+  Logos signed it, so a gate that checks such a name (`keycard_ui_backend`,
+  `signer_manager_module`, `bitcoin_wallet_backend`) can't be met by installing a look-alike, except
+  in a developer build. `configure` needs no name at all.
 
 If Muster becomes the place people approve multi-party transactions, design for this: assume a
 co-resident module can see and cancel requests, take roles, and read Keycard xpubs, and never let a
@@ -598,9 +656,8 @@ it reports `kind: "module"` with Muster's name. Whether `lp_client_create(…)` 
 [guides/compatibility.md](../guides/compatibility.md) for the SDK generation Muster must be built
 against to load next to the 0.2.x modules, and
 [guides/calling-official-modules.md](../guides/calling-official-modules.md) for the calls. On
-Basecamp 0.4.2 the signing stack below doesn't install from the 2026-12-11 index
-([above](#what-changed-in-basecamp-042)); until a signed `signer_manager_module` 0.2.2 is
-published, test in a developer build.
+Basecamp 0.4.2 everything below installs from the 2026-12-15 index
+([above](#what-changed-in-basecamp-042)), so no developer build is needed to test against it.
 
 - **EVM transaction:** `tx_sender_module.send` gives `{ requestId, handle }`. Muster's app backend
   (`muster_ui_backend`) asks for `evm.signing.approve { handle }` through `intents_module`, from the
@@ -624,13 +681,23 @@ published, test in a developer build.
 - **Zcash payment:** `zcash_wallet_backend.prepare_send({ recipients | uri })`, then poll
   `send_status`. Nothing raises the Zcash app for you; the person approves there if it is running,
   or a headless operator does through `zcash_wallet_cli`. Muster can't make itself the approver:
-  `configure` needs the custodian, so an operator writes `roles.json`. The approver handles the
-  wallet password.
-- **Monero payment:** either Muster becomes the approver (`configure`, or ship a `roles.json`) and
-  draws its own review screen, or a human uses `monero_wallet_cli`. To keep Muster away from the
-  password, have `muster_ui` raise `monero.wallet.unlock { wallet }` so the person unlocks in
-  `monero_wallet_ui`. For receiving, `create_subaddress` per request, then poll `history()` and match
-  on `account` + `subaddrIndex` (as of 0.3.2; see [monero-wallet.md](monero-wallet.md)).
+  `configure` needs the custodian, so an operator writes `roles.json`, naming
+  `zcash_wallet_ui_backend` too if the app should keep its roles. The approver handles the wallet
+  password.
+- **Monero payment:** from 0.2.1, Muster's app backend calls
+  `monero_wallet_backend.prepare_send({ address, amountXmr })` and then, from the person's click,
+  asks for `monero.wallet.review_send { requestId }` through `intents_module`. The same module must
+  do both: the app takes a send only from the module the backend recorded as its requester. The
+  person checks and confirms in `monero_wallet_ui`, which needs the wallet open, and Muster never
+  sees the password. Prepare right before asking (a preview expires after 120 s) and `cancel_send`
+  on any refusal, since the backend holds one send in flight. On `failed`, read
+  `send_status(requestId)` and the history before preparing again. Read from the source, not run.
+  Otherwise Muster becomes the approver (`configure`, or ship a `roles.json`) and draws its own
+  review screen, or a human uses `monero_wallet_cli`. To have the person open a wallet without
+  Muster seeing the password, ask for `monero.wallet.unlock { wallet }` the same way, so the person
+  unlocks in `monero_wallet_ui`. For receiving, `create_subaddress` per request, then poll
+  `history()` and match on `account` + `subaddrIndex` (as of 0.3.2; see
+  [monero-wallet.md](monero-wallet.md)).
 - **LEZ:** `lez_core` directly. **Probe before you open:** if `get_sequencer_addr()` or
   `list_accounts()` is non-empty, a wallet is already open, and it may be the person's. An
   "`open()` failed, so `create_new()`" fallback silently operates on someone else's wallet. The

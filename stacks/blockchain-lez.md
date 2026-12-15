@@ -1,22 +1,24 @@
 # Stack: Logos Blockchain (Bedrock L1) + Logos Execution Zone (LEZ L2)
 
-**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11); amm_module 0.3.2 (`d0db0a2`), amm_ui 0.3.2 (`d0db0a2`), blockchain_module 0.4.3 (`b25d786`), blockchain_ui 0.4.3 (`98a3710`), lez_core 0.8.0 (`bffb708`), lez_explorer_ui 1.4.1 (`fdeb13d`), lez_indexer_module 1.2.1 (`87463b1`), lez_wallet_ui 1.4.0 (`c25746c`), logos_execution_zone 1.0.0 (`01ceef1`), oracle_module 0.1.0 (`543563a`), token_module 0.1.1 (`42deec6`), token_ui 0.1.1 (`42deec6`).
+**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11); amm_module 0.3.2 (`d0db0a2`), amm_ui 0.3.2 (`d0db0a2`), blockchain_module 0.4.3 (`b25d786`), blockchain_ui 0.4.3 (`98a3710`), lez_core 0.8.1 (`6f12c25`), lez_explorer_ui 1.4.2 (`10a30c2`), lez_indexer_module 1.2.2 (`55cf6c7`), lez_wallet_ui 1.4.1 (`1a36bf2`), logos_execution_zone 1.0.0 (`01ceef1`), oracle_module 0.1.1 (`d0db0a2`), token_module 0.1.2 (`d0db0a2`), token_ui 0.1.2 (`d0db0a2`).
 
 Twelve catalog packages from the `logos-blockchain` org, as shipped in the default catalog
-`logos-co/logos-modules-release` (index 2026-12-11T18:27Z). Since the 2026-11-04 revision of this page
+`logos-co/logos-modules-release` (index 2026-12-15T00:46Z). Since the 2026-11-04 revision of this page
 the L1 node and the LEZ wallet line both moved to their 0.4 releases. `lez_core` jumped from 0.5.1 to **0.8.0**
 (LEZ v0.4.1): it now embeds a **LEZ sequencer**, encrypts the wallet under a password, charges fees,
-and changed almost every signature. `lez_explorer_ui` dropped `lez_indexer_module` and reads through that embedded
-sequencer instead. The DEX, token and oracle packages kept their code (on 2026-12-04 the DEX and token were
-re-released unchanged and unsigned, to drop a revoked signature, and on 2026-12-11 the DEX again, signed with the new
-key), so `lez_core` still has **consumers with incompatible ranges**
-(see [The LEZ split](#the-lez-split-lez_core-043-vs-080)). On Basecamp 0.4.2 only the L1 pair, `blockchain_module` and
-`blockchain_ui`, installs from the catalog; every LEZ package is refused (see [Gotchas](#gotchas--open-questions)).
+and changed almost every signature (0.8.1 is the same code, released again to be signed). `lez_explorer_ui` dropped
+`lez_indexer_module` and reads through that embedded sequencer instead. `lez_wallet_ui` 1.4.1 answers `blockchain_ui`'s
+bridge (see [`lez_wallet_ui`](#lez_wallet_ui)). The DEX, token and oracle packages kept their code (on 2026-12-04 the DEX and
+token were re-released unchanged and unsigned, to drop a revoked signature, then signed with the new key: the DEX on
+2026-12-11, the token and oracle on 2026-12-14), so `lez_core` still has **consumers with incompatible ranges**
+(see [The LEZ split](#the-lez-split-lez_core-043-vs-080)). On Basecamp 0.4.2 every package here now installs from the
+catalog except `logos_execution_zone` 1.0.0, which is unsigned: on 2026-12-14 the catalog published signed releases
+of the LEZ packages and re-published `lez_core` 0.4.3 signed (see [Gotchas](#gotchas--open-questions)).
 Three independent chains of modules sit here. They share no process state and talk to different networks:
 
 1. **L1 node.** `blockchain_module` runs a full Bedrock node in-process; `blockchain_ui` drives it, and since 0.4.3
    can bridge the node's funds into a LEZ account (see [`blockchain_ui`](#blockchain_ui)).
-2. **LEZ wallet and node.** `lez_core` 0.8.0 wraps the Rust `core_ffi` (wallet plus sequencer). Its wallet
+2. **LEZ wallet and node.** `lez_core` 0.8.1 wraps the Rust `core_ffi` (wallet plus sequencer). Its wallet
    talks HTTPS to a LEZ sequencer (default `https://testnet.lez.logos.co`) or to a sequencer embedded in the same
    `lez_core` process. `lez_wallet_ui` and `lez_explorer_ui` call it on the 0.8 line. `amm_module`, `amm_ui`,
    `token_module`, `token_ui` and `oracle_module` call it on the legacy `0.4.3` line. No one `lez_core`
@@ -32,12 +34,12 @@ belong to the messaging stack. `rln_lez_module` reads the LEZ chain and sends re
 own, not through `lez_core`; see [messaging.md](messaging.md).
 
 Source was read at the commits the catalog pins (`registry.json` → `source.commit`). The AMM, token and oracle
-wrappers were followed to `logos-blockchain/lez-programs@543563a`, and `lez_core`'s Rust library to
+wrappers were followed to `logos-blockchain/lez-programs@d0db0a2`, and `lez_core`'s Rust library to
 `logos-blockchain/logos-execution-zone@3478211` (tag `v0.4.1`). The legacy `lez_core` 0.4.3 was read at
 `logos-blockchain/logos-execution-zone-module@e02937c` (its `lez-0.2.4` wallet-ffi is LEZ `80a648a`). The other
-`lez_core` consumer, `accounts_ui` (platform stack), was read at `logos-co/logos-accounts-ui@4d51051`. The
+`lez_core` consumer, `accounts_ui` (platform stack), was read at `logos-co/logos-accounts-ui@eac75c2`. The
 `lez_core` contract below is the atlas's `modules/lez_core/lez_core.lidl`, built from
-`github:logos-blockchain/logos-execution-zone-module/bffb708#lidl`.
+`github:logos-blockchain/logos-execution-zone-module/6f12c25#lidl`.
 
 ## Modules
 
@@ -45,19 +47,23 @@ wrappers were followed to `logos-blockchain/lez-programs@543563a`, and `lez_core
 |---|---|---|---|---|---|
 | `blockchain_module` | core | Bedrock L1 node + node wallet, PoW, channel deposits | **yes**: node `keystore.yaml` (ed25519 + zk) | — | 0.4.3 |
 | `blockchain_ui` | ui_qml | node onboarding, dashboard, wallet, mining, rewards, LEZ channel deposit and bridge | no (drives the module; can copy the keystore) | `blockchain_module ~0.4.0` | 0.4.3 |
-| `lez_core` | core | LEZ wallet (accounts, transfers with fees and dry runs, generic/private txs, program deploy, bridge withdraw) and an embedded LEZ sequencer with block/tx/account queries | **yes**: BIP39-derived key tree in `storage.json` (encrypted when a password is given); a channel signing key in its sequencer home | — | 0.8.0 |
-| `lez_wallet_ui` | ui_qml | LEZ wallet app (password, accounts, 6 transfer rails with fee edits and simulation, withdraw) | no (mnemonic shown once) | `lez_core >=0.8.0` | 1.4.0 |
-| `lez_indexer_module` | core | LEZ channel indexer (RocksDB), JSON query API, on LEZ v0.3.1; no consumer in the catalog | no | — | 1.2.1 |
-| `lez_explorer_ui` | ui_qml | LEZ block explorer over `lez_core`'s embedded sequencer | no wallet keys (sets up a sequencer home inside `lez_core`) | `lez_core >=0.8.0` | 1.4.1 |
+| `lez_core` | core | LEZ wallet (accounts, transfers with fees and dry runs, generic/private txs, program deploy, bridge withdraw) and an embedded LEZ sequencer with block/tx/account queries | **yes**: BIP39-derived key tree in `storage.json` (encrypted when a password is given); a channel signing key in its sequencer home | — | 0.8.1 |
+| `lez_wallet_ui` | ui_qml | LEZ wallet app (password, accounts, 6 transfer rails with fee edits and simulation, withdraw); answers `lez.choose_deposit_account` for the L1 bridge | no (mnemonic shown once) | `lez_core >=0.8.0` | 1.4.1 |
+| `lez_indexer_module` | core | LEZ channel indexer (RocksDB), JSON query API, on LEZ v0.3.1; no consumer in the catalog | no | — | 1.2.2 |
+| `lez_explorer_ui` | ui_qml | LEZ block explorer over `lez_core`'s embedded sequencer | no wallet keys (sets up a sequencer home inside `lez_core`) | `lez_core >=0.8.0` | 1.4.2 |
 | `amm_module` | core | Logos DEX logic (quotes, swaps, liquidity, admin) over `lez_core` | no (signs via `lez_core`) | `lez_core` **exactly `0.4.3`** | 0.3.2 |
 | `amm_ui` | ui_qml | Logos DEX app | no | `lez_core` exactly `0.4.3`, `amm_module` | 0.3.2 |
-| `token_module` | core | LEZ Token Program: inspect definitions/holdings, create, transfer, mint, burn, NFT print | no (signs via `lez_core`) | `lez_core` exactly `0.4.3` | 0.1.1 |
-| `token_ui` | ui_qml | Token app: create and inspect Token Program assets, with its own wallet onboarding | no (mnemonic shown once) | `lez_core` exactly `0.4.3`, `token_module` | 0.1.1 |
-| `oracle_module` | core | TWAP oracle feeds: create and update price accounts, record ticks, publish prices | no (signs via `lez_core`) | `lez_core` exactly `0.4.3` | 0.1.0 |
+| `token_module` | core | LEZ Token Program: inspect definitions/holdings, create, transfer, mint, burn, NFT print | no (signs via `lez_core`) | `lez_core` exactly `0.4.3` | 0.1.2 |
+| `token_ui` | ui_qml | Token app: create and inspect Token Program assets, with its own wallet onboarding | no (mnemonic shown once) | `lez_core` exactly `0.4.3`, `token_module` | 0.1.2 |
+| `oracle_module` | core | TWAP oracle feeds: create and update price accounts, record ticks, publish prices | no (signs via `lez_core`) | `lez_core` exactly `0.4.3` | 0.1.1 |
 | `logos_execution_zone` | core | **superseded** old name of `lez_core` | yes | — | 1.0.0 (linux only) |
 
-Variants: every package above ships `darwin-arm64`, `linux-amd64`, `linux-arm64`; none ships
-`windows-x86_64`; `logos_execution_zone` ships linux only. Manifests use two dependency spellings:
+Variants: every package above ships `darwin-arm64`, `linux-amd64`, `linux-arm64`, and `logos_execution_zone` ships
+linux only. `lez_wallet_ui` 1.4.1 and `lez_explorer_ui` 1.4.2 also ship `windows-x86_64` (both dropped an unused
+`krb5` runtime dependency that broke their Windows build), but `lez_core` has no Windows build: 0.8.1 publishes only
+its contract for Windows, since LEZ's core library has none
+([flake.nix#L39-L48](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/flake.nix#L39-L48)),
+so on Windows the two apps' dependency cannot be installed (inferred, not run). Manifests use two dependency spellings:
 objects (`{"name","version"}`) and bare strings (`amm_ui`'s and `token_ui`'s `amm_module` / `token_module`,
 mixed with an object for `lez_core`, and `accounts_ui`'s `lez_core`). Both are valid LGX. A bare string is an
 unranged dependency. `blockchain_ui` 0.4.x is back to an object with a range (0.3.5 had a bare string); 0.4.3
@@ -78,7 +84,7 @@ flowchart LR
   end
   BUI["blockchain_ui"] -->|"result calls + block events"| BCM["blockchain_module<br/>in-process node, HTTP API"]
   BCM <--> NET1
-  WUI["lez_wallet_ui"] -->|"open(..., force_rpc = true)"| LC["lez_core 0.8.0<br/>core_ffi (LEZ v0.4.1)<br/>wallet + embedded sequencer"]
+  WUI["lez_wallet_ui"] -->|"open(..., force_rpc = true)"| LC["lez_core 0.8.1<br/>core_ffi (LEZ v0.4.1)<br/>wallet + embedded sequencer"]
   EXP["lez_explorer_ui"] -->|"start_sequencer, get*"| LC
   ACC["accounts_ui<br/>(platform stack, unranged)"] -.-> LC
   EXT["your module<br/>lp_client_create(lez_core)"] --> LC
@@ -94,6 +100,8 @@ flowchart LR
   IDX["lez_indexer_module<br/>(no consumer, LEZ v0.3.1)"] -.->|"bedrock_config.addr"| BCM
   BCM -.->|"channel_deposit (L1 to L2)"| SEQ
   LC -.->|"bridge_withdraw (L2 to L1)"| NET1
+  BUI -.->|"intent lez.choose_deposit_account (QML path)"| WUI
+  WUI -.->|"intent blockchain.receive_address (QML path)"| BUI
 ```
 
 Two `lez_core` boxes are drawn because the catalog's manifests demand two different versions, and the dependency
@@ -112,23 +120,33 @@ from the manifests and the dependency gate; the runtime outcome is **unverified*
 
 | group | modules | declares `lez_core` | built against | LEZ line |
 |---|---|---|---|---|
-| wallet and explorer | `lez_wallet_ui` 1.4.0, `lez_explorer_ui` 1.4.1 | `>=0.8.0` | `lez_core` 0.8.0 (`bffb708`) | LEZ **v0.4.1** |
-| programs | `amm_module` 0.3.2, `amm_ui` 0.3.2, `token_module` 0.1.1, `token_ui` 0.1.1, `oracle_module` 0.1.0 | exactly `"0.4.3"` | `lez_core` 0.4.3 | LEZ **v0.2.x legacy** (`lez_core` 0.4.3 links LEZ `80a648a`, the v0.2.4 wallet-ffi) |
-| platform stack | `accounts_ui` 0.4.1 | bare `"lez_core"` (unranged) | `lez_core` `fdd6a75` (a 0.5.1-era commit) | whatever is installed |
+| wallet and explorer | `lez_wallet_ui` 1.4.1, `lez_explorer_ui` 1.4.2 | `>=0.8.0` | `lez_core` 0.8.0 (`bffb708`) | LEZ **v0.4.1** |
+| programs | `amm_module` 0.3.2, `amm_ui` 0.3.2, `token_module` 0.1.2, `token_ui` 0.1.2, `oracle_module` 0.1.1 | exactly `"0.4.3"` | `lez_core` 0.4.3 | LEZ **v0.2.x legacy** (`lez_core` 0.4.3 links LEZ `80a648a`, the v0.2.4 wallet-ffi) |
+| platform stack | `accounts_ui` 0.4.2 | bare `"lez_core"` (unranged) | `lez_core` `fdd6a75` (a 0.5.1-era commit) | whatever is installed |
 
-- **The catalog offers** `lez_core` 0.4.0, 0.4.1, 0.4.2, 0.4.3, 0.5.0, 0.5.1 and 0.8.0. 0.8.0 was released
-  2026-11-30 and is the catalog's "latest". 0.6.x and 0.7.x exist only in the source history
+- **The catalog offers** `lez_core` 0.4.0, 0.4.1, 0.4.2, 0.4.3, 0.5.0, 0.5.1, 0.8.0 and 0.8.1. 0.8.0 was released
+  2026-11-30; 0.8.1 (2026-12-14) is its code under a new number, signed, and is the catalog's "latest"
+  ([#89](https://github.com/logos-blockchain/logos-execution-zone-module/pull/89),
+  [#92](https://github.com/logos-blockchain/logos-execution-zone-module/pull/92)). 0.6.x and 0.7.x exist only in the source history
   ([107d74c](https://github.com/logos-blockchain/logos-execution-zone-module/commit/107d74c) "bump to 0.7.0",
   [cfcbc33](https://github.com/logos-blockchain/logos-execution-zone-module/commit/cfcbc33) "release 0.7.1").
   No catalog package declares a 0.5.x range any more. 0.4.3 was published on 2026-10-16 from branch
   `release/lez-0.2.4`
   ([e02937c](https://github.com/logos-blockchain/logos-execution-zone-module/commit/e02937cc9248dabc684c3b1d7daaa8431be27bff),
   "bump LEZ to the 0.2.4 wallet fix and release as 0.4.3").
-  **None of these releases is signed**, so on Basecamp 0.4.2 neither line installs, and the DEX's new signature does not
-  help it ([Gotchas](#gotchas--open-questions)).
-- **Why the programs group is pinned.** The five packages are wrappers over `lez-programs@543563a`, whose
+- **0.4.3 was re-published signed on 2026-12-14**, under the same version number: a new `.lgx` with a new sha256
+  (`65c504f2…`, was `ae388fc8…`). Catalog [#174](https://github.com/logos-co/logos-modules-release/pull/174) added a
+  second `lez_core` submodule, `logos-execution-zone-module-lez-0.2`, at the same `e02937c`, removed the unsigned
+  October release, and let the signed pipeline build and publish it again
+  ([a66485f](https://github.com/logos-co/logos-modules-release/commit/a66485f70995a9f026f129325b6c2673327a9a02)). The
+  release's tag points at catalog commit `924f903`, whose new submodule is `e02937c`. In indexes 2026-12-11 and 2026-12-15 the
+  `linux-amd64` and `linux-arm64` variant hashes are identical and only `darwin-arm64` differs, so the code is the
+  same; the macOS rebuild was not compared (**unverified**). The index keeps one `lez_core` entry with both lines in
+  its version list. 0.8.1 and 0.4.3 are the only signed `lez_core` releases, so on Basecamp 0.4.2 each line now
+  installs from the catalog; the split below still holds ([Gotchas](#gotchas--open-questions)).
+- **Why the programs group is pinned.** The five packages are wrappers over `lez-programs@d0db0a2`, whose
   `flake.nix` pins `lez_core` to the 0.4.3 release (`673d115`, "branch `release/lez-0.2.4`") and calls it
-  the "LEZ v0.2.4 legacy wallet-ffi" ([flake.nix#L38-L59](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/flake.nix#L38-L59)).
+  the "LEZ v0.2.4 legacy wallet-ffi" ([flake.nix#L38-L59](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/flake.nix#L38-L59)).
   The stated reason is that the legacy wallet-ffi's storage, config schema and RPC match the deployed legacy sequencer and
   the guests already on chain, and that its 4-argument `send_generic_public_transaction` needs no Borsh migration.
   The wrapper commits say the same ("pin lez-programs to lez-v0.2.x … (lez_core 0.4.3)", e.g.
@@ -139,9 +157,9 @@ from the manifests and the dependency gate; the runtime outcome is **unverified*
   0.8.0 has `create_new(config, storage, password, force_rpc)`, `open(config, storage, password, force_rpc)`, an
   **8**-argument `send_generic_public_transaction` and no `*_elf()` (see [Version drift](#using-lez_core-from-another-module)).
 - **`accounts_ui` is on neither line.** It declares `lez_core` with no range, so an install resolves the newest,
-  0.8.0. Its flake builds it against `lez_core` `fdd6a75` (`"version": "0.5.1"`), and its one write calls the 0.5.1
+  0.8.1. Its flake (0.4.2, unchanged here) builds it against `lez_core` `fdd6a75` (`"version": "0.5.1"`), and its one write calls the 0.5.1
   6-argument `send_generic_public_transaction(account_ids, signing_requirements, instruction, program_id, payer, shards)`
-  ([AccountsBackend.cpp#L317-L346](https://github.com/logos-co/logos-accounts-ui/blob/4d510512d2701428b251c471d1cf615d0d127cda/src/AccountsBackend.cpp#L317-L346)).
+  ([AccountsBackend.cpp#L320-L349](https://github.com/logos-co/logos-accounts-ui/blob/eac75c27b3ac3615dd8dcf2ecf84fb2c8bea0202/src/AccountsBackend.cpp#L320-L349)).
   That does not match 0.8.0's 8 arguments or 0.4.3's 4. How a call with the wrong argument count fails over
   QtRO is **unverified**; the UI reports a missing `success` as "the wallet refused the transaction". See `stacks/platform.md`.
 - **The gate.** liblogos refuses to load a module whose installed dependency does not satisfy its declared range
@@ -158,54 +176,57 @@ from the manifests and the dependency gate; the runtime outcome is **unverified*
   ([releases](https://github.com/logos-blockchain/logos-execution-zone/releases)). The legacy line is
   v0.2.4-lez-legacy (2026-10-13). The programs' deployment record lists a separate sequencer for it,
   `https://testnet-legacy.lez.logos.co/`, with the token, AMM, `twap_oracle` and `token_mint_authority` programs
-  built from tag `v2.0.1` ([DEPLOYMENTS.md#L5-L21](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/DEPLOYMENTS.md#L5-L21)),
+  built from tag `v2.0.1` ([DEPLOYMENTS.md#L5-L21](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/DEPLOYMENTS.md#L5-L21)),
   and its runbook tells you to point the wallet's `sequencers` list there
-  ([docs/testnet-runbook.md#L58-L64](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/docs/testnet-runbook.md#L58-L64)).
+  ([docs/testnet-runbook.md#L58-L64](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/docs/testnet-runbook.md#L58-L64)).
   The legacy wallet's default config still names `https://testnet.lez.logos.co` ([config.rs#L78-L88](https://github.com/logos-blockchain/logos-execution-zone/blob/80a648a155e524cf869b62778871b95cd6ac36a3/lez/wallet/src/config.rs#L78-L88)),
   so a fresh `token_ui` or `amm_ui` wallet that nobody edits would talk to the v0.4 testnet with a v0.2.4 wallet.
   Whether that works, whether the legacy sequencer is still up, and whether the programs exist on the v0.4 chain
   are all **unverified**; only the legacy deployment is recorded, and v0.4.0 changed program image ids.
 
 What to do: if you depend on `lez_core` yourself, choose a line and pin to it: `">=0.8.0"` for the wallet line,
-`"0.4.3"` to sit beside the DEX, token and oracle modules. An unversioned dependency lands on the newest, 0.8.0,
-and then cannot coexist with the programs group. On Basecamp 0.4.2 only a signed `lez_core` installs: 0.8.1, queued
-in the catalog but not yet published, would satisfy `>=0.8.0`, and nothing queued satisfies `"0.4.3"`
-([Gotchas](#gotchas--open-questions)).
+`"0.4.3"` to sit beside the DEX, token and oracle modules. An unversioned dependency lands on the newest, 0.8.1,
+and then cannot coexist with the programs group. On Basecamp 0.4.2 only a signed `lez_core` installs: 0.8.1 satisfies
+`>=0.8.0`, and the re-published 0.4.3 satisfies `"0.4.3"` ([Gotchas](#gotchas--open-questions)).
 
 ---
 
 ## `lez_core` — LEZ wallet and embedded sequencer
 
-Repo `logos-blockchain/logos-execution-zone-module@bffb708`. A universal (Qt-free) C++ class,
+Repo `logos-blockchain/logos-execution-zone-module@6f12c25` (0.8.1). A universal (Qt-free) C++ class,
 `LEZCoreModule : LogosModuleContext`, over `core_ffi` (the wallet's `wallet_ffi_*` plus `sequencer_ffi_*`) from
 `logos-execution-zone` tag `v0.4.1` (`3478211`, locked in `flake.lock`) —
-[flake.nix#L16-L32](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/flake.nix#L16-L32).
-API = [src/lez_core_module.h#L32-L199](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.h#L32-L199).
+[flake.nix#L16-L33](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/flake.nix#L16-L33).
+0.8.1 is 0.8.0 (`bffb708`) with the same source and `flake.lock`, released again so that it is signed. Only the
+version and `flake.nix` change: for Windows it now builds only the contract, since the signed pipeline also builds
+Windows and otherwise would not publish the module, and a dependent's Windows build still finds `lez_core`
+([compare](https://github.com/logos-blockchain/logos-execution-zone-module/compare/bffb708...6f12c25)).
+API = [src/lez_core_module.h#L32-L199](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.h#L32-L199).
 No events. `metadata.json` declares `capabilities: []` and no `concurrency` key. The repo's `README.md` is
 build instructions only.
 
 ### The model: one wallet and one sequencer per process
 
 `lez_core` holds a single `WalletHandle* walletHandle` and a single `SequencerServiceFFI* sequencerHandle`
-([h#L192-L197](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.h#L192-L197)).
+([h#L192-L197](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.h#L192-L197)).
 Basecamp loads each core module once, so **every caller in a session shares whichever wallet was opened first,
 and whichever sequencer was started** — the AMM README says so for the wallet
 ([modules/amm/README.md#L73-L79](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/amm/README.md#L73-L79)).
 (That is per loaded `lez_core`; whether two versions can be loaded at once is **unverified**, see [the split](#the-lez-split-lez_core-043-vs-080).)
 There is no close/switch method for the wallet. `open` and `create_new` refuse while a wallet is open
-([cpp#L1292-L1326](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.cpp#L1292-L1326),
-[L1400-L1429](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.cpp#L1400-L1429)).
+([cpp#L1292-L1326](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.cpp#L1292-L1326),
+[L1400-L1429](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.cpp#L1400-L1429)).
 
 `create_new` and `open` take a `force_rpc` flag that picks how the wallet reaches the chain:
 
 - `force_rpc = true`: the wallet builds an HTTP client for `sequencer.sequencer_addr` in its config file
-  (default `https://testnet.lez.logos.co`). `lez_wallet_ui` 1.4.0 always does this.
+  (default `https://testnet.lez.logos.co`). `lez_wallet_ui` 1.4.1 always does this.
 - `force_rpc = false`: the wallet uses the sequencer embedded in this `lez_core` (`start_sequencer`, below).
   With none running, `create_new` returns `""` and `open` returns 99.
   core_ffi requires that "a non-null sequencer must outlive the returned handle"
   ([lifecycle.rs#L116-L141](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lez/core_ffi/src/wallet/lifecycle.rs#L116-L141)),
   but `stop_sequencer` and `reset_storage` free the sequencer without checking whether the open wallet borrows it
-  ([cpp#L1262-L1286](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.cpp#L1262-L1286);
+  ([cpp#L1262-L1286](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.cpp#L1262-L1286);
   `sequencer_ffi_stop_sequencer` drops the box). A wallet opened this way is left with a dangling sequencer as
   soon as any module stops or restarts the sequencer, which `lez_explorer_ui` does on every start. This is read from
   the source and was not run: **unverified** at runtime, but avoid `force_rpc = false` unless you own the sequencer.
@@ -214,16 +235,16 @@ Known openers and where they put the wallet:
 
 | opener | config / storage | source |
 |---|---|---|
-| `lez_wallet_ui` 1.4.0 | `<wallet_dir()>/config.json`, `storage.json`, where `wallet_dir()` is now `<instance persistence>/wallet/` (0.5.1 returned the instance directory itself, so 1.2.2 wallets sit one level up). Opened with the password and `force_rpc = true`; remembered in `QSettings("Logos","ExecutionZoneWalletUI")` and unlocked from the home screen | [LEZWalletBackend.cpp#L244-L247](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.cpp#L244-L247), [L534-L580](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.cpp#L534-L580); [cpp#L389-L402](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.cpp#L389-L402) |
-| `amm_ui`, `token_ui` (same shared `WalletController` code, legacy `lez_core` 0.4.3) | `~/.lee/wallet/wallet_config.json`, `storage.json`, plus a `statistics.json` path that only 0.4.3 accepts (`LEE_WALLET_HOME_DIR` overrides). Both UIs therefore open the same files | [WalletController.cpp#L50-L61](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/apps/shared/wallet/src/WalletController.cpp#L50-L61) |
-| `accounts_ui` (platform stack) | opens nothing; signs with whatever wallet is open, choosing as fee payer the first public account holding 80,000,000 units (or env `LOGOS_ACCOUNTS_LEZ_PAYER`) | [AccountsBackend.cpp#L348-L372](https://github.com/logos-co/logos-accounts-ui/blob/4d510512d2701428b251c471d1cf615d0d127cda/src/AccountsBackend.cpp#L348-L372) |
-| `lez_explorer_ui` 1.4.1 | opens no wallet; sets up and starts the embedded sequencer from `sequencer_dir()` | [below](#lez_indexer_module--lez_explorer_ui) |
+| `lez_wallet_ui` 1.4.1 | `<wallet_dir()>/config.json`, `storage.json`, where `wallet_dir()` is now `<instance persistence>/wallet/` (0.5.1 returned the instance directory itself, so 1.2.2 wallets sit one level up). Opened with the password and `force_rpc = true`; remembered in `QSettings("Logos","ExecutionZoneWalletUI")` and unlocked from the home screen | [LEZWalletBackend.cpp#L247-L250](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.cpp#L247-L250), [L551-L597](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.cpp#L551-L597); [cpp#L389-L402](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.cpp#L389-L402) |
+| `amm_ui`, `token_ui` (same shared `WalletController` code, legacy `lez_core` 0.4.3) | `~/.lee/wallet/wallet_config.json`, `storage.json`, plus a `statistics.json` path that only 0.4.3 accepts (`LEE_WALLET_HOME_DIR` overrides). Both UIs therefore open the same files | [WalletController.cpp#L50-L61](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/shared/wallet/src/WalletController.cpp#L50-L61) |
+| `accounts_ui` (platform stack) | opens nothing; signs with whatever wallet is open, choosing as fee payer the first public account holding 80,000,000 units (or env `LOGOS_ACCOUNTS_LEZ_PAYER`) | [AccountsBackend.cpp#L351-L375](https://github.com/logos-co/logos-accounts-ui/blob/eac75c27b3ac3615dd8dcf2ecf84fb2c8bea0202/src/AccountsBackend.cpp#L351-L375) |
+| `lez_explorer_ui` 1.4.2 | opens no wallet; sets up and starts the embedded sequencer from `sequencer_dir()` | [below](#lez_indexer_module--lez_explorer_ui) |
 | any other caller | whatever paths it passes | — |
 
 "Is a wallet already open?" idiom used by the AMM and token apps and by the wallet UI: `get_sequencer_addr()` non-empty, or
-`list_accounts()` non-empty ([LogosWalletProvider.cpp#L329-L336](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/apps/shared/wallet/src/LogosWalletProvider.cpp#L329-L336)).
+`list_accounts()` non-empty ([LogosWalletProvider.cpp#L329-L336](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/shared/wallet/src/LogosWalletProvider.cpp#L329-L336)).
 
-### Method surface (LIDL @ bffb708, version "0.8.0")
+### Method surface (LIDL @ 6f12c25, version "0.8.1")
 
 `name()`, `version()` and `lidl()` are no longer declared by the module. The C++ SDK generates them for every
 module from `metadata.json` and keeps them out of the published `.lidl`
@@ -234,12 +255,12 @@ Lifecycle / config
 
 | method | returns | notes |
 |---|---|---|
-| `wallet_dir()` / `sequencer_dir()` | tstr | `<instance persistence>/wallet` and `/sequencer`, created on demand; `"-"` when the host gave no persistence dir ([cpp#L389-L417](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.cpp#L389-L417)) |
+| `wallet_dir()` / `sequencer_dir()` | tstr | `<instance persistence>/wallet` and `/sequencer`, created on demand; `"-"` when the host gave no persistence dir ([cpp#L389-L417](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.cpp#L389-L417)) |
 | `create_new(config_path, storage_path, password, force_rpc)` | tstr | the **BIP39 mnemonic**, `""` on failure, if already open, or with `force_rpc = false` and no sequencer. A missing config file is written with the default (sequencer `https://testnet.lez.logos.co`). The new wallet's sync cursor starts at the chain tip, or at genesis if the node is unreachable ([lifecycle.rs#L116-L141](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lez/core_ffi/src/wallet/lifecycle.rs#L116-L141)) |
 | `open(config_path, storage_path, password, force_rpc)` | int | 0 ok; 25 `WrongPassword` (wrong password, damaged file, or a non-empty password for an unencrypted file); 99 if already open or no sequencer without `force_rpc` |
 | `save()` | int | writes `storage.json` (sealed when the wallet has a password). State is in memory until `save()` or a sync |
 | `restore_storage(mnemonic, depth)` | int | needs an open wallet; replaces its key tree and labels and resets the sync cursor to 0 ([storage/mod.rs#L104-L114](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lez/wallet/src/storage/mod.rs#L104-L114)). Lost its `password` argument in 0.8.0. What `depth` means is not documented in the module (unverified) |
-| `reset_storage(config_path, clean_wallet_data)` | int | stops the sequencer and deletes `<sequencer_dir()>/rocksdb-<channel_id>`, reading the channel id from `config_path`'s `bedrock_config.channel_id` (must be 64 hex). With `clean_wallet_data` and a wallet open it also deletes `<wallet_dir()>/storage.json`, whichever file the wallet was actually opened from, and leaves the wallet open in memory ([cpp#L1338-L1398](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.cpp#L1338-L1398)) |
+| `reset_storage(config_path, clean_wallet_data)` | int | stops the sequencer and deletes `<sequencer_dir()>/rocksdb-<channel_id>`, reading the channel id from `config_path`'s `bedrock_config.channel_id` (must be 64 hex). With `clean_wallet_data` and a wallet open it also deletes `<wallet_dir()>/storage.json`, whichever file the wallet was actually opened from, and leaves the wallet open in memory ([cpp#L1338-L1398](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.cpp#L1338-L1398)) |
 | `get_sequencer_addr()` | tstr | `""` when no wallet is open |
 
 Wallet storage is now encrypted under a non-empty password: AES-256-GCM under an Argon2id key, while an empty
@@ -247,18 +268,18 @@ password leaves it plaintext ([storage/mod.rs#L59-L79](https://github.com/logos-
 core_ffi also has `wallet_ffi_set_password` and `wallet_ffi_storage_is_encrypted`, but `lez_core` wraps neither,
 so a caller cannot change the password or ask whether a file needs one.
 
-Embedded sequencer ([cpp#L1129-L1290](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.cpp#L1129-L1290); the argument fields are documented in the header and in
+Embedded sequencer ([cpp#L1129-L1290](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.cpp#L1129-L1290); the argument fields are documented in the header and in
 [sequencer/api/lifecycle.rs#L38-L155](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lez/core_ffi/src/sequencer/api/lifecycle.rs#L38-L155))
 
 | method | returns | notes |
 |---|---|---|
 | `setup_sequencer(home, json_args)` | tstr | like `sequencer_service setup`: writes the config from `{"config": <path>, "funding_public_key": <hex>, "create_channel"?: bool}`, a channel signing key (`<home>/channel_signing_key`) and the Bedrock funding public key into `home` (`""` = `sequencer_dir()`). Returns the channel signing **public** key, "the key to stake"; `""` on failure. Refuses a home already set up and keeps an existing signing key |
 | `is_sequencer_set_up(home)` | bool | whether `<home>/sequencer_config.json` exists |
-| `start_sequencer(home, json_args)` | int | like `sequencer_service start`; `json_args` overrides `config`, `create_channel`, `wait_for_channel`, `channel_signing_key_file`, `funding_public_key`, `bedrock_node_url`, `channel_id`, `rpc_listen_address`, `metrics_listen_address`, `gossip_listen_addr`, `gossip_bootstrap_peers`. Runs on its own thread and waits 1 s: an early failure is returned, a later one shows in `getStatus`. It reads Bedrock at the config's `bedrock_config.node_url` and serves an RPC on `127.0.0.1:3040` by default, which "has no caller auth" ([start.rs#L62-L69](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lez/sequencer/service/src/start.rs#L62-L69)). **A second start while one is running returns 0**, the same as success ([cpp#L1220-L1225](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.cpp#L1220-L1225)) |
+| `start_sequencer(home, json_args)` | int | like `sequencer_service start`; `json_args` overrides `config`, `create_channel`, `wait_for_channel`, `channel_signing_key_file`, `funding_public_key`, `bedrock_node_url`, `channel_id`, `rpc_listen_address`, `metrics_listen_address`, `gossip_listen_addr`, `gossip_bootstrap_peers`. Runs on its own thread and waits 1 s: an early failure is returned, a later one shows in `getStatus`. It reads Bedrock at the config's `bedrock_config.node_url` and serves an RPC on `127.0.0.1:3040` by default, which "has no caller auth" ([start.rs#L62-L69](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lez/sequencer/service/src/start.rs#L62-L69)). **A second start while one is running returns 0**, the same as success ([cpp#L1220-L1225](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.cpp#L1220-L1225)) |
 | `stop_sequencer()` / `sequencer_is_healthy()` | int / bool | stopping a start still in flight stops it once it is up; health is "every task still running" (gossip excluded) |
 | `init_logger(level)` | — | the sequencer's log level |
 
-Sequencer queries ([h#L154-L183](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.h#L154-L183)) read the **embedded** sequencer's store and return `""` when it is not started:
+Sequencer queries ([h#L154-L183](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.h#L154-L183)) read the **embedded** sequencer's store and return `""` when it is not started:
 `getAccount(id)` (Base58 or hex), `getBlockById(id)`, `getBlockByHash(hash)`, `getTransaction(hash)` (with its
 `block_id` and `receipt`), `getBlocks(before, limit)` (`before = ""` for the tip), `getLastFinalizedBlockId()`,
 `getTransactionsByAccount(id, offset, limit)` and `getStatus()` → `{"state":"Starting"}`,
@@ -283,26 +304,26 @@ Accounts and reads
 | labels: `check_label_available(label)` → bool; `add_label(label, id, is_private)` → int; `resolve_label(label)` → `"Public/<hex>"` \| `"Private/<hex>"` \| `""`; `get_all_labels_for_account(id, is_private)` → `[tstr]` | |
 
 Value-moving calls. Every send takes two trailing arguments, `fee_params_json` and `dry_run`
-([h#L83-L99](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.h#L83-L99)):
+([h#L83-L99](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.h#L83-L99)):
 
 - `fee_params_json`: `""` for the wallet's defaults, or an object with any of `gas_limit`, `max_fee`, `tip`,
   `headroom_blocks` (decimal strings or numbers), `payer`, `refund_to` (account ids, Base58 or hex), `payer_is_public` and
-  `allow_revert` (bools). An unknown key is an error ([marshalling.cpp#L569-L615](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_ffi_marshalling.cpp#L569-L615)).
+  `allow_revert` (bools). An unknown key is an error ([marshalling.cpp#L569-L615](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_ffi_marshalling.cpp#L569-L615)).
   The overrides are set on the shared wallet handle for that one call and cleared afterwards
-  ([cpp#L180-L243](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.cpp#L180-L243)).
+  ([cpp#L180-L243](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.cpp#L180-L243)).
 - `dry_run`: simulate instead of sending. `tx_hash` is then empty and `dry_run` holds the report
   (`fee_state`, `cycles`, `fee_at_head`, `reserve_at_head`, `wire_bytes`, `revert_reason`, …).
 - Every call returns `{"success": bool, "tx_hash": str, "is_dry_run": bool, "dry_run": {…}|null, "fee": {…}|null, "error": str}`;
   `fee` is what the send declared or would declare, with `kind` `public` or `private`
-  ([marshalling.cpp#L517-L645](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_ffi_marshalling.cpp#L517-L645)).
+  ([marshalling.cpp#L517-L645](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_ffi_marshalling.cpp#L517-L645)).
   A public send that would revert and still pay its fee is not sent (FFI error 26 `WouldRevert`) unless `allow_revert` is set.
 
 `amount_le16_hex` is exactly 32 hex chars: a u128 **little-endian** in lepta (1 token = 10^9 lepta,
-per [LEZWalletBackend.cpp#L49-L100](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.cpp#L49-L100); the wallet UI labels the unit `TestToken`).
+per [LEZWalletBackend.cpp#L51-L102](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.cpp#L51-L102); the wallet UI labels the unit `TestToken`).
 
 | method (each `+ fee_params_json, dry_run`) | from → to |
 |---|---|
-| `transfer_public(from_hex, to_hex, amt)` | public → public. A fresh public account is claimed by its first funded transfer; "there is no separate registration under fees" ([h#L92-L94](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.h#L92-L94)) |
+| `transfer_public(from_hex, to_hex, amt)` | public → public. A fresh public account is claimed by its first funded transfer; "there is no separate registration under fees" ([h#L92-L94](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.h#L92-L94)) |
 | `transfer_shielded(from_hex, to_keys_json, amt)` | public → someone's private key node (`to_keys_json` = `get_private_account_keys` shape) |
 | `transfer_shielded_owned(from_hex, to_hex, amt)` | public → own private account |
 | `transfer_deshielded(from_hex, to_hex, amt)` | private → public |
@@ -310,7 +331,7 @@ per [LEZWalletBackend.cpp#L49-L100](https://github.com/logos-blockchain/logos-ex
 | `transfer_private_owned(from_hex, to_hex, amt)` | private → own private account |
 | `bridge_withdraw(from_hex, bedrock_account_pk_hex, amount: uint)` | LEZ → L1 Bedrock; amount is a **u64**, not le16 hex |
 
-Generic / program calls ([h#L101-L138](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.h#L101-L138)) also return
+Generic / program calls ([h#L101-L138](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.h#L101-L138)) also return
 `"secrets": [hex32...]`:
 
 - `send_generic_public_transaction(account_ids: [tstr], root_mention: uint, signing_requirements: [bool], message: bstr, payer_account_id_hex, actor_state_program_account_ids_hex: [tstr], fee_params_json, dry_run)`.
@@ -321,7 +342,7 @@ Generic / program calls ([h#L101-L138](https://github.com/logos-blockchain/logos
   be empty, or contain `""` for "the called program's actor_state", but `buildAccountMentions` has no default since
   the merge [32ad8ac](https://github.com/logos-blockchain/logos-execution-zone-module/commit/32ad8ac) and returns
   `{"success": false, "error": "…actor_state_program_account_ids_hex[0] is required…"}` for either
-  ([cpp#L22-L57](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.cpp#L22-L57)).
+  ([cpp#L22-L57](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.cpp#L22-L57)).
   Read from the source; the module's tests do not exercise the empty case.
 - `send_generic_private_transaction(account_ids, root_mention, message: bstr, program_elf: bstr, program_kind_json, program_dependencies: [bstr], dependency_kinds_json: [tstr], actor_state_program_account_ids_hex, fee_params_json, dry_run)`.
   `program_kind_json` = `{"kind":"disclosed"|"shadow"|"undisclosed","account_id":hex,...}`; an empty `program_elf`
@@ -344,7 +365,7 @@ Code written against 0.5.1's numbers (4 ConfigError, 9 InsufficientFunds, 18 Pay
 A recipient publishes its **key node** (`nullifier_public_key`, `viewing_public_key`). A payment to it lands in a
 private account the recipient's wallet discovers by `sync_to_block`, so re-read `list_accounts` after syncing;
 the wallet UI does so after every sync
-([LEZWalletBackend.cpp#L315-L325](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.cpp#L315-L325)).
+([LEZWalletBackend.cpp#L318-L328](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.cpp#L318-L328)).
 Polling `get_balance` on the account you created and published shows nothing. Up to 0.5.1 `lez_core` picked a
 random identifier for the destination itself. 0.8.0 passes only the key node and leaves the choice to core_ffi;
 how that picks it was not read. The behaviour above was confirmed on testnet with `lez_core` 0.4.0 (the owner's
@@ -357,7 +378,7 @@ Muster labbook, 2026-08/09) and is **unverified** on 0.8.0 beyond the wallet UI'
   writes **plain serde JSON**, and anyone who can read that file holds the funds. Saves write an owner-only (`0600`)
   temp file and rename it over the old one ([storage/mod.rs#L252-L271](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lez/wallet/src/storage/mod.rs#L252-L271)).
   The key tree is in memory in clear while the wallet is open, whatever the password. `lez_wallet_ui`'s create
-  wizard refuses an empty password ([OnboardingPasswordPage.qml#L19-L22](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/qml/views/OnboardingPasswordPage.qml#L19-L22)).
+  wizard refuses an empty password ([OnboardingPasswordPage.qml#L19-L22](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/qml/views/OnboardingPasswordPage.qml#L19-L22)).
   The legacy `lez_core` 0.4.3 still ignores `password`: its LEZ `80a648a` wallet stores plaintext
   ([storage.rs#L32-L35](https://github.com/logos-blockchain/logos-execution-zone/blob/80a648a155e524cf869b62778871b95cd6ac36a3/lez/wallet/src/storage.rs#L32-L35), [L88-L90](https://github.com/logos-blockchain/logos-execution-zone/blob/80a648a155e524cf869b62778871b95cd6ac36a3/lez/wallet/src/storage.rs#L88-L90)).
 - No method exports secret keys; the mnemonic leaves the module once, as `create_new`'s return value.
@@ -367,7 +388,8 @@ Muster labbook, 2026-08/09) and is **unverified** on 0.8.0 beyond the wallet UI'
   ([main.cpp#L542-L563](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/main.cpp#L542-L563)),
   so any loaded module can call `transfer_*`, `send_generic_*`, `bridge_withdraw` on the shared wallet
   (see `stacks/platform.md` §Capabilities). Even under `--access-policy enforce`, any module that declares
-  `lez_core` gets full spend authority: today `lez_wallet_ui`, `lez_explorer_ui`, `accounts_ui`, and on the
+  `lez_core` gets full spend authority: today `lez_wallet_ui`, `lez_explorer_ui`, `accounts_ui` (since 0.4.2 its backend
+  module, `accounts_ui_backend`), and on the
   0.4.3 line `amm_module`, `amm_ui`, `token_module`, `token_ui` and `oracle_module`. `accounts_ui` picks a fee payer
   from the shared wallet by itself.
 - The same applies to the new operations: any loaded module can set up, start or stop the embedded sequencer,
@@ -389,12 +411,12 @@ Muster labbook, 2026-08/09) and is **unverified** on 0.8.0 beyond the wallet UI'
 1. **Declare it**: `"dependencies": [{"name": "lez_core", "version": ">=0.8.0"}]`. Needed for load
    order, for `--access-policy enforce`, and for typed-client generation (flake input must be named
    `lez_core`). Choose the line on purpose: `>=0.8.0` is the wallet's and explorer's, exactly `"0.4.3"` is the DEX, token and oracle
-   modules' ([The LEZ split](#the-lez-split-lez_core-043-vs-080)); an unranged dependency lands on 0.8.0.
+   modules' ([The LEZ split](#the-lez-split-lez_core-043-vs-080)); an unranged dependency lands on 0.8.1.
 2. **Pick a transport.**
    - Universal C++ module: `modules().lez_core.get_balance(id, true)` (generated wrapper).
    - Qt UI backend: `m_logos->lez_core.*`; for anything that proves use
      `getClient("lez_core")->invokeRemoteMethod("lez_core", "transfer_private", args, Timeout(-1))`
-     as the wallet UI does ([LEZWalletBackend.cpp#L427-L444](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.cpp#L427-L444)), or the generated `*Async(..., cb, Timeout(ms))`.
+     as the wallet UI does ([LEZWalletBackend.cpp#L444-L461](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.cpp#L444-L461)), or the generated `*Async(..., cb, Timeout(ms))`.
    - C ABI (Nim/Rust/C — e.g. Muster): `lp_client_create("lez_core", "<your_module>", NULL, NULL)`,
      then `lp_invoke(c, "get_balance", "[\"<hex>\", true]", 15000, &res, &err)`; args are a JSON
      array, positional. `tstr` results arrive JSON-encoded (unwrap the string); `int` as a number.
@@ -411,15 +433,15 @@ Muster labbook, 2026-08/09) and is **unverified** on 0.8.0 beyond the wallet UI'
    check passes it). The envelope now carries a message in `error`; other failures are only in the host's
    stderr (`[lez_core] …`). An **unknown method returns bare `null`**, not an error ([logos_protocol.h#L484-L497](https://github.com/logos-co/logos-protocol/blob/8bbc027c99505c3c2f043265f8c1ae8ff899bdff/cpp/logos_protocol.h#L484-L497)).
 5. **`add_label` always returns 0** after a wallet refusal (it logs and returns `Success`,
-   [cpp#L1464-L1481](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.cpp#L1464-L1481)). Confirm with `resolve_label`.
+   [cpp#L1464-L1481](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.cpp#L1464-L1481)). Confirm with `resolve_label`.
 6. **Warm up.** The first cross-module call can race the capability-token handshake and come back
    as a default value (`0` from `open` is indistinguishable from success). Retry `version()` (now the
    generated built-in) until non-empty before trusting results, as the wallet UI does
-   ([LEZWalletBackend.cpp#L714-L725](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.cpp#L714-L725)).
+   ([LEZWalletBackend.cpp#L731-L742](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.cpp#L731-L742)).
 7. **Persist and pace.** Call `save()` after every account creation, funding and landed transfer.
    A wallet made by 0.8.0 starts syncing at the chain tip; one made by `restore_storage` starts at block 0
    (observed with 0.4.0 in Muster's testnet runs: ~2 min from 0 to a ~29k tip, `storage.json` rewritten per block).
-   Walk `sync_to_block` in bounded steps (wallet UI: 100, [LEZWalletBackend.h#L85](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.h#L85); Muster: 250) and never while a proof runs.
+   Walk `sync_to_block` in bounded steps (wallet UI: 100, [LEZWalletBackend.h#L85](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.h#L85); Muster: 250) and never while a proof runs.
 8. **Simulate first.** Call a send with `dry_run = true` to read its `fee` and `revert_reason`, then send. Fund the
    fee payer: every transaction now pays a fee.
 9. **Version drift.** 0.5.1 → 0.8.0 (built against LEZ v0.4.0-rc3 to v0.4.1 along the way):
@@ -446,14 +468,14 @@ Muster labbook, 2026-08/09) and is **unverified** on 0.8.0 beyond the wallet UI'
   and `zone_id` have serde defaults, so a 0.5.1-era config with one `sequencer` object still parses
   ([config.rs#L36-L87](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lez/wallet/src/config.rs#L36-L87)).
   The wallet UI writes the `sequencer` object (plus 30 s / 15 / 10 / 100 polling values when it creates the file) to
-  override the sequencer ([LEZWalletBackend.cpp#L508-L532](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.cpp#L508-L532)).
+  override the sequencer ([LEZWalletBackend.cpp#L525-L549](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.cpp#L525-L549)).
   A flat `{"sequencer_addr": ...}` does not parse and makes `create_new` return `""`. Safest: pass a non-existent
   config path and let the wallet write its default.
 - **Existing wallets.** LEZ v0.4.0's notes say "existing wallets need migrating", and neither `lez_core` nor the
   wallet UI migrates one. A 1.2.2 wallet also sits outside the new `wallet/` folder. When the UI cannot open a
   saved wallet for any reason other than a wrong password or another wallet being open, it forgets the saved
   location, shows a notice, and leaves the file on disk
-  ([LEZWalletBackend.cpp#L681-L693](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.cpp#L681-L693)).
+  ([LEZWalletBackend.cpp#L698-L710](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.cpp#L698-L710)).
   That a v0.3 `storage.json` fails to open under v0.4.1 is inferred from the release note, not run: **unverified**.
   Keep the mnemonic; there is no import path in the UI.
 - Sequencer home (`sequencer_dir()`): `sequencer_config.json`, `channel_signing_key`, `bedrock_funding_public_key`,
@@ -466,17 +488,41 @@ Muster labbook, 2026-08/09) and is **unverified** on 0.8.0 beyond the wallet UI'
 
 ## `lez_wallet_ui`
 
-Repo `logos-blockchain/logos-execution-zone-wallet-ui@c25746c` (1.4.0; the 1.3.x releases were never published to the
+Repo `logos-blockchain/logos-execution-zone-wallet-ui@1a36bf2` (1.4.1; the 1.3.x releases were never published to the
 catalog). QtRO backend contract
-[src/LEZWalletBackend.rep](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.rep#L1-L49):
+[src/LEZWalletBackend.rep](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.rep#L1-L52):
 `createNew(password, sequencerAddr)` → `{"success", "mnemonic"|"error"}`, `openExisting(configPath, storagePath,
 password)`, `unlockSaved(password)`, `defaultWalletFiles()`, `transferPublic/Private/PrivateOwned/Shielded/ShieldedOwned/Deshielded(from, to,
 amountStr, feeParamsJson, dryRun)` (amount as a decimal token string), `bridgeWithdraw(…, feeParamsJson, dryRun)`, labels;
-properties include `needsPassword`, `testnetUrl` and `localhostUrl`. Sends can be simulated and their fee edited
-before sending. Refuses to create over an existing `storage.json`. Saves the wallet on balance refresh and on
-`aboutToQuit`. No intents. Always opens with `force_rpc = true`, so it talks to the configured sequencer URL, never
-to `lez_core`'s embedded sequencer object. Its `LEZWalletPlugin.h` still reports `"1.3.0"`; the host reads the
-version from `metadata.json`.
+properties include `needsPassword`, `testnetUrl`, `depositChannelId` (new in 1.4.1) and `localhostUrl`. Sends can be
+simulated and their fee edited before sending. Refuses to create over an existing `storage.json`. Saves the wallet on
+balance refresh and on `aboutToQuit`. Always opens with `force_rpc = true`, so it talks to the configured sequencer URL,
+never to `lez_core`'s embedded sequencer object. Its `LEZWalletPlugin.h` still reports `"1.3.0"`; the host reads the
+version from `metadata.json`. Its manifest has no `"backend"` key, so its intents are its view's, on Basecamp's QML path.
+
+**1.4.1 adds the wallet's side of the bridge with `blockchain_ui`** ([#70](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/70),
+[compare](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/compare/c25746c...1a36bf2)). Read from the source, **not run**:
+
+- **It provides `lez.choose_deposit_account`** and uses `blockchain.receive_address`
+  ([metadata.json#L13-L22](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/metadata.json#L13-L22)). When another app asks, a "Receive a deposit" dialog
+  naming that app lets the person pick a public account. The answer has `account_id` (Base58), `account_id_hex`,
+  `key_commitment_hex` and `deposit_code`, plus `channel_id` and `sequencer` when known
+  ([ExecutionZoneWalletView.qml#L279-L383](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/qml/ExecutionZoneWalletView.qml#L279-L383)).
+  `deposit_code` is base58 of `01 00 00` plus the account's key commitment (`lez_core.get_public_account_initial_key`),
+  the public-account deposit code `blockchain_ui` accepts. `channel_id` is sent only while the wallet uses the testnet
+  sequencer: it is `metadata.json`'s `lez_testnet.channel_id`, `0404…04`, which the build checks is 64 lowercase hex
+  ([CMakeLists.txt#L10-L28](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/CMakeLists.txt#L10-L28)). For any other sequencer it is left out, not guessed.
+- One request at a time: a newer one answers the waiting one `cancelled`. A request that comes before the wallet is
+  open waits for it, and one older than Basecamp's 10-minute backstop is dropped without an answer.
+- Withdraw's "Choose in Blockchain app" asks `blockchain.receive_address` and fills the recipient with the returned
+  `address` if it is 64 hex; with no provider installed it asks you to paste the key
+  ([WithdrawPanel.qml#L86-L103](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/qml/views/WithdrawPanel.qml#L86-L103)). The Bridge tab now has two
+  sides: "LEZ → L1" withdraws, and "L1 → LEZ" shows a chosen account's deposit code and channel, since the deposit
+  itself is made in a Logos Blockchain wallet.
+- The release commit says it also answers `lez.deposit_target`, the intent's name before
+  [055516c](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/commit/055516c); at `1a36bf2` the view answers only `lez.choose_deposit_account`. It never asks
+  `blockchain.bridge`.
+- It drops an unused `krb5` runtime dependency, so it now ships `windows-x86_64` ([#74](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/pull/74)).
 
 ## `logos_execution_zone` (superseded)
 
@@ -608,11 +654,27 @@ Logos key). Contract [src/BlockchainBackend.rep](https://github.com/logos-blockc
   `lez.choose_deposit_account`, or another app opens the page with `blockchain.bridge` (a handoff); either way the
   person picks the amount and confirms here ([metadata.json#L20-L26](https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/metadata.json#L20-L26),
   [BlockchainView.qml#L75-L91](https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/src/qml/BlockchainView.qml#L75-L91),
-  [L128-L185](https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/src/qml/BlockchainView.qml#L128-L185)). No package in this index provides
-  `lez.choose_deposit_account`. `lez_wallet_ui` 1.4.1 adds it, but is queued in the catalog and not yet published, so
-  for now the Bridge says that no installed app can give a LEZ account.
+  [L128-L185](https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/src/qml/BlockchainView.qml#L128-L185)). In index 2026-12-15 one package
+  provides `lez.choose_deposit_account`: `lez_wallet_ui` 1.4.1 (see [`lez_wallet_ui`](#lez_wallet_ui)). Without it the
+  Bridge says that no installed app can give a LEZ account.
 - It also provides `blockchain.receive_address`: another app (the LEZ wallet's LEZ → L1 bridge, in 1.4.1) asks for one of the
-  node's accounts, the person picks it in a dialog, and the answer is `{address, label}`.
+  node's accounts, the person picks it in a dialog, and the answer is `{address, label}`. Nothing in the catalog asks
+  `blockchain.bridge` yet; `lez_wallet_ui` 1.4.1 does not.
+- **These intents are on Basecamp's QML path, not on `intents_module`, although the backend is a core module.** The
+  view asks and answers them with `logos.request` / `logos.respond` (above), and the backend has no intents code. Its
+  builder, `a648b35` (below), predates the one that carries an app's intents to its backend
+  ([logos-module-builder#286](https://github.com/logos-co/logos-module-builder/pull/286)) and strips `provides` and
+  `uses` from the backend's generated `metadata.json` as "the view's intents"
+  ([mkLogosQmlModule.nix#L150-L163](https://github.com/logos-co/logos-module-builder/blob/a648b359eea0ac15f9928be825f3842caf5b1c13/lib/mkLogosQmlModule.nix#L150-L163)), so `intents_module` never
+  lists `blockchain_ui_backend` as a provider. Basecamp attaches every `ui_qml` view to the QML broker, backend or
+  not ([PluginLoader.cpp#L716-L722](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/PluginLoader.cpp#L716-L722)), and that broker reads `provides`
+  and `uses` from every installed `ui_qml` app's `metadata.json`
+  ([IntentRegistry.cpp#L247-L268](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/IntentRegistry.cpp#L247-L268)). `lez_wallet_ui` 1.4.1 asks and
+  answers on the same path, so the two apps reach each other: the Bridge's `lez.choose_deposit_account` reaches the
+  wallet, and the wallet's `blockchain.receive_address` reaches this app. A backend or core module asking through
+  `intents_module` reaches neither, since each path sees only its own providers
+  ([app-to-app-intents.md#L329-L331](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/docs/app-to-app-intents.md#L329-L331)): ask from your view.
+  Read from the source, **not run**.
 - A transfer spends at most 32 notes (`MAX_ZK_SIGNING_KEYS`). `noteLimits` says how much one transfer can carry, and
   `combineNotes` merges the 32 largest notes with a transfer to the same account. Transfer and Bridge wait for a node
   that is running and caught up.
@@ -625,11 +687,12 @@ Logos key). Contract [src/BlockchainBackend.rep](https://github.com/logos-blockc
 
 **0.4.2 runs its backend as a core module** ([#107](https://github.com/logos-blockchain/logos-blockchain-ui/commit/93c7bcc),
 [compare](https://github.com/logos-blockchain/logos-blockchain-ui/compare/317d288...f7c937b)). It was the first catalog app
-to do so; in index 2026-12-11 eleven apps' latest releases do:
+to do so; in index 2026-12-15, 21 of the 25 `ui_qml` apps' latest releases do. The four LEZ apps (`lez_explorer_ui`,
+`lez_wallet_ui`, `token_ui`, `amm_ui`) are the only ones that don't:
 
 - `"backend": "module"` in [metadata.json#L9](https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/metadata.json#L9) makes the backend
   the core module `blockchain_ui_backend`, in place of a `ui-host` plugin. It needs Basecamp 0.4.0 or later, and Basecamp
-  lets only the app's own view (and `intents_module`) call it ([platform.md](platform.md)). Drive the node through `blockchain_module`, not through this app.
+  lets only the app's own view, `core` and `intents_module` call it ([platform.md](platform.md)). Drive the node through `blockchain_module`, not through this app.
 - The `.rep` contract and the dependency range did not change.
 - Onboarding's keys step waits for the key listing instead of opening on "0 key(s)", and every page now fits a phone's width.
 
@@ -672,32 +735,34 @@ for the node PID without declaring it ([BlockchainBackend.cpp#L1416-L1478](https
 
 ## `lez_indexer_module` + `lez_explorer_ui`
 
-Explorer: `logos-blockchain/lez-explorer-ui@fdeb13d` (1.4.1). **Since 1.4.0 it no longer uses
+Explorer: `logos-blockchain/lez-explorer-ui@10a30c2` (1.4.2: 1.4.1's code, released again to be signed, without an
+unused `krb5` runtime dependency that broke its Windows build,
+[compare](https://github.com/logos-blockchain/lez-explorer-ui/compare/fdeb13d...10a30c2)). **Since 1.4.0 it no longer uses
 `lez_indexer_module`** (the 1.3.x releases never reached the catalog). It runs `lez_core`'s embedded sequencer as a follower and reads through `lez_core`'s
 query methods ([#35 "indexer-replacement"](https://github.com/logos-blockchain/lez-explorer-ui/commit/4d0dd6b),
 [#40](https://github.com/logos-blockchain/lez-explorer-ui/commit/66f8541)). On load it:
 
 1. seeds `<AppLocalData>/sequencer_config.json` with a default if none is saved: `bedrock_config.node_url`
    `http://localhost:8080` (the L1 node's HTTP API), `channel_id` `0404…04` (since [478a05e](https://github.com/logos-blockchain/lez-explorer-ui/commit/478a05e)), and
-   `gossip.bootstrap_peers: []` ([lez_explorer_ui_backend.cpp#L77-L92](https://github.com/logos-blockchain/lez-explorer-ui/blob/fdeb13de5a78158e6816e8f4cbd1d2283a06eeff/src/lez_explorer_ui_backend.cpp#L77-L92));
+   `gossip.bootstrap_peers: []` ([lez_explorer_ui_backend.cpp#L77-L92](https://github.com/logos-blockchain/lez-explorer-ui/blob/10a30c27e9f4201c8091c64351e602f18ba76b76/src/lez_explorer_ui_backend.cpp#L77-L92));
 2. sets up `lez_core`'s `sequencer_dir()` once, passing an all-zero funding key because "the explorer only follows a
-   channel, so it never inscribes" ([L68-L71](https://github.com/logos-blockchain/lez-explorer-ui/blob/fdeb13de5a78158e6816e8f4cbd1d2283a06eeff/src/lez_explorer_ui_backend.cpp#L68-L71));
+   channel, so it never inscribes" ([L68-L71](https://github.com/logos-blockchain/lez-explorer-ui/blob/10a30c27e9f4201c8091c64351e602f18ba76b76/src/lez_explorer_ui_backend.cpp#L68-L71));
 3. calls `stop_sequencer()` then `start_sequencer("", {"config": <path>})`, and retries while the start fails
-   ([L887-L921](https://github.com/logos-blockchain/lez-explorer-ui/blob/fdeb13de5a78158e6816e8f4cbd1d2283a06eeff/src/lez_explorer_ui_backend.cpp#L887-L921), [L434-L451](https://github.com/logos-blockchain/lez-explorer-ui/blob/fdeb13de5a78158e6816e8f4cbd1d2283a06eeff/src/lez_explorer_ui_backend.cpp#L434-L451));
+   ([L887-L921](https://github.com/logos-blockchain/lez-explorer-ui/blob/10a30c27e9f4201c8091c64351e602f18ba76b76/src/lez_explorer_ui_backend.cpp#L887-L921), [L434-L451](https://github.com/logos-blockchain/lez-explorer-ui/blob/10a30c27e9f4201c8091c64351e602f18ba76b76/src/lez_explorer_ui_backend.cpp#L434-L451));
 4. polls `getStatus`, `getLastFinalizedBlockId` and `getBlocks` every 2 s.
 
 Settings edits the config JSON and restarts the sequencer. "Delete cache" calls `reset_storage(config, false)` (never
-the wallet) and restarts ([L506-L530](https://github.com/logos-blockchain/lez-explorer-ui/blob/fdeb13de5a78158e6816e8f4cbd1d2283a06eeff/src/lez_explorer_ui_backend.cpp#L506-L530)).
+the wallet) and restarts ([L506-L530](https://github.com/logos-blockchain/lez-explorer-ui/blob/10a30c27e9f4201c8091c64351e602f18ba76b76/src/lez_explorer_ui_backend.cpp#L506-L530)).
 The transaction page shows fees and receipts. Declares `uses: [{"intent": "basecamp.apps.launch"}]`. It holds no
 wallet keys, but opening it creates a channel signing key in `lez_core`'s sequencer home and starts a local
 sequencer with an RPC on `127.0.0.1:3040`. With no gossip peers it follows the channel from L1 alone. So the
 explorer shows nothing until an L1 node answers at `localhost:8080`, in practice `blockchain_module` started
 from `blockchain_ui` (inferred from the defaults).
 
-Indexer: `logos-blockchain/lez-indexer-module@87463b1` (1.2.1, unchanged), `indexer_ffi` from LEZ tag `v0.3.1` (`1a003bf`).
+Indexer: `logos-blockchain/lez-indexer-module@55cf6c7` (1.2.2: 1.2.1's code, released again to be signed), `indexer_ffi` from LEZ tag `v0.3.1` (`1a003bf`).
 Nothing in the catalog depends on it now. Whether a LEZ v0.3.1 indexer can follow a v0.4 channel on a
 `logos-blockchain` 0.4.0 node is **unverified**: v0.4.0 moved Bedrock to the `V2` era schema and v0.4.1 bound
-signatures to the zone, so expect it not to. API [src/lez_indexer_module_impl.h#L25-L93](https://github.com/logos-blockchain/lez-indexer-module/blob/87463b1173fc685dd40f789d5de013c2564519da/src/lez_indexer_module_impl.h#L25-L93):
+signatures to the zone, so expect it not to. API [src/lez_indexer_module_impl.h#L25-L93](https://github.com/logos-blockchain/lez-indexer-module/blob/55cf6c7f50fbb17c873f3e8822a0039a8b8f749c/src/lez_indexer_module_impl.h#L25-L93):
 
 - `start_indexer(config_path)` → int (0 ok, else `OperationStatus`; path must be **absolute**;
   idempotent). Not started on load. `stop_indexer()`, `reset_storage(config_path)` (deletes
@@ -708,7 +773,7 @@ signatures to the zone, so expect it not to. API [src/lez_indexer_module_impl.h#
   `getBlockByHash(hash)`, `getBlocks(before, limit)` (`before=""` = tip), `getTransaction(hash)`,
   `getAccount(id)` (Base58 or hex; payload omits the id), `getTransactionsByAccount(id, offset, limit)`. Block JSON carries no `signature` field
   (LEZ v0.3.1 dropped it; removed in 1.2.1, [8a0f888](https://github.com/logos-blockchain/lez-indexer-module/commit/8a0f888b949b2db9bba5ae0b1a8f23837465cd75)).
-- Config ([config/indexer_config.json](https://github.com/logos-blockchain/lez-indexer-module/blob/87463b1173fc685dd40f789d5de013c2564519da/config/indexer_config.json)):
+- Config ([config/indexer_config.json](https://github.com/logos-blockchain/lez-indexer-module/blob/55cf6c7f50fbb17c873f3e8822a0039a8b8f749c/config/indexer_config.json)):
   `bedrock_config.addr` (an **L1 node's HTTP API**, default `http://localhost:8080`), `channel_id`,
   `consensus_info_polling_interval`, `allow_chain_reset`. No events; poll.
 
@@ -745,24 +810,24 @@ Chain I/O goes through `lez_core`: `account_id_from_base58`, `get_account_public
 `amm_ui` keeps its wallet at `~/.lee/wallet/` and adopts an already-open shared wallet.
 
 **Compatibility.** 0.3.0 to 0.3.2 *target* the legacy `lez_core`. Both packages declare `lez_core` exactly `"0.4.3"`. `lez-programs` pins `lez_core` to the 0.4.3 release on `release/lez-0.2.4`
-([flake.nix#L38-L59](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/flake.nix#L38-L59)), and the module's 4-argument `send_generic_public_transaction` calls and `amm_ui`'s
+([flake.nix#L38-L59](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/flake.nix#L38-L59)), and the module's 4-argument `send_generic_public_transaction` calls and `amm_ui`'s
 `lez_core.open(config, storage, statistics)` / `create_new(config, storage, statistics, password)` match that version
 ([amm_module_impl.cpp#L499-L500](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/amm/src/amm_module_impl.cpp#L499-L500),
-[LogosWalletProvider.cpp#L122-L123](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/apps/shared/wallet/src/LogosWalletProvider.cpp#L122-L123), [L149-L150](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/apps/shared/wallet/src/LogosWalletProvider.cpp#L149-L150)).
-The consequence is the [LEZ split](#the-lez-split-lez_core-043-vs-080): the DEX cannot sit beside `lez_wallet_ui` 1.4.0 or `lez_explorer_ui` 1.4.1 (`lez_core >=0.8.0`), and it will not work against `lez_core` 0.8.0 even if forced
-(inferred from the argument counts, not run: **unverified**). On Basecamp 0.4.2 the signed 0.3.2 still cannot be
-installed from the catalog, because the `lez_core` 0.4.3 it pulls in is unsigned
-([Gotchas](#gotchas--open-questions)).
+[LogosWalletProvider.cpp#L122-L123](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/shared/wallet/src/LogosWalletProvider.cpp#L122-L123), [L149-L150](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/shared/wallet/src/LogosWalletProvider.cpp#L149-L150)).
+The consequence is the [LEZ split](#the-lez-split-lez_core-043-vs-080): the DEX cannot sit beside `lez_wallet_ui` 1.4.1 or `lez_explorer_ui` 1.4.2 (`lez_core >=0.8.0`), and it will not work against `lez_core` 0.8.x even if forced
+(inferred from the argument counts, not run: **unverified**). Since 2026-12-14 the signed 0.3.2 installs from the
+catalog on Basecamp 0.4.2: the `lez_core` 0.4.3 it pulls in was re-published, signed, from the same commit
+([the split](#the-lez-split-lez_core-043-vs-080), [Gotchas](#gotchas--open-questions)).
 
 ## `token_module` + `token_ui` (LEZ Token Program)
 
-Same wrapper pattern: `logos-token-module@b6bc57a` and `logos-token-ui-module@ee91a77` re-export `lez-programs@42deec6`
-([modules/token](https://github.com/logos-blockchain/lez-programs/tree/42deec6673905f6516e427defa768e1bba2f1c8f/modules/token), [apps/token](https://github.com/logos-blockchain/lez-programs/tree/42deec6673905f6516e427defa768e1bba2f1c8f/apps/token)). Both are 0.1.1, released 2026-12-04: 0.1.0's code (2026-10-30, wrappers `2afe8a7` / `255f0ca`) under a new version, unsigned ([lez-programs#500](https://github.com/logos-blockchain/lez-programs/pull/500)).
-0.1.2, the same code to be signed with the new key, is queued in the catalog
-([#168](https://github.com/logos-co/logos-modules-release/pull/168)) but not in index 2026-12-11.
+Same wrapper pattern: `logos-token-module@59eda49` and `logos-token-ui-module@6c33fd5` re-export `lez-programs@d0db0a2`
+([flake.nix#L19](https://github.com/logos-blockchain/logos-token-module/blob/59eda49b5dd11fd0c0c4e469670ada7652a1d9a4/flake.nix#L19))
+([modules/token](https://github.com/logos-blockchain/lez-programs/tree/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/token), [apps/token](https://github.com/logos-blockchain/lez-programs/tree/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/token)). Both are 0.1.2, released 2026-12-14 and signed with the new key: 0.1.0's code (2026-10-30, wrappers `2afe8a7` / `255f0ca`) under a new version; `d0db0a2` changes only the `metadata.json` versions ([lez-programs#506](https://github.com/logos-blockchain/lez-programs/pull/506)).
+0.1.1 (2026-12-04, wrappers `b6bc57a` / `ee91a77`) was the same code released unsigned ([lez-programs#500](https://github.com/logos-blockchain/lez-programs/pull/500)).
 Both declare `lez_core` exactly `"0.4.3"`; `token_ui` also needs `token_module`.
 
-`token_module` ([token_module_impl.h#L14-L142](https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/modules/token/src/token_module_impl.h#L14-L142); contract `modules/token_module/token_module.lidl`, 16 methods) is headless and every method returns a map
+`token_module` ([token_module_impl.h#L14-L142](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/token/src/token_module_impl.h#L14-L142); contract `modules/token_module/token_module.lidl`, 16 methods) is headless and every method returns a map
 (`{status:"ok"|"error", error, ...}`; the failure codes and the success fields are in each method's `description`, not repeated here):
 - reads: `programInfo()`, `inspectDefinition(id)`, `inspectHolding(id)`, `inspectMetadata(id)`, `walletTokenAccounts()` (the wallet's own Token Program accounts, from live reads);
 - creates: `createFungible`, `createFungibleWithMetadata`, `createNonFungible`, `initializeHolding`;
@@ -772,26 +837,26 @@ Amounts are exact raw `u128` (`any`: an integer or a decimal string, see the des
 on the **host process** (if both are set they must agree), reported by `programInfo`. There is no setter, unlike `amm_module`.
 
 What it calls: `lez_core` only, for `account_id_from_base58` / `account_id_to_base58`, `get_account_public`, `list_accounts` and
-`send_generic_public_transaction` ([token_module_impl.cpp#L512-L517](https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/modules/token/src/token_module_impl.cpp#L512-L517)). Signing is by the shared wallet. New accounts must be fresh **public**
+`send_generic_public_transaction` ([token_module_impl.cpp#L512-L517](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/token/src/token_module_impl.cpp#L512-L517)). Signing is by the shared wallet. New accounts must be fresh **public**
 wallet accounts that the caller created through `lez_core` and passes in; the module "reuses the host-loaded `lez_core` instance", never opens a second wallet and never creates account keys
-([README#L28-L31](https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/modules/token/README.md#L28-L31)). Public accounts only: "no private/shielded token flow" ([README#L262](https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/modules/token/README.md#L262)).
+([README#L28-L31](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/token/README.md#L28-L31)). Public accounts only: "no private/shielded token flow" ([README#L262](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/token/README.md#L262)).
 
 `token_ui` (`apps/token`, contract = `modules/token_ui/interface.rep`, 35 members) is a Qt UI over the same wallet code as `amm_ui`
 (`~/.lee/wallet/`, `LEE_WALLET_HOME_DIR`): wallet slots (`createNewDefault`, `createNew`, `openExisting`, `disconnectWallet`, account creation and balances) plus one slot per `token_module` method with string arguments, returning `QVariantMap`.
-`createNew*` return the BIP39 mnemonic once so the UI can force a backup ([TokenUiBackend.rep](https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/apps/token/src/TokenUiBackend.rep)).
+`createNew*` return the BIP39 mnemonic once so the UI can force a backup ([TokenUiBackend.rep](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/token/src/TokenUiBackend.rep)).
 
 ## `oracle_module` (TWAP oracle)
 
-Wrapper `logos-twap-oracle-module@a964dc4` over `lez-programs@543563a` ([modules/oracle](https://github.com/logos-blockchain/lez-programs/tree/543563af88b5638e308a981106fd821690227011/modules/oracle)), 0.1.0, 2026-10-30; declares `lez_core` exactly `"0.4.3"`. It was not re-released with the DEX and token, so its one release still carries the revoked signature ([Gotchas](#gotchas--open-questions)). 0.1.1, the same code to be signed with the new key, is queued in the catalog ([#168](https://github.com/logos-co/logos-modules-release/pull/168)) but not yet published. Nothing in the catalog depends on it and it has no UI.
-API ([oracle_module_impl.h#L17-L81](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/modules/oracle/src/oracle_module_impl.h#L17-L81); contract `modules/oracle_module/oracle_module.lidl`, 9 methods, all returning `{tstr: any}`, all but `programInfo()` taking `request: {tstr: any}`):
+Wrapper `logos-twap-oracle-module@c3ec400` over `lez-programs@d0db0a2` ([modules/oracle](https://github.com/logos-blockchain/lez-programs/tree/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/oracle)), 0.1.1, released 2026-12-14 and signed with the new key; declares `lez_core` exactly `"0.4.3"`. It is 0.1.0's code (2026-10-30, wrapper `a964dc4`, signed with the revoked key) under a new version ([lez-programs#506](https://github.com/logos-blockchain/lez-programs/pull/506)). Nothing in the catalog depends on it and it has no UI.
+API ([oracle_module_impl.h#L17-L81](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/oracle/src/oracle_module_impl.h#L17-L81); contract `modules/oracle_module/oracle_module.lidl`, 9 methods, all returning `{tstr: any}`, all but `programInfo()` taking `request: {tstr: any}`):
 - selection and reads: `setOracleProgramId({...})` (empty restores env `TWAP_ORACLE_PROGRAM_ID`), `programInfo()` (the id from the selection, else `TWAP_ORACLE_PROGRAM_ID`, else the ImageID of `TWAP_ORACLE_PROGRAM_BIN`), `feedAddresses({priceSourceId, windowDurationMs})` (derives the current-tick, observations, price and clock ids; does not check existence);
 - creates (the price source signs): `createCurrentTickAccount`, `createPriceObservations`, `createOraclePriceAccount`;
 - updates: `updateCurrentTick` (the source signs), and the permissionless `recordTick` and `publishPrice` (no signer).
 Prices are Q64.64 `u128`; ticks are signed `i32`; the request fields are in each method's `description`.
 
 What it calls: `lez_core` for `account_id_from_base58`, `get_account_public`, `list_accounts` and `send_generic_public_transaction`
-([oracle_module_impl.cpp#L199-L206](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/modules/oracle/src/oracle_module_impl.cpp#L199-L206)). It signs only with **public** wallet accounts: it reads the wallet inventory and a price source that is missing or private returns `source_not_signable`
-([README#L226-L228](https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/modules/oracle/README.md#L226-L228)). `amm_module.createPriceObservations` / `createOraclePriceAccount` are AMM-program instructions that chain into the TWAP oracle program (its id is `twapOracleProgramId` in the AMM config); `amm_module` calls only `lez_core` and never `oracle_module`.
+([oracle_module_impl.cpp#L199-L206](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/oracle/src/oracle_module_impl.cpp#L199-L206)). It signs only with **public** wallet accounts: it reads the wallet inventory and a price source that is missing or private returns `source_not_signable`
+([README#L226-L228](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/oracle/README.md#L226-L228)). `amm_module.createPriceObservations` / `createOraclePriceAccount` are AMM-program instructions that chain into the TWAP oracle program (its id is `twapOracleProgramId` in the AMM config); `amm_module` calls only `lez_core` and never `oracle_module`.
 
 ---
 
@@ -816,34 +881,44 @@ What it calls: `lez_core` for `account_id_from_base58`, `get_account_public`, `l
 
 ## Gotchas & open questions
 
-- **On Basecamp 0.4.2 only the L1 pair installs from the catalog.** 0.4.2 installs a package under a name in Logos's
-  catalogue only if a Logos key signed it, dependencies included, and refuses an unsigned release in Logos's own
-  catalogue as "Logos hasn't signed this release yet"
-  ([#643](https://github.com/logos-co/logos-basecamp/pull/643), [platform.md](platform.md)). In index 2026-12-11:
-  - `blockchain_module` 0.4.3 and `blockchain_ui` 0.4.3 are signed with the new key and install.
-  - `amm_module`/`amm_ui` 0.3.2 are signed too, but they pull in `lez_core` 0.4.3, which is unsigned, so the install is
-    refused as a whole ("It includes a package that can't be installed"). Whether a `lez_core` 0.4.3 installed earlier
-    under 0.4.1 lets them through is **unverified**.
-  - Every `lez_core` release, `lez_wallet_ui` 1.4.0, `lez_explorer_ui` 1.4.1, `lez_indexer_module` 1.2.1,
-    `token_module`/`token_ui` 0.1.1 and `logos_execution_zone` 1.0.0 are unsigned. `oracle_module` 0.1.0 carries the
-    revoked key, which 0.4.1 already refused unless the package was installed.
-  - To work on these, use Basecamp's developer build (`nix run .#bin-bundle-dir-dev-portable` at tag `0.4.2`), which
-    installs them whoever signed them, with its own data folder.
+- **On Basecamp 0.4.2 every package here installs from the catalog except `logos_execution_zone`.** 0.4.2 installs a
+  package under a name in Logos's catalogue only if a Logos key signed it, dependencies included, and refuses an
+  unsigned release in Logos's own catalogue as "Logos hasn't signed this release yet"
+  ([#643](https://github.com/logos-co/logos-basecamp/pull/643), [platform.md](platform.md)). In index 2026-12-15:
+  - The latest releases are signed with the current key: `blockchain_module`/`blockchain_ui` 0.4.3, `lez_core` 0.8.1,
+    `lez_wallet_ui` 1.4.1, `lez_explorer_ui` 1.4.2, `lez_indexer_module` 1.2.2, `amm_module`/`amm_ui` 0.3.2,
+    `token_module`/`token_ui` 0.1.2 and `oracle_module` 0.1.1.
+  - Their dependencies resolve to signed releases: the wallet and explorer to `lez_core` 0.8.1, and the DEX, token and
+    oracle to `lez_core` 0.4.3, re-published signed on 2026-12-14 ([the split](#the-lez-split-lez_core-043-vs-080)).
+  - `logos_execution_zone` 1.0.0 is unsigned and refused, as are the older unsigned releases (`lez_core` 0.8.0, 0.5.x
+    and 0.4.0 to 0.4.2, `lez_wallet_ui` 1.4.0, `lez_explorer_ui` 1.4.1, …). `oracle_module` 0.1.0, `token_*` 0.1.0 and
+    `amm_*` 0.3.0 carry the revoked key.
+  - Whether a `lez_core` 0.4.3 installed earlier from the unsigned October artifact is replaced by the signed one,
+    which has the same version number, is **unverified**. So is installing both `lez_core` lines at once
+    ([the split](#the-lez-split-lez_core-043-vs-080)).
+  - Basecamp's developer build (`nix run .#bin-bundle-dir-dev-portable` at tag `0.4.2`) installs packages whoever
+    signed them, with its own data folder.
 
   On **0.4.1** the unsigned releases install after the unsigned-package warning, the new-key ones install as Logos's,
-  and only `oracle_module` is refused. That is why the DEX and token were re-released unchanged and unsigned on
-  2026-12-04 ([lez-programs#500](https://github.com/logos-blockchain/lez-programs/pull/500)), and the DEX again,
-  signed, on 2026-12-11 ([lez-programs#506](https://github.com/logos-blockchain/lez-programs/pull/506)).
-  Catalog [#168](https://github.com/logos-co/logos-modules-release/pull/168) also queued signed `lez_core` 0.8.1,
-  `lez_wallet_ui` 1.4.1, `lez_explorer_ui` 1.4.2, `lez_indexer_module` 1.2.2, `token_module`/`token_ui` 0.1.2 and
-  `oracle_module` 0.1.1; none is in this index. Once they are published, the wallet and explorer could install on 0.4.2. The
-  DEX, token and oracle still could not: they all pin `lez_core` exactly `0.4.3`, which is unsigned, a signed legacy
-  `lez_core` would need a new version number, and the catalog's one `lez_core` entry now follows the 0.8 line (inferred).
-  All of this was read from the index and Basecamp's source, **not run**.
+  and only the revoked-key ones are refused. The DEX and token were re-released unchanged and unsigned on 2026-12-04
+  for 0.4.1 ([lez-programs#500](https://github.com/logos-blockchain/lez-programs/pull/500)), then the DEX, token and
+  oracle unchanged and signed ([lez-programs#506](https://github.com/logos-blockchain/lez-programs/pull/506)): the DEX
+  published on 2026-12-11, the rest on 2026-12-14 with signed `lez_core` 0.8.1, `lez_wallet_ui` 1.4.1,
+  `lez_explorer_ui` 1.4.2 and `lez_indexer_module` 1.2.2 (catalog
+  [#168](https://github.com/logos-co/logos-modules-release/pull/168),
+  [#172](https://github.com/logos-co/logos-modules-release/pull/172)). Catalog
+  [#174](https://github.com/logos-co/logos-modules-release/pull/174) re-published `lez_core` 0.4.3 signed the same day.
+  All of this was read from the index, the catalog and Basecamp's source, **not run**.
 - **Basecamp 0.4.2's other app limits do not touch this stack.** Apps can no longer open files or links through the
   OS (`Qt.openUrlExternally`, [#639](https://github.com/logos-co/logos-basecamp/pull/639)) or load native code through a
   `qmldir` ([#642](https://github.com/logos-co/logos-basecamp/pull/642)). Neither appears in `blockchain_ui` 0.4.3,
-  `lez_wallet_ui` 1.4.0, `lez_explorer_ui` 1.4.1, `amm_ui` 0.3.2 or `token_ui` 0.1.1 at their pinned commits (searched, not run).
+  `lez_wallet_ui` 1.4.1, `lez_explorer_ui` 1.4.2, `amm_ui` 0.3.2 or `token_ui` 0.1.2 at their pinned commits (searched, not run).
+- **Ask the bridge intents from a view.** `blockchain.bridge`, `blockchain.receive_address` and
+  `lez.choose_deposit_account` are provided and asked only on Basecamp's QML path, even though `blockchain_ui`'s
+  backend is a core module, so nothing asking through `intents_module` reaches them (see [`blockchain_ui`](#blockchain_ui)).
+  The four LEZ apps are the last catalog apps without a backend module. Basecamp's intents doc says the QML path goes
+  in 0.5 ([app-to-app-intents.md#L329](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/docs/app-to-app-intents.md#L329)), so the bridge then needs both
+  apps to answer from their backends (inferred).
 - **Two LEZ lines, one `lez_core` slot.** `lez_wallet_ui` and `lez_explorer_ui` want `lez_core >=0.8.0`; the DEX, token and oracle
   packages want exactly `0.4.3`; `accounts_ui` declares no range and was built against a 0.5.1-era ABI that matches neither.
   Whether Basecamp installs both, refuses one, or replaces one is **unverified**; see [The LEZ split](#the-lez-split-lez_core-043-vs-080).
@@ -855,7 +930,7 @@ What it calls: `lez_core` for `account_id_from_base58`, `get_account_public`, `l
 - **Patch releases that break.** `blockchain_module` 0.3.4 removed four methods in a patch release, and `lez_core` 0.5.1 changed
   `create_new`/`open`/`send_generic_*` in another. Do not trust a patch-level range to be compatible.
 - **Which channel is LEZ testnet?** The UIs agree: `blockchain_ui` 0.4.3 (like 0.4.0 to 0.4.2) ships `lez_channel_id`
-  `0404…04` and `lez_explorer_ui` 1.4.1 defaults to `0404…04` ([478a05e](https://github.com/logos-blockchain/lez-explorer-ui/commit/478a05e),
+  `0404…04`, `lez_wallet_ui` 1.4.1 ships `lez_testnet.channel_id` `0404…04`, and `lez_explorer_ui` 1.4.2 defaults to `0404…04` ([478a05e](https://github.com/logos-blockchain/lez-explorer-ui/commit/478a05e),
   2026-11-28). Before that the values were `0101…01` and `0303…03`, and the unused indexer's sample is still `8301…01`.
   That `0404…04` is the channel the sequencer at `testnet.lez.logos.co` serves is **unverified**.
 - Basecamp dev (`nix build`) builds only install `-dev` variants; catalog packages are portable

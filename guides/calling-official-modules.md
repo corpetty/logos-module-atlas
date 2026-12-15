@@ -2,7 +2,7 @@
 
 How a third-party Logos module depends on, and calls, a module from the Basecamp 0.4.2 catalog: what to declare, how to get the contract, the call and event patterns in each SDK, what the callee learns about you, and when to hand the user to another app's UI instead. It ends with Muster as a worked example.
 
-**Verified against** (2026-12-11): Basecamp `0.4.2` ([12e3506][bc]; the SDK set is 0.4.1's), logos-module-builder `0.4.0` (`c1572d8f`, which locks the same SDK set as `0.3.3`), logos-cpp-sdk `3bf5365c` (Basecamp's `05e14426` differs only in doctests), logos-rust-sdk `040e94e8`, logos-protocol `0.9.0` (`9d59f5de`), logos-view-module-runtime `9b8201cc`, liblogos `af19e519`, corpetty/logos-nim-sdk `70c586e7`, capability_module `0edae0e`, intents_module 0.1.0 (`76b1901`), signer_manager_module 0.2.1 (`152c96d`), keystore_module 0.2.2 (`9b92401`), tx_sender_module 0.2.1 (`37629bb`), evm_signer_ui 0.2.2 (`56c343b`), monero_wallet_backend 0.2.0 (`34f2c86`) and monero_wallet_core_module 0.2.0 (`590f065`).
+**Verified against** (2026-12-15): Basecamp `0.4.2` ([12e3506][bc]; the SDK set is 0.4.1's), logos-module-builder `0.4.0` (`c1572d8f`, which locks the same SDK set as `0.3.3`), logos-cpp-sdk `3bf5365c` (Basecamp's `05e14426` differs only in doctests), logos-rust-sdk `040e94e8`, logos-protocol `0.9.0` (`9d59f5de`), logos-view-module-runtime `9b8201cc`, liblogos `af19e519`, corpetty/logos-nim-sdk `70c586e7`, capability_module `0edae0e`, intents_module 0.1.0 (`76b1901`), signer_manager_module 0.2.2 (`8ed1bd9`), keystore_module 0.2.2 (`9b92401`), tx_sender_module 0.2.1 (`37629bb`), evm_signer_ui 0.2.2 (`56c343b`), monero_wallet_backend 0.2.1 (`96916f1`) and monero_wallet_core_module 0.2.1 (`b23632c`).
 
 Everything marked **unverified** was not checked. Behaviour marked "measured on 0.3.2" comes from [#6][a6] and was not re-measured on 0.4.0. Nothing in this revision was built or run: the 0.4.0 facts come from reading the sources at the commits above. First written 2026-10-01 against Basecamp 0.3.1 (`aeb8192`), and revised for 0.3.2 (`f2fae63`).
 
@@ -21,7 +21,7 @@ Related pages:
 | You need… | Use | Why |
 |---|---|---|
 | Data or an action from another backend | **Direct call**: list it in `dependencies` and call it through a typed or raw lp client | Call directly when no person is involved and the target module is known and fixed: fetch, compute, store, or sign once approved ([intents_module design, "Intent or call?"][int-design-call]) |
-| The user to decide, approve or see something in another app's UI | An **intent**. In 0.4.0 there are two paths: `logos.request` from your `ui_qml` view, or `intents_module.request` from a module (§6) | A request reaches only the providers on its own path. Since their releases for Basecamp 0.4.2, the Signer, Keys, Keycard, Ethereum wallet, RPC, Bitcoin node and Blockchain apps provide through intents_module only, so ask them from your app's backend. The Zcash, Monero, Tor, token-list and verified-proxy apps still provide on the QML path. The QML path goes away in 0.5 |
+| The user to decide, approve or see something in another app's UI | An **intent**. In 0.4.0 there are two paths: `logos.request` from your `ui_qml` view, or `intents_module.request` from a module (§6) | A request reaches only the providers on its own path. Since their releases for Basecamp 0.4.2, every catalog app that provides an intent answers through intents_module only, except `lez_wallet_ui` (`lez.choose_deposit_account`) and `blockchain_ui` (`blockchain.bridge`, `blockchain.receive_address`), so ask from your app's backend. The QML path goes away in 0.5 |
 | Something installed | An **intent**: `packages.install` or `apps.install`, from a module (§6) | Basecamp 0.4.0 refuses every call to `package_manager` and `package_downloader` except its own and its two installer apps' backends (§1) |
 | A signature that a human has to approve | **Both**: the backend calls `signer_manager_module.request_approval` (or `tx_sender_module.send`), and the UI raises `evm.signing.approve` with the returned handle | The design calls this "Signing has both": the wallet calls `signer_manager_module.request_approval` as work, and the only intent is getting a person to look at the request ([design][int-design-call]). See §5 |
 
@@ -99,7 +99,7 @@ A `.lidl` file is the language-neutral module contract. It declares the module n
 
 ```bash
 # Every builder-made module flake exposes packages.<system>.lidl
-nix build 'github:logos-co/logos-signer-manager-module/152c96d185f4b31d11485e5b0dca4b6266615e57#lidl'
+nix build 'github:logos-co/logos-signer-manager-module/8ed1bd953ef41e16d28b247d8c9e673267d79412#lidl'
 cat result/signer_manager_module.lidl    # → 46 methods, 10 events (counted in this repo's vendored copy)
 ```
 
@@ -217,7 +217,7 @@ Gaps to know about:
 
 **QML access to core modules is deprecated.** In 0.4.0 a view's `logos.callModule`, `logos.callModuleAsync` and `logos.onModuleEvent` log, once per app, "DEPRECATED: … calls logos core from QML … QML access to logos core is removed in the next breaking release" ([LogosQmlBridge.cpp][qml-deprecated]). A view whose backend is a module gets a bridge with no core access at all. Move such calls into a backend module.
 
-A view's bridge calls out "as an ADMITTED consumer, not as its host", under the view's own identity ([LogosQmlBridge.h][qml-consumer]). This is why `evm_signer_ui` 0.2.1 could hold the signer manager's approver role by name. From 0.2.2 the Signer calls as its backend, `evm_signer_ui_backend`, which only signer manager 0.2.2 names by default (§5).
+A view's bridge calls out "as an ADMITTED consumer, not as its host", under the view's own identity ([LogosQmlBridge.h][qml-consumer]). This is why `evm_signer_ui` 0.2.1 could hold the signer manager's approver role by name. From 0.2.2 the Signer calls as its backend, `evm_signer_ui_backend`, which signer manager 0.2.2 names by default (§5).
 
 ---
 
@@ -254,7 +254,7 @@ The `caller_json` arms are `unknown`, `host`, `module{name, instance?}`, `derive
 **Restrictions Basecamp 0.4.0 registers.** capability_module's own gate is fail-open for a target with no registered restriction. Basecamp now registers some at startup:
 
 - `package_manager` and `package_downloader`: only `core`, `package_manager_ui_backend` and `app_manager_ui_backend` ([main.cpp][bc-restrict]).
-- Each `"backend": "module"` app's backend (in the catalog: `bitcoin_wallet_ui_backend`, `bitcoind_ui_backend`, `blockchain_ui_backend`, `chat_ui_backend`, `delivery_demo_backend`, `eth_rpc_ui_backend`, `eth_wallet_ui_backend`, `evm_keystore_ui_backend`, `evm_signer_ui_backend`, `keycard_ui_backend` and `openmetrics_ui_backend`): only its own view, and intents_module ([PluginLoader.cpp][bc-backend]).
+- Each `"backend": "module"` app's backend (in the catalog, 21 of them: `accounts_ui_backend`, `bitcoin_wallet_ui_backend`, `bitcoind_ui_backend`, `blockchain_ui_backend`, `chat_ui_backend`, `delivery_demo_backend`, `eth_rpc_ui_backend`, `eth_wallet_ui_backend`, `evm_keystore_ui_backend`, `evm_signer_ui_backend`, `keycard_ui_backend`, `monero_wallet_ui_backend`, `monerod_ui_backend`, `openmetrics_ui_backend`, `storage_ui_backend`, `token_list_ui_backend`, `tor_ui_backend`, `uniswap_ui_backend`, `verified_proxy_ui_backend`, `zcash_wallet_ui_backend` and `zebrad_ui_backend`): only its own view, and intents_module ([PluginLoader.cpp][bc-backend]).
 
 **Access policy.** Basecamp 0.4.0 still installs **none** by default, so enforcement is off ([main.cpp][bc-policy]). `--access-policy enforce` (or `LOGOS_ACCESS_POLICY=enforce`) is deny-by-default: a module may only call the modules it declares as dependencies. Declare every module you call in `dependencies`, or your module breaks under `enforce`. `optional_dependencies` count as declared ([module_manager.cpp][ll-derived], read from the source and not exercised). Two things do **not** work under `enforce` in 0.4.0: a `ui_qml` app's calls to its own backend, and every request and delivery through intents_module, because neither is a dependency edge ([intents doc §9][int-9]).
 
@@ -262,11 +262,11 @@ The `caller_json` arms are `unknown`, `host`, `module{name, instance?}`, `derive
 
 | Module | Gate | What a third-party module (e.g. `muster_module`) can do |
 |---|---|---|
-| `signer_manager_module` 0.2.1 ([specs §Roles][sm-tiers]) | **A** (approver, default `evm_signer_ui`): `pending`/`acknowledge`/`choose_signer`/`approve`/`reject` and the wallet settings. **B** (any *named* module): `request_approval`/`approval_status`/`fetch_result`/`ack_result`/`cancel_approval`, `roster`, `request_open`/`request_unlock`, `wallets`, `data_key` (its own keys only). **C** (ungated): `accounts`, `signers`, `caller_identity`, and `configure` "for now". **D** (custodian, default `evm_keystore_ui`): `open_accounts`, `unlock`, `lock`. The host anchor "is never a named module". 0.2.2 (merged 2026-12-09, not yet in the catalog) makes the defaults the apps' backends, `evm_signer_ui_backend` and `evm_keystore_ui_backend` ([gate.rs][sm-022-gate]). Until it ships, 0.2.1 refuses the Signer 0.2.2 and Keys 0.2.1 apps, which need `~0.2.2` | Read accounts (C). **Request** signatures (B): the same intent as the keystore's, with legs `tx`, `message`, `digest`, `typed_data` and `psbt`; at most 4 pending per requester, 16 in total, 64 KiB per intent ([specs §The intent][sm-intent]). Ask for an unlock on terms (`request_unlock {account, ttlMs?, count?, apps?, confirm?, reason?}`), which a person grants or narrows ([specs §Terms][sm-terms]). It can **never** approve, and it never sees a key |
+| `signer_manager_module` 0.2.2 ([specs §Roles][sm-tiers]) | **A** (approver, default `evm_signer_ui_backend`, the Signer app's backend): `pending`/`acknowledge`/`choose_signer`/`approve`/`reject` and the wallet settings. **B** (any *named* module): `request_approval`/`approval_status`/`fetch_result`/`ack_result`/`cancel_approval`, `roster`, `request_open`/`request_unlock`, `wallets`, `data_key` (its own keys only). **C** (ungated): `accounts`, `signers`, `caller_identity`, and `configure` "for now". **D** (custodian, default `evm_keystore_ui_backend`, the Keys app's backend): `open_accounts`, `unlock`, `lock`. The host anchor "is never a named module". Up to 0.2.1 the defaults were the apps' views, `evm_signer_ui` and `evm_keystore_ui`, which 0.2.2's Signer and Keys apps no longer call as ([gate.rs][sm-022-gate]) | Read accounts (C). **Request** signatures (B): the same intent as the keystore's, with legs `tx`, `message`, `digest`, `typed_data` and `psbt`; at most 4 pending per requester, 16 in total, 64 KiB per intent ([specs §The intent][sm-intent]). Ask for an unlock on terms (`request_unlock {account, ttlMs?, count?, apps?, confirm?, reason?}`), which a person grants or narrows ([specs §Terms][sm-terms]). It can **never** approve, and it never sees a key |
 | `keystore_module` 0.2.2 ([specs §tiers][ks-tiers]) | Tier **B** is still open to any named module. Tier **D**'s default custodian is now `evm_keystore_ui_backend`; the Keys app's view is refused. New Tier **M** (`sign`, `unlock`, `database_key`, …): only the configured manager, default `signer_manager_module` ([specs §Who may call][ks-tier-m]) | Reads (C). `request_approval` still answers, but **nothing in the catalog approves it**: evm_signer_ui 0.2.2 calls only `signer_manager_module` ([backend][esu-backend]), and an offer nobody acknowledges settles `expired_no_ack` after 60 s ([specs §Lifecycle][ks-life]). The keystore says its approval flow "keeps working until its last caller has moved to the manager". Go through the manager |
 | `tx_sender_module` 0.2.1 | Records the attested caller on every row and appends it to the human-facing claim line: "the module that asked as the runtime attested it" ([glue.rs][txs-send], [caller_name][txs-caller]) | `send(request_json)` reserves nonces and asks **signer_manager_module** for **one** approval. It returns `{ok, pending:true, requestId, handle}`, where `handle` is the manager's, and **never a hash**. Refused with `code: "locked"` while the account's wallet is locked. Poll `send_status`: "this call IS the broadcast" |
-| `monero_wallet_backend` 0.2.0 | Custodian/approver default `monero_wallet_ui`. `prepare_send` and `cancel_send` are open to any **named** module. `confirm_send` is approver-only. The host anchor is refused ([gate.rs][xmrb-gate]) | `prepare_send({address, amountXmr\|amount, priority?, accountIndex?})` returns a `requestId`, or `code: "waiting_for_tor"` while the wallet has not moved to Tor. Poll `send_status` until `previewed`. A human confirms. At most one send is in flight ([glue.rs][xmrb-send]) |
-| `monero_wallet_core_module` 0.2.0 | **None.** The source at the pin still has no caller check ([wallet_runtime.cpp startJob][xmrc-jobs]) | Anything, including `startJob("create_transaction")` and `startJob("commit_transaction")` on whatever wallet is open. It is **one engine with one open wallet** ("a wallet is already open; close it first", [wallet_runtime.cpp][xmrc-one]). See the warning in §7.4 |
+| `monero_wallet_backend` 0.2.1 | Custodian/approver default `monero_wallet_ui_backend`, the wallet app's backend; the app's view is refused, and a saved `roles.json` naming it is read as naming the backend. `prepare_send` is open to any **named** module, which is recorded as the send's `requester`. `cancel_send` is the requester's or an approver's. `confirm_send` is approver-only. The host anchor is refused ([gate.rs][xmrb-gate]) | `prepare_send({address, amountXmr\|amount, priority?, accountIndex?})` returns a `requestId`, or `code: "waiting_for_tor"` while the wallet has not moved to Tor. Poll `send_status` until `previewed`. A human confirms: since 0.2.1, ask the wallet app for `monero.wallet.review_send {requestId}` from your backend (§6.4), right after preparing it (a preview expires after 120 s). At most one send is in flight, so `cancel_send` it on any refusal ([glue.rs][xmrb-send]) |
+| `monero_wallet_core_module` 0.2.1 | **None.** The source at the pin still has no caller check ([wallet_runtime.cpp startJob][xmrc-jobs]) | Anything, including `startJob("create_transaction")` and `startJob("commit_transaction")` on whatever wallet is open, and, new in 0.2.1, [`deleteWallet(name)`](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L1108-L1141), which removes the files of any wallet that is not open for good. It is **one engine with one open wallet** ("a wallet is already open; close it first", [wallet_runtime.cpp][xmrc-one]). See the warning in §7.4 |
 
 **What this means for a module that requests signatures.**
 
@@ -290,12 +290,12 @@ Basecamp 0.4.0 runs intents_module in every build, beside the QML intent path it
 |---|---|---|
 | Who asks | An app's view: `logos.request(intent, params, cb)` | A module: an app's `<app>_backend`, or a core module, through `bind_intents("intents_module")` |
 | Declared in | `uses` in the app's `metadata.json` | `uses` in the asking module's own `metadata.json`, plus the `intents` interface dependency (§1) |
-| Providers it reaches | `ui_qml` apps that handle the intent in QML. In the catalog: the Zcash, Monero, Tor, token-list and verified-proxy apps (§6.4) | App backends and core modules that implement `deliver`: Package Manager, App Manager and Basecamp's own intents, and since their releases for 0.4.2 the Signer, Keys, Keycard, Ethereum wallet, RPC, Bitcoin node and Blockchain apps |
+| Providers it reaches | `ui_qml` apps that handle the intent in QML. In the catalog that is `lez_wallet_ui` (`lez.choose_deposit_account`) and `blockchain_ui` (`blockchain.bridge`, `blockchain.receive_address`), whose view still answers them though the app has a backend module | App backends and core modules that implement `deliver`: Package Manager, App Manager and Basecamp's own intents, and since their releases for 0.4.2 every other catalog provider: the EVM, Keycard, Bitcoin, Monero, Zcash, Tor, token-list and verified-proxy apps |
 | When the person sees it | At once, whoever made the app | When the person clicked or pressed a key in the asking app's screen within the last 2 s, or the asking package ships with Basecamp. Anything else waits in a pending list that Basecamp does not show yet, and expires after 30 minutes as `cancelled` |
 | Under `--access-policy enforce` | — | Every request and delivery refused |
 | Future | Turned off in 0.5 | The only path from 0.5 |
 
-So: **ask from your app's backend, on the person's click**, for the EVM signer and keys, Keycard, the Bitcoin node and the Blockchain app, and for the installer intents. That needs builder 0.4.0 and `"backend": "module"`. A view's `logos.request` reaches only the apps still on the QML path; to the Signer it ends as `timeout` ([evm_signer_ui specs][esu-qml]). Do not raise intents from a third-party core module: "unless it ships with Basecamp, what it asks waits until it expires. A module asking on an app's behalf has no click behind it, so ask from the app's own backend, in response to the click" ([intents_module README][int-mod-present]).
+So: **ask from your app's backend, on the person's click**, for every catalog intent except `lez.choose_deposit_account`, `blockchain.bridge` and `blockchain.receive_address`, and for the installer intents. That needs builder 0.4.0 and `"backend": "module"`. A view's `logos.request` reaches only `lez_wallet_ui` and `blockchain_ui`; to the others it ends as `timeout` (for the Signer, [evm_signer_ui specs][esu-qml]). Do not raise intents from a third-party core module: "unless it ships with Basecamp, what it asks waits until it expires. A module asking on an app's behalf has no click behind it, so ask from the app's own backend, in response to the click" ([intents_module README][int-mod-present]).
 
 ### 6.2 The QML path
 
@@ -349,7 +349,7 @@ Package Manager's backend reads `name` from the params and shows that package; t
 
 ### 6.4 Intents in the catalog
 
-From each pinned `metadata.json`, via `registry.json` on 2026-12-11. A provider marked *(backend)* answers only through intents_module; the others are on the QML path. A request reaches only the providers on its own path, so an app on one path can't reach a provider on the other: `uniswap_ui` 0.2.0, on the QML path, reaches neither the Signer nor the Keys and Keycard apps, and the Ethereum wallet, RPC and Bitcoin wallet apps, from their backends, reach none of the token-list, verified-proxy and Tor apps. The last two rows are Basecamp's bundled installer apps.
+From each pinned `metadata.json`, via `registry.json` on 2026-12-15. A provider marked *(backend)* answers only through intents_module; `lez_wallet_ui` and `blockchain_ui` are the catalog providers left on the QML path: `blockchain_ui` 0.4.3 has a backend module, but its view [asks](https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/src/qml/BlockchainView.qml#L74-L81) and [answers](https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/src/qml/BlockchainView.qml#L176-L183) with `logos.request` and `onIntentRequested`. A `"backend": "module"` app is not on intents_module by that alone: check where its code asks and answers. A request reaches only the providers on its own path. Since the releases of 2026-12-14 every catalog app that asks for an intent does so from its backend too, so the apps meet; on 2026-12-11 the token-list, verified-proxy, Tor, Zcash, Monero and Uniswap apps were still on the QML path, out of the others' reach. The last two rows are Basecamp's bundled installer apps.
 
 | Intent | Provider | Params | Handoff | Used today by |
 |---|---|---|---|---|
@@ -358,11 +358,14 @@ From each pinned `metadata.json`, via `registry.json` on 2026-12-11. A provider 
 | `keystore.accounts.open` | `evm_keystore_ui` *(backend)* | `handle`: "The signer manager's name for the open or unlock request to decide" | no | — |
 | `evm.transactions.send` | `eth_wallet_ui` *(backend)* | `calls[{to, value?, data?, gasLimit?, label?, meta?}]`, `purpose`, `chainId?`, `from?`, `tier?` | no | — |
 | `evm.accounts.manage` | `evm_keystore_ui`, `keycard_ui` (two providers, so a chooser; both *(backend)*) | — | yes | `eth_wallet_ui`, `uniswap_ui`, `bitcoin_wallet_ui` |
-| `monero.wallet.unlock` / `zcash.wallet.unlock` | `monero_wallet_ui` / `zcash_wallet_ui` | `wallet` | no | — |
-| `monero.accounts.manage` / `zcash.accounts.manage` | `monero_wallet_ui` / `zcash_wallet_ui` | — | yes | — |
-| `monero.node.configure` / `zcash.node.configure` / `bitcoin.node.configure` | `monerod_ui` / `zebrad_ui` / `bitcoind_ui` *(backend)* | `network?` | yes | the matching wallet UI |
-| `evm.rpc.configure` / `evm.token_lists.configure` / `evm.verified_routing.operate` / `tor.manage` | `eth_rpc_ui` *(backend)* / `token_list_ui` / `verified_proxy_ui` / `tor_ui` | — | yes | wallet UIs (and `eth_rpc_ui` for verified routing) |
-| `blockchain.bridge` / `blockchain.receive_address` | `blockchain_ui` *(backend)* | see [blockchain-lez.md](../stacks/blockchain-lez.md) | — | — |
+| `monero.wallet.send` | `monero_wallet_ui` *(backend)* | `address`, `amount` (XMR, at most 12 decimals) | yes | — |
+| `monero.wallet.review_send` | `monero_wallet_ui` *(backend)* | `requestId`: a send the requester itself prepared with `monero_wallet_backend.prepare_send`. `ok` with `{requestId, txids}` once broadcast; `failed` is no proof nothing went out, so check `send_status` before preparing again | no | — |
+| `monero.wallet.unlock` / `zcash.wallet.unlock` | `monero_wallet_ui` / `zcash_wallet_ui` *(both backend)* | `wallet` | no | — |
+| `monero.accounts.manage` / `zcash.accounts.manage` | `monero_wallet_ui` / `zcash_wallet_ui` *(both backend)* | — | yes | — |
+| `monero.node.configure` / `zcash.node.configure` / `bitcoin.node.configure` | `monerod_ui` / `zebrad_ui` / `bitcoind_ui` *(all backend)* | `network?` | yes | the matching wallet UI |
+| `evm.rpc.configure` / `evm.token_lists.configure` / `evm.verified_routing.operate` / `tor.manage` | `eth_rpc_ui` / `token_list_ui` / `verified_proxy_ui` / `tor_ui` *(all backend)* | — | yes | wallet UIs (and `eth_rpc_ui` for verified routing) |
+| `blockchain.bridge` / `blockchain.receive_address` | `blockchain_ui` (QML path) | see [blockchain-lez.md](../stacks/blockchain-lez.md) | — | `lez_wallet_ui` (`blockchain.receive_address`) |
+| `lez.choose_deposit_account` | `lez_wallet_ui` (QML path) | see [blockchain-lez.md](../stacks/blockchain-lez.md) | — | `blockchain_ui` |
 | `packages.show` / `packages.install` | `package_manager_ui` (bundled; its backend, through intents_module) | — | yes | Basecamp |
 | `apps.install` / `apps.search` | `app_manager_ui` (bundled; its backend, through intents_module) | — | — | Basecamp |
 
@@ -410,7 +413,7 @@ By reading the manifests and sources:
 ### 7.3 Sketch: the official wallets as Muster's key backend
 
 1. **`module/metadata.json`**: depend on `{"name":"signer_manager_module","version":"~0.2.0"}` for every signature, and move `tx_sender_module` and `eth_rpc_module` to `~0.2.0`. Keep `keystore_module` only if Muster still needs a keystore-only read; the manager's `accounts` and `roster` list every signer's accounts. Move `monero_wallet_backend` to `~0.2.0` and `storage_module` to `~3.1.0`.
-2. **`module/flake.nix`**: pin `logos-signer-manager-module@152c96d185f4b31d11485e5b0dca4b6266615e57`, `logos-evm-tx-sender-module@37629bbee2f5c27e3475807493df5fe23ec04193`, and the 0.2.0 `eth_rpc_module` from `registry.json`. Add `signer_manager_module = inputs.logos-signer-manager-module;` to `flakeInputs`. Whether these contracts parse with Muster's June LIDL frontend is **unverified** (§2).
+2. **`module/flake.nix`**: pin `logos-signer-manager-module@8ed1bd953ef41e16d28b247d8c9e673267d79412`, `logos-evm-tx-sender-module@37629bbee2f5c27e3475807493df5fe23ec04193`, and the 0.2.0 `eth_rpc_module` from `registry.json`. Add `signer_manager_module = inputs.logos-signer-manager-module;` to `flakeInputs`. Whether these contracts parse with Muster's June LIDL frontend is **unverified** (§2).
 3. **Client.** The manager's approval API is the keystore's, so `keystore_probe.nim` mostly changes its target: `lp_client_create("signer_manager_module", "muster_module", nil, nil)`. Or generate a typed client (§3), whose `…Async` twins suit Muster's pumps.
 4. **Flow**, as Muster's keystore flow already is:
    - `request_approval(intent)` → `{ok, handle, receipt, state}`. Persist `{handle, receipt}`.
@@ -427,18 +430,18 @@ By reading the manifests and sources:
 
 6. **Broadcasting.** `tx_sender_module` is the one EVM sender with the one nonce ledger. Call `send` and let it ask the manager. Its claim line names `muster_module`. It returns a manager `handle`: escort it, then poll `send_status`. On `code: "locked"`, escort `wallets.unlock` first. Keep `request_approval` for non-transaction signatures (Safe owner signatures, EIP-712).
 7. **UI flow.** The `muster_module` method returns the handle to the UI. Since 0.2.2 the signer app answers `evm.signing.approve` only through intents_module, so Muster's UI must move to builder 0.4.0 with `"backend": "module"`. On the person's click, Muster's UI backend asks intents_module for `evm.signing.approve {handle}` (§6.3). Basecamp brings `evm_signer_ui` forward, the person approves with the wallet's password or device, and Basecamp returns them to Muster. The module's pump picks up the result. A view's `logos.request` gets `timeout`. Do not route this through `muster_module` → intents_module either: a core module's request has no click behind it and would wait unseen (§6.1).
-8. **Standalone testing.** Builder 0.4.0 has no logos-standalone-app. Run Muster in Basecamp's standalone mode with `evm_signer_ui`, `signer_manager_module` and `keystore_module` passed through `--modules-dir`, so that there is an approver. Signer 0.2.2 needs signer manager 0.2.2, which isn't in the catalog yet: build it from source, or use Signer 0.2.1 with manager 0.2.1 ([`compatibility.md` §5](compatibility.md#5-lgx-packaging-and-installing-a-local-package)). Without `evm_signer_ui`, `request_approval` never settles.
+8. **Standalone testing.** Builder 0.4.0 has no logos-standalone-app. Run Muster in Basecamp's standalone mode with `evm_signer_ui`, `signer_manager_module` and `keystore_module` passed through `--modules-dir`, so that there is an approver. Signer 0.2.2 needs signer manager 0.2.2 (`~0.2.2`) ([`compatibility.md` §5](compatibility.md#5-lgx-packaging-and-installing-a-local-package)). Without `evm_signer_ui`, `request_approval` never settles.
 9. **First test.** Call `signer_manager_module.caller_identity()` from `muster_module` inside Basecamp and expect `identity: "muster_module"`. Muster (protocol-0.2 glue) calling a protocol-0.9 module is proven for **delivery v0.3.0 in the standalone runner** (`scripts/ui-parity.sh` 8/8, 2026-10-01). Signer-manager attribution from a 0.2-generation caller is **unverified**, in standalone mode and in Basecamp.
 
 ### 7.4 Sketch: Monero
 
-- **Go through `monero_wallet_backend`, not the core.** Depend on `{"name":"monero_wallet_backend","version":"~0.2.0"}`. Its 0.2.0 manifest pulls `monero_wallet_core_module ~0.2.0` and `monero_node_module ~0.2.0`.
+- **Go through `monero_wallet_backend`, not the core.** Depend on `{"name":"monero_wallet_backend","version":"~0.2.1"}`. Its 0.2.1 manifest pulls `monero_wallet_core_module ~0.2.1` and `monero_node_module ~0.2.0`.
 - **Calls:**
   - Reads (open to any caller): `wallet_status`, `balances(account)`, `receive_info(account)`.
-  - Spend: `prepare_send({address, amountXmr, accountIndex?})` returns `{ok, requestId}`, or `code: "waiting_for_tor"` until the wallet has moved to Tor. Poll `send_status(requestId)` until it reaches `previewed`.
-  - The approver (`monero_wallet_ui`) runs `confirm_send`.
+  - Spend: `prepare_send({address, amountXmr, accountIndex?})` returns `{ok, requestId}`, or `code: "waiting_for_tor"` until the wallet has moved to Tor. Since 0.2.1 the backend records you as the send's requester, so only you or an approver may `cancel_send` it. Poll `send_status(requestId)` until it reaches `previewed`.
+  - The approver (`monero_wallet_ui_backend` since 0.2.1) runs `confirm_send`.
   - Events: `send_status_changed(request_id, state)`, `balance_changed`, `wallet_state_changed`.
-- **Unlock.** The wallet must be open. Opening it is a custodian method (`open_wallet`), so the view escorts the user with `monero.wallet.unlock {wallet}`. **Unverified:** whether `monero_wallet_ui` shows a send that a third party prepared for confirmation. There is no confirm intent, and nothing provides the `monero.wallet.send` that Muster's UI lists in `uses`. `list_sends` is documented as what "a headless approver polls".
+- **Unlock.** The wallet must be open. Opening it is a custodian method (`open_wallet`), so your backend escorts the user with `monero.wallet.unlock {wallet}`. To have the person confirm your send, raise `monero.wallet.review_send {requestId}` from the same backend that prepared it, right away (a preview expires after 120 s), and `cancel_send` it if the answer is not `ok`. `failed` does not prove nothing was sent: ask `send_status` before preparing again. `monero.wallet.send {address, amount}` instead hands the person to the app's Send tab, filled in. Both are new in `monero_wallet_ui` 0.2.1 and answer only through intents_module (§6.4). Read from the source, not run.
 - **Why not `monero_wallet_core_module` directly.**
   - It has no caller gate: any loaded module can create and commit transactions on the open wallet, which bypasses the backend's approver. Treat that as a platform gap, not a feature.
   - It holds one open wallet shared with the backend, so two drivers race each other.
@@ -485,7 +488,7 @@ By reading the manifests and sources:
 [ll-gate]: https://github.com/logos-co/logos-liblogos/blob/af19e519c9b579a1dab86e8dc3960925fc28b526/src/logos_core/module_manager.cpp#L837-L898
 [ll-derived]: https://github.com/logos-co/logos-liblogos/blob/af19e519c9b579a1dab86e8dc3960925fc28b526/src/logos_core/module_manager.cpp#L466-L504
 [ll-loaddeps]: https://github.com/logos-co/logos-liblogos/blob/af19e519c9b579a1dab86e8dc3960925fc28b526/src/logos_core/logos_core.h#L72-L94
-[lp-pin]: https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/flake.nix#L36-L59
+[lp-pin]: https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/flake.nix#L36-L59
 [dl-resolve]: https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/src/package_downloader_impl.h#L82-L101
 [pmui-deliver]: https://github.com/logos-co/logos-package-manager-ui/blob/6a84d7f6c104e4b48c4947e2365badcbb200f6d2/src/PackageManagerBackend.cpp#L215-L224
 [pmui-approved]: https://github.com/logos-co/logos-package-manager-ui/blob/6a84d7f6c104e4b48c4947e2365badcbb200f6d2/README.md#L62-L80
@@ -522,13 +525,13 @@ By reading the manifests and sources:
 [abi-dispatch]: https://github.com/logos-co/logos-protocol/blob/9d59f5de526624b120d42f4c422a3d83c0b9d64f/cpp/logos_module_impl.h#L61-L66
 [lp-absent]: https://github.com/logos-co/logos-protocol/commit/0ec3cbef39d7eda31543a7c40f9e6fb1faee61a7
 [cap-impl]: https://github.com/logos-co/logos-capability-module/blob/0edae0eed8f7475f8e48e0202388f968865b2736/src/capability_module_impl.cpp#L60-L168
-[sm-purpose]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L3-L15
-[sm-tiers]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L51-L91
-[sm-api]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L93-L144
-[sm-intent]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L191-L205
-[sm-terms]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L345-L359
-[sm-events]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L361-L372
-[ks-tiers]: https://github.com/logos-co/logos-evm-keystore-module/blob/de0b8a11634cd5b88085c1a21ccfc5a0e9d3cac3/docs/specs.md#L1483-L1518
+[sm-purpose]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L3-L15
+[sm-tiers]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L52-L92
+[sm-api]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L96-L147
+[sm-intent]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L194-L208
+[sm-terms]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L348-L362
+[sm-events]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L364-L375
+[ks-tiers]: https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/docs/specs.md#L1483-L1518
 [ks-tier-m]: https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/docs/specs.md#L1295-L1309
 [ks-life]: https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/docs/specs.md#L1731-L1763
 [esu-backend]: https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/src/evm_signer_ui_backend.cpp#L280-L415
@@ -538,10 +541,10 @@ By reading the manifests and sources:
 [txs-send]: https://github.com/logos-co/logos-evm-tx-sender-module/blob/37629bbee2f5c27e3475807493df5fe23ec04193/rust-lib/src/glue.rs#L69-L79
 [txs-caller]: https://github.com/logos-co/logos-evm-tx-sender-module/blob/37629bbee2f5c27e3475807493df5fe23ec04193/rust-lib/src/glue.rs#L460-L471
 [txs-request]: https://github.com/logos-co/logos-evm-tx-sender-module/blob/37629bbee2f5c27e3475807493df5fe23ec04193/rust-lib/src/glue.rs#L1243-L1260
-[xmrb-gate]: https://github.com/logos-co/logos-monero-wallet-backend/blob/34f2c86decec60d93df230653d2957f8432e74ee/rust-lib/src/gate.rs#L98-L132
-[xmrb-send]: https://github.com/logos-co/logos-monero-wallet-backend/blob/34f2c86decec60d93df230653d2957f8432e74ee/rust-lib/src/glue.rs#L98-L110
-[xmrc-jobs]: https://github.com/logos-co/logos-monero-wallet-core-module/blob/590f065f28716ff0a51ca2e0fbfde255b936e890/src/wallet_runtime.cpp#L332-L336
-[xmrc-one]: https://github.com/logos-co/logos-monero-wallet-core-module/blob/590f065f28716ff0a51ca2e0fbfde255b936e890/src/wallet_runtime.cpp#L622
+[xmrb-gate]: https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/rust-lib/src/gate.rs#L130-L172
+[xmrb-send]: https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/rust-lib/src/glue.rs#L105-L120
+[xmrc-jobs]: https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L332-L336
+[xmrc-one]: https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L622
 [m]: https://github.com/corpetty/muster/tree/feeb09ae41575dba411f0a9be42255881c819d98
 [m-meta]: https://github.com/corpetty/muster/blob/feeb09ae41575dba411f0a9be42255881c819d98/module/metadata.json#L11-L60
 [m-flake]: https://github.com/corpetty/muster/blob/feeb09ae41575dba411f0a9be42255881c819d98/module/flake.nix#L24-L107

@@ -1,27 +1,40 @@
 # Zcash wallet stack
 
-**Pinned at:** Basecamp 0.4.2 (`12e3506`); zcash_node_module 0.2.0 (`0e0d6b7`), zcash_wallet_backend 0.2.0 (`d49db93`), zcash_wallet_cli 0.2.0 (`c211533`), zcash_wallet_core_module 0.2.0 (`75d8218`), zcash_wallet_ui 0.2.0 (`908ba4c`), zebrad_module 0.2.0 (`ab43ad3`), zebrad_ui 0.2.0 (`3b4f4e9`).
+**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11), catalog index 2026-12-15T00:46Z; zcash_node_module 0.2.1 (`150c424`), zcash_wallet_backend 0.2.1 (`8656e94`), zcash_wallet_cli 0.2.1 (`07e59da`), zcash_wallet_core_module 0.2.1 (`b2a0b13`), zcash_wallet_ui 0.2.1 (`2db2e93`), zebrad_module 0.2.1 (`adc9bce`), zebrad_ui 0.2.1 (`2159912`).
 
-Seven catalog packages, all `0.2.0`, all published to the default catalog on 2026-11-28
-(logos-modules-release `89362e3`, tags `<name>-v0.2.0`). None is bundled in Basecamp 0.4.2. This is
-the first version of any of them in a catalog. Every pinned commit was also its repository's HEAD
-on 2026-12-02. Written 2026-12-02 from the source at these commits:
+Seven catalog packages, none bundled in Basecamp 0.4.2. All were first published to the default
+catalog on 2026-11-28 as unsigned `0.2.0` releases (logos-modules-release `89362e3`, tags
+`<name>-v0.2.0`), the first version of any of them in a catalog. On 2026-12-14 all seven were
+re-released as `0.2.1`, signed with Logos's current key (queued on 2026-12-10 in
+[#169](https://github.com/logos-co/logos-modules-release/pull/169); logos-modules-release
+`6908336`, tags `<name>-v0.2.1`). Every pinned commit was also its repository's HEAD on 2026-12-15.
+Written 2026-12-02 from the 0.2.0 source and brought up to 0.2.1 on 2026-12-15 (what changed is
+below the table), from the source at these commits:
 
 | catalog name | repo @ pinned commit |
 |---|---|
-| `zcash_wallet_core_module` | [logos-zcash-wallet-core-module@75d8218][core] |
-| `zcash_wallet_backend` | [logos-zcash-wallet-backend@d49db93][be] |
-| `zcash_node_module` | [logos-zcash-node-module@0e0d6b7][node] |
-| `zebrad_module` | [logos-zebrad-module@ab43ad3][zd] |
-| `zebrad_ui` | [logos-zebrad-ui@3b4f4e9][zui] |
-| `zcash_wallet_ui` | [logos-zcash-wallet-ui@908ba4c][ui] |
-| `zcash_wallet_cli` | [logos-zcash-wallet-cli@c211533][cli] |
+| `zcash_wallet_core_module` | [logos-zcash-wallet-core-module@b2a0b13][core] |
+| `zcash_wallet_backend` | [logos-zcash-wallet-backend@8656e94][be] |
+| `zcash_node_module` | [logos-zcash-node-module@150c424][node] |
+| `zebrad_module` | [logos-zebrad-module@adc9bce][zd] |
+| `zebrad_ui` | [logos-zebrad-ui@2159912][zui] |
+| `zcash_wallet_ui` | [logos-zcash-wallet-ui@2db2e93][ui] |
+| `zcash_wallet_cli` | [logos-zcash-wallet-cli@07e59da][cli] |
 | (build input) | [logos-zebra-nix@fce5335][zebra-nix], pinned by zebrad_module's `flake.lock`; Zebra 7.1.0 per [zebrad_module #8][zd-8] |
 
 **History.** The repositories were created on 2026-10-08 and reached the default catalog about
 seven weeks later. Until then [gaps.md](../gaps.md) listed Zcash as not in the release (unreleased
 repos at 0.1.0, no tags). The atlas first saw the packages on 2026-11-29, before Basecamp 0.4.0
 shipped on 2026-12-01.
+
+**What 0.2.1 changed.** The core, the node module, the CLI and `zebrad_module` change only their
+version number, so the release could be signed. Both apps now run their backend as a core module
+(`"backend": "module"`, which needs Basecamp 0.4.0 or later): `zcash_wallet_ui_backend` and
+`zebrad_ui_backend`. They ask for and answer intents only through `intents_module`, no longer on
+Basecamp's QML intent path, and fit a phone's width. The wallet backend admits the app's backend instead of its view (§4), so the wallet app
+0.2.1 needs backend `~0.2.1`. The two apps build with logos-module-builder 0.4.0 (`c1572d8`); the
+other five keep their builders (`3a64943`, 0.3.3, for the backend, node module and CLI; `76f0a7e`
+for the core and `zebrad_module`). All seven lock logos-cpp-sdk `3bf5365`.
 
 ## 1. Design in one paragraph
 
@@ -40,9 +53,10 @@ takes from `zcash_node_module` and hands to the core on each open ([README][be-r
 `zcash_node_module` (Rust) owns the lightwalletd server lists, the proxy, the per-network "Use Tor
 for" setting and server health, and **fails closed**: no proxy, no route ([README L3-11][n-readme-top]).
 `zebrad_module` (C++) runs Zebra in-process and serves its lightwalletd service over Logos IPC, not
-a port ([README L3-6][zd-readme-top]). `zcash_wallet_ui` and `zcash_wallet_cli` sit on the backend;
-`zebrad_ui` manages the node. Approval governs **signing**: a preview is built without keys, and the
-phrase is decrypted only when an approver passes the password ([send.rs L1-2][c-send-head]). The
+a port ([README L3-6][zd-readme-top]). `zcash_wallet_ui` (through its backend, the core module
+`zcash_wallet_ui_backend`) and `zcash_wallet_cli` sit on the backend; `zebrad_ui` manages the node.
+Approval governs **signing**: a preview is built without keys, and the phrase is decrypted only
+when an approver passes the password ([send.rs L1-2][c-send-head]). The
 stack does **not** use `signer_manager_module` or `keystore_module` (§4).
 
 ## 2. Modules
@@ -53,14 +67,15 @@ stack does **not** use `signer_manager_module` or `keystore_module` (§4).
 | `zcash_wallet_backend` | core / cdylib (Rust) | roles gate, send state machine, job tracking, event relay, route hand-off | No (passwords pass through as call arguments, zeroized; never stored) | `zcash_wallet_core_module ~0.2.0`, `zcash_node_module ~0.2.0` |
 | `zcash_node_module` | core / cdylib (Rust) | server presets and lists, proxy, Use Tor for, chain source, route table, health polled every 60 s | No (no server credentials are supported) | `tor_module ~0.2.0`; optional `zebrad_module ~0.2.0` |
 | `zebrad_module` | core / universal (C++) | Zebra in-process via `libzebrad_c`; `grpc()` and `rpc()` over IPC; config, start, stop, status, log | No | none |
-| `zcash_wallet_ui` | ui_qml | the wallet app; default custodian and approver; provides `zcash.wallet.unlock`, `zcash.accounts.manage` (handoff); uses `zcash.node.configure`, `tor.manage` | No (passwords, phrase and keys are SLOT arguments and return values only) | `zcash_wallet_backend ~0.2.0` |
-| `zebrad_ui` | ui_qml | the Zcash Zebra Node app; provides `zcash.node.configure` (handoff) | No | `zebrad_module ~0.2.0` |
+| `zcash_wallet_ui` | ui_qml, `"backend": "module"` | the wallet app; its backend `zcash_wallet_ui_backend` is the default custodian and approver, answers `zcash.wallet.unlock` and `zcash.accounts.manage` (handoff), and asks for `zcash.node.configure` and `tor.manage`, all through `intents_module` | No (passwords, phrase and keys are SLOT arguments and return values only) | `zcash_wallet_backend ~0.2.1`; `interface_dependencies` `intents` |
+| `zebrad_ui` | ui_qml, `"backend": "module"` | the Zcash Zebra Node app; provides `zcash.node.configure` (handoff), answered only by its backend `zebrad_ui_backend` through `intents_module` | No | `zebrad_module ~0.2.0`; `interface_dependencies` `intents` |
 | `zcash_wallet_cli` | core / cdylib (Rust) | headless relay of backend methods for `logosctl`; needs roles to do anything gated | No (secrets via `@file`, scrubbed after the call) | `zcash_wallet_backend ~0.2.0` |
 
 Canonical contracts: `modules/<name>/<name>.lidl`. The derived `.lidl` of the four Rust modules
 prints `depends []` even though `metadata.json` declares dependencies; read `metadata.json`
-([core L12-21][c-meta], [node L12-17][n-meta]). Every range is `~0.2.0` and every package in it is
-`0.2.0`, so the ranges resolve. `tor_module` is a [platform](platform.md) package from the same
+([core L12-21][c-meta], [node L12-17][n-meta]). Every range is `~0.2.0`, except the wallet app's
+`zcash_wallet_backend ~0.2.1`, and every package in them is at `0.2.1` (`tor_module` too), signed,
+so the ranges resolve. `tor_module` is a [platform](platform.md) package from the same
 catalog. `optional_dependencies` are loaded with the module when installed and offered pre-ticked by
 Basecamp's install dialog ([guides/calling-official-modules.md](../guides/calling-official-modules.md#optional-dependencies-at-install-and-load));
 the registry's `requiredBy` does not list optional dependents, so `zebrad_module` shows only
@@ -70,7 +85,7 @@ the registry's `requiredBy` does not list optional dependents, so `zebrad_module
 
 ```mermaid
 flowchart LR
-  WUI["zcash_wallet_ui (ui_qml)<br/>custodian + approver"] -->|calls| BE["zcash_wallet_backend<br/>roles, send SM, jobs"]
+  WUI["zcash_wallet_ui (ui_qml)<br/>backend zcash_wallet_ui_backend:<br/>custodian + approver"] -->|calls| BE["zcash_wallet_backend<br/>roles, send SM, jobs"]
   CLI["zcash_wallet_cli (core)"] -->|calls| BE
   X["third-party module"] -->|"prepare_send, reads"| BE
   BE -->|"start_job, reads<br/>(the only caller admitted)"| CORE["zcash_wallet_core_module<br/>librustzcash, SQLCipher<br/>SEALED PHRASE + DB KEY"]
@@ -82,8 +97,8 @@ flowchart LR
   CORE -.->|"optional dep: grpc()"| ZD["zebrad_module<br/>Zebra in-process"]
   NODE -.->|"optional dep: status()"| ZD
   ZUI["zebrad_ui (ui_qml)"] --> ZD
-  WUI -.->|"intent zcash.node.configure"| ZUI
-  WUI -.->|"intent tor.manage"| TUI["tor_ui (platform)"]
+  WUI -.->|"intent via intents_module: zcash.node.configure"| ZUI
+  WUI -.->|"intent via intents_module: tor.manage"| TUI["tor_ui (platform)"]
   ZD ==>|"P2P, no Tor"| PEERS[("Zcash peers")]
 ```
 
@@ -107,7 +122,7 @@ relays ([backend glue.rs L1-5][be-glue-head]).
 
 **No signer manager, no keystore.** No module of this stack depends on `signer_manager_module` or
 `keystore_module`, and no source file calls them. The UI vendors the account kit but uses only its
-`PhraseGrid` ([UI README L23-28][ui-readme-home]). Unlike the [EVM](evm-wallet.md) and Bitcoin
+`PhraseGrid` ([UI README L26-31][ui-readme-home]). Unlike the [EVM](evm-wallet.md) and Bitcoin
 wallets, which sign through the signer manager (see [key-custody.md](key-custody.md)), the Zcash
 core derives its spending key from its own phrase (BIP 39, empty passphrase, 24 words only) at each
 signing ([keys.rs L35-58][c-keys-phrase], [send.rs L340-382][c-send-sign]). Consequences:
@@ -120,12 +135,13 @@ signing ([keys.rs L35-58][c-keys-phrase], [send.rs L340-382][c-send-sign]). Cons
   Approval signs the stored proposal, never a rebuilt one ([engine.rs L979-986][c-engine-signcmd]).
 - Who can trigger a send: **any named module** can request one (`prepare_send`); only a module
   holding the **approver** role **and** passing the right password can sign it. By default only
-  `zcash_wallet_ui` holds the role, and it gets the password from the user each time.
+  the wallet app's backend, `zcash_wallet_ui_backend`, holds the role, and the app gets the
+  password from the user each time.
 
 **Caller identity.** The core, the node module and the backend read the host-pushed caller
 (`logos_rust_sdk::current_caller()`). The backend admits only a plain `Module(name)` to a role or to
 `prepare_send`; the host anchor (`logosctl`) and `Derived`/`Operator` callers are refused
-([gate.rs L17-38, L177-180][be-gate-caller]). `caller_identity()` reports what you authenticated as.
+([gate.rs L22-43, L209-212][be-gate-caller]). `caller_identity()` reports what you authenticated as.
 
 **Three gates, not one.**
 
@@ -137,21 +153,24 @@ signing ([keys.rs L35-58][c-keys-phrase], [send.rs L340-382][c-send-sign]). Cons
 | `zebrad_module` | **anyone**, host anchor included: `configure`, `start`, `stop`, `grpc`, `rpc` | 0.2.0 removed the last check, on `grpc()`; "configure, start and stop were never gated" ([commit ab43ad3][zd-open], [README L113-115][zd-readme-ipc]) |
 | `zcash_wallet_cli` | anyone | no caller check; relays with its own identity |
 
-**Backend roles** ([gate.rs L128-180][be-gate-lists], [README L7-26][be-readme-roles]):
+**Backend roles** ([gate.rs L160-212][be-gate-lists], [README L7-33][be-readme-roles]):
 
 | gate | methods | default holders |
 |---|---|---|
-| custodian | `configure`, `create_wallet`, `restore_wallet`, `open_wallet`, `change_password`, `reveal_seed`, `export_viewing_key`, `set_active_network`, `set_servers`, `apply_preset`, `set_proxy`, `clear_suspect`, `watch_servers`, `set_local_node`, `set_chain_source`, `set_own_server`, `set_local_sends`, `set_tor_use` | `["zcash_wallet_ui"]` |
-| approver | `approve_send`, `approve_migration` (both take the password) | `["zcash_wallet_ui"]` |
+| custodian | `configure`, `create_wallet`, `restore_wallet`, `open_wallet`, `change_password`, `reveal_seed`, `export_viewing_key`, `set_active_network`, `set_servers`, `apply_preset`, `set_proxy`, `clear_suspect`, `watch_servers`, `set_local_node`, `set_chain_source`, `set_own_server`, `set_local_sends`, `set_tor_use` | `["zcash_wallet_ui_backend"]` |
+| approver | `approve_send`, `approve_migration` (both take the password) | `["zcash_wallet_ui_backend"]` |
 | either role | `close_wallet`, `new_address`, `prepare_shielding`, `prepare_migration`, `pause_migration`, `resume_migration`, `cancel_migration` | |
 | any named module | `prepare_send`; `cancel_send` of its own request (an approver may cancel any) | |
 | ungated | `caller_identity`, `list_networks`, `list_wallets`, `job_status`, `wallet_status`, `sync_status`, `balances`, `receive_info`, `address_valid`, `history`, `servers`, `server_health`, `local_node`, `tor_use`, `send_status`, `list_sends`, `migration_status` | |
 
 Refusals are exactly `{"ok":false,"error":"not authorized"}`. **`configure` needs the custodian
 role**, is total (a role not named is held by nobody) and is saved to `roles.json`, which is read at
-load: absent means the defaults, unreadable means nobody ([gate.rs L91-117][be-gate-roles],
-[glue.rs L519-537][be-glue-configure]). The Monero backend's `configure` is still ungated (its
-[contract](../modules/monero_wallet_backend/monero_wallet_backend.lidl) says so).
+load: absent means the defaults, unreadable means nobody ([gate.rs L96-149][be-gate-roles],
+[glue.rs L519-537][be-glue-configure]). Since 0.2.1 the defaults name the app's backend, and the
+app's view, `zcash_wallet_ui`, is refused like any other caller. A `roles.json` saved before that
+names `zcash_wallet_ui`; it is read as naming `zcash_wallet_ui_backend`, and the module logs the
+file's path, so an upgraded device keeps its roles. The Monero backend's `configure` is still
+ungated (its [contract](../modules/monero_wallet_backend/monero_wallet_backend.lidl) says so).
 
 **Receipts and ids.** Core jobs return `{jobId, receipt}`; the receipt is compared in constant time
 on every `job_status`/`job_result`/`ack_job`/`cancel_job` ([jobs.rs L84-86][c-jobs]). The backend
@@ -159,10 +178,12 @@ hides receipts and exposes its own `bN` job ids and `sN` send ids. Both are read
 a `bN` result can be read by any caller; no job result carries a secret (`reveal_seed` is a direct
 call, not a job) ([model.rs L28-80][be-model-jobs]).
 
-**Inter-module access.** Basecamp 0.4.0's `--access-policy` is still **off by default**: any loaded
+**Inter-module access.** Basecamp 0.4.2's `--access-policy` is still **off by default**: any loaded
 module may call any other, except `package_manager` and `package_downloader`
-([Basecamp README L421-434][bc-policy]). The core's and node module's own caller checks hold either
-way.
+([Basecamp README L439-452][bc-policy]). The core's and node module's own caller checks hold either
+way. An app's backend running as a core module is the other exception: only its own view, `core`
+and `intents_module` may call `zcash_wallet_ui_backend` or `zebrad_ui_backend`
+([platform.md](platform.md)), so another module can't drive the role holder's slots.
 
 **What a malicious (or buggy) co-loaded module can do today:**
 - Request sends. Its request takes the backend's **single** send slot, and the wallet app opens
@@ -194,7 +215,7 @@ refused while a wallet is open ("close the wallet first"), and saved in `setting
 
 **Node first.** While the node module's `torUseChosen` is false for the active network, the wallet
 app shows "Set up Node" and holds Create, Restore and Open (and an unlock another app asked for)
-until the user saves a Use Tor for choice ([UI README L31-39][ui-readme-node]). This gate is in the
+until the user saves a Use Tor for choice ([UI README L34-42][ui-readme-node]). This gate is in the
 UI only; the backend does not enforce it.
 
 **Create** (custodian): `create_wallet(name, password)` → `{jobId:"bN"}`. The core asks a sync
@@ -249,7 +270,7 @@ Address, and the lowest unused transparent address, replaced once it is paid
 diversified shielded address. `address_valid(text)` → `{valid, kind: unified|sapling|transparent|tex,
 shielded, receivers?}` or `{valid:false, reason}`.
 
-**Send** ([README L28-41][be-readme-sends], [glue.rs L772-849][be-glue-send], [send.rs L275-324][c-send-preview]):
+**Send** ([README L35-48][be-readme-sends], [glue.rs L772-849][be-glue-send], [send.rs L275-324][c-send-preview]):
 1. `prepare_send('{"recipients":[{"address":"u1...","amount":100000,"memo":"..."}]}')` or
    `prepare_send('{"uri":"zcash:..."}')` (ZIP 321), optional `"allowMixedPools": true` →
    `{requestId:"sN"}`. Any named module. Memos go only to shielded recipients, at most 512 bytes.
@@ -332,7 +353,7 @@ it at the Node first step. So by default **blocks download directly**, not over 
 narrower than the core's catalog description ("sync over Tor"). The app states the cost: the sync
 server and the internet provider see that this IP uses a Zcash wallet and when it is open, and the
 sync server can tell roughly when the wallet was created, within about a day for a new wallet and
-about nine days for a restored one ([QML L165-186][ui-qml-toruse]). With two operators enabled,
+about nine days for a restored one ([QML L193-214][ui-qml-toruse]). With two operators enabled,
 blocks come from the first, lookups go to the other over Tor, sends try the other first, and the
 other checks the first's chain; with one operator, that operator sees both sides
 ([engine.rs L116-150][c-engine-split]). `set_tor_use` is refused while a wallet is open or opening.
@@ -393,7 +414,7 @@ authentication ([README L117-128][zd-readme-expose]).
 | `zcash_node_module` | [lidl](../modules/zcash_node_module/zcash_node_module.lidl) | reads callable by anyone; events `server_health_changed(network, payload)`, `routes_changed(network)` |
 | `zebrad_module` | [lidl](../modules/zebrad_module/zebrad_module.lidl) | camelCase (`getConfig`, `logTail`, event `zebradStateChanged`) |
 | `zcash_wallet_cli` | [lidl](../modules/zcash_wallet_cli/zcash_wallet_cli.lidl) | mirrors the backend, but names `new_address` as `address_new`; event `job_settled` |
-| `zcash_wallet_ui`, `zebrad_ui` | `.rep` in [interface.rep](../modules/zcash_wallet_ui/interface.rep), [interface.rep](../modules/zebrad_ui/interface.rep) | UI-internal; secrets cross as SLOT arguments and return values, never PROPs, and CI checks it ([UI .rep L1-2][ui-rep]) |
+| `zcash_wallet_ui`, `zebrad_ui` | `.rep` in [interface.rep](../modules/zcash_wallet_ui/interface.rep), [interface.rep](../modules/zebrad_ui/interface.rep) | UI-internal: between each view and its backend module, which only that view, `core` and `intents_module` may call; secrets cross as SLOT arguments and return values, never PROPs, and CI checks it ([UI .rep L1-2][ui-rep]) |
 
 Backend events (snake_case): `wallet_state_changed(payload)`, `sync_progress(payload)`,
 `balance_changed(payload)`, `server_health_changed(payload)` (active network only),
@@ -415,11 +436,13 @@ All seven packages ship `darwin-arm64`, `linux-amd64`, `linux-arm64` and `window
   `zcash_wallet_core_module`, approval is the wallet password, and no signer-manager signer can sign
   Zcash (§4).
 - **[Platform](platform.md):** `tor_module` carries the wallet's and node module's Tor traffic over
-  IPC, and `tor_ui` provides the `tor.manage` intent the wallet app uses. The access policy is a
-  Basecamp setting (§4).
+  IPC, and `tor_ui` provides the `tor.manage` intent the wallet app's backend asks for through
+  `intents_module`. `tor_ui` 0.2.1 answers it only there, from its backend `tor_ui_backend`
+  ([tor_ui README L54-L57][tui-readme-intents]). `intents_module` and the access policy are
+  Basecamp's (§4).
 - **[Bitcoin wallet](bitcoin-wallet.md):** built to the same layout (core, backend, node module over
   Tor, in-process node, UI, CLI) and the Node sheet shares its wording
-  ([QML L157-163][ui-qml-toruse]), but the Bitcoin core signs through `signer_manager_module`.
+  ([QML L185-191][ui-qml-toruse]), but the Bitcoin core signs through `signer_manager_module`.
 - **[Monero wallet](monero-wallet.md):** the closest relative; both keep keys in their own core and
   neither uses the signer manager. Differences at the pinned versions: the Zcash core admits only its
   backend (the Monero core has no caller check), the Zcash `configure` needs the custodian role, and
@@ -436,18 +459,26 @@ a JSON string; in an untyped client a JSON document arrives encoded inside a JSO
 that `caller_identity()` shows you as a module, or `prepare_send` is refused.
 
 **Requesting a payment (recommended).**
-1. From your `ui_qml`, make sure a wallet is open: `logos.request("zcash.wallet.unlock", {wallet:
-   "<name from list_wallets()>"}, cb)`. The app opens its password sheet and answers `ok` only when
-   that wallet ends up open; otherwise you get `another wallet is already open`, `a different wallet
-   was opened`, `superseded`, `cancelled` or the open error ([QML L40-57, L361-373][ui-qml-intents]).
-   Declare `"uses": [{"intent": "zcash.wallet.unlock"}]`.
+1. Make sure a wallet is open: from your core module, or your app's backend, ask `intents_module`
+   for `zcash.wallet.unlock` with `{"wallet": "<name from list_wallets()>"}` (`request`, then
+   `result` or the `settled` event; see [platform.md](platform.md)), and declare
+   `"uses": [{"intent": "zcash.wallet.unlock"}]`. Since 0.2.1 the wallet app answers only through
+   `intents_module`: a view's `logos.request` on Basecamp's QML intent path gets no answer and times
+   out ([UI README L90-L113][ui-readme-intents]). With that wallet open it answers `ok` at once, and
+   with another open, `failed`. Otherwise it shows its password sheet and answers `ok` once the open
+   sent for it opens that wallet; `failed` if the open fails or opens another; `cancelled` if the
+   person closes the sheet, a newer unlock replaces it or the app closes; `bad_request` if no wallet
+   is named ([unlock_book.cpp L3-L58][ui-unlock-book]). A request still on screen when
+   `intents_module` gives up on it (10 minutes) is dropped unanswered. Read from the source, not
+   run.
 2. From your core module, `prepare_send('{"recipients":[{"address":"...","amount":<zat>,"memo":"..."}]}')`.
 3. The wallet app adopts any send another module requests while none is on screen, opens its review
    with `Requested by <your module name>`, and the user approves with the password
-   ([UI backend L238-245][ui-cpp-adopt], [QML L296-300, L2733-2738][ui-qml-review]). If the app is
-   not loaded, it picks the open send up when it loads ([L578-586][ui-cpp-recover]); the preview
-   still expires 120 s after it was built. `zcash.accounts.manage` (handoff) brings the app up; that
-   it then shows the review is inferred from the code, not tested.
+   ([UI backend L295-302][ui-cpp-adopt], [QML L323-327, L2838-2844][ui-qml-review]). If the app is
+   not loaded, it picks the open send up when it loads ([L725-733][ui-cpp-recover]); the preview
+   still expires 120 s after it was built. Asking `zcash.accounts.manage` (handoff) through
+   `intents_module` brings the app up; that it then shows the review is inferred from the code, not
+   tested.
 4. Follow `send_status_changed` or poll `send_status`. Treat `unknown` as possibly broadcast, never
    retry automatically, and expect "send sN is still open" while the user is mid-send.
 
@@ -482,12 +513,24 @@ closes the current one without asking; watch `wallet_state_changed` and check `n
 
 ## 11. Known gaps and gotchas
 
-- **Not installable on Basecamp 0.4.2 yet.** All seven packages are unsigned 0.2.0 releases, and so is
-  `tor_module` 0.2.0, which the node and core modules require. 0.4.2 installs a package under a Logos
-  name only if Logos signed it, so none of them installs there; on 0.4.1 they install after the
-  unsigned warning. On 2026-12-10 the catalog queued signed 0.2.1 releases of all seven and of
-  `tor_module`/`tor_ui` ([#169](https://github.com/logos-co/logos-modules-release/pull/169)); they are not in the 2026-12-11 index. Read from the
-  index and source, **not run**; see [platform.md](platform.md).
+- **Installs on Basecamp 0.4.2 since the 2026-12-15 index.** 0.4.2 installs a package under a Logos
+  name only if a Logos key signed it, dependencies included
+  ([#643](https://github.com/logos-co/logos-basecamp/pull/643),
+  [installer-common#23](https://github.com/logos-co/basecamp-installer-common/pull/23)). Until
+  2026-12-14 all seven were unsigned 0.2.0 releases, and so was `tor_module` 0.2.0, so none
+  installed there. The 0.2.1 releases of all seven, and `tor_module`/`tor_ui` 0.2.1, are signed with
+  Logos's current key, and every range resolves to them, so each of the seven and everything it
+  needs installs on 0.4.2. Read from the index and source, **not run**; see [platform.md](platform.md).
+  Neither app calls `Qt.openUrlExternally` or loads native code through a qmldir (the wallet's only
+  `qmldir` lists QML files), so 0.4.2's other app limits change nothing here.
+- **Upgrade the apps together.** The wallet app 0.2.1 needs backend 0.2.1: 0.2.0 admits only the
+  view, so it refuses the app's backend as `not authorized` ([UI README L3-L7][ui-readme-top]). Its
+  asks go only through `intents_module`, so Zebra node and Tor apps that answer only on Basecamp's
+  QML path (`zebrad_ui` 0.2.0, `tor_ui` 0.2.0) don't answer it ([UI README L115-L124][ui-readme-asks]).
+  `zebrad_ui` 0.2.1 answers `zcash.node.configure` only from its backend, so the wallet app 0.2.0,
+  which asks from its view, gets no answer ([zebrad_ui README L58-L62][zui-readme-intents]). An app
+  that asks for `zcash.wallet.unlock` from its view gets no answer either (§10). Read from the
+  source, not run.
 - **Default routing downloads blocks directly** (`identifying`), despite "sync over Tor" in the core's
   description (§6).
 - **`zebrad_module` is ungated**: any module can stop the node, move its data directory or expose an
@@ -520,110 +563,116 @@ closes the current one without asking; watch `wallet_state_changed` and check `n
   [zcash_wallet_cli](../modules/zcash_wallet_cli/README.md).
 - READMEs at the pinned commits: [core][c-readme], [backend][be-readme], [node module][n-readme],
   [zebrad_module][zd-readme], [zebrad_ui][zui-readme], [wallet UI][ui-readme], [CLI][cli-readme].
-- [Basecamp 0.4.0 README, access policy][bc-policy].
+- [Basecamp 0.4.2 README, access policy][bc-policy].
 
-[core]: https://github.com/logos-co/logos-zcash-wallet-core-module/tree/75d8218d3d7778992bcd54eae42cef0961f55b98
-[be]: https://github.com/logos-co/logos-zcash-wallet-backend/tree/d49db93bf6c9379e0cad0b067e8dea930e621519
-[node]: https://github.com/logos-co/logos-zcash-node-module/tree/0e0d6b7c27177efc557944f222d800b954652565
-[zd]: https://github.com/logos-co/logos-zebrad-module/tree/ab43ad345ea9d89ceb08750f46621389262eb508
-[zui]: https://github.com/logos-co/logos-zebrad-ui/tree/3b4f4e948b17065bd6576726cb71a18061e906e2
-[ui]: https://github.com/logos-co/logos-zcash-wallet-ui/tree/908ba4ca75340105c19906836aca126e81fc3c9e
-[cli]: https://github.com/logos-co/logos-zcash-wallet-cli/tree/c211533df4eefc812caf4d534399566f9bc6d12c
+[core]: https://github.com/logos-co/logos-zcash-wallet-core-module/tree/b2a0b137425e9f92a75dd6f57b173e819df56cc9
+[be]: https://github.com/logos-co/logos-zcash-wallet-backend/tree/8656e94bd42beed2f84ad8e8edd5ff339cee22cb
+[node]: https://github.com/logos-co/logos-zcash-node-module/tree/150c42450eece877a37946f5b58c91fa026ed86c
+[zd]: https://github.com/logos-co/logos-zebrad-module/tree/adc9bce832ae11f958fe6dae14357ce3f734a363
+[zui]: https://github.com/logos-co/logos-zebrad-ui/tree/2159912f0efb40aabf17051170fe8db5ddc6711a
+[ui]: https://github.com/logos-co/logos-zcash-wallet-ui/tree/2db2e938ef15832c71dc2631813b87bac076d080
+[cli]: https://github.com/logos-co/logos-zcash-wallet-cli/tree/07e59da2267ceb96b973464f4fcabe7c65d7b8c0
 [zebra-nix]: https://github.com/logos-co/logos-zebra-nix/tree/fce53354081bf026dbab0f300a61a9719014b6c1
 [zd-8]: https://github.com/logos-co/logos-zebrad-module/commit/0f18649616772cb1bddf13f2be147b1bdf6b9705
 [zd-open]: https://github.com/logos-co/logos-zebrad-module/commit/ab43ad345ea9d89ceb08750f46621389262eb508
 [bc-policy]: https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/README.md#L439-L452
 
-[c-readme]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/README.md
-[c-readme-top]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/README.md#L3-L20
-[c-readme-sync]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/README.md#L21-L60
-[c-readme-grid]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/README.md#L32-L42
-[c-readme-crosscheck]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/README.md#L43-L46
-[c-readme-restore]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/README.md#L61-L63
-[c-meta]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/metadata.json#L12-L21
-[c-gate]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/gate.rs#L1-L48
-[c-glue-gate]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/glue.rs#L91-L110
-[c-glue-tor]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/glue.rs#L224-L291
-[c-glue-zebrad]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/glue.rs#L293-L329
-[c-keys]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/keys.rs#L1-L81
-[c-keys-phrase]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/keys.rs#L35-L58
-[c-storage]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/storage.rs#L17-L29
-[c-wallet-files]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/wallet.rs#L32-L36
-[c-jobs]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/jobs.rs#L84-L86
-[c-engine-config]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/engine.rs#L67-L114
-[c-engine-split]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/engine.rs#L116-L150
-[c-engine-create]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/engine.rs#L432-L457
-[c-engine-open]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/engine.rs#L464-L510
-[c-engine-sign]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/engine.rs#L559-L618
-[c-engine-addresses]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/engine.rs#L661-L835
-[c-engine-reveal]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/engine.rs#L729-L748
-[c-engine-balances]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/engine.rs#L773-L818
-[c-engine-spaced]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/engine.rs#L572-L588
-[c-engine-signcmd]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/engine.rs#L979-L986
-[c-send-head]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/send.rs#L1-L2
-[c-send-expiry]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/send.rs#L34-L38
-[c-send-shield]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/send.rs#L115-L161
-[c-send-propose]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/send.rs#L247-L273
-[c-send-preview]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/send.rs#L275-L324
-[c-send-params]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/send.rs#L326-L338
-[c-send-sign]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/send.rs#L340-L382
-[c-migration]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/migration.rs#L112-L140
-[c-history]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/history.rs#L143-L164
-[c-checkpoints]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/checkpoints.rs#L66-L75
-[c-grid]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/sync/cache.rs#L16-L21
-[c-enhance]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/sync/enhance.rs#L1-L38
-[c-progress]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/sync/driver.rs#L99-L119
-[c-connect]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/net/client.rs#L170-L234
+[c-readme]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/README.md
+[c-readme-top]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/README.md#L3-L20
+[c-readme-sync]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/README.md#L21-L60
+[c-readme-grid]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/README.md#L32-L42
+[c-readme-crosscheck]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/README.md#L43-L46
+[c-readme-restore]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/README.md#L61-L63
+[c-meta]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/metadata.json#L12-L21
+[c-gate]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/gate.rs#L1-L48
+[c-glue-gate]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/glue.rs#L91-L110
+[c-glue-tor]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/glue.rs#L224-L291
+[c-glue-zebrad]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/glue.rs#L293-L329
+[c-keys]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/keys.rs#L1-L81
+[c-keys-phrase]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/keys.rs#L35-L58
+[c-storage]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/storage.rs#L17-L29
+[c-wallet-files]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/wallet.rs#L32-L36
+[c-jobs]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/jobs.rs#L84-L86
+[c-engine-config]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/engine.rs#L67-L114
+[c-engine-split]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/engine.rs#L116-L150
+[c-engine-create]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/engine.rs#L432-L457
+[c-engine-open]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/engine.rs#L464-L510
+[c-engine-sign]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/engine.rs#L559-L618
+[c-engine-addresses]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/engine.rs#L661-L835
+[c-engine-reveal]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/engine.rs#L729-L748
+[c-engine-balances]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/engine.rs#L773-L818
+[c-engine-spaced]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/engine.rs#L572-L588
+[c-engine-signcmd]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/engine.rs#L979-L986
+[c-send-head]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/send.rs#L1-L2
+[c-send-expiry]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/send.rs#L34-L38
+[c-send-shield]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/send.rs#L115-L161
+[c-send-propose]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/send.rs#L247-L273
+[c-send-preview]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/send.rs#L275-L324
+[c-send-params]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/send.rs#L326-L338
+[c-send-sign]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/send.rs#L340-L382
+[c-migration]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/migration.rs#L112-L140
+[c-history]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/history.rs#L143-L164
+[c-checkpoints]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/checkpoints.rs#L66-L75
+[c-grid]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/sync/cache.rs#L16-L21
+[c-enhance]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/sync/enhance.rs#L1-L38
+[c-progress]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/sync/driver.rs#L99-L119
+[c-connect]: https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/net/client.rs#L170-L234
 
-[be-readme]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/README.md
-[be-readme-roles]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/README.md#L7-L26
-[be-readme-sends]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/README.md#L28-L41
-[be-gate-caller]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/gate.rs#L17-L180
-[be-gate-roles]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/gate.rs#L91-L117
-[be-gate-lists]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/gate.rs#L128-L180
-[be-glue-head]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/glue.rs#L1-L5
-[be-glue-trait]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/glue.rs#L20-L125
-[be-glue-default]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/glue.rs#L159-L169
-[be-glue-routes]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/glue.rs#L213-L273
-[be-glue-reactor]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/glue.rs#L289-L516
-[be-glue-settle]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/glue.rs#L352-L383
-[be-glue-configure]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/glue.rs#L519-L537
-[be-glue-send]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/glue.rs#L772-L849
-[be-glue-migration]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/glue.rs#L862-L880
-[be-model-jobs]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/model.rs#L28-L80
-[be-model-local]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/model.rs#L132-L133
-[be-model-routes]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/model.rs#L138-L155
+[be-readme]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/README.md
+[be-readme-roles]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/README.md#L7-L33
+[be-readme-sends]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/README.md#L35-L48
+[be-gate-caller]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/gate.rs#L22-L212
+[be-gate-roles]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/gate.rs#L96-L149
+[be-gate-lists]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/gate.rs#L160-L212
+[be-glue-head]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs#L1-L5
+[be-glue-trait]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs#L20-L125
+[be-glue-default]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs#L159-L169
+[be-glue-routes]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs#L213-L273
+[be-glue-reactor]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs#L289-L516
+[be-glue-settle]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs#L352-L383
+[be-glue-configure]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs#L519-L537
+[be-glue-send]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs#L772-L849
+[be-glue-migration]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs#L862-L880
+[be-model-jobs]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/model.rs#L28-L80
+[be-model-local]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/model.rs#L132-L133
+[be-model-routes]: https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/model.rs#L138-L155
 
-[n-readme]: https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/README.md
-[n-readme-top]: https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/README.md#L3-L11
-[n-readme-presets]: https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/README.md#L13-L27
-[n-readme-toruse]: https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/README.md#L29-L55
-[n-readme-source]: https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/README.md#L57-L85
-[n-readme-tor]: https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/README.md#L110-L130
-[n-meta]: https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/metadata.json#L12-L17
-[n-gate]: https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/rust-lib/src/gate.rs#L1-L56
-[n-glue-gates]: https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/rust-lib/src/glue.rs#L109-L172
-[n-servers]: https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/rust-lib/src/servers.rs#L84-L103
-[n-route-table]: https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/rust-lib/src/node.rs#L261-L297
-[n-store-toruse]: https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/rust-lib/src/store.rs#L257-L266
+[n-readme]: https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/README.md
+[n-readme-top]: https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/README.md#L3-L11
+[n-readme-presets]: https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/README.md#L13-L27
+[n-readme-toruse]: https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/README.md#L29-L55
+[n-readme-source]: https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/README.md#L57-L85
+[n-readme-tor]: https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/README.md#L110-L130
+[n-meta]: https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/metadata.json#L12-L17
+[n-gate]: https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/rust-lib/src/gate.rs#L1-L56
+[n-glue-gates]: https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/rust-lib/src/glue.rs#L109-L172
+[n-servers]: https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/rust-lib/src/servers.rs#L84-L103
+[n-route-table]: https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/rust-lib/src/node.rs#L261-L297
+[n-store-toruse]: https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/rust-lib/src/store.rs#L257-L266
 
-[zd-readme]: https://github.com/logos-co/logos-zebrad-module/blob/ab43ad345ea9d89ceb08750f46621389262eb508/README.md
-[zd-readme-top]: https://github.com/logos-co/logos-zebrad-module/blob/ab43ad345ea9d89ceb08750f46621389262eb508/README.md#L3-L6
-[zd-readme-platforms]: https://github.com/logos-co/logos-zebrad-module/blob/ab43ad345ea9d89ceb08750f46621389262eb508/README.md#L8-L10
-[zd-readme-calls]: https://github.com/logos-co/logos-zebrad-module/blob/ab43ad345ea9d89ceb08750f46621389262eb508/README.md#L45-L71
-[zd-readme-ipc]: https://github.com/logos-co/logos-zebrad-module/blob/ab43ad345ea9d89ceb08750f46621389262eb508/README.md#L104-L115
-[zd-readme-expose]: https://github.com/logos-co/logos-zebrad-module/blob/ab43ad345ea9d89ceb08750f46621389262eb508/README.md#L117-L128
-[zd-configure]: https://github.com/logos-co/logos-zebrad-module/blob/ab43ad345ea9d89ceb08750f46621389262eb508/src/zebrad_module_impl.cpp#L231-L260
-[zui-readme]: https://github.com/logos-co/logos-zebrad-ui/blob/3b4f4e948b17065bd6576726cb71a18061e906e2/README.md#L13-L35
+[zd-readme]: https://github.com/logos-co/logos-zebrad-module/blob/adc9bce832ae11f958fe6dae14357ce3f734a363/README.md
+[zd-readme-top]: https://github.com/logos-co/logos-zebrad-module/blob/adc9bce832ae11f958fe6dae14357ce3f734a363/README.md#L3-L6
+[zd-readme-platforms]: https://github.com/logos-co/logos-zebrad-module/blob/adc9bce832ae11f958fe6dae14357ce3f734a363/README.md#L8-L10
+[zd-readme-calls]: https://github.com/logos-co/logos-zebrad-module/blob/adc9bce832ae11f958fe6dae14357ce3f734a363/README.md#L45-L71
+[zd-readme-ipc]: https://github.com/logos-co/logos-zebrad-module/blob/adc9bce832ae11f958fe6dae14357ce3f734a363/README.md#L113-L115
+[zd-readme-expose]: https://github.com/logos-co/logos-zebrad-module/blob/adc9bce832ae11f958fe6dae14357ce3f734a363/README.md#L117-L128
+[zd-configure]: https://github.com/logos-co/logos-zebrad-module/blob/adc9bce832ae11f958fe6dae14357ce3f734a363/src/zebrad_module_impl.cpp#L231-L260
+[zui-readme]: https://github.com/logos-co/logos-zebrad-ui/blob/2159912f0efb40aabf17051170fe8db5ddc6711a/README.md#L13-L26
+[zui-readme-intents]: https://github.com/logos-co/logos-zebrad-ui/blob/2159912f0efb40aabf17051170fe8db5ddc6711a/README.md#L58-L62
 
-[ui-readme]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/908ba4ca75340105c19906836aca126e81fc3c9e/README.md
-[ui-readme-home]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/908ba4ca75340105c19906836aca126e81fc3c9e/README.md#L23-L28
-[ui-readme-node]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/908ba4ca75340105c19906836aca126e81fc3c9e/README.md#L31-L39
-[ui-rep]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/908ba4ca75340105c19906836aca126e81fc3c9e/src/zcash_wallet_ui.rep#L1-L2
-[ui-qml-intents]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/908ba4ca75340105c19906836aca126e81fc3c9e/qml/ZcashWalletView.qml#L40-L57
-[ui-qml-toruse]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/908ba4ca75340105c19906836aca126e81fc3c9e/qml/ZcashWalletView.qml#L157-L186
-[ui-qml-review]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/908ba4ca75340105c19906836aca126e81fc3c9e/qml/ZcashWalletView.qml#L2733-L2738
-[ui-cpp-adopt]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/908ba4ca75340105c19906836aca126e81fc3c9e/src/zcash_wallet_ui_backend.cpp#L238-L245
-[ui-cpp-recover]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/908ba4ca75340105c19906836aca126e81fc3c9e/src/zcash_wallet_ui_backend.cpp#L578-L586
+[ui-readme]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/README.md
+[ui-readme-top]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/README.md#L3-L7
+[ui-readme-home]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/README.md#L26-L31
+[ui-readme-node]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/README.md#L34-L42
+[ui-rep]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/src/zcash_wallet_ui.rep#L1-L2
+[ui-readme-intents]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/README.md#L90-L113
+[ui-readme-asks]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/README.md#L115-L124
+[ui-unlock-book]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/src/unlock_book.cpp#L3-L58
+[ui-qml-toruse]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/qml/ZcashWalletView.qml#L185-L214
+[ui-qml-review]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/qml/ZcashWalletView.qml#L2838-L2844
+[ui-cpp-adopt]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/src/zcash_wallet_ui_backend.cpp#L295-L302
+[ui-cpp-recover]: https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/src/zcash_wallet_ui_backend.cpp#L725-L733
 
-[cli-readme]: https://github.com/logos-co/logos-zcash-wallet-cli/blob/c211533df4eefc812caf4d534399566f9bc6d12c/README.md#L6-L17
+[tui-readme-intents]: https://github.com/logos-co/logos-tor-ui/blob/16201030318ded491e2a1810103bcdaa1e65ae56/README.md#L54-L57
+
+[cli-readme]: https://github.com/logos-co/logos-zcash-wallet-cli/blob/07e59da2267ceb96b973464f4fcabe7c65d7b8c0/README.md#L6-L17

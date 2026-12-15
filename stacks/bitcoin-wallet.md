@@ -1,20 +1,21 @@
 # Bitcoin wallet stack
 
-**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11), catalog index 2026-12-11T18:27Z; bitcoin_node_module 0.2.1 (`536d205`), bitcoin_wallet_backend 0.2.1 (`7de31b9`), bitcoin_wallet_cli 0.2.1 (`6c00ae1`), bitcoin_wallet_core_module 0.2.1 (`d881553`), bitcoin_wallet_ui 0.2.1 (`58d51e9`), bitcoind_module 0.2.2 (`b791c5b`), bitcoind_ui 0.2.1 (`6d45080`).
+**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11), catalog index 2026-12-15T00:46Z; bitcoin_node_module 0.2.1 (`536d205`), bitcoin_wallet_backend 0.2.1 (`7de31b9`), bitcoin_wallet_cli 0.2.1 (`6c00ae1`), bitcoin_wallet_core_module 0.2.1 (`d881553`), bitcoin_wallet_ui 0.2.1 (`58d51e9`), bitcoind_module 0.2.2 (`b791c5b`), bitcoind_ui 0.2.1 (`6d45080`).
 
 Seven catalog packages, none bundled in Basecamp 0.4.2, all first published to the default catalog
-on 2026-11-28 (no 0.1.x was ever published) and re-released signed on 2026-12-11. On Basecamp
-0.4.2 only `bitcoind_module` and `bitcoind_ui` can be installed from the catalog (§12). Every claim
+on 2026-11-28 (no 0.1.x was ever published) and re-released signed on 2026-12-11. Since the
+2026-12-15 index every dependency they resolve to is signed too, so Basecamp 0.4.2 can install all
+seven from the catalog (§12). Every claim
 below was read at the commits in `registry.json`, not at HEAD, and links go to the source at that
 commit.
 **unverified** or **inferred** marks anything not confirmed in code or not exercised.
 
 The stack meets three other stacks at its edge. Signing, wallet opening and every module's data
-keys go through `signer_manager_module` 0.2.1 (`152c96d`, [key-custody.md](key-custody.md)). The
+keys go through `signer_manager_module` 0.2.2 (`8ed1bd9`, [key-custody.md](key-custody.md)). The
 person creates and restores accounts in the keys app (`evm_keystore_ui`) and unlocks, allows opens
 and approves sends in the Signer app (`evm_signer_ui` 0.2.2 `56c343b`, or `evm_signer_cli`
 headless), both in [evm-wallet.md](evm-wallet.md). Network sources reach Tor through `tor_module`
-0.2.0 (`8a2ff25`, [platform.md](platform.md)). This doc describes those only at the boundary.
+0.2.1 (`9f12105`, [platform.md](platform.md)). This doc describes those only at the boundary.
 
 | catalog name | repo @ pinned commit |
 |---|---|
@@ -62,8 +63,9 @@ stack can sign.
 | `bitcoind_ui` | ui_qml, `"backend": "module"` | node manager; provides `bitcoin.node.configure` (handoff), answered only by its backend `bitcoind_ui_backend` through `intents_module` | No | `bitcoind_module ~0.2.0`; `interface_dependencies` `intents` |
 | `bitcoin_wallet_cli` | core / cdylib (Rust) | headless relay of backend methods for `logosctl`; `prompt` events for sends awaiting approval | No; never handles a password | `bitcoin_wallet_backend ~0.2.0` |
 
-Every range resolves against the catalog (`signer_manager_module` is 0.2.1, `bitcoind_module`
-0.2.2, the rest 0.2.1), though on Basecamp 0.4.2 an unsigned match blocks the install (§12). The
+Every range resolves against the catalog to a signed release (`signer_manager_module` and
+`bitcoind_module` 0.2.2, the rest, `tor_module` included, 0.2.1), so Basecamp 0.4.2 installs them
+(§12). The
 derived `.lidl` of the Rust modules prints `depends []` although `metadata.json` declares
 dependencies. Two calls are **not declared**: the core calls
 `bitcoin_node_module` (`route_table`, `report_peers`, `source_credentials`) and `bitcoind_module`
@@ -86,7 +88,7 @@ flowchart LR
   BE -->|data_key| SM
   WUI -->|"roster, wallets"| SM
   SM --> SIG["keystore_module / Keycard signers"]
-  SUI["evm_signer_ui (Signer app)<br/>approver"] -->|"approve, approve_access"| SM
+  SUI["evm_signer_ui (Signer app)<br/>its backend evm_signer_ui_backend<br/>is the approver"] -->|"approve, approve_access"| SM
   WUI -.->|"intents via intents_module: wallets.unlock, evm.signing.approve"| SUI
   WUI -.->|"intent via intents_module: evm.accounts.manage"| KUI["evm_keystore_ui (keys app)"]
   WUI -.->|"intent via intents_module: bitcoin.node.configure"| DUI["bitcoind_ui (ui_qml)"]
@@ -110,7 +112,7 @@ harvests peers.
 | Seed phrase, private keys | the signers behind `signer_manager_module`: `keystore_module` files, Keycard devices | no module in this stack |
 | Signing password, device PIN | typed in the Signer app | no module in this stack ([UI README L297-L303][u-readme-secrets]) |
 | Account descriptors and xpub | the core's memory while the wallet is open; on disk only inside the encrypted database (a `strings` scan of the files finds none, [core README L977-L992][c-readme-spike4]) | the backend through the core's `descriptors()`; custodians through the backend's `descriptors()` (a call result, never an event). They reveal the wallet's whole history |
-| Wallet database key | the core's memory; derived by the signer manager as `HKDF(seed key, module ‖ scope ‖ generation)` with scope `wallet/<roster key>` | only the core: `data_key` answers the caller's own keys ([core README L28-L35][c-readme-storage], [signer manager specs L224-L262][sm-specs-wallets]) |
+| Wallet database key | the core's memory; derived by the signer manager as `HKDF(seed key, module ‖ scope ‖ generation)` with scope `wallet/<roster key>` | only the core: `data_key` answers the caller's own keys ([core README L28-L35][c-readme-storage], [signer manager specs L227-L265][sm-specs-wallets]) |
 | Backend's sealed files (`wallets.sealed.json`, `sends.sealed.json`) | keys from `data_key` scopes `wallets` and `sends` | only the backend ([backend README L138-L164][b-readme-data]) |
 | Remote node RPC username and password | `bitcoin_sources.json`, owner-only | only the core (`source_credentials`); `get_sources` says `hasCredentials` ([node README L46-L48][n-readme-sources]) |
 | Core RPC cookie | `.cookie` in the network's data directory, owner-only, only while `exposeRpc` is on | any program running as the user ([bitcoind README L270-L285][d-readme-expose]) |
@@ -136,7 +138,7 @@ host anchor (`logosctl`) unless a test-only `callers.json` sets `allowHost`; ung
   locked) and allow the open; only then does the core get descriptors and its database key.
 - **Every signature.** `sign_and_broadcast` sends `request_approval` with one `psbt` leg; the
   manager reads the PSBT itself, the person approves with a password or on a device, and the manager
-  verifies every signature before the core can collect it ([signer manager specs L17-L49][sm-specs-flow]).
+  verifies every signature before the core can collect it ([signer manager specs L17-L50][sm-specs-flow]).
 
 **Core gate** ([gate.rs L1-L49][c-gate], [engine.rs L57-L59][c-backend-only], [glue.rs L113-L235][c-glue-gate]):
 
@@ -191,7 +193,7 @@ with fixed purposes ("Bitcoin send", "Raise the fee of a Bitcoin send") and a fi
 PSBT (recipients, change, fee), but **not which module asked the backend for the send**; the backend
 keeps that as `requester` in `send_status`. From reading, not exercised: if a person ever grants a
 signing unlock "without asking" that covers `bitcoin_wallet_core_module`, every module that can call
-`request_send` gets its sends signed unseen ([signer manager specs L345-L359][sm-specs-terms]).
+`request_send` gets its sends signed unseen ([signer manager specs L348-L362][sm-specs-terms]).
 
 **What a co-loaded module can do today** (default policy):
 - Through the backend: request sends and fee bumps (each needs the person); hold the wallet's one
@@ -208,7 +210,7 @@ signing unlock "without asking" that covers `bitcoin_wallet_core_module`, every 
   `privateSends: false`, `proxy`, `addNodes` or `dataDir` for the next start; broadcast any
   transaction with `rpc("sendrawtransaction")`.
 - Through the signer manager: its `configure` is ungated for now, so a module can name itself
-  approver ([signer manager specs L88-L90][sm-specs-configure]); see [key-custody.md](key-custody.md)
+  approver ([signer manager specs L92-L94][sm-specs-configure]); see [key-custody.md](key-custody.md)
   for what that does and does not let it do.
 - It **cannot** sign or move coins without a person approving, read the database key or any private
   key, change sources through the node module, or read RPC credentials.
@@ -405,8 +407,8 @@ methods take and return `tstr`, so a JSON document arrives double-encoded. Check
 **metadata.json.** `"dependencies": [{"name": "bitcoin_wallet_backend", "version": "~0.2.0"}]`
 pulls the core, the node module, `signer_manager_module`, `keystore_module` and `tor_module`. It
 does **not** pull `bitcoin_wallet_ui` (whose backend is the default custodian), the Signer app or
-the keys app: without the Signer app nobody can allow an open or approve a send. On Basecamp 0.4.2
-this dependency cannot be installed from the catalog yet (§12). See
+the keys app: without the Signer app nobody can allow an open or approve a send. Since the
+2026-12-15 index Basecamp 0.4.2 installs this dependency from the catalog (§12). See
 [guides/calling-official-modules.md](../guides/calling-official-modules.md) and
 [guides/compatibility.md](../guides/compatibility.md).
 
@@ -448,7 +450,7 @@ and MuSig2 adaptor signatures and drives its own Bitcoin Core, per [gaps.md](../
   such as `bitcoind_module.rpc("getrawtransaction", …)` when the node in Logos runs (**inferred**).
 - **Have the wallet's keys sign a PSBT you built: only plain spends.** Any named module may call
   `signer_manager_module.request_approval` with `{ group, xpub?, purpose, legs: [{ kind: "psbt", network, psbt }] }`,
-  exactly one PSBT leg ([specs L191-L222][sm-specs-psbt]). The manager refuses before showing it:
+  exactly one PSBT leg ([specs L194-L225][sm-specs-psbt]). The manager refuses before showing it:
   inputs this account can't sign, script paths, redeem or witness scripts, already-signed inputs,
   sighashes other than ALL (DEFAULT for taproot), and native segwit inputs without their previous
   transaction ([psbt.rs L232-L287][sm-psbt]). It returns the PSBT with signatures it has verified.
@@ -482,27 +484,35 @@ backend as a core module, ask for or answer intents only through `intents_module
 phone's width; they build with logos-module-builder 0.4.0 (`c1572d8`), the other five with
 `76f0a7e`.
 
+On 2026-12-14 the modules at the stack's edge followed, signed (index 2026-12-15):
+`signer_manager_module` 0.2.2, whose default approver and custodian are now the Signer and keys
+apps' backends, and `tor_module` and `tor_ui` 0.2.1, which admit and run the Tor app's backend
+`tor_ui_backend`. None of the seven changed.
+
 ## 12. Known gaps and gotchas
 
-- **Basecamp 0.4.2 installs only `bitcoind_module` and `bitcoind_ui` from the catalog.** 0.4.2
+- **Basecamp 0.4.2 installs the whole stack from the catalog since the 2026-12-15 index.** 0.4.2
   installs a package under a Logos name only if Logos signed it, dependencies included
   ([#643](https://github.com/logos-co/logos-basecamp/pull/643),
-  [installer-common#23](https://github.com/logos-co/basecamp-installer-common/pull/23)). All seven
-  releases are signed, but `bitcoin_node_module` needs `tor_module ~0.2.0` and the core needs
-  `signer_manager_module ~0.2.0`, whose only releases (`tor_module` 0.2.0, `signer_manager_module`
-  0.2.1) are unsigned; so the backend, the CLI and the wallet app cannot be installed either. The
-  Signer app 0.2.2 and the keys app 0.2.1 need `signer_manager_module ~0.2.2`, which the catalog
-  doesn't have. Until those are re-released signed, 0.4.2 installs the wallet only as a developer
-  build (`nix run .#bin-bundle-dir-dev-portable` at tag 0.4.2, with its own data folder), which
-  installs such packages whoever signed them. `bitcoind_module` installed without `tor_module`
-  starts with private broadcast `unavailable`, so `rpc("sendrawtransaction")` goes out the ordinary
-  way (**inferred**). Read from the index and source, not run. Neither app calls
-  `Qt.openUrlExternally` or loads native code through a qmldir, so 0.4.2's other app limits change
-  nothing here.
+  [installer-common#23](https://github.com/logos-co/basecamp-installer-common/pull/23)). On the
+  2026-12-11 index only `bitcoind_module` and `bitcoind_ui` passed: `tor_module` 0.2.0 and
+  `signer_manager_module` 0.2.1 were unsigned, and the Signer app 0.2.2 and the keys app 0.2.1
+  needed a `signer_manager_module ~0.2.2` the catalog didn't have. `tor_module` 0.2.1 and
+  `signer_manager_module` 0.2.2 are now published and signed, so every range here, and the Signer
+  and keys apps' and `tor_ui` 0.2.1's, resolves to a signed release. `bitcoind_module` lists
+  `tor_module` only as optional; installed without it, it starts with private broadcast
+  `unavailable`, so `rpc("sendrawtransaction")` goes out the ordinary way (**inferred**). Read from
+  the index and source, not run. Neither app calls `Qt.openUrlExternally` or loads native code
+  through a qmldir, so 0.4.2's other app limits change nothing here.
 - **Upgrade the apps together.** The wallet app 0.2.1 needs backend 0.2.1, and its asks go only
-  through `intents_module`: providers that still answer only on Basecamp's QML intent path, such
-  as the Signer app 0.2.1 and `tor_ui` 0.2.0 (the catalog's only Tor app), don't answer it
-  ([UI README L355-L366][u-readme-intents]). `bitcoind_ui` 0.2.1 answers `bitcoin.node.configure`
+  through `intents_module`, so only providers that answer there answer it: the Signer app 0.2.2
+  and `tor_ui` 0.2.1 (the catalog's only Tor app), each from its backend. The Signer app 0.2.1 and
+  `tor_ui` 0.2.0 answer only on Basecamp's QML intent path and don't answer it
+  ([UI README L355-L366][u-readme-intents], [tor_ui README L54-L57][tu-readme-intents]). Those
+  backends need the matching modules: `signer_manager_module` 0.2.2 is the first whose default
+  approver is `evm_signer_ui_backend` ([gate.rs L4-L11][sm-gate-defaults]), and `tor_module` 0.2.1
+  the first to admit `tor_ui_backend` to its management calls ([gate.rs L6-L8][tm-gate-app]);
+  `tor_ui` 0.2.1 depends on `tor_module ~0.2.1`. `bitcoind_ui` 0.2.1 answers `bitcoin.node.configure`
   only from its backend, so an app asking from its view gets no answer
   ([bitcoind_ui README L87-L91][du-readme-intents]).
 - **The person, not the role gate, is the boundary.** The core's `open_wallet`, `close_wallet`
@@ -593,11 +603,14 @@ phone's width; they build with logos-module-builder 0.4.0 (`c1572d8`), the other
 [u-be-unlock]: https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/src/bitcoin_wallet_ui_backend.cpp#L1280-L1283
 [u-be-approve]: https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/src/bitcoin_wallet_ui_backend.cpp#L1290-L1293
 [l-glue-open]: https://github.com/logos-co/logos-bitcoin-wallet-cli/blob/6c00ae174f09585b5b2994e6d405abc1cad83581/rust-lib/src/glue.rs#L280-L300
-[sm-specs-flow]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L17-L49
-[sm-specs-configure]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L71-L90
-[sm-specs-psbt]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L191-L222
-[sm-specs-wallets]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L224-L262
-[sm-specs-terms]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L345-L359
-[sm-psbt]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/psbt.rs#L232-L287
+[sm-specs-flow]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L17-L50
+[sm-specs-configure]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L72-L94
+[sm-specs-psbt]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L194-L225
+[sm-specs-wallets]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L227-L265
+[sm-specs-terms]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L348-L362
+[sm-psbt]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/psbt.rs#L232-L287
+[sm-gate-defaults]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/gate.rs#L4-L11
+[tm-gate-app]: https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/gate.rs#L6-L8
+[tu-readme-intents]: https://github.com/logos-co/logos-tor-ui/blob/16201030318ded491e2a1810103bcdaa1e65ae56/README.md#L54-L57
 [su-autoack]: https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/src/evm_signer_ui_backend.cpp#L284-L522
 [bc-policy]: https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/README.md#L439-L482

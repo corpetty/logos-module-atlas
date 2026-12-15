@@ -1,14 +1,15 @@
 # EVM wallet stack
 
-**Pinned at:** Basecamp 0.4.2 (`12e3506`); beacon_api_module 0.2.1 (`5914fdb`), eth_rpc_module 0.2.1 (`46ff432`), eth_rpc_ui 0.2.1 (`97cf673`), eth_wallet_backend 0.2.1 (`cdc1f2f`), eth_wallet_ui 0.2.1 (`f2c22af`), evm_assets_module 0.2.1 (`ff48baf`), evm_keystore_cli 0.2.1 (`992547e`), evm_keystore_ui 0.2.1 (`55148fa`), evm_signer_cli 0.2.2 (`ade6b0d`), evm_signer_ui 0.2.2 (`56c343b`), fee_module 0.2.1 (`f45862f`), keystore_module 0.2.2 (`9b92401`), token_list_module 0.2.1 (`c73dce5`), token_list_ui 0.2.0 (`33d9563`), tx_sender_module 0.2.1 (`37629bb`), uniswap_backend 0.2.0 (`d1cc6d1`), uniswap_module 0.2.1 (`e7f9389`), uniswap_ui 0.2.0 (`65f2518`), verified_proxy_module 0.2.1 (`3c4dd15`), verified_proxy_ui 0.2.0 (`552125d`); from the key-custody stack, signer_manager_module 0.2.1 (`152c96d`).
+**Pinned at:** Basecamp 0.4.2 (`12e3506`); beacon_api_module 0.2.1 (`5914fdb`), eth_rpc_module 0.2.1 (`46ff432`), eth_rpc_ui 0.2.1 (`97cf673`), eth_wallet_backend 0.2.1 (`cdc1f2f`), eth_wallet_ui 0.2.1 (`f2c22af`), evm_assets_module 0.2.1 (`ff48baf`), evm_keystore_cli 0.2.1 (`992547e`), evm_keystore_ui 0.2.1 (`55148fa`), evm_signer_cli 0.2.2 (`ade6b0d`), evm_signer_ui 0.2.2 (`56c343b`), fee_module 0.2.1 (`f45862f`), keystore_module 0.2.2 (`9b92401`), token_list_module 0.2.1 (`c73dce5`), token_list_ui 0.2.1 (`32c9787`), tx_sender_module 0.2.1 (`37629bb`), uniswap_backend 0.2.1 (`5e47c11`), uniswap_module 0.2.1 (`e7f9389`), uniswap_ui 0.2.1 (`bc21c55`), verified_proxy_module 0.2.2 (`f8afe0b`), verified_proxy_ui 0.2.1 (`351a20f`); from the key-custody stack, signer_manager_module 0.2.2 (`8ed1bd9`).
 
 The Ethereum/EVM wallet that Logos Basecamp 0.4.2 (`12e3506`, 2026-12-11) offers through its
-default catalog (`logos-co/logos-modules-release`, index 2026-12-11T18:27Z). None of these modules
+default catalog (`logos-co/logos-modules-release`, index 2026-12-15T00:46Z). None of these modules
 ships inside the app. Every one comes from the catalog: 20 packages. 15 were re-released on
-2026-12-11, signed with the new Logos key, at `0.2.1` (`keystore_module`, `evm_signer_ui` and
-`evm_signer_cli` at `0.2.2`). `token_list_ui`, `uniswap_ui`, `uniswap_backend`, `verified_proxy_ui`
-(`0.2.0`) and `verified_proxy_module` (`0.2.1`) are still the unsigned releases of 2026-11-28. On
-0.4.2 only 8 of the 20 can be installed, and none of them can sign (§8, gotcha 13). Signing now goes
+2026-12-11 at `0.2.1` (`keystore_module`, `evm_signer_ui` and `evm_signer_cli` at `0.2.2`), and
+the other five on 2026-12-14: `token_list_ui`, `uniswap_ui`, `uniswap_backend`,
+`verified_proxy_ui` at `0.2.1` and `verified_proxy_module` at `0.2.2`. Every one is signed with
+the current Logos key, and so is `signer_manager_module` 0.2.2 (2026-12-14), so on 0.4.2 the
+whole stack installs (§8, gotcha 13). Signing now goes
 through `signer_manager_module`, which the atlas files under the
 [key-custody stack](key-custody.md); this page covers only what an EVM caller needs to know
 about it. Every claim below was read at the commit `registry.json` pins for each module
@@ -41,14 +42,17 @@ The previous revision of this page described the 0.1.x packages of 2026-09/10 un
   `gasLimitFallback` there [rpc-specs-route] [tx-readme-contract].
 - **Signing without a person exists in the manager** (an unlock granted "without asking"), but no
   shipped GUI grants it (§4).
-- **The Signer, Keys, Wallet and RPC apps run their backends as core modules** since the
-  2026-12-11 releases (`"backend": "module"`, manifest 0.7.0): `evm_signer_ui_backend`,
-  `evm_keystore_ui_backend`, `eth_wallet_ui_backend` and `eth_rpc_ui_backend`. The backend makes
-  every call, so the keystore's and the manager's roles must name it, not the view. Each app asks
-  and answers intents only through `intents_module`; its view answers none on Basecamp's QML
-  intent path (§4, §6) [su-specs-role] [su-specs-intents] [wui-readme-intent].
-- **Basecamp 0.4.2 installs only packages a Logos key signed**, dependencies included. Everything
-  here that signs depends on `signer_manager_module`, which has no signed release yet (§8,
+- **Every app here runs its backend as a core module** (`"backend": "module"`, manifest 0.7.0):
+  the Signer, Keys, Wallet and RPC apps since the 2026-12-11 releases (`evm_signer_ui_backend`,
+  `evm_keystore_ui_backend`, `eth_wallet_ui_backend`, `eth_rpc_ui_backend`), and the Token Lists,
+  Verified Proxy and Uniswap apps since 2026-12-14 (`token_list_ui_backend`,
+  `verified_proxy_ui_backend`, `uniswap_ui_backend`). The backend makes every call, so the
+  keystore's and the manager's roles must name it, not the view; manager 0.2.2 does by default.
+  Each app asks and answers intents only through `intents_module`; its view answers none on
+  Basecamp's QML intent path (§4, §6) [su-specs-role] [su-specs-intents] [wui-readme-intent]
+  [tu-readme-intent] [vu-readme-intent] [uu-readme-intent].
+- **Basecamp 0.4.2 installs only packages a Logos key signed**, dependencies included. Since the
+  2026-12-15 index every package here is signed, `signer_manager_module` 0.2.2 included (§8,
   gotcha 13) [bc-042].
 
 ## 1. Design in one paragraph
@@ -89,13 +93,13 @@ fail-closed, SOCKS-capable client with optional light-client verification via
 | [beacon_api_module](../modules/beacon_api_module/README.md) | core (Rust) | Per-chain Beacon API (consensus-layer) providers with failover; fail-closed, socks5h/Tor; serves the light-client routes and `finalized_header` | No | — |
 | [eth_rpc_ui](../modules/eth_rpc_ui/README.md) | ui_qml + core backend | Edits enabled networks and scope, chain metadata, endpoints, verified mode, and each chain's beacon providers. Its backend `eth_rpc_ui_backend` provides `evm.rpc.configure` and asks `evm.verified_routing.operate` through `intents_module` | No | eth_rpc_module, beacon_api_module |
 | [verified_proxy_module](../modules/verified_proxy_module/README.md) | core (C++) | Nimbus `libverifproxy` light client: proof-checked `eth_*`; beacon URLs from `beacon_api_module`; checkpoint kept across restarts | No | beacon_api_module |
-| [verified_proxy_ui](../modules/verified_proxy_ui/README.md) | ui_qml | Configures and operates the proxy, including its beacon source. Provides `evm.verified_routing.operate` | No | verified_proxy_module, beacon_api_module |
+| [verified_proxy_ui](../modules/verified_proxy_ui/README.md) | ui_qml + core backend | Configures and operates the proxy, including its beacon source. Its backend `verified_proxy_ui_backend` makes the calls and provides `evm.verified_routing.operate` (handoff) through `intents_module` | No | verified_proxy_module, beacon_api_module |
 | [token_list_module](../modules/token_list_module/README.md) | core | Token catalogue (embedded Uniswap list, URLs, custom) plus the per-device enabled set | No | — |
-| [token_list_ui](../modules/token_list_ui/README.md) | ui_qml | Token catalogue UI. Provides `evm.token_lists.configure` | No | token_list_module |
+| [token_list_ui](../modules/token_list_ui/README.md) | ui_qml + core backend | Token catalogue UI. Its backend `token_list_ui_backend` makes the calls and provides `evm.token_lists.configure` (handoff) through `intents_module` | No | token_list_module |
 | [evm_assets_module](../modules/evm_assets_module/README.md) | core | Native/ERC-20 rows, Multicall3 balances, unsigned transfer building, history decoration | No | eth_rpc_module |
 | [uniswap_module](../modules/uniswap_module/README.md) | core | V2/V3/V4 prices and quotes; builds `[approve?, swap]` calls | No | eth_rpc_module |
 | [uniswap_backend](../modules/uniswap_backend/README.md) | core | Swap app composer (quote, swap, swap history); accounts from the manager's roster | No | eth_rpc, token_list, evm_assets, fee, keystore (names), signer_manager (roster, wallets), tx_sender, uniswap_module |
-| [uniswap_ui](../modules/uniswap_ui/README.md) | ui_qml | Swap view. Uses `evm.signing.approve`, `wallets.unlock`, `evm.accounts.manage`, `evm.token_lists.configure` | No | uniswap_backend |
+| [uniswap_ui](../modules/uniswap_ui/README.md) | ui_qml + core backend | Swap view. Its backend `uniswap_ui_backend` calls `uniswap_backend` and asks `evm.signing.approve`, `wallets.unlock`, `evm.accounts.manage`, `evm.token_lists.configure` through `intents_module` | No | uniswap_backend |
 | [eth_wallet_backend](../modules/eth_wallet_backend/README.md) | core | Wallet composer: networks, tokens, multi-chain balances, sends, contacts sealed under the profile key | No | eth_rpc, fee, keystore (provenance), token_list, evm_assets, tx_sender, signer_manager |
 | [eth_wallet_ui](../modules/eth_wallet_ui/README.md) | ui_qml + core backend | Wallet view. Its backend `eth_wallet_ui_backend` **provides `evm.transactions.send`** for other apps' backends and asks `evm.signing.approve`, `wallets.unlock` and the four configuration intents, all through `intents_module` | No | eth_wallet_backend, tx_sender_module |
 
@@ -114,10 +118,9 @@ Keys apps.
 ## 3. Dependency and call graph
 
 Solid arrows are module calls (caller → callee). Dotted arrows are optional dependencies. Thick
-labelled arrows are app-to-app intents. An app box stands for its view and its backend: for the
-Signer, Keys, Wallet and RPC apps the calls and the intents are the backend's (`<app>_backend`),
-and the intents go through `intents_module`. `uniswap_ui` and the other unchanged apps still ask
-on Basecamp's QML path (`logos.request`).
+labelled arrows are app-to-app intents. An app box stands for its view and its backend: for every
+app the calls and the intents are the backend's (`<app>_backend`), and the intents go through
+`intents_module`.
 
 ```mermaid
 flowchart LR
@@ -191,22 +194,21 @@ nobody) and kept **in memory only**, so every restart reverts to the defaults.
 
 | module | `configure` keys | defaults |
 |---|---|---|
-| `signer_manager_module` 0.2.1 | `approvers`, `custodians`, `signers` | `evm_signer_ui`; `evm_keystore_ui`; `keystore_module`, `keycard_shell_module`, `keycard_module` |
+| `signer_manager_module` 0.2.2 | `approvers`, `custodians`, `signers` | `evm_signer_ui_backend`; `evm_keystore_ui_backend`; `keystore_module`, `keycard_shell_module`, `keycard_module` |
 | `keystore_module` 0.2.2 | `approvers`, `custodians`, `managers` | `evm_signer_ui`; `evm_keystore_ui_backend`; `signer_manager_module` |
 
 Sources: [sm-specs-tiers] [sm-gate] [ks-specs-configure] [ks-gate]. The keystore's `approvers`
 now gate only its own legacy approval queue, which no shipped approver reads (§6).
 
-**The defaults now disagree.** The Signer 0.2.2 and Keys 0.2.1 apps make their calls from their
-backends, so the manager and the keystore see `evm_signer_ui_backend` and
-`evm_keystore_ui_backend`. Keystore 0.2.2 names the Keys app's backend its custodian and refuses
-the view [ks-gate]. The manager in the catalog, 0.2.1, still names the two views, so it refuses
-both backends every approver and custodian call: the Signer says it is not the approver, shows no
-request and no wallet, and answers both of its intents `bad_request` [su-specs-role]. Manager
-0.2.2 names the backends instead [sm-25], and the two apps require it (`~0.2.2`), but it is not in
-the 2026-12-11 index. The apps' own commits say the runtime refuses a module outside an app's
-dependency range, so their backends don't load beside manager 0.2.1 (read, not run). A
-deployment that runs them beside an older manager anyway has to name the backends with
+**The defaults name the apps' backends.** The Signer 0.2.2 and Keys 0.2.1 apps make their calls
+from their backends, so the manager and the keystore see `evm_signer_ui_backend` and
+`evm_keystore_ui_backend`. Manager 0.2.2 names those two backends its approver and custodian, and
+refuses the views like any other caller [sm-gate] [sm-25]; keystore 0.2.2 names the Keys app's
+backend its custodian and refuses the view [ks-gate]. The two apps require manager `~0.2.2`, which
+the catalog has since the 2026-12-15 index. Manager 0.2.1 named the views, so it refused both
+backends every approver and custodian call: the Signer said it was not the approver, showed no
+request and no wallet, and answered both of its intents `bad_request` [su-specs-role]. A
+deployment that runs these apps beside an older manager has to name the backends with
 `configure` (§6, "Headless `logoscore`").
 
 Manager tiers [sm-specs-tiers]:
@@ -306,7 +308,7 @@ every request through `intents_module` [bc-main-policy] [bc-intents-module].
    elsewhere anchors the light client to a root the provider chose (inference, **unverified**).
 7. **Impersonate from inside the shell.** All `ui_qml` plugins share Basecamp's process, so
    native code in the shell can take on the Signer view's identity, and the view drives
-   `evm_signer_ui_backend`, the approver from manager 0.2.2 on. Tier A is a code-authority
+   `evm_signer_ui_backend`, the manager's default approver. Tier A is a code-authority
    boundary, not a process boundary [ks-specs-residuals] [su-specs].
 
 ## 5. Flows
@@ -427,8 +429,14 @@ is the keystore's, unchanged [sm-specs-intent] [sm-evm]:
 **5.7 Token swap** [ub-readme]
 `uniswap_backend.quote({chainId, from, tokenIn, tokenOut, amountUnits|amountIn, slippageBps?, deadlineMins?, tier?, recipient?,…})`
 → `swap(same)` → `{ok, pending, requestId, handle, purpose, amountOutMin, deadline}` →
-`evm.signing.approve {handle}` → `swap_status(requestId)` until `final`. `uniswap_ui` 0.2.0 still
-asks on Basecamp's QML path, which the Signer 0.2.2 no longer answers (§6). Underneath,
+`evm.signing.approve {handle}` → `swap_status(requestId)` until `final`. `uniswap_ui` 0.2.1's
+backend asks `evm.signing.approve` through `intents_module` as soon as the swap waits on a human.
+Basecamp brings the Signer up only for an ask soon after a click, and this one follows the swap's
+build, so the app always tells the person to approve in the Signer app. `bad_request` or
+`not_declared` withdraws the swap; closing the app doesn't, since `tx_sender_module` answers
+`awaitingApproval` also while a device signs after the person's yes [uu-readme-intent]. The
+purpose names the app's backend: "… via uniswap_ui_backend [asked by uniswap_backend]"
+[uu-readme-whose]. Underneath,
 `uniswap_module.build_swap` returns `calls:[approve?, swap]` and `tx_sender_module.send` runs them
 as one approval, each call carrying `uniswap_module`'s gas hint as `gasLimitFallback` for the
 verified route. `uniswap_module` ships deployments for Ethereum, Sepolia, Optimism, Arbitrum and
@@ -447,7 +455,7 @@ and "always unlocked" are described in [key-custody.md](key-custody.md).
 ## 6. Using this stack from a third-party module
 
 This is the main section for a core module such as Muster's `muster_module` (Nim, calling over
-`lp_*`) and its `muster_ui` (`ui_qml`). The Signer, Keys and Wallet apps now answer intents only
+`lp_*`) and its `muster_ui` (`ui_qml`). Every app in this stack now answers intents only
 through `intents_module`, so `muster_ui` needs a backend module (`"backend": "module"`, the core
 module `muster_ui_backend`) to ask them; see
 [platform.md](platform.md#intents-between-modules--intents_module) for the calls.
@@ -530,8 +538,8 @@ as a failure.
   [sm-approval-limits] [su-specs-gaps].
 - **Headless `logoscore`.** After each daemon start an operator restates both role sets (both are
   total), loads `evm_signer_cli`, and unlocks each wallet. The apps' entries below are their
-  backends, which make the calls since Signer 0.2.2 and Keys 0.2.1; a manager up to 0.2.1 needs
-  them named this way to admit those apps at all (§4):
+  backends, which make the calls since Signer 0.2.2 and Keys 0.2.1 and which manager 0.2.2 names
+  by default; a manager up to 0.2.1 admits those apps only if they are named this way (§4):
 
   ```bash
   logosctl call signer_manager_module configure '{"approvers":["evm_signer_ui_backend","evm_signer_cli"],"custodians":["evm_keystore_ui_backend","evm_keystore_cli"],"signers":["keystore_module","keycard_shell_module","keycard_module"]}'
@@ -586,9 +594,10 @@ signer measured 20 s timeouts from re-entering the IPC read stack [su-backend-au
   pulls in `eth_rpc_module` and `fee_module`, and the manager pulls in `keystore_module`. Add
   `eth_rpc_module` or `keystore_module` too if you call them directly. Catalog modules use the
   `{name, version}` object form; Muster currently uses bare strings.
-- On Basecamp 0.4.2 a package that depends on `signer_manager_module` or `tx_sender_module` can't
-  be installed until a signed `signer_manager_module` is published, as the dependency check
-  covers dependencies too (§8, gotcha 13; read, not run).
+- On Basecamp 0.4.2 every dependency under a Logos package's name must be signed by a Logos key.
+  `signer_manager_module` 0.2.2 and `tx_sender_module` 0.2.1, and everything they pull in, are
+  signed since the 2026-12-15 index, so they no longer block a package that depends on them
+  (§8, gotcha 13; read, not run).
 - `muster_ui` (ui_qml): `"backend": "module"`, the `intents` entry under
   `"interface_dependencies"` ([platform.md](platform.md#intents-between-modules--intents_module)),
   and `"uses": [{"intent":"evm.signing.approve"}, {"intent":"wallets.unlock"}]`, plus
@@ -715,35 +724,29 @@ signer measured 20 s timeouts from re-entering the IPC read stack [su-backend-au
     (`module/src/wallet/evm_sign.nim`, `evm_rpc.nim`). How that maps onto the request/approve
     model above (asynchronous, human-gated, receipt-bound, locked per session) has not been
     designed yet.
-13. **Most of this stack can't be installed on Basecamp 0.4.2.** 0.4.2 installs a package under
-    a name in Logos's catalogue only if the current Logos key signed it, dependencies included, and
-    refuses an unsigned release in Logos's own catalogue as "Logos hasn't signed this release yet"
-    [bc-042] [bc-643]. By that rule, in the 2026-12-11 index:
-    - Installable: `keystore_module`, `eth_rpc_module`, `beacon_api_module`, `fee_module`,
-      `evm_assets_module`, `token_list_module`, `uniswap_module` and `eth_rpc_ui`.
-    - Refused through a dependency: `tx_sender_module`, `evm_signer_cli` and `evm_keystore_cli`
-      need `signer_manager_module ~0.2.0`, whose only release, 0.2.1, is unsigned;
-      `eth_wallet_backend` and `eth_wallet_ui` need it too, and `tx_sender_module`.
-      `evm_signer_ui` 0.2.2 and `evm_keystore_ui` 0.2.1 need `signer_manager_module ~0.2.2`,
-      which the catalog doesn't have at all.
-    - Unsigned themselves: `token_list_ui`, `uniswap_ui`, `uniswap_backend`,
-      `verified_proxy_module` and `verified_proxy_ui`.
-
-    So nothing installed from the catalog on 0.4.2 can sign or send through this stack until a
-    signed `signer_manager_module` 0.2.2 is published. Without `verified_proxy_module`, a chain set
-    to `verifiedProxyMode: "required"` answers `verified_blocked`; the built-in chains are `"off"`.
-    A developer build (`nix run .#bin-bundle-dir-dev-portable` at tag `0.4.2`) installs these
-    packages whoever signed them, with its own data folder [bc-042]. None of these apps calls
-    `Qt.openUrlExternally` or loads native code through a `qmldir`, which 0.4.2 now refuses. Worked
-    out from the index and the source, **not run**.
-14. **The QML intent path and `intents_module` don't meet.** The ported apps (Signer 0.2.2, Keys
-    0.2.1, Wallet 0.2.1, RPC 0.2.1) ask and answer only through `intents_module`; `uniswap_ui`,
-    `token_list_ui` and `verified_proxy_ui` 0.2.0 still ask and answer only on Basecamp's QML
-    path. Each path reaches only its own providers [bc-intents-module], so the swap app's
-    `evm.signing.approve` gets no answer from the Signer and ends as `timeout`, and the Wallet's
-    and RPC app's asks for `evm.token_lists.configure` and `evm.verified_routing.operate` don't
-    reach the Token List or Verified Proxy apps [su-specs-intents] [wui-readme-intent]. Moot on
-    0.4.2 for now, as those three apps are unsigned.
+13. **The whole stack installs on Basecamp 0.4.2.** 0.4.2 installs a package under a name in
+    Logos's catalogue only if the current Logos key signed it, dependencies included, and refuses
+    an unsigned release in Logos's own catalogue as "Logos hasn't signed this release yet"
+    [bc-042] [bc-643]. In the 2026-12-11 index only 8 of these 20 packages could be installed, and
+    none that signs or sends: `signer_manager_module`'s only release, 0.2.1, was unsigned, and so
+    were the five releases of 2026-11-28. In the 2026-12-15 index the latest release of every package
+    here is signed with the current key, `signer_manager_module` 0.2.2 included, and every
+    dependency resolves to a signed release (`evm_signer_ui` 0.2.2 and `evm_keystore_ui` 0.2.1
+    need the manager at `~0.2.2`, which now exists). So all 20 install. A developer build
+    (`nix run .#bin-bundle-dir-dev-portable` at tag `0.4.2`) installs packages whoever signed
+    them, with its own data folder [bc-042]. None of these apps calls `Qt.openUrlExternally` or
+    loads native code through a `qmldir`, which 0.4.2 now refuses. Worked out from the index and
+    the source, **not run**.
+14. **Every app here meets on `intents_module`.** Since the 2026-12-14 releases, `uniswap_ui`,
+    `token_list_ui` and `verified_proxy_ui` 0.2.1 ask and answer only from their backends through
+    `intents_module`, like the Signer 0.2.2, Keys 0.2.1, Wallet 0.2.1 and RPC 0.2.1 apps. So do
+    the other catalog apps that ask or answer these intents, `keycard_ui` 0.2.1 and
+    `bitcoin_wallet_ui` 0.2.1. The swap app's `evm.signing.approve` now reaches the Signer, and
+    the Wallet's, the swap app's and the RPC app's asks for `evm.token_lists.configure` and
+    `evm.verified_routing.operate` reach the Token Lists and Verified Proxy apps
+    [uu-readme-intent] [tu-readme-intent] [vu-readme-intent]. The QML path still reaches only its
+    own providers [bc-intents-module]: a `logos.request` from an app's view gets no answer from
+    any of them and ends as `timeout`. Read from the source, **not run**.
 
 ## References (pinned)
 
@@ -765,21 +768,21 @@ signer measured 20 s timeouts from re-entering the IPC read stack [su-backend-au
 [ks-specs-security]: https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/docs/specs.md#L2704-L2814
 [ks-specs-concurrency]: https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/docs/specs.md#L2815-L2836
 [ks-gate]: https://github.com/logos-co/logos-evm-keystore-module/blob/9b924019f751a92ef844d7b08ccf2695e3a7e93b/rust-lib/src/gate.rs#L8-L249
-[sm-readme]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/README.md#L1-L36
-[sm-specs-flow]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L1-L49
-[sm-specs-tiers]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L51-L91
-[sm-specs-api]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L93-L144
-[sm-specs-holders]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L146-L189
-[sm-specs-intent]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L191-L204
-[sm-specs-wallets]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L224-L297
-[sm-specs-open]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L299-L359
-[sm-specs-events]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L361-L372
-[sm-specs-signers]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md#L374-L402
-[sm-gate]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/gate.rs#L1-L30
-[sm-approval-limits]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/approval.rs#L33-L39
-[sm-access-limits]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/access.rs#L29-L31
-[sm-sign-secret]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/approval.rs#L576-L594
-[sm-evm]: https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/evm.rs#L100-L170
+[sm-readme]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/README.md#L1-L40
+[sm-specs-flow]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L1-L50
+[sm-specs-tiers]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L52-L94
+[sm-specs-api]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L96-L147
+[sm-specs-holders]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L149-L192
+[sm-specs-intent]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L194-L207
+[sm-specs-wallets]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L227-L300
+[sm-specs-open]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L302-L362
+[sm-specs-events]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L364-L375
+[sm-specs-signers]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L377-L405
+[sm-gate]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/gate.rs#L1-L34
+[sm-approval-limits]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/approval.rs#L33-L39
+[sm-access-limits]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/access.rs#L29-L31
+[sm-sign-secret]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/approval.rs#L576-L594
+[sm-evm]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/evm.rs#L100-L170
 [tx-readme]: https://github.com/logos-co/logos-evm-tx-sender-module/blob/37629bbee2f5c27e3475807493df5fe23ec04193/README.md#L1-L31
 [tx-readme-contract]: https://github.com/logos-co/logos-evm-tx-sender-module/blob/37629bbee2f5c27e3475807493df5fe23ec04193/README.md#L33-L177
 [tx-readme-locked]: https://github.com/logos-co/logos-evm-tx-sender-module/blob/37629bbee2f5c27e3475807493df5fe23ec04193/README.md#L209-L223
@@ -808,7 +811,9 @@ signer measured 20 s timeouts from re-entering the IPC read stack [su-backend-au
 [wui-readme-intent]: https://github.com/logos-co/logos-eth-wallet-ui/blob/f2c22af1fb8e0ebd1cf53c5d8db017551ad88910/README.md#L103-L159
 [wui-asks]: https://github.com/logos-co/logos-eth-wallet-ui/blob/f2c22af1fb8e0ebd1cf53c5d8db017551ad88910/src/eth_wallet_ui_asks.h#L121-L129
 [as-readme]: https://github.com/logos-co/logos-evm-assets-module/blob/ff48baf8b812aec3c4a1536ac17e1fa10d3840e6/README.md#L13-L72
-[ub-readme]: https://github.com/logos-co/logos-uniswap-backend/blob/d1cc6d15224192ae1bc96ba47bd0172c335fa3c0/README.md#L30-L75
+[ub-readme]: https://github.com/logos-co/logos-uniswap-backend/blob/5e47c11cb9ac873276dcfa1733fac88732f06be2/README.md#L30-L75
+[uu-readme-intent]: https://github.com/logos-co/logos-uniswap-ui/blob/bc21c55383be6cf9a1d006bb950e32f4bd2c04be/README.md#L28-L69
+[uu-readme-whose]: https://github.com/logos-co/logos-uniswap-ui/blob/bc21c55383be6cf9a1d006bb950e32f4bd2c04be/README.md#L135-L145
 [rpc-trait]: https://github.com/logos-co/logos-evm-eth-rpc-module/blob/46ff432dbd639350a9b5354f9aa88f133f113a66/rust-lib/src/glue.rs#L35-L143
 [rpc-readme-defaults]: https://github.com/logos-co/logos-evm-eth-rpc-module/blob/46ff432dbd639350a9b5354f9aa88f133f113a66/README.md#L55-L91
 [rpc-specs-route]: https://github.com/logos-co/logos-evm-eth-rpc-module/blob/46ff432dbd639350a9b5354f9aa88f133f113a66/docs/specs.md#L427-L450
@@ -816,9 +821,11 @@ signer measured 20 s timeouts from re-entering the IPC read stack [su-backend-au
 [ba-readme]: https://github.com/logos-co/logos-evm-beacon-api-module/blob/5914fdbb53622f6e1cee173d4ff01b9061fdb057/README.md#L1-L73
 [ba-trait]: https://github.com/logos-co/logos-evm-beacon-api-module/blob/5914fdbb53622f6e1cee173d4ff01b9061fdb057/rust-lib/src/glue.rs#L18-L56
 [ba-finalized]: https://github.com/logos-co/logos-evm-beacon-api-module/blob/5914fdbb53622f6e1cee173d4ff01b9061fdb057/rust-lib/src/beacon.rs#L545-L572
-[vp-readme]: https://github.com/logos-co/logos-verified-proxy-module/blob/3c4dd15ffff83f3c85052de4752e37b07532556a/README.md#L1-L94
-[vp-beacon]: https://github.com/logos-co/logos-verified-proxy-module/blob/3c4dd15ffff83f3c85052de4752e37b07532556a/README.md#L146-L172
-[vp-config]: https://github.com/logos-co/logos-verified-proxy-module/blob/3c4dd15ffff83f3c85052de4752e37b07532556a/README.md#L174-L274
+[vp-readme]: https://github.com/logos-co/logos-verified-proxy-module/blob/f8afe0b00c16670f211d15300b314fe102579e76/README.md#L1-L94
+[vp-beacon]: https://github.com/logos-co/logos-verified-proxy-module/blob/f8afe0b00c16670f211d15300b314fe102579e76/README.md#L146-L172
+[vp-config]: https://github.com/logos-co/logos-verified-proxy-module/blob/f8afe0b00c16670f211d15300b314fe102579e76/README.md#L174-L274
+[vu-readme-intent]: https://github.com/logos-co/logos-verified-proxy-ui/blob/351a20f2de235c906c8df92d309a13832e630f70/README.md#L73-L88
+[tu-readme-intent]: https://github.com/logos-co/logos-token-list-ui/blob/32c97873b33b4a3e4fdd582173019929fef3f215/README.md#L84-L100
 [bc-intents-providers]: https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/docs/app-to-app-intents.md#L52
 [bc-intents-calling]: https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/docs/app-to-app-intents.md#L158-L178
 [bc-intents-handoff]: https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/docs/app-to-app-intents.md#L315
@@ -836,9 +843,10 @@ clickable permalink. Tag prefixes map to repositories and commits as follows:
 | tag | target |
 |---|---|
 | ks-* | `logos-co/logos-evm-keystore-module@9b92401` (`docs/specs.md`, `rust-lib/src/gate.rs`) |
-| sm-* | `logos-co/logos-signer-manager-module@152c96d` (`README.md`, `docs/specs.md`, `rust-lib/src/{gate,approval,access,evm}.rs`); `sm-25` is PR #25 (0.2.2, not in the catalog) |
+| sm-* | `logos-co/logos-signer-manager-module@8ed1bd9` (`README.md`, `docs/specs.md`, `rust-lib/src/{gate,approval,access,evm}.rs`); `sm-25` is PR #25 (in 0.2.2) |
 | tx-* | `logos-co/logos-evm-tx-sender-module@37629bb` (`README.md`, `rust-lib/src/{glue,budget}.rs`) |
 | su-* / sc-* / kc-* / ku-* | `logos-evm-signer-ui@56c343b`, `logos-evm-signer-cli@ade6b0d`, `logos-evm-keystore-cli@992547e`, `logos-evm-keystore-ui@55148fa` |
 | wb-* / wui-* | `logos-eth-wallet-backend@cdc1f2f`, `logos-eth-wallet-ui@f2c22af` |
-| rpc-* / ba-* / vp-* / as-* / ub-* | `logos-evm-eth-rpc-module@46ff432`, `logos-evm-beacon-api-module@5914fdb`, `logos-verified-proxy-module@3c4dd15`, `logos-evm-assets-module@ff48baf`, `logos-uniswap-backend@d1cc6d1` |
+| rpc-* / ba-* / vp-* / as-* / ub-* | `logos-evm-eth-rpc-module@46ff432`, `logos-evm-beacon-api-module@5914fdb`, `logos-verified-proxy-module@f8afe0b`, `logos-evm-assets-module@ff48baf`, `logos-uniswap-backend@5e47c11` |
+| uu-* / tu-* / vu-* | `logos-uniswap-ui@bc21c55`, `logos-token-list-ui@32c9787`, `logos-verified-proxy-ui@351a20f` (`README.md`) |
 | bc-* | `logos-co/logos-basecamp@12e3506` (tag `0.4.2`); `bc-042` is its release notes, `bc-643` PR #643 |
