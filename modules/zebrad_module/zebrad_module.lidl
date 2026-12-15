@@ -1,5 +1,5 @@
 module zebrad_module {
-  version "0.2.0"
+  version "0.2.1"
   description "Runs a Zcash node (Zebra) in-process and serves the wallet its lightwalletd service over Logos IPC: per-network config, start, stop, status, grpc and log tail."
   category "wallet"
   depends []

@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [messaging](../../stacks/messaging.md) · category `blockchain` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **6.3.0** (released 2026-12-01) · all: 6.3.0 |
+| Catalog version | **6.3.1** (released 2026-12-14) · all: 6.3.1, 6.3.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [rln_lez_module-v6.3.0](https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.0/rln_lez_module-6.3.0.lgx) · sha256 `0b20d14e213018ca…` |
-| Source | [logos-co/logos-rln-lez-module@215be96](https://github.com/logos-co/logos-rln-lez-module/tree/215be96b8b115741c332d53fa03f6d6f31207044) |
-| Pinned by | logos-co/logos-modules-release@f0365e513d1e submodules/logos-rln-lez-module (tag rln_lez_module-v6.3.0) |
+| Package | [rln_lez_module-v6.3.1](https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.1/rln_lez_module-6.3.1.lgx) · sha256 `128d15b67fd976e9…` |
+| Source | [logos-co/logos-rln-lez-module@18d66a6](https://github.com/logos-co/logos-rln-lez-module/tree/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-rln-lez-module (tag rln_lez_module-v6.3.1) |
 | Depends on | — |
 | Required by | [`membership_allocation_module`](../membership_allocation_module/README.md), [`rln_module`](../rln_module/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`rln_lez_module.lidl`](rln_lez_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`rust-lib/rln_lez_module.lidl`](https://github.com/logos-co/logos-rln-lez-module/blob/215be96b8b115741c332d53fa03f6d6f31207044/rust-lib/rln_lez_module.lidl). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`rust-lib/rln_lez_module.lidl`](https://github.com/logos-co/logos-rln-lez-module/blob/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9/rust-lib/rln_lez_module.lidl). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`CLAUDE.md`](https://github.com/logos-co/logos-rln-lez-module/blob/215be96b8b115741c332d53fa03f6d6f31207044/CLAUDE.md), [`README.md`](https://github.com/logos-co/logos-rln-lez-module/blob/215be96b8b115741c332d53fa03f6d6f31207044/README.md)
+4. **Upstream docs** — [`CLAUDE.md`](https://github.com/logos-co/logos-rln-lez-module/blob/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9/CLAUDE.md), [`README.md`](https://github.com/logos-co/logos-rln-lez-module/blob/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9/README.md)
 
 ## API at a glance
 
@@ -42,5 +42,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["rln_lez_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-rln-lez-module/215be96b8b115741c332d53fa03f6d6f31207044#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install rln_lez_module --version 6.3.0`
+- Contract from source: `nix build 'github:logos-co/logos-rln-lez-module/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install rln_lez_module --version 6.3.1`

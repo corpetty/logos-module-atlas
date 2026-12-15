@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
+| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [uniswap_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/uniswap_ui-v0.2.0/uniswap_ui-0.2.0.lgx) · sha256 `faaa28e3148774a8…` |
-| Source | [logos-co/logos-uniswap-ui@65f2518](https://github.com/logos-co/logos-uniswap-ui/tree/65f25180addc51c5740b5f6bfde24b70d7c1a12c) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-uniswap-ui (tag uniswap_ui-v0.2.0) |
+| Package | [uniswap_ui-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/uniswap_ui-v0.2.1/uniswap_ui-0.2.1.lgx) · sha256 `c1c5c9ac3ed63742…` |
+| Source | [logos-co/logos-uniswap-ui@bc21c55](https://github.com/logos-co/logos-uniswap-ui/tree/bc21c55383be6cf9a1d006bb950e32f4bd2c04be) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-uniswap-ui (tag uniswap_ui-v0.2.1) |
 | Depends on | [`uniswap_backend`](../uniswap_backend/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/uniswap_ui.rep`](https://github.com/logos-co/logos-uniswap-ui/blob/65f25180addc51c5740b5f6bfde24b70d7c1a12c/src/uniswap_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/uniswap_ui.rep`](https://github.com/logos-co/logos-uniswap-ui/blob/bc21c55383be6cf9a1d006bb950e32f4bd2c04be/src/uniswap_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-uniswap-ui/blob/65f25180addc51c5740b5f6bfde24b70d7c1a12c/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-uniswap-ui/blob/bc21c55383be6cf9a1d006bb950e32f4bd2c04be/README.md)
 
 ## API at a glance
 
@@ -55,6 +55,8 @@
 | `pendingRequestId` | `pendingRequestId: QString` | property (read-only) |
 | `pendingApprovalHandle` | `pendingApprovalHandle: QString` | property (read-only) |
 | `lastSwapOutcomeJson` | `lastSwapOutcomeJson: QString` | property (read-only) |
+| `swapSubmitting` | `swapSubmitting: bool` | property (read-only) |
+| `swapSubmitUnknown` | `swapSubmitUnknown: bool` | property (read-only) |
 | `swapsJson` | `swapsJson: QString` | property (read-only) |
 | `sweepingReceipts` | `sweepingReceipts: bool` | property (read-only) |
 | `refresh` | `refresh()` | slot |
@@ -70,6 +72,12 @@
 | `cancelSwap` | `cancelSwap()` | slot |
 | `refreshSwaps` | `refreshSwaps()` | slot |
 | `refreshPending` | `refreshPending()` | slot |
+| `handoffJson` | `handoffJson: QString` | property (read-only) |
+| `unlockJson` | `unlockJson: QString` | property (read-only) |
+| `approvalAskJson` | `approvalAskJson: QString` | property (read-only) |
+| `askManageAccounts` | `askManageAccounts()` | slot |
+| `askConfigureTokenLists` | `askConfigureTokenLists()` | slot |
+| `askUnlockWallets` | `askUnlockWallets(QString paramsJson)` | slot |
 
 ## App-to-app intents
 
@@ -80,5 +88,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-uniswap-ui/65f25180addc51c5740b5f6bfde24b70d7c1a12c#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install uniswap_ui --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-uniswap-ui/bc21c55383be6cf9a1d006bb950e32f4bd2c04be#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install uniswap_ui --version 0.2.1`

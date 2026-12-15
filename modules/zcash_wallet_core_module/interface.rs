@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-zcash-wallet-core-module@75d8218d3d77:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-zcash-wallet-core-module/blob/75d8218d3d7778992bcd54eae42cef0961f55b98/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-zcash-wallet-core-module@b2a0b137425e:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/glue.rs
 
 pub trait ZcashWalletCoreModule: Send + Sync + 'static {
     /// `{ ok, version, crates }`.

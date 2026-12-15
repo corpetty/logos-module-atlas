@@ -1,5 +1,5 @@
 module zcash_node_module {
-  version "0.2.0"
+  version "0.2.1"
   depends []
 
   method servers(network: tstr) -> tstr description "`{ ok, network, preset, servers: [{ id, url, operator, label, enabled, classes, source,\ndirect }], proxy, proxyRequired, localNode, chainSource, own, localSends,\nlocalSendsFor }`. localSendsFor: the sources localSends applies to; absent, `local` only."

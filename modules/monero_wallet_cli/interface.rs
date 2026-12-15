@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-cli@f1ea8a4825a3:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-monero-wallet-cli/blob/f1ea8a4825a3bd28e15750d5af7739e1205b6a61/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-cli@2552c9a6be53:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-monero-wallet-cli/blob/2552c9a6be53c80f75917844ab701ff76f2badeb/rust-lib/src/glue.rs
 
 pub trait MoneroWalletCliModule: Send + Sync + 'static {
     /// `{ ok, held, custodian, approver, identity, approvers, custodians, awaiting, hint }`.

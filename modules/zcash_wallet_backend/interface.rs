@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-zcash-wallet-backend@d49db93bf6c9:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-zcash-wallet-backend@8656e94bd42b:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs
 
 pub trait ZcashWalletBackendModule: Send + Sync + 'static {
     /// CUSTODIAN. Replaces both roles: `{ approvers?, custodians? }`. Total, and saved.

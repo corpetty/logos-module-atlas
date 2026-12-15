@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [zcash-wallet](../../stacks/zcash-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
+| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [zcash_node_module-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/zcash_node_module-v0.2.0/zcash_node_module-0.2.0.lgx) · sha256 `f8273e76cf7b393c…` |
-| Source | [logos-co/logos-zcash-node-module@0e0d6b7](https://github.com/logos-co/logos-zcash-node-module/tree/0e0d6b7c27177efc557944f222d800b954652565) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-zcash-node-module (tag zcash_node_module-v0.2.0) |
+| Package | [zcash_node_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/zcash_node_module-v0.2.1/zcash_node_module-0.2.1.lgx) · sha256 `3ec482ee5812c6a5…` |
+| Source | [logos-co/logos-zcash-node-module@150c424](https://github.com/logos-co/logos-zcash-node-module/tree/150c42450eece877a37946f5b58c91fa026ed86c) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-zcash-node-module (tag zcash_node_module-v0.2.1) |
 | Depends on | [`tor_module`](../tor_module/README.md) `~0.2.0` |
 | Required by | [`zcash_wallet_backend`](../zcash_wallet_backend/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`zcash_node_module.lidl`](zcash_node_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/zcash-wallet.md](../../stacks/zcash-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/README.md)
 
 ## API at a glance
 
@@ -53,5 +53,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["zcash_node_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-zcash-node-module/0e0d6b7c27177efc557944f222d800b954652565#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install zcash_node_module --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-zcash-node-module/150c42450eece877a37946f5b58c91fa026ed86c#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install zcash_node_module --version 0.2.1`

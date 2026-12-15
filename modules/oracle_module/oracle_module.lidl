@@ -1,5 +1,5 @@
 module oracle_module {
-  version "0.1.0"
+  version "0.1.1"
   description "Universal Logos core module for canonical oracle prices and TWAP feeds"
   category "oracle"
   depends [lez_core]

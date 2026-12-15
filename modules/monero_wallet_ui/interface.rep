@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-ui@c90c10293153:src/monero_wallet_ui.rep
-// https://github.com/logos-co/logos-monero-wallet-ui/blob/c90c10293153e33de183d76e1604e8cb86bb892e/src/monero_wallet_ui.rep
+// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-ui@f7ed5dfb219c:src/monero_wallet_ui.rep
+// https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/src/monero_wallet_ui.rep
 
 // QtRO view contract for the Monero wallet — one app, the way every Monero wallet is one app:
 // balances, send, receive and activity, plus the wallet management (create · restore · open ·
@@ -59,7 +59,8 @@ class MoneroWalletUi
     PROP(QString historyJson="" READONLY)
     // The lifecycle job in flight, "" when none. Answered by lastJobJson when it settles.
     PROP(QString pendingJobId="" READONLY)
-    // { kind, state, error } of the last settled job — also what answers a monero.wallet.unlock.
+    // { jobId, kind, state, error } of the last settled job. Its id makes each settle a change, even
+    // two that end alike.
     PROP(QString lastJobJson="" READONLY)
     // The send in flight, "" when none, and its status: { state, preview, txids, error }.
     PROP(QString sendRequestId="" READONLY)
@@ -84,6 +85,11 @@ class MoneroWalletUi
     SLOT(QString revealSeed(QString password))
     SLOT(QString revealViewKey(QString password))
     SLOT(void closeWallet())
+    // Remove a wallet for good (monero_wallet_backend.forget_wallet): its files and its registry
+    // entry. Refused by the backend while that wallet is open, opening or closing. Tracked like
+    // the other lifecycle calls, so it settles as lastJobJson kind "forget". The view warns first
+    // and asks for the name typed back: only the recovery phrase reaches the money again.
+    SLOT(void forgetWallet(QString name))
     // Point the active network at a different daemon. CUSTODIAN, and refused while a wallet is
     // open: wallet2 binds its daemon at init. Omit "password" to keep the stored one.
     SLOT(void saveNodeConfig(QString configJson))
@@ -113,6 +119,50 @@ class MoneroWalletUi
     SLOT(void cancelSend())
     // Clear a settled send off the screen. Local: the backend keeps its record either way.
     SLOT(void dismissSend())
+    // Review a send ANOTHER module prepared (monero.wallet.review_send): adopt its requestId
+    // into this sheet, so the person sees its preview and decides here. `handedOverBy` is the
+    // module that raised the intent; it must be the one the backend recorded as the send's
+    // requester. Answers "" once adopted, or why nothing was: busy, unknown request, not your
+    // request. The broadcast stays this app's: the caller never confirms.
+    SLOT(QString reviewSend(QString requestId, QString handedOverBy))
     SLOT(bool addressValid(QString address))
     SLOT(QString formatXmr(QString atomic))
+
+    // ---- intents delivered through intents_module ----
+    // deliver() answers this app's four intents for modules that ask through intents_module; the
+    // view answers none itself.
+    // monero.wallet.unlock waiting for the person: the wallet's name, "" when none waits.
+    // Answered once an open settles, or cancelled by dismissUnlock(). An open that fails on a wrong
+    // password puts it back here, with unlockRequested() again.
+    PROP(QString unlockWallet="" READONLY)
+    // That request's id, which the view hands back to dismissUnlock().
+    PROP(QString unlockRequest="" READONLY)
+    // monero.wallet.send, taken: { address, amount, by, at, network }, "" when none waits. The view
+    // fills the Send tab from it and takes it with takeSendFill().
+    PROP(QString sendFillJson="" READONLY)
+    // The send on the sheet another module handed over (monero.wallet.review_send):
+    // { requestId, requester }, "" when it is not one. Answered once the send settles.
+    PROP(QString reviewJson="" READONLY)
+    SIGNAL(unlockRequested(QString wallet, QString request))
+    // intents_module gave up on the unlock on screen (10 minutes): nobody waits for it any more.
+    SIGNAL(unlockExpired(QString request))
+    SIGNAL(accountsManageRequested())
+    SIGNAL(reviewRequested())
+    // The open sheet showing `request` closed with no open sent: answered cancelled. A request the
+    // sheet no longer shows is left waiting.
+    SLOT(void dismissUnlock(QString request))
+    SLOT(void takeSendFill())
+
+    // ---- asks to other apps, through intents_module ----
+    // The newest ask of each kind, as { n, state, error? }. n counts that kind's asks. state:
+    // asking, waiting (intents_module took it), refused (intents_module would not take it),
+    // unknown (intents_module didn't answer the ask: it may hold it, and the other app may still
+    // open), ok, error or cancelled. A newer ask of a kind withdraws the older.
+    PROP(QString nodeAskJson="{}" READONLY)
+    PROP(QString torAskJson="{}" READONLY)
+    // monero.node.configure { network }: the Monero Node app, on that network. Once it answers
+    // ok, the local node is read again.
+    SLOT(void askNodeConfigure(QString network))
+    // tor.manage: the Tor app.
+    SLOT(void askTorManage())
 }

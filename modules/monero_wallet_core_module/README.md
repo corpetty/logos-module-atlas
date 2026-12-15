@@ -8,11 +8,11 @@
 | Type | `core` · interface `universal` · c++ |
 | Stack | [monero-wallet](../../stacks/monero-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.1, 0.1.0 |
+| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0, 0.1.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [monero_wallet_core_module-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_core_module-v0.2.0/monero_wallet_core_module-0.2.0.lgx) · sha256 `dec19c2e7c583693…` |
-| Source | [logos-co/logos-monero-wallet-core-module@590f065](https://github.com/logos-co/logos-monero-wallet-core-module/tree/590f065f28716ff0a51ca2e0fbfde255b936e890) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-monero-wallet-core-module (tag monero_wallet_core_module-v0.2.0) |
+| Package | [monero_wallet_core_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_core_module-v0.2.1/monero_wallet_core_module-0.2.1.lgx) · sha256 `fa732169b22f167f…` |
+| Source | [logos-co/logos-monero-wallet-core-module@b23632c](https://github.com/logos-co/logos-monero-wallet-core-module/tree/b23632c79c40070df4516ca94f1c28e4f12b4d98) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-monero-wallet-core-module (tag monero_wallet_core_module-v0.2.1) |
 | Depends on | [`monero_node_module`](../monero_node_module/README.md) `~0.2.0` |
 | Required by | [`monero_wallet_backend`](../monero_wallet_backend/README.md), [`monero_wallet_ui`](../monero_wallet_ui/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`monero_wallet_core_module.lidl`](monero_wallet_core_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/monero_wallet_core_impl.h`](https://github.com/logos-co/logos-monero-wallet-core-module/blob/590f065f28716ff0a51ca2e0fbfde255b936e890/src/monero_wallet_core_impl.h). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/monero_wallet_core_impl.h`](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/monero_wallet_core_impl.h). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/monero-wallet.md](../../stacks/monero-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monero-wallet-core-module/blob/590f065f28716ff0a51ca2e0fbfde255b936e890/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/README.md)
 
 ## API at a glance
 
@@ -46,6 +46,7 @@
 | `revealViewKey` | `revealViewKey(password: tstr) -> result` | The secret view key, same discipline as revealSeed(). |
 | `listWallets` | `listWallets() -> [any]` | Wallet names present in this instance's wallets directory. |
 | `walletExists` | `walletExists(name: tstr) -> bool` |  |
+| `deleteWallet` | `deleteWallet(name: tstr) -> result` | Delete a wallet's files for good: `<name>`, `<name>.address.txt`, then `<name>.keys`. |
 | `libraryVersion` | `libraryVersion()` |  |
 
 | Event | Payload | Summary |
@@ -56,5 +57,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["monero_wallet_core_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-monero-wallet-core-module/590f065f28716ff0a51ca2e0fbfde255b936e890#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install monero_wallet_core_module --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-monero-wallet-core-module/b23632c79c40070df4516ca94f1c28e4f12b4d98#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install monero_wallet_core_module --version 0.2.1`

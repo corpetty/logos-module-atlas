@@ -1,5 +1,5 @@
 module monero_wallet_core_module {
-  version "0.2.0"
+  version "0.2.1"
   description "In-process Monero wallet engine: wraps monero_c (wallet2 C ABI, LGPL-3.0, dynamically linked, built from source). Keys and the wallet password never leave this module."
   category "wallet"
   depends [monero_node_module]
@@ -22,6 +22,7 @@ module monero_wallet_core_module {
   method revealViewKey(password: tstr) -> result description "The secret view key, same discipline as revealSeed()."
   method listWallets() -> [any] description "Wallet names present in this instance's wallets directory."
   method walletExists(name: tstr) -> bool
+  method deleteWallet(name: tstr) -> result description "Delete a wallet's files for good: `<name>`, `<name>.address.txt`, then `<name>.keys`.\nRefused while that wallet is open, opening or closing, or while any queued or running job\nnames it. Permanent by design: the money stays on the chain, and only the recovery phrase\n(or the keys) reaches it again. The keys file goes last, so a failure part-way leaves the\nwallet listed and the deletion can be retried. Returns `{ name, removed: [file names] }`."
   method libraryVersion() -> {tstr: any} description "This module's version and the pinned monero_c / Monero version."
 
   event walletStateChanged(payloadJson: tstr) description "Emitted on every state transition with the same shape as status()."

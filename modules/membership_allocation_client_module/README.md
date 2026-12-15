@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [messaging](../../stacks/messaging.md) · category `blockchain` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.3.3** (released 2026-12-01) · all: 0.3.3 |
+| Catalog version | **0.3.4** (released 2026-12-14) · all: 0.3.4, 0.3.3 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [membership_allocation_client_module-v0.3.3](https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.3/membership_allocation_client_module-0.3.3.lgx) · sha256 `e145bfc1ac0f7a55…` |
-| Source | [logos-co/logos-membership-allocation-client-module@e9cef12](https://github.com/logos-co/logos-membership-allocation-client-module/tree/e9cef12455b577088a485142e41e65a564047f15) |
-| Pinned by | logos-co/logos-modules-release@f0365e513d1e submodules/logos-membership-allocation-client-module (tag membership_allocation_client_module-v0.3.3) |
+| Package | [membership_allocation_client_module-v0.3.4](https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.4/membership_allocation_client_module-0.3.4.lgx) · sha256 `a8ecdb9de0f84ec7…` |
+| Source | [logos-co/logos-membership-allocation-client-module@5f2786e](https://github.com/logos-co/logos-membership-allocation-client-module/tree/5f2786e2d62b456ff8dd16f75310601f28b87854) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-membership-allocation-client-module (tag membership_allocation_client_module-v0.3.4) |
 | Depends on | — |
 | Required by | [`rln_module`](../rln_module/README.md) |
 
@@ -20,7 +20,7 @@
 
 1. **Contract** — [`membership_allocation_client_module.lidl`](membership_allocation_client_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
 2. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-membership-allocation-client-module/blob/e9cef12455b577088a485142e41e65a564047f15/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-membership-allocation-client-module/blob/5f2786e2d62b456ff8dd16f75310601f28b87854/README.md)
 
 ## API at a glance
 
@@ -33,5 +33,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["membership_allocation_client_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-membership-allocation-client-module/e9cef12455b577088a485142e41e65a564047f15#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install membership_allocation_client_module --version 0.3.3`
+- Contract from source: `nix build 'github:logos-co/logos-membership-allocation-client-module/5f2786e2d62b456ff8dd16f75310601f28b87854#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install membership_allocation_client_module --version 0.3.4`

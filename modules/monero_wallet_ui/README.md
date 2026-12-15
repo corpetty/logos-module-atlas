@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [monero-wallet](../../stacks/monero-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.1, 0.1.0 |
+| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0, 0.1.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [monero_wallet_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_ui-v0.2.0/monero_wallet_ui-0.2.0.lgx) · sha256 `07215f09a522ed69…` |
-| Source | [logos-co/logos-monero-wallet-ui@c90c102](https://github.com/logos-co/logos-monero-wallet-ui/tree/c90c10293153e33de183d76e1604e8cb86bb892e) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-monero-wallet-ui (tag monero_wallet_ui-v0.2.0) |
-| Depends on | [`monero_wallet_backend`](../monero_wallet_backend/README.md) `~0.2.0`, [`monero_wallet_core_module`](../monero_wallet_core_module/README.md) `~0.2.0`, [`monero_node_module`](../monero_node_module/README.md) `~0.2.0` |
+| Package | [monero_wallet_ui-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_ui-v0.2.1/monero_wallet_ui-0.2.1.lgx) · sha256 `dc9383c62d2bd91c…` |
+| Source | [logos-co/logos-monero-wallet-ui@f7ed5df](https://github.com/logos-co/logos-monero-wallet-ui/tree/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-monero-wallet-ui (tag monero_wallet_ui-v0.2.1) |
+| Depends on | [`monero_wallet_backend`](../monero_wallet_backend/README.md) `~0.2.1`, [`monero_wallet_core_module`](../monero_wallet_core_module/README.md) `~0.2.1`, [`monero_node_module`](../monero_node_module/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/monero_wallet_ui.rep`](https://github.com/logos-co/logos-monero-wallet-ui/blob/c90c10293153e33de183d76e1604e8cb86bb892e/src/monero_wallet_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/monero_wallet_ui.rep`](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/src/monero_wallet_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/monero-wallet.md](../../stacks/monero-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/c90c10293153e33de183d76e1604e8cb86bb892e/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/README.md), [`docs/adr/0001-frame-and-560-column.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/docs/adr/0001-frame-and-560-column.md), [`docs/adr/0002-network-chip.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/docs/adr/0002-network-chip.md), [`docs/adr/0003-first-visit-one-tap.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/docs/adr/0003-first-visit-one-tap.md), [`docs/adr/0004-amounts.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/docs/adr/0004-amounts.md), [`docs/adr/0005-close-stays-in-the-chrome.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/docs/adr/0005-close-stays-in-the-chrome.md), [`docs/adr/0006-wallets-list.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/docs/adr/0006-wallets-list.md), [`docs/adr/0007-balance.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/docs/adr/0007-balance.md), [`docs/adr/0008-send.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/docs/adr/0008-send.md), [`docs/adr/0009-receive.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/docs/adr/0009-receive.md), [`docs/adr/0010-network-sheet.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/docs/adr/0010-network-sheet.md), [`docs/adr/0011-tor-saved-and-advanced.md`](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/docs/adr/0011-tor-saved-and-advanced.md)
 
 ## API at a glance
 
@@ -59,6 +59,7 @@
 | `revealSeed` | `revealSeed(QString password) -> QString` | slot |
 | `revealViewKey` | `revealViewKey(QString password) -> QString` | slot |
 | `closeWallet` | `closeWallet()` | slot |
+| `forgetWallet` | `forgetWallet(QString name)` | slot |
 | `saveNodeConfig` | `saveNodeConfig(QString configJson)` | slot |
 | `setTorUse` | `setTorUse(QString mode) -> QString` | slot |
 | `setLocalSends` | `setLocalSends(QString via) -> QString` | slot |
@@ -71,17 +72,37 @@
 | `confirmSend` | `confirmSend()` | slot |
 | `cancelSend` | `cancelSend()` | slot |
 | `dismissSend` | `dismissSend()` | slot |
+| `reviewSend` | `reviewSend(QString requestId, QString handedOverBy) -> QString` | slot |
 | `addressValid` | `addressValid(QString address) -> bool` | slot |
 | `formatXmr` | `formatXmr(QString atomic) -> QString` | slot |
+| `unlockWallet` | `unlockWallet: QString` | property (read-only) |
+| `unlockRequest` | `unlockRequest: QString` | property (read-only) |
+| `sendFillJson` | `sendFillJson: QString` | property (read-only) |
+| `reviewJson` | `reviewJson: QString` | property (read-only) |
+| `dismissUnlock` | `dismissUnlock(QString request)` | slot |
+| `takeSendFill` | `takeSendFill()` | slot |
+| `nodeAskJson` | `nodeAskJson: QString` | property (read-only) |
+| `torAskJson` | `torAskJson: QString` | property (read-only) |
+| `askNodeConfigure` | `askNodeConfigure(QString network)` | slot |
+| `askTorManage` | `askTorManage()` | slot |
+
+| Event | Payload | Summary |
+|---|---|---|
+| `unlockRequested` | `unlockRequested(QString wallet, QString request)` | signal |
+| `unlockExpired` | `unlockExpired(QString request)` | signal |
+| `accountsManageRequested` | `accountsManageRequested()` | signal |
+| `reviewRequested` | `reviewRequested()` | signal |
 
 ## App-to-app intents
 
 - provides `{'intent': 'monero.wallet.unlock', 'params': [{'name': 'wallet', 'type': 'string', 'required': True, 'description': "The backend registry's name for the wallet to open"}]}`
 - provides `{'intent': 'monero.accounts.manage', 'handoff': True}`
+- provides `{'intent': 'monero.wallet.send', 'handoff': True, 'params': [{'name': 'address', 'type': 'string', 'required': True, 'description': 'The Monero address to pay'}, {'name': 'amount', 'type': 'string', 'required': True, 'description': 'The amount in XMR, a decimal with at most 12 places, such as "0.0005"'}]}`
+- provides `{'intent': 'monero.wallet.review_send', 'params': [{'name': 'requestId', 'type': 'string', 'required': True, 'description': "A send the requester itself prepared with monero_wallet_backend.prepare_send (the backend records who did), still preparing or previewed; the person reviews its preview here and decides. Answers ok with {requestId, txids} (txids: the backend's string) once broadcast; cancelled when the person cancels or dismisses it; failed otherwise, which includes a broadcast that may or may not have gone out. So failed is no proof nothing was sent: before preparing the payment again, ask monero_wallet_backend.send_status(requestId), and if it is unknown or no longer known, look for the payment in the wallet's history; never retry on failed alone. Prepare it right before raising this (a preview expires after 120 s), and cancel_send it on any refusal: the backend holds one send in flight."}]}`
 - uses `{'intent': 'monero.node.configure', 'cardinality': 'single'}`
 - uses `{'intent': 'tor.manage', 'cardinality': 'single'}`
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-monero-wallet-ui/c90c10293153e33de183d76e1604e8cb86bb892e#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install monero_wallet_ui --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-monero-wallet-ui/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install monero_wallet_ui --version 0.2.1`

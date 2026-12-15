@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-blockchain/lez-indexer-module@87463b1173fc:src/lez_indexer_module_impl.h
-// https://github.com/logos-blockchain/lez-indexer-module/blob/87463b1173fc685dd40f789d5de013c2564519da/src/lez_indexer_module_impl.h
+// Extracted by logos-module-atlas from logos-blockchain/lez-indexer-module@55cf6c7f50fb:src/lez_indexer_module_impl.h
+// https://github.com/logos-blockchain/lez-indexer-module/blob/55cf6c7f50fbb17c873f3e8822a0039a8b8f749c/src/lez_indexer_module_impl.h
 
 #pragma once
 

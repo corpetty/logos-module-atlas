@@ -1,5 +1,5 @@
 module verified_proxy_module {
-  version "0.2.1"
+  version "0.2.2"
   description "Light-client-verified Ethereum JSON-RPC, wrapping nimbus libverifproxy"
   category "wallet"
   depends [beacon_api_module]

@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-monerod-module@b921a3f9f000:src/monerod_module_impl.h
-// https://github.com/logos-co/logos-monerod-module/blob/b921a3f9f000db15cdb37209de27f1e15e5a0639/src/monerod_module_impl.h
+// Extracted by logos-module-atlas from logos-co/logos-monerod-module@ec5bc477d792:src/monerod_module_impl.h
+// https://github.com/logos-co/logos-monerod-module/blob/ec5bc477d792bb2b913cbc82209d3cd7674acdb2/src/monerod_module_impl.h
 
 #pragma once
 

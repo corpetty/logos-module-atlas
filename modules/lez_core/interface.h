@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-blockchain/logos-execution-zone-module@bffb7082b15a:src/lez_core_module.h
-// https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.h
+// Extracted by logos-module-atlas from logos-blockchain/logos-execution-zone-module@6f12c2528ac9:src/lez_core_module.h
+// https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.h
 
 #ifndef LEZ_CORE_MODULE_H
 #define LEZ_CORE_MODULE_H

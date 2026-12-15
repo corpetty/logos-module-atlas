@@ -1,12 +1,12 @@
-// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-backend@34f2c86decec:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-monero-wallet-backend/blob/34f2c86decec60d93df230653d2957f8432e74ee/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-backend@96916f121068:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/rust-lib/src/glue.rs
 
 pub trait MoneroWalletBackendModule: Send + Sync + 'static {
     /// Name who holds the two roles: `{ approvers?, custodians? }` → `{ ok, approvers, custodians }`.
     /// TOTAL — a role the document does not name is held by nobody — and in force at once, on a
-    /// module serving the defaults (`monero_wallet_ui` holds both roles: Monero's password is a
-    /// once-per-session unlock, so the surface that spends is the surface that unlocks) since
-    /// it loaded. A malformed document is refused and the roles in force stay.
+    /// module serving the defaults (`monero_wallet_ui_backend`, the wallet app's backend, holds both
+    /// roles: Monero's password is a once-per-session unlock, so the surface that spends is the
+    /// surface that unlocks) since it loaded. A malformed document is refused and the roles in force stay.
     ///
     /// UNGATED, deliberately and for now — the same standing gap keystore_module documents: any
     /// caller can name itself custodian. Protecting it is deferred, not refuted.
@@ -34,6 +34,13 @@ pub trait MoneroWalletBackendModule: Send + Sync + 'static {
     fn restore_from_keys(&self, params_json: String) -> String;
     /// `{ ok, jobId }`.
     fn close_wallet(&self) -> String;
+    /// CUSTODIAN. Remove a wallet for good: the engine deletes its files, then its registry entry
+    /// goes (the list is rebuilt from the files, so dropping the entry alone would bring it back).
+    /// Refused while that wallet is open, opening or closing. `{ ok, jobId }`, job kind `forget`,
+    /// already settled when this returns: job_status says done (`result: { name, removed }`) or
+    /// failed with the engine's reason. The money stays on the chain; only the recovery phrase
+    /// (or the keys) reaches it again, so the surface warns first.
+    fn forget_wallet(&self, name: String) -> String;
     fn change_password(&self, old_password: String, new_password: String) -> String;
     /// Pass-through to the engine, which re-checks the password. Never cached here.
     fn reveal_seed(&self, password: String) -> String;
@@ -79,17 +86,20 @@ pub trait MoneroWalletBackendModule: Send + Sync + 'static {
     fn set_local_sends(&self, via: String) -> String;
 
     /// Build a transaction for review. `send_json`: `{ address, amountXmr | amount, priority?, accountIndex? }`.
-    /// `{ ok, requestId }`; poll send_status for the preview. At most one send in flight.
+    /// `{ ok, requestId }`; poll send_status for the preview. At most one send in flight. The
+    /// caller is recorded as the send's `requester`.
     /// `{ ok: false, code: "waiting_for_tor" }` while the wallet has not moved to Tor yet.
     fn prepare_send(&self, send_json: String) -> String;
-    /// `{ ok, requestId, state: preparing|previewed|committing|sent|failed|cancelled, preview?, txids?, error? }`.
+    /// `{ ok, requestId, requester, state: preparing|previewed|committing|sent|failed|cancelled|unknown, preview?, txids?, error? }`.
+    /// `requester` is the module that called prepare_send, as the gate authenticated it.
     fn send_status(&self, request_id: String) -> String;
-    /// `{ ok, sends: [{ requestId, state }] }` — every request not yet acked away; what a headless
+    /// `{ ok, sends: [{ requestId, requester, state }] }` — every request not yet acked away; what a headless
     /// approver polls to find previews awaiting a decision.
     fn list_sends(&self) -> String;
     /// APPROVER. Broadcast a previewed transaction. This governs BROADCAST — the engine already
     /// signed when it built the preview.
     fn confirm_send(&self, request_id: String) -> String;
+    /// The send's requester, or an approver. Anyone else is refused as not authorized.
     fn cancel_send(&self, request_id: String) -> String;
 
     fn format_xmr(&self, atomic: String) -> String;

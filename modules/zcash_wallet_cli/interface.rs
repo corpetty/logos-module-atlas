@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-zcash-wallet-cli@c211533df4ee:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-zcash-wallet-cli/blob/c211533df4eefc812caf4d534399566f9bc6d12c/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-zcash-wallet-cli@07e59da2267c:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-zcash-wallet-cli/blob/07e59da2267ceb96b973464f4fcabe7c65d7b8c0/rust-lib/src/glue.rs
 
 pub trait ZcashWalletCliModule: Send + Sync + 'static {
     fn caller_identity(&self) -> String;

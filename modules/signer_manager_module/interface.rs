@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-signer-manager-module@152c96d185f4:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-signer-manager-module@8ed1bd953ef4:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/glue.rs
 
 /// The signer manager's IPC contract.
 pub trait SignerManagerModule: Send + Sync + 'static {

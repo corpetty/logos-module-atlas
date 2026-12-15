@@ -1,5 +1,5 @@
 module zcash_wallet_backend {
-  version "0.2.0"
+  version "0.2.1"
   depends []
 
   method configure(roles_json: tstr) -> tstr description "CUSTODIAN. Replaces both roles: `{ approvers?, custodians? }`. Total, and saved."

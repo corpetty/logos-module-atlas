@@ -1,5 +1,5 @@
-; Extracted by logos-module-atlas from logos-co/logos-rln-lez-module@215be96b8b11:rust-lib/rln_lez_module.lidl
-; https://github.com/logos-co/logos-rln-lez-module/blob/215be96b8b115741c332d53fa03f6d6f31207044/rust-lib/rln_lez_module.lidl
+; Extracted by logos-module-atlas from logos-co/logos-rln-lez-module@18d66a631d82:rust-lib/rln_lez_module.lidl
+; https://github.com/logos-co/logos-rln-lez-module/blob/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9/rust-lib/rln_lez_module.lidl
 
 ; rln_lez_module — the LEZ RLN registry provider. The contract is the
 ; surface its two consumers use: the membership module's registry provider
@@ -70,8 +70,9 @@
 ; v6.3.0 moves to LEZ v0.4.1, whose signatures are bound to the zone: it sends
 ; on no earlier chain, and no earlier version sends on a v0.4.1 chain. The
 ; surface, the wallet it writes and the network table are unchanged.
+; v6.3.1: the same code as v6.3.0, released again so that it is signed.
 module rln_lez_module {
-  version "6.3.0"
+  version "6.3.1"
   description "RLN registry provider (LEZ chain reads + registration/funding txs)"
   category "blockchain"
 

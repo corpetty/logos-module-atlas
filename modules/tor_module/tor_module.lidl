@@ -1,5 +1,5 @@
 module tor_module {
-  version "0.2.0"
+  version "0.2.1"
   depends []
 
   method status() -> tstr description "`{ ok, state, progress, detail, socks, since, joinMs }`. `state` is idle, connecting,\nready, blocked or failed; `progress` is the percent joined; `socks` is the SOCKS port,\n`socks5h://IP:PORT`, where it listens, else null (turned off); `since` is when the state\nbegan (unix ms); `joinMs` is how long the last start took to be ready. A module that\nasks starts Tor if it is idle, so it never reads idle itself, and counts as an app\nfollowing Tor for 90 s."

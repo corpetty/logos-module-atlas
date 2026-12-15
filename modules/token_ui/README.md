@@ -8,20 +8,20 @@
 | Type | `ui_qml` · qml |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `token` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.1** (released 2026-12-04) · all: 0.1.1, 0.1.0 |
+| Catalog version | **0.1.2** (released 2026-12-14) · all: 0.1.2, 0.1.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [token_ui-v0.1.1](https://github.com/logos-co/logos-modules-release/releases/download/token_ui-v0.1.1/token_ui-0.1.1.lgx) · sha256 `f2f8aa960a11f2e3…` |
-| Source | [logos-blockchain/lez-programs@42deec6](https://github.com/logos-blockchain/lez-programs/tree/42deec6673905f6516e427defa768e1bba2f1c8f/apps/token) (`apps/token/`) |
-| Wrapper | The package is built from [logos-blockchain/logos-token-ui-module@ee91a77](https://github.com/logos-blockchain/logos-token-ui-module/tree/ee91a77154f50ecb94cf1a98478881f5412272fe), which re-exports [logos-blockchain/lez-programs@42deec6](https://github.com/logos-blockchain/lez-programs/tree/42deec6673905f6516e427defa768e1bba2f1c8f/apps/token) (`apps/token/`) through its flake input `lez_programs` |
-| Pinned by | logos-co/logos-modules-release@23241a0c9721 submodules/logos-token-ui-module (tag token_ui-v0.1.1) |
+| Package | [token_ui-v0.1.2](https://github.com/logos-co/logos-modules-release/releases/download/token_ui-v0.1.2/token_ui-0.1.2.lgx) · sha256 `df4daef04065e638…` |
+| Source | [logos-blockchain/lez-programs@d0db0a2](https://github.com/logos-blockchain/lez-programs/tree/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/token) (`apps/token/`) |
+| Wrapper | The package is built from [logos-blockchain/logos-token-ui-module@6c33fd5](https://github.com/logos-blockchain/logos-token-ui-module/tree/6c33fd5a0a0bdd8ba35b73d336f6d82302b55e97), which re-exports [logos-blockchain/lez-programs@d0db0a2](https://github.com/logos-blockchain/lez-programs/tree/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/token) (`apps/token/`) through its flake input `lez_programs` |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-token-ui-module (tag token_ui-v0.1.2) |
 | Depends on | [`lez_core`](../lez_core/README.md) `0.4.3`, [`token_module`](../token_module/README.md) |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`apps/token/src/TokenUiBackend.rep`](https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/apps/token/src/TokenUiBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`apps/token/src/TokenUiBackend.rep`](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/token/src/TokenUiBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`apps/token/README.md`](https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/apps/token/README.md)
+3. **Upstream docs** — [`apps/token/README.md`](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/apps/token/README.md)
 
 ## API at a glance
 
@@ -65,5 +65,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-blockchain/lez-programs/42deec6673905f6516e427defa768e1bba2f1c8f?dir=apps/token#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install token_ui --version 0.1.1`
+- Contract from source: `nix build 'github:logos-blockchain/lez-programs/d0db0a27bd5955343ae464af3f7e161391aaf32d?dir=apps/token#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install token_ui --version 0.1.2`

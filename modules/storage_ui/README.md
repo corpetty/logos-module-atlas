@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [storage](../../stacks/storage.md) · category `storage` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **3.1.0** (released 2026-11-30) · all: 3.1.0, 3.1.0-rc2, 3.1.0-rc1, 3.0.2, 3.0.0, 3.0.0-rc1, 2.1.3, 2.1.2, 2.1.0, 2.0.2, 2.0.1, 2.0.0, 1.0.0 |
+| Catalog version | **3.2.0** (released 2026-12-14) · all: 3.2.0, 3.1.0, 3.1.0-rc2, 3.1.0-rc1, 3.0.2, 3.0.0, 3.0.0-rc1, 2.1.3, 2.1.2, 2.1.0, 2.0.2, 2.0.1, 2.0.0, 1.0.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [storage_ui-v3.1.0](https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.1.0/storage_ui-3.1.0.lgx) · sha256 `98880cf33f49bc8a…` |
-| Source | [logos-co/logos-storage-ui@c6fc695](https://github.com/logos-co/logos-storage-ui/tree/c6fc695ce5ce320bb32c643cf5915ce85465182d) |
-| Pinned by | logos-co/logos-modules-release@46ae243e8da8 submodules/logos-storage-ui (tag storage_ui-v3.1.0) |
+| Package | [storage_ui-v3.2.0](https://github.com/logos-co/logos-modules-release/releases/download/storage_ui-v3.2.0/storage_ui-3.2.0.lgx) · sha256 `266978cf684eabd1…` |
+| Source | [logos-co/logos-storage-ui@70fbec5](https://github.com/logos-co/logos-storage-ui/tree/70fbec5c4e466420774840319933a793950c1c89) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-storage-ui (tag storage_ui-v3.2.0) |
 | Depends on | [`storage_module`](../storage_module/README.md) |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/StorageBackend.rep`](https://github.com/logos-co/logos-storage-ui/blob/c6fc695ce5ce320bb32c643cf5915ce85465182d/src/StorageBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/StorageBackend.rep`](https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/src/StorageBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/storage.md](../../stacks/storage.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`CLAUDE.md`](https://github.com/logos-co/logos-storage-ui/blob/c6fc695ce5ce320bb32c643cf5915ce85465182d/CLAUDE.md), [`README.md`](https://github.com/logos-co/logos-storage-ui/blob/c6fc695ce5ce320bb32c643cf5915ce85465182d/README.md), [`docs/ui-guide.md`](https://github.com/logos-co/logos-storage-ui/blob/c6fc695ce5ce320bb32c643cf5915ce85465182d/docs/ui-guide.md)
+3. **Upstream docs** — [`CLAUDE.md`](https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/CLAUDE.md), [`README.md`](https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/README.md), [`docs/ui-guide.md`](https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/docs/ui-guide.md)
 
 ## API at a glance
 
@@ -97,5 +97,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-storage-ui/c6fc695ce5ce320bb32c643cf5915ce85465182d#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install storage_ui --version 3.1.0`
+- Contract from source: `nix build 'github:logos-co/logos-storage-ui/70fbec5c4e466420774840319933a793950c1c89#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install storage_ui --version 3.2.0`

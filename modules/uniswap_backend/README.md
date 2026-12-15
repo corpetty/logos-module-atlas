@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.0 |
+| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [uniswap_backend-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/uniswap_backend-v0.2.0/uniswap_backend-0.2.0.lgx) · sha256 `00961e79bb612b70…` |
-| Source | [logos-co/logos-uniswap-backend@d1cc6d1](https://github.com/logos-co/logos-uniswap-backend/tree/d1cc6d15224192ae1bc96ba47bd0172c335fa3c0) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-uniswap-backend (tag uniswap_backend-v0.2.0) |
+| Package | [uniswap_backend-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/uniswap_backend-v0.2.1/uniswap_backend-0.2.1.lgx) · sha256 `fdf0ec91757bffe0…` |
+| Source | [logos-co/logos-uniswap-backend@5e47c11](https://github.com/logos-co/logos-uniswap-backend/tree/5e47c11cb9ac873276dcfa1733fac88732f06be2) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-uniswap-backend (tag uniswap_backend-v0.2.1) |
 | Depends on | [`eth_rpc_module`](../eth_rpc_module/README.md) `~0.2.0`, [`token_list_module`](../token_list_module/README.md) `~0.2.0`, [`evm_assets_module`](../evm_assets_module/README.md) `~0.2.0`, [`fee_module`](../fee_module/README.md) `~0.2.0`, [`keystore_module`](../keystore_module/README.md) `~0.2.0`, [`signer_manager_module`](../signer_manager_module/README.md) `~0.2.0`, [`tx_sender_module`](../tx_sender_module/README.md) `~0.2.0`, [`uniswap_module`](../uniswap_module/README.md) `~0.2.0` |
 | Required by | [`uniswap_ui`](../uniswap_ui/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`uniswap_backend.lidl`](uniswap_backend.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-uniswap-backend/blob/d1cc6d15224192ae1bc96ba47bd0172c335fa3c0/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-uniswap-backend/blob/5e47c11cb9ac873276dcfa1733fac88732f06be2/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-uniswap-backend/blob/d1cc6d15224192ae1bc96ba47bd0172c335fa3c0/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-uniswap-backend/blob/5e47c11cb9ac873276dcfa1733fac88732f06be2/README.md)
 
 ## API at a glance
 
@@ -52,5 +52,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["uniswap_backend"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-uniswap-backend/d1cc6d15224192ae1bc96ba47bd0172c335fa3c0#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install uniswap_backend --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-uniswap-backend/5e47c11cb9ac873276dcfa1733fac88732f06be2#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install uniswap_backend --version 0.2.1`

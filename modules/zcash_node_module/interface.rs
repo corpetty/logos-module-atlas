@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-zcash-node-module@0e0d6b7c2717:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-zcash-node-module/blob/0e0d6b7c27177efc557944f222d800b954652565/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-zcash-node-module@150c42450eec:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/rust-lib/src/glue.rs
 
 pub trait ZcashNodeModule: Send + Sync + 'static {
     /// `{ ok, network, preset, servers: [{ id, url, operator, label, enabled, classes, source,

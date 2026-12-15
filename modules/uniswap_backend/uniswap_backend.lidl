@@ -1,5 +1,5 @@
 module uniswap_backend {
-  version "0.2.0"
+  version "0.2.1"
   depends []
 
   method networks() -> tstr description "The chains a swap can happen on: eth_rpc's enabled, in-scope chains that uniswap_module\nholds a deployment for. `{ ok, scope, networks: [{ chainId, name, nativeSymbol,\nnativeDecimals, testnet, verifiedProxyMode }], unsupported: [chainId] }`; `unsupported`\nnames enabled chains Uniswap is not deployed on."

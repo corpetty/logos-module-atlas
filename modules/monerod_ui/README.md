@@ -8,26 +8,25 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [monero-wallet](../../stacks/monero-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.1, 0.1.0 |
+| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0, 0.1.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [monerod_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/monerod_ui-v0.2.0/monerod_ui-0.2.0.lgx) · sha256 `8d7d995a6e41503d…` |
-| Source | [logos-co/logos-monerod-ui@1068ae8](https://github.com/logos-co/logos-monerod-ui/tree/1068ae89efbb76a316cdac69cae9b3361fd75bf0) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-monerod-ui (tag monerod_ui-v0.2.0) |
+| Package | [monerod_ui-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/monerod_ui-v0.2.1/monerod_ui-0.2.1.lgx) · sha256 `b7b8c95df3d60766…` |
+| Source | [logos-co/logos-monerod-ui@f7db5f7](https://github.com/logos-co/logos-monerod-ui/tree/f7db5f72ea287e6a2cd916e875fa2c849c43e08f) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-monerod-ui (tag monerod_ui-v0.2.1) |
 | Depends on | [`monerod_module`](../monerod_module/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/MonerodBackend.rep`](https://github.com/logos-co/logos-monerod-ui/blob/1068ae89efbb76a316cdac69cae9b3361fd75bf0/src/MonerodBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/MonerodBackend.rep`](https://github.com/logos-co/logos-monerod-ui/blob/f7db5f72ea287e6a2cd916e875fa2c849c43e08f/src/MonerodBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/monero-wallet.md](../../stacks/monero-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monerod-ui/blob/1068ae89efbb76a316cdac69cae9b3361fd75bf0/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monerod-ui/blob/f7db5f72ea287e6a2cd916e875fa2c849c43e08f/README.md)
 
 ## API at a glance
 
 | Method | Signature | Summary |
 |---|---|---|
 | `statusJson` | `statusJson: QString` | property (read-only) |
-| `configJson` | `configJson: QString` | property (read-only) |
 | `logText` | `logText: QString` | property (read-only) |
 | `lastError` | `lastError: QString` | property (read-only) |
 | `selectNetwork` | `selectNetwork(QString network)` | slot |
@@ -42,5 +41,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-monerod-ui/1068ae89efbb76a316cdac69cae9b3361fd75bf0#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install monerod_ui --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-monerod-ui/f7db5f72ea287e6a2cd916e875fa2c849c43e08f#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install monerod_ui --version 0.2.1`
