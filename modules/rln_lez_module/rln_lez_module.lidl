@@ -67,8 +67,9 @@
 ; v6.3.0 moves to LEZ v0.4.1, whose signatures are bound to the zone: it sends
 ; on no earlier chain, and no earlier version sends on a v0.4.1 chain. The
 ; surface, the wallet it writes and the network table are unchanged.
+; v6.3.1: the same code as v6.3.0, released again so that it is signed.
 module rln_lez_module {
-  version "6.3.0"
+  version "6.3.1"
   description "RLN registry provider (LEZ chain reads + registration/funding txs)"
   category "blockchain"
 

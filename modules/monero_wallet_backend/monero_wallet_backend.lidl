@@ -1,8 +1,8 @@
 module monero_wallet_backend {
-  version "0.2.0"
+  version "0.2.1"
   depends []
 
-  method configure(config_json: tstr) -> tstr description "Name who holds the two roles: `{ approvers?, custodians? }` → `{ ok, approvers, custodians }`.\nTOTAL — a role the document does not name is held by nobody — and in force at once, on a\nmodule serving the defaults (`monero_wallet_ui` holds both roles: Monero's password is a\nonce-per-session unlock, so the surface that spends is the surface that unlocks) since\nit loaded. A malformed document is refused and the roles in force stay.\n\nUNGATED, deliberately and for now — the same standing gap keystore_module documents: any\ncaller can name itself custodian. Protecting it is deferred, not refuted."
+  method configure(config_json: tstr) -> tstr description "Name who holds the two roles: `{ approvers?, custodians? }` → `{ ok, approvers, custodians }`.\nTOTAL — a role the document does not name is held by nobody — and in force at once, on a\nmodule serving the defaults (`monero_wallet_ui_backend`, the wallet app's backend, holds both\nroles: Monero's password is a once-per-session unlock, so the surface that spends is the\nsurface that unlocks) since it loaded. A malformed document is refused and the roles in force stay.\n\nUNGATED, deliberately and for now — the same standing gap keystore_module documents: any\ncaller can name itself custodian. Protecting it is deferred, not refuted."
   method caller_identity() -> tstr description "`{ ok, kind, identity, approvers, custodians }` — who this call authenticated as, and who\nholds the roles. A headless relay uses it to say exactly which `configure` would admit it."
   method list_networks() -> tstr description "`{ ok, networks: [...], active }`."
   method set_active_network(network: tstr) -> tstr description "CUSTODIAN. Refused while a wallet is open or a send is in flight."
@@ -12,6 +12,7 @@ module monero_wallet_backend {
   method restore_from_seed(params_json: tstr) -> tstr description "`params_json`: `{ name, password, seed, restoreHeight, seedOffset?, label? }` → `{ ok, jobId }`."
   method restore_from_keys(params_json: tstr) -> tstr description "`params_json`: `{ name, password, address, viewKey, spendKey?, restoreHeight, label? }` → `{ ok, jobId }`."
   method close_wallet() -> tstr description "`{ ok, jobId }`."
+  method forget_wallet(name: tstr) -> tstr description "CUSTODIAN. Remove a wallet for good: the engine deletes its files, then its registry entry\ngoes (the list is rebuilt from the files, so dropping the entry alone would bring it back).\nRefused while that wallet is open, opening or closing. `{ ok, jobId }`, job kind `forget`,\nalready settled when this returns: job_status says done (`result: { name, removed }`) or\nfailed with the engine's reason. The money stays on the chain; only the recovery phrase\n(or the keys) reaches it again, so the surface warns first."
   method change_password(old_password: tstr, new_password: tstr) -> tstr
   method reveal_seed(password: tstr) -> tstr description "Pass-through to the engine, which re-checks the password. Never cached here."
   method reveal_view_key(password: tstr) -> tstr
@@ -30,11 +31,11 @@ module monero_wallet_backend {
   method tor_use() -> tstr description "The active network's \"Use Tor for\", from the node module: `{ ok, network, torUse:\nall|identifying|none, torUseChosen, existing }`."
   method set_tor_use(mode: tstr) -> tstr description "CUSTODIAN. Store the user's choice for the active network; refused while a wallet is open."
   method set_local_sends(via: tstr) -> tstr description "CUSTODIAN. With your own node, where the active network's payments go: `servers` (a public\nnode over Tor) or `node`. `{ ok, network, localSends, localSendsChosen,\nlocalSendsRecommended, sendNode? }`; refused while a wallet is open."
-  method prepare_send(send_json: tstr) -> tstr description "Build a transaction for review. `send_json`: `{ address, amountXmr | amount, priority?, accountIndex? }`.\n`{ ok, requestId }`; poll send_status for the preview. At most one send in flight.\n`{ ok: false, code: \"waiting_for_tor\" }` while the wallet has not moved to Tor yet."
-  method send_status(request_id: tstr) -> tstr description "`{ ok, requestId, state: preparing|previewed|committing|sent|failed|cancelled, preview?, txids?, error? }`."
-  method list_sends() -> tstr description "`{ ok, sends: [{ requestId, state }] }` — every request not yet acked away; what a headless\napprover polls to find previews awaiting a decision."
+  method prepare_send(send_json: tstr) -> tstr description "Build a transaction for review. `send_json`: `{ address, amountXmr | amount, priority?, accountIndex? }`.\n`{ ok, requestId }`; poll send_status for the preview. At most one send in flight. The\ncaller is recorded as the send's `requester`.\n`{ ok: false, code: \"waiting_for_tor\" }` while the wallet has not moved to Tor yet."
+  method send_status(request_id: tstr) -> tstr description "`{ ok, requestId, requester, state: preparing|previewed|committing|sent|failed|cancelled|unknown, preview?, txids?, error? }`.\n`requester` is the module that called prepare_send, as the gate authenticated it."
+  method list_sends() -> tstr description "`{ ok, sends: [{ requestId, requester, state }] }` — every request not yet acked away; what a headless\napprover polls to find previews awaiting a decision."
   method confirm_send(request_id: tstr) -> tstr description "APPROVER. Broadcast a previewed transaction. This governs BROADCAST — the engine already\nsigned when it built the preview."
-  method cancel_send(request_id: tstr) -> tstr
+  method cancel_send(request_id: tstr) -> tstr description "The send's requester, or an approver. Anyone else is refused as not authorized."
   method format_xmr(atomic: tstr) -> tstr
   method parse_xmr(xmr: tstr) -> tstr
 

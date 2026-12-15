@@ -8,21 +8,21 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [monero-wallet](../../stacks/monero-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.1, 0.1.0 |
+| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0, 0.1.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [monero_wallet_backend-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_backend-v0.2.0/monero_wallet_backend-0.2.0.lgx) · sha256 `a86db9d94f0933c7…` |
-| Source | [logos-co/logos-monero-wallet-backend@34f2c86](https://github.com/logos-co/logos-monero-wallet-backend/tree/34f2c86decec60d93df230653d2957f8432e74ee) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-monero-wallet-backend (tag monero_wallet_backend-v0.2.0) |
-| Depends on | [`monero_wallet_core_module`](../monero_wallet_core_module/README.md) `~0.2.0`, [`monero_node_module`](../monero_node_module/README.md) `~0.2.0` |
+| Package | [monero_wallet_backend-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_backend-v0.2.1/monero_wallet_backend-0.2.1.lgx) · sha256 `9fc6c9deaec4e29c…` |
+| Source | [logos-co/logos-monero-wallet-backend@96916f1](https://github.com/logos-co/logos-monero-wallet-backend/tree/96916f1210685eb53d90bc380dffe19ff4bfa17f) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-monero-wallet-backend (tag monero_wallet_backend-v0.2.1) |
+| Depends on | [`monero_wallet_core_module`](../monero_wallet_core_module/README.md) `~0.2.1`, [`monero_node_module`](../monero_node_module/README.md) `~0.2.0` |
 | Required by | [`monero_wallet_cli`](../monero_wallet_cli/README.md), [`monero_wallet_ui`](../monero_wallet_ui/README.md) |
 | Concurrency | `multi` |
 
 ## Read these first
 
 1. **Contract** — [`monero_wallet_backend.lidl`](monero_wallet_backend.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-monero-wallet-backend/blob/34f2c86decec60d93df230653d2957f8432e74ee/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/monero-wallet.md](../../stacks/monero-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monero-wallet-backend/blob/34f2c86decec60d93df230653d2957f8432e74ee/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/README.md)
 
 ## API at a glance
 
@@ -38,6 +38,7 @@
 | `restore_from_seed` | `restore_from_seed(params_json: tstr) -> tstr` | `params_json`: `{ name, password, seed, restoreHeight, seedOffset?, label? }` → `{ ok, jobId }`. |
 | `restore_from_keys` | `restore_from_keys(params_json: tstr) -> tstr` | `params_json`: `{ name, password, address, viewKey, spendKey?, restoreHeight, label? }` → `{ ok, jobId }`. |
 | `close_wallet` | `close_wallet() -> tstr` | `{ ok, jobId }`. |
+| `forget_wallet` | `forget_wallet(name: tstr) -> tstr` | CUSTODIAN. |
 | `change_password` | `change_password(old_password: tstr, new_password: tstr) -> tstr` |  |
 | `reveal_seed` | `reveal_seed(password: tstr) -> tstr` | Pass-through to the engine, which re-checks the password. |
 | `reveal_view_key` | `reveal_view_key(password: tstr) -> tstr` |  |
@@ -57,10 +58,10 @@
 | `set_tor_use` | `set_tor_use(mode: tstr) -> tstr` | CUSTODIAN. |
 | `set_local_sends` | `set_local_sends(via: tstr) -> tstr` | CUSTODIAN. |
 | `prepare_send` | `prepare_send(send_json: tstr) -> tstr` | Build a transaction for review. |
-| `send_status` | `send_status(request_id: tstr) -> tstr` | `{ ok, requestId, state: preparing¦previewed¦committing¦sent¦failed¦cancelled, preview?, txids?, error? }`. |
-| `list_sends` | `list_sends() -> tstr` | `{ ok, sends: [{ requestId, state }] }` — every request not yet acked away; what a headless approver polls to find previews awaiting a decision. |
+| `send_status` | `send_status(request_id: tstr) -> tstr` | `{ ok, requestId, requester, state: preparing¦previewed¦committing¦sent¦failed¦cancelled¦unknown, preview?, txids?, error? }`. |
+| `list_sends` | `list_sends() -> tstr` | `{ ok, sends: [{ requestId, requester, state }] }` — every request not yet acked away; what a headless approver polls to find previews awaiting a decision. |
 | `confirm_send` | `confirm_send(request_id: tstr) -> tstr` | APPROVER. |
-| `cancel_send` | `cancel_send(request_id: tstr) -> tstr` |  |
+| `cancel_send` | `cancel_send(request_id: tstr) -> tstr` | The send's requester, or an approver. |
 | `format_xmr` | `format_xmr(atomic: tstr) -> tstr` |  |
 | `parse_xmr` | `parse_xmr(xmr: tstr) -> tstr` |  |
 
@@ -75,5 +76,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["monero_wallet_backend"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-monero-wallet-backend/34f2c86decec60d93df230653d2957f8432e74ee#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install monero_wallet_backend --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-monero-wallet-backend/96916f1210685eb53d90bc380dffe19ff4bfa17f#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install monero_wallet_backend --version 0.2.1`

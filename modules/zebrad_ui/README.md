@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
+| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [zebrad_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/zebrad_ui-v0.2.0/zebrad_ui-0.2.0.lgx) · sha256 `71109c87d39700f5…` |
-| Source | [logos-co/logos-zebrad-ui@3b4f4e9](https://github.com/logos-co/logos-zebrad-ui/tree/3b4f4e948b17065bd6576726cb71a18061e906e2) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-zebrad-ui (tag zebrad_ui-v0.2.0) |
+| Package | [zebrad_ui-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/zebrad_ui-v0.2.1/zebrad_ui-0.2.1.lgx) · sha256 `c8b0a4ca5de27eef…` |
+| Source | [logos-co/logos-zebrad-ui@2159912](https://github.com/logos-co/logos-zebrad-ui/tree/2159912f0efb40aabf17051170fe8db5ddc6711a) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-zebrad-ui (tag zebrad_ui-v0.2.1) |
 | Depends on | [`zebrad_module`](../zebrad_module/README.md) `~0.2.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/ZebradBackend.rep`](https://github.com/logos-co/logos-zebrad-ui/blob/3b4f4e948b17065bd6576726cb71a18061e906e2/src/ZebradBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/ZebradBackend.rep`](https://github.com/logos-co/logos-zebrad-ui/blob/2159912f0efb40aabf17051170fe8db5ddc6711a/src/ZebradBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zebrad-ui/blob/3b4f4e948b17065bd6576726cb71a18061e906e2/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zebrad-ui/blob/2159912f0efb40aabf17051170fe8db5ddc6711a/README.md)
 
 ## API at a glance
 
@@ -40,5 +40,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-zebrad-ui/3b4f4e948b17065bd6576726cb71a18061e906e2#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install zebrad_ui --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-zebrad-ui/2159912f0efb40aabf17051170fe8db5ddc6711a#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install zebrad_ui --version 0.2.1`

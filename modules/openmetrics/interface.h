@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/openmetrics-module@802012aabbc6:src/openmetrics_impl.h
-// https://github.com/logos-co/openmetrics-module/blob/802012aabbc63e24755251e0b1419769dda68715/src/openmetrics_impl.h
+// Extracted by logos-module-atlas from logos-co/openmetrics-module@f32ba0bed581:src/openmetrics_impl.h
+// https://github.com/logos-co/openmetrics-module/blob/f32ba0bed58134ed0c809f755396b1d5e9f57c56/src/openmetrics_impl.h
 
 #pragma once
 

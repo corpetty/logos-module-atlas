@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-blockchain/lez-programs@543563af88b5:modules/oracle/src/oracle_module_impl.h
-// https://github.com/logos-blockchain/lez-programs/blob/543563af88b5638e308a981106fd821690227011/modules/oracle/src/oracle_module_impl.h
+// Extracted by logos-module-atlas from logos-blockchain/lez-programs@d0db0a27bd59:modules/oracle/src/oracle_module_impl.h
+// https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/oracle/src/oracle_module_impl.h
 
 #pragma once
 

@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [other](../../stacks/other.md) · category `network` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
+| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [tor_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/tor_ui-v0.2.0/tor_ui-0.2.0.lgx) · sha256 `33ef3b2dd80d3d77…` |
-| Source | [logos-co/logos-tor-ui@c1b65f3](https://github.com/logos-co/logos-tor-ui/tree/c1b65f365858f8ae1d0491755bdf701154a9aa5a) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-tor-ui (tag tor_ui-v0.2.0) |
-| Depends on | [`tor_module`](../tor_module/README.md) `~0.2.0` |
+| Package | [tor_ui-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/tor_ui-v0.2.1/tor_ui-0.2.1.lgx) · sha256 `415a458a66f3f767…` |
+| Source | [logos-co/logos-tor-ui@1620103](https://github.com/logos-co/logos-tor-ui/tree/16201030318ded491e2a1810103bcdaa1e65ae56) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-tor-ui (tag tor_ui-v0.2.1) |
+| Depends on | [`tor_module`](../tor_module/README.md) `~0.2.1` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/TorBackend.rep`](https://github.com/logos-co/logos-tor-ui/blob/c1b65f365858f8ae1d0491755bdf701154a9aa5a/src/TorBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/TorBackend.rep`](https://github.com/logos-co/logos-tor-ui/blob/16201030318ded491e2a1810103bcdaa1e65ae56/src/TorBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/other.md](../../stacks/other.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-tor-ui/blob/c1b65f365858f8ae1d0491755bdf701154a9aa5a/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-tor-ui/blob/16201030318ded491e2a1810103bcdaa1e65ae56/README.md)
 
 ## API at a glance
 
@@ -38,5 +38,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-tor-ui/c1b65f365858f8ae1d0491755bdf701154a9aa5a#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install tor_ui --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-tor-ui/16201030318ded491e2a1810103bcdaa1e65ae56#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install tor_ui --version 0.2.1`

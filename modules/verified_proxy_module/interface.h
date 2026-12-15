@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-verified-proxy-module@3c4dd15ffff8:src/verified_proxy_impl.h
-// https://github.com/logos-co/logos-verified-proxy-module/blob/3c4dd15ffff83f3c85052de4752e37b07532556a/src/verified_proxy_impl.h
+// Extracted by logos-module-atlas from logos-co/logos-verified-proxy-module@f8afe0b00c16:src/verified_proxy_impl.h
+// https://github.com/logos-co/logos-verified-proxy-module/blob/f8afe0b00c16670f211d15300b314fe102579e76/src/verified_proxy_impl.h
 
 #pragma once
 

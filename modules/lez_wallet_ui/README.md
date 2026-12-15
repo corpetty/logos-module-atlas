@@ -8,19 +8,19 @@
 | Type | `ui_qml` · qml |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **1.4.0** (released 2026-11-30) · all: 1.4.0, 1.2.2, 1.2.1, 1.2.0, 1.1.3, 1.1.1, 1.1.0, 1.0.0 |
-| Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [lez_wallet_ui-v1.4.0](https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.4.0/lez_wallet_ui-1.4.0.lgx) · sha256 `93d2870f247efeb7…` |
-| Source | [logos-blockchain/logos-execution-zone-wallet-ui@c25746c](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/tree/c25746c23540c75c09dd1cd86ce2fd51c190b00a) |
-| Pinned by | logos-co/logos-modules-release@46ae243e8da8 submodules/logos-execution-zone-wallet-ui (tag lez_wallet_ui-v1.4.0) |
+| Catalog version | **1.4.1** (released 2026-12-14) · all: 1.4.1, 1.4.0, 1.2.2, 1.2.1, 1.2.0, 1.1.3, 1.1.1, 1.1.0, 1.0.0 |
+| Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
+| Package | [lez_wallet_ui-v1.4.1](https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.4.1/lez_wallet_ui-1.4.1.lgx) · sha256 `68122f02d7cff925…` |
+| Source | [logos-blockchain/logos-execution-zone-wallet-ui@1a36bf2](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/tree/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-execution-zone-wallet-ui (tag lez_wallet_ui-v1.4.1) |
 | Depends on | [`lez_core`](../lez_core/README.md) `>=0.8.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/LEZWalletBackend.rep`](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/LEZWalletBackend.rep`](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/README.md)
 
 ## API at a glance
 
@@ -36,6 +36,7 @@
 | `currentBlockHeight` | `currentBlockHeight: int` | property (read-only) |
 | `sequencerAddr` | `sequencerAddr: QString` | property (read-only) |
 | `testnetUrl` | `testnetUrl: QString` | property (read-only) |
+| `depositChannelId` | `depositChannelId: QString` | property (read-only) |
 | `localhostUrl` | `localhostUrl: QString` | property (read-only) |
 | `createAccountPublic` | `createAccountPublic() -> QString` | slot |
 | `createAccountPrivate` | `createAccountPrivate() -> QString` | slot |
@@ -60,7 +61,12 @@
 | `checkLabelAvailable` | `checkLabelAvailable(QString label) -> bool` | slot |
 | `addLabel` | `addLabel(QString label, QString accountIdHex, bool isPublic) -> QString` | slot |
 
+## App-to-app intents
+
+- provides `{'intent': 'lez.choose_deposit_account'}`
+- uses `{'intent': 'blockchain.receive_address', 'cardinality': 'single'}`
+
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-blockchain/logos-execution-zone-wallet-ui/c25746c23540c75c09dd1cd86ce2fd51c190b00a#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install lez_wallet_ui --version 1.4.0`
+- Contract from source: `nix build 'github:logos-blockchain/logos-execution-zone-wallet-ui/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install lez_wallet_ui --version 1.4.1`

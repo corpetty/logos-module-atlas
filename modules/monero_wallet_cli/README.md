@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [monero-wallet](../../stacks/monero-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0, 0.1.1, 0.1.0 |
+| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0, 0.1.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [monero_wallet_cli-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_cli-v0.2.0/monero_wallet_cli-0.2.0.lgx) · sha256 `94ee4d22efbe5857…` |
-| Source | [logos-co/logos-monero-wallet-cli@f1ea8a4](https://github.com/logos-co/logos-monero-wallet-cli/tree/f1ea8a4825a3bd28e15750d5af7739e1205b6a61) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-monero-wallet-cli (tag monero_wallet_cli-v0.2.0) |
+| Package | [monero_wallet_cli-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/monero_wallet_cli-v0.2.1/monero_wallet_cli-0.2.1.lgx) · sha256 `f08f93744b18949d…` |
+| Source | [logos-co/logos-monero-wallet-cli@2552c9a](https://github.com/logos-co/logos-monero-wallet-cli/tree/2552c9a6be53c80f75917844ab701ff76f2badeb) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-monero-wallet-cli (tag monero_wallet_cli-v0.2.1) |
 | Depends on | [`monero_wallet_backend`](../monero_wallet_backend/README.md) `~0.2.0` |
 | Required by | — |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`monero_wallet_cli.lidl`](monero_wallet_cli.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-monero-wallet-cli/blob/f1ea8a4825a3bd28e15750d5af7739e1205b6a61/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-monero-wallet-cli/blob/2552c9a6be53c80f75917844ab701ff76f2badeb/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/monero-wallet.md](../../stacks/monero-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monero-wallet-cli/blob/f1ea8a4825a3bd28e15750d5af7739e1205b6a61/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-monero-wallet-cli/blob/2552c9a6be53c80f75917844ab701ff76f2badeb/README.md)
 
 ## API at a glance
 
@@ -67,5 +67,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["monero_wallet_cli"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-monero-wallet-cli/f1ea8a4825a3bd28e15750d5af7739e1205b6a61#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install monero_wallet_cli --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-monero-wallet-cli/2552c9a6be53c80f75917844ab701ff76f2badeb#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install monero_wallet_cli --version 0.2.1`

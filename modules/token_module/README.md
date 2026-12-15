@@ -8,21 +8,21 @@
 | Type | `core` · interface `universal` · c++ |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `token` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.1** (released 2026-12-04) · all: 0.1.1, 0.1.0 |
+| Catalog version | **0.1.2** (released 2026-12-14) · all: 0.1.2, 0.1.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [token_module-v0.1.1](https://github.com/logos-co/logos-modules-release/releases/download/token_module-v0.1.1/token_module-0.1.1.lgx) · sha256 `f99760087066f6af…` |
-| Source | [logos-blockchain/lez-programs@42deec6](https://github.com/logos-blockchain/lez-programs/tree/42deec6673905f6516e427defa768e1bba2f1c8f/modules/token) (`modules/token/`) |
-| Wrapper | The package is built from [logos-blockchain/logos-token-module@b6bc57a](https://github.com/logos-blockchain/logos-token-module/tree/b6bc57a36470cc60b4423145a9152940dd37a40a), which re-exports [logos-blockchain/lez-programs@42deec6](https://github.com/logos-blockchain/lez-programs/tree/42deec6673905f6516e427defa768e1bba2f1c8f/modules/token) (`modules/token/`) through its flake input `lez_programs` |
-| Pinned by | logos-co/logos-modules-release@23241a0c9721 submodules/logos-token-module (tag token_module-v0.1.1) |
+| Package | [token_module-v0.1.2](https://github.com/logos-co/logos-modules-release/releases/download/token_module-v0.1.2/token_module-0.1.2.lgx) · sha256 `941ddbcb752287d2…` |
+| Source | [logos-blockchain/lez-programs@d0db0a2](https://github.com/logos-blockchain/lez-programs/tree/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/token) (`modules/token/`) |
+| Wrapper | The package is built from [logos-blockchain/logos-token-module@59eda49](https://github.com/logos-blockchain/logos-token-module/tree/59eda49b5dd11fd0c0c4e469670ada7652a1d9a4), which re-exports [logos-blockchain/lez-programs@d0db0a2](https://github.com/logos-blockchain/lez-programs/tree/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/token) (`modules/token/`) through its flake input `lez_programs` |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-token-module (tag token_module-v0.1.2) |
 | Depends on | [`lez_core`](../lez_core/README.md) `0.4.3` |
 | Required by | [`token_ui`](../token_ui/README.md) |
 
 ## Read these first
 
 1. **Contract** — [`token_module.lidl`](token_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`modules/token/src/token_module_impl.h`](https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/modules/token/src/token_module_impl.h). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`modules/token/src/token_module_impl.h`](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/token/src/token_module_impl.h). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`modules/token/README.md`](https://github.com/logos-blockchain/lez-programs/blob/42deec6673905f6516e427defa768e1bba2f1c8f/modules/token/README.md)
+4. **Upstream docs** — [`modules/token/README.md`](https://github.com/logos-blockchain/lez-programs/blob/d0db0a27bd5955343ae464af3f7e161391aaf32d/modules/token/README.md)
 
 ## API at a glance
 
@@ -48,5 +48,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["token_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-blockchain/lez-programs/42deec6673905f6516e427defa768e1bba2f1c8f?dir=modules/token#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install token_module --version 0.1.1`
+- Contract from source: `nix build 'github:logos-blockchain/lez-programs/d0db0a27bd5955343ae464af3f7e161391aaf32d?dir=modules/token#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install token_module --version 0.1.2`

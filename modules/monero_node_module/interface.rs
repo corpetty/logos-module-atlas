@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-monero-node-module@179c0a867b53:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-monero-node-module/blob/179c0a867b532841ce85c76861ba448b9b9eeb63/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-monero-node-module@559c917b58e7:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-monero-node-module/blob/559c917b58e7021dfcccab671d81e02fe41f8548/rust-lib/src/glue.rs
 
 pub trait MoneroNodeModule: Send + Sync + 'static {
     /// Store one network's config from `{ url, onionUrl?, username?, password?, proxy?, timeoutSecs?, trusted?, mode?,

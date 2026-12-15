@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-zebrad-ui@3b4f4e948b17:src/ZebradBackend.rep
-// https://github.com/logos-co/logos-zebrad-ui/blob/3b4f4e948b17065bd6576726cb71a18061e906e2/src/ZebradBackend.rep
+// Extracted by logos-module-atlas from logos-co/logos-zebrad-ui@2159912f0efb:src/ZebradBackend.rep
+// https://github.com/logos-co/logos-zebrad-ui/blob/2159912f0efb40aabf17051170fe8db5ddc6711a/src/ZebradBackend.rep
 
 #include <QVariantMap>
 
@@ -14,6 +14,7 @@ class ZebradBackend
     PROP(QString logText READONLY)
     PROP(QString lastError READONLY)
     PROP(bool busy READONLY)              // start or stop in flight
+    PROP(bool saving READONLY)            // a save in flight: one at a time, and the network stays
 
     SLOT(void selectNetwork(QString network))
     SLOT(void saveConfig(QString configJson))

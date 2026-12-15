@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-core-module@590f065f2871:src/monero_wallet_core_impl.h
-// https://github.com/logos-co/logos-monero-wallet-core-module/blob/590f065f28716ff0a51ca2e0fbfde255b936e890/src/monero_wallet_core_impl.h
+// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-core-module@b23632c79c40:src/monero_wallet_core_impl.h
+// https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/monero_wallet_core_impl.h
 
 #pragma once
 
@@ -113,6 +113,13 @@ public:
     /// Wallet names present in this instance's wallets directory.
     LogosList listWallets();
     bool walletExists(const std::string& name);
+
+    /// Delete a wallet's files for good: `<name>`, `<name>.address.txt`, then `<name>.keys`.
+    /// Refused while that wallet is open, opening or closing, or while any queued or running job
+    /// names it. Permanent by design: the money stays on the chain, and only the recovery phrase
+    /// (or the keys) reaches it again. The keys file goes last, so a failure part-way leaves the
+    /// wallet listed and the deletion can be retried. Returns `{ name, removed: [file names] }`.
+    StdLogosResult deleteWallet(const std::string& name);
 
     /// This module's version and the pinned monero_c / Monero version.
     LogosMap libraryVersion();

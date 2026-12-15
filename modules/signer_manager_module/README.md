@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.1** (released 2026-11-28) · all: 0.2.1 |
+| Catalog version | **0.2.2** (released 2026-12-14) · all: 0.2.2, 0.2.1 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [signer_manager_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/signer_manager_module-v0.2.1/signer_manager_module-0.2.1.lgx) · sha256 `467a081e2baf5120…` |
-| Source | [logos-co/logos-signer-manager-module@152c96d](https://github.com/logos-co/logos-signer-manager-module/tree/152c96d185f4b31d11485e5b0dca4b6266615e57) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-signer-manager-module (tag signer_manager_module-v0.2.1) |
+| Package | [signer_manager_module-v0.2.2](https://github.com/logos-co/logos-modules-release/releases/download/signer_manager_module-v0.2.2/signer_manager_module-0.2.2.lgx) · sha256 `8e035545276245bf…` |
+| Source | [logos-co/logos-signer-manager-module@8ed1bd9](https://github.com/logos-co/logos-signer-manager-module/tree/8ed1bd953ef41e16d28b247d8c9e673267d79412) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-signer-manager-module (tag signer_manager_module-v0.2.2) |
 | Depends on | [`keystore_module`](../keystore_module/README.md) `~0.2.0` |
 | Required by | [`bitcoin_wallet_core_module`](../bitcoin_wallet_core_module/README.md), [`bitcoin_wallet_ui`](../bitcoin_wallet_ui/README.md), [`eth_wallet_backend`](../eth_wallet_backend/README.md), [`evm_keystore_cli`](../evm_keystore_cli/README.md), [`evm_keystore_ui`](../evm_keystore_ui/README.md), [`evm_signer_cli`](../evm_signer_cli/README.md), [`evm_signer_ui`](../evm_signer_ui/README.md), [`keycard_ui`](../keycard_ui/README.md), [`tx_sender_module`](../tx_sender_module/README.md), [`uniswap_backend`](../uniswap_backend/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`signer_manager_module.lidl`](signer_manager_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-signer-manager-module/blob/152c96d185f4b31d11485e5b0dca4b6266615e57/docs/specs.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md)
 
 ## API at a glance
 
@@ -91,5 +91,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["signer_manager_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-signer-manager-module/152c96d185f4b31d11485e5b0dca4b6266615e57#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install signer_manager_module --version 0.2.1`
+- Contract from source: `nix build 'github:logos-co/logos-signer-manager-module/8ed1bd953ef41e16d28b247d8c9e673267d79412#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install signer_manager_module --version 0.2.2`

@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `blockchain` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.20.0** (released 2026-12-01) · all: 0.20.0 |
+| Catalog version | **0.20.2** (released 2026-12-14) · all: 0.20.2, 0.20.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [rln_module-v0.20.0](https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.0/rln_module-0.20.0.lgx) · sha256 `5a20383dccb1b2ba…` |
-| Source | [logos-co/logos-rln-module@3ecb3ee](https://github.com/logos-co/logos-rln-module/tree/3ecb3ee35697700d90d9b1d004cfd5c2e2064358) |
-| Pinned by | logos-co/logos-modules-release@f0365e513d1e submodules/logos-rln-module (tag rln_module-v0.20.0) |
+| Package | [rln_module-v0.20.2](https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.2/rln_module-0.20.2.lgx) · sha256 `242f419ea42224c2…` |
+| Source | [logos-co/logos-rln-module@e26e189](https://github.com/logos-co/logos-rln-module/tree/e26e189f7df4c5839c7575087d1b131c46f7df5c) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-rln-module (tag rln_module-v0.20.2) |
 | Depends on | [`rln_lez_module`](../rln_lez_module/README.md), [`membership_allocation_client_module`](../membership_allocation_client_module/README.md) |
 | Required by | [`delivery_demo`](../delivery_demo/README.md), [`delivery_module`](../delivery_module/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`rln_module.lidl`](rln_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`rust-lib/rln_module.lidl`](https://github.com/logos-co/logos-rln-module/blob/3ecb3ee35697700d90d9b1d004cfd5c2e2064358/rust-lib/rln_module.lidl). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`rust-lib/rln_module.lidl`](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/rln_module.lidl). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-rln-module/blob/3ecb3ee35697700d90d9b1d004cfd5c2e2064358/README.md), [`docs/intents.md`](https://github.com/logos-co/logos-rln-module/blob/3ecb3ee35697700d90d9b1d004cfd5c2e2064358/docs/intents.md), [`docs/keystore-format.md`](https://github.com/logos-co/logos-rln-module/blob/3ecb3ee35697700d90d9b1d004cfd5c2e2064358/docs/keystore-format.md), [`docs/wire-binding.md`](https://github.com/logos-co/logos-rln-module/blob/3ecb3ee35697700d90d9b1d004cfd5c2e2064358/docs/wire-binding.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/README.md), [`docs/intents.md`](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/docs/intents.md), [`docs/keystore-format.md`](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/docs/keystore-format.md), [`docs/wire-binding.md`](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/docs/wire-binding.md)
 
 ## API at a glance
 
@@ -56,5 +56,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["rln_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-rln-module/3ecb3ee35697700d90d9b1d004cfd5c2e2064358#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install rln_module --version 0.20.0`
+- Contract from source: `nix build 'github:logos-co/logos-rln-module/e26e189f7df4c5839c7575087d1b131c46f7df5c#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install rln_module --version 0.20.2`

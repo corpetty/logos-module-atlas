@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
+| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [zcash_wallet_ui-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_ui-v0.2.0/zcash_wallet_ui-0.2.0.lgx) · sha256 `05d75a2ba7da47b7…` |
-| Source | [logos-co/logos-zcash-wallet-ui@908ba4c](https://github.com/logos-co/logos-zcash-wallet-ui/tree/908ba4ca75340105c19906836aca126e81fc3c9e) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-zcash-wallet-ui (tag zcash_wallet_ui-v0.2.0) |
-| Depends on | [`zcash_wallet_backend`](../zcash_wallet_backend/README.md) `~0.2.0` |
+| Package | [zcash_wallet_ui-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_ui-v0.2.1/zcash_wallet_ui-0.2.1.lgx) · sha256 `99ccd697707061f6…` |
+| Source | [logos-co/logos-zcash-wallet-ui@2db2e93](https://github.com/logos-co/logos-zcash-wallet-ui/tree/2db2e938ef15832c71dc2631813b87bac076d080) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-zcash-wallet-ui (tag zcash_wallet_ui-v0.2.1) |
+| Depends on | [`zcash_wallet_backend`](../zcash_wallet_backend/README.md) `~0.2.1` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/zcash_wallet_ui.rep`](https://github.com/logos-co/logos-zcash-wallet-ui/blob/908ba4ca75340105c19906836aca126e81fc3c9e/src/zcash_wallet_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/zcash_wallet_ui.rep`](https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/src/zcash_wallet_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-wallet-ui/blob/908ba4ca75340105c19906836aca126e81fc3c9e/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/README.md)
 
 ## API at a glance
 
@@ -31,10 +31,13 @@
 | `pendingJobId` | `pendingJobId: QString` | property (read-only) |
 | `pendingJobKind` | `pendingJobKind: QString` | property (read-only) |
 | `lastJobJson` | `lastJobJson: QString` | property (read-only) |
+| `unlockWallet` | `unlockWallet: QString` | property (read-only) |
+| `unlockRequest` | `unlockRequest: QString` | property (read-only) |
 | `statusJson` | `statusJson: QString` | property (read-only) |
 | `syncJson` | `syncJson: QString` | property (read-only) |
 | `networksJson` | `networksJson: QString` | property (read-only) |
 | `walletsJson` | `walletsJson: QString` | property (read-only) |
+| `walletsKnown` | `walletsKnown: bool` | property (read-only) |
 | `balancesJson` | `balancesJson: QString` | property (read-only) |
 | `receiveJson` | `receiveJson: QString` | property (read-only) |
 | `shieldedQrJson` | `shieldedQrJson: QString` | property (read-only) |
@@ -54,6 +57,9 @@
 | `migrationError` | `migrationError: QString` | property (read-only) |
 | `refresh` | `refresh()` | slot |
 | `clearAndRefresh` | `clearAndRefresh()` | slot |
+| `dismissUnlock` | `dismissUnlock(QString request)` | slot |
+| `askTorManage` | `askTorManage()` | slot |
+| `askNodeConfigure` | `askNodeConfigure(QString network)` | slot |
 | `setActiveNetwork` | `setActiveNetwork(QString network)` | slot |
 | `openWallet` | `openWallet(QString name, QString password)` | slot |
 | `createWallet` | `createWallet(QString name, QString password)` | slot |
@@ -73,7 +79,7 @@
 | `pauseMigration` | `pauseMigration()` | slot |
 | `resumeMigration` | `resumeMigration()` | slot |
 | `cancelMigration` | `cancelMigration()` | slot |
-| `dismissMigrationPlan` | `dismissMigrationPlan()` | slot |
+| `dismissMigrationPlan` | `dismissMigrationPlan() -> bool` | slot |
 | `newAddress` | `newAddress()` | slot |
 | `addressValid` | `addressValid(QString text) -> QString` | slot |
 | `refreshHistory` | `refreshHistory()` | slot |
@@ -92,6 +98,12 @@
 | `watchServers` | `watchServers(bool on)` | slot |
 | `refreshLocalNode` | `refreshLocalNode()` | slot |
 
+| Event | Payload | Summary |
+|---|---|---|
+| `unlockRequested` | `unlockRequested(QString wallet, QString request)` | signal |
+| `accountsManageRequested` | `accountsManageRequested()` | signal |
+| `intentAsked` | `intentAsked(QString intent, QString outcome)` | signal |
+
 ## App-to-app intents
 
 - provides `{'intent': 'zcash.wallet.unlock', 'params': [{'name': 'wallet', 'type': 'string', 'required': True, 'description': "The backend registry's name for the wallet to open"}]}`
@@ -101,5 +113,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-zcash-wallet-ui/908ba4ca75340105c19906836aca126e81fc3c9e#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install zcash_wallet_ui --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-zcash-wallet-ui/2db2e938ef15832c71dc2631813b87bac076d080#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install zcash_wallet_ui --version 0.2.1`

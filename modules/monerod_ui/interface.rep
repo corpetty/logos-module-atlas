@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-monerod-ui@1068ae89efbb:src/MonerodBackend.rep
-// https://github.com/logos-co/logos-monerod-ui/blob/1068ae89efbb76a316cdac69cae9b3361fd75bf0/src/MonerodBackend.rep
+// Extracted by logos-module-atlas from logos-co/logos-monerod-ui@f7db5f72ea28:src/MonerodBackend.rep
+// https://github.com/logos-co/logos-monerod-ui/blob/f7db5f72ea287e6a2cd916e875fa2c849c43e08f/src/MonerodBackend.rep
 
 #include <QVariantMap>
 
@@ -8,7 +8,7 @@ class MonerodBackend
     PROP(QString state READONLY)       // stopped|starting|running|stopping|failed|unavailable
     PROP(QString network READONLY)     // the network the view shows and would start
     PROP(QString statusJson READONLY)
-    PROP(QString configJson READONLY)
+    PROP(QString configJson READONLY)  // getConfig(network); "" until this network's are read
     PROP(QString logText READONLY)
     PROP(QString lastError READONLY)
     PROP(bool busy READONLY)           // start or stop in flight

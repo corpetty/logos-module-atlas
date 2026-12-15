@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-blockchain/logos-execution-zone-wallet-ui@c25746c23540:src/LEZWalletBackend.rep
-// https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/c25746c23540c75c09dd1cd86ce2fd51c190b00a/src/LEZWalletBackend.rep
+// Extracted by logos-module-atlas from logos-blockchain/logos-execution-zone-wallet-ui@1a36bf2e6aae:src/LEZWalletBackend.rep
+// https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.rep
 
 class LEZWalletBackend
 {
@@ -14,6 +14,9 @@ class LEZWalletBackend
     PROP(int currentBlockHeight READONLY)
     PROP(QString sequencerAddr READONLY)
     PROP(QString testnetUrl READONLY)
+    // The channel a deposit into this wallet names: metadata.json's lez_testnet.channel_id while
+    // the wallet uses the testnet sequencer, else "" (unknown: not guessed for other sequencers).
+    PROP(QString depositChannelId READONLY)
     PROP(QString localhostUrl READONLY)
 
     SLOT(QString createAccountPublic())

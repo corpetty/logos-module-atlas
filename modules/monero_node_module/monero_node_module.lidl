@@ -1,5 +1,5 @@
 module monero_node_module {
-  version "0.2.0"
+  version "0.2.1"
   depends []
 
   method set_node_config(network: tstr, config_json: tstr) -> tstr description "Store one network's config from `{ url, onionUrl?, username?, password?, proxy?, timeoutSecs?, trusted?, mode?,\nown?, reachThroughTor?, source? }`. A full replace: `mode` is `remote` unless the config says `local`. `proxy` is\nwhich Tor: empty or `tor` for the built-in one, else `socks5h://host:port`. `own`: a node you run, routed by its\naddress and `reachThroughTor`. `source: \"default\"`: the node this module picks. Refused while a wallet is open on it."

@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `explorer` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **1.4.1** (released 2026-12-02) · all: 1.4.1, 1.4.0, 1.2.3, 1.2.2, 1.2.1, 1.2.0, 1.1.2, 1.1.1, 1.1.0, 1.0.0 |
-| Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [lez_explorer_ui-v1.4.1](https://github.com/logos-co/logos-modules-release/releases/download/lez_explorer_ui-v1.4.1/lez_explorer_ui-1.4.1.lgx) · sha256 `45ae1cfd28e68388…` |
-| Source | [logos-blockchain/lez-explorer-ui@fdeb13d](https://github.com/logos-blockchain/lez-explorer-ui/tree/fdeb13de5a78158e6816e8f4cbd1d2283a06eeff) |
-| Pinned by | logos-co/logos-modules-release@7e2acd3e696c submodules/lez-explorer-ui (tag lez_explorer_ui-v1.4.1) |
+| Catalog version | **1.4.2** (released 2026-12-14) · all: 1.4.2, 1.4.1, 1.4.0, 1.2.3, 1.2.2, 1.2.1, 1.2.0, 1.1.2, 1.1.1, 1.1.0, 1.0.0 |
+| Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
+| Package | [lez_explorer_ui-v1.4.2](https://github.com/logos-co/logos-modules-release/releases/download/lez_explorer_ui-v1.4.2/lez_explorer_ui-1.4.2.lgx) · sha256 `1589a83e02d91ab6…` |
+| Source | [logos-blockchain/lez-explorer-ui@10a30c2](https://github.com/logos-blockchain/lez-explorer-ui/tree/10a30c27e9f4201c8091c64351e602f18ba76b76) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/lez-explorer-ui (tag lez_explorer_ui-v1.4.2) |
 | Depends on | [`lez_core`](../lez_core/README.md) `>=0.8.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/lez_explorer_ui.rep`](https://github.com/logos-blockchain/lez-explorer-ui/blob/fdeb13de5a78158e6816e8f4cbd1d2283a06eeff/src/lez_explorer_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/lez_explorer_ui.rep`](https://github.com/logos-blockchain/lez-explorer-ui/blob/10a30c27e9f4201c8091c64351e602f18ba76b76/src/lez_explorer_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/lez-explorer-ui/blob/fdeb13de5a78158e6816e8f4cbd1d2283a06eeff/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/lez-explorer-ui/blob/10a30c27e9f4201c8091c64351e602f18ba76b76/README.md)
 
 ## API at a glance
 
@@ -53,5 +53,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-blockchain/lez-explorer-ui/fdeb13de5a78158e6816e8f4cbd1d2283a06eeff#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install lez_explorer_ui --version 1.4.1`
+- Contract from source: `nix build 'github:logos-blockchain/lez-explorer-ui/10a30c27e9f4201c8091c64351e602f18ba76b76#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install lez_explorer_ui --version 1.4.2`

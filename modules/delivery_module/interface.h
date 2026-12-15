@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-delivery-module@087f04a349b6:src/delivery_module_plugin.h
-// https://github.com/logos-co/logos-delivery-module/blob/087f04a349b6e2c16ba1790246cd6dbea31cf02e/src/delivery_module_plugin.h
+// Extracted by logos-module-atlas from logos-co/logos-delivery-module@c35b100c7837:src/delivery_module_plugin.h
+// https://github.com/logos-co/logos-delivery-module/blob/c35b100c7837d4ba4b4b324097fd28bbe70ac2ca/src/delivery_module_plugin.h
 
 #pragma once
 
@@ -594,6 +594,11 @@ private:
     // Stops a backend this module started. Run when the node context is
     // released: stop() leaves RLN up.
     void stopRlnBackend();
+    // Set by aboutToUnload(); createNode refuses from then on.
+    bool unloading{false};
+    // Runs releaseNode() for aboutToUnload(), off the host's thread, which
+    // rejects outbound calls such as the RLN module's stop.
+    std::thread unloadThread;
     std::mutex rlnBackendStopMutex;
 
     // Undoes installRlnPlugin: clears the library's RLN plugin and resets both
@@ -602,9 +607,16 @@ private:
     void abortRln();
 
     // Releases whatever createNode acquired, in reverse. Each step is a no-op
-    // when that step never ran, so the destructor and every createNode failure
-    // exit share it.
+    // when that step never ran, so aboutToUnload(), the destructor and every
+    // createNode failure exit share it.
     void releaseNode();
+
+    // Releases the node while events can still be emitted and other modules
+    // called. The destructor is too late: this object is a static, destroyed
+    // by exit(), when the provider its events go to and the token store its
+    // calls use may be gone. Synchronous when there is no node; otherwise
+    // releases it on unloadThread and calls unloadFinished() when done.
+    LogosShutdown aboutToUnload() override;
 
     // createNode's failure exit: releaseNode(), then report RLN as Disabled if
     // it had been installed.

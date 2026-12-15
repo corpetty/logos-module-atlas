@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-tor-module@8a2ff25e6229:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-tor-module/blob/8a2ff25e6229293431293d31ed50b3f3bc1dfebc/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-tor-module@9f12105ee944:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/glue.rs
 
 pub trait TorModule: Send + Sync + 'static {
     /// `{ ok, state, progress, detail, socks, since, joinMs }`. `state` is idle, connecting,

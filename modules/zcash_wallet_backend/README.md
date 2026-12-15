@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
+| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [zcash_wallet_backend-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_backend-v0.2.0/zcash_wallet_backend-0.2.0.lgx) · sha256 `18833d20ad279a87…` |
-| Source | [logos-co/logos-zcash-wallet-backend@d49db93](https://github.com/logos-co/logos-zcash-wallet-backend/tree/d49db93bf6c9379e0cad0b067e8dea930e621519) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-zcash-wallet-backend (tag zcash_wallet_backend-v0.2.0) |
+| Package | [zcash_wallet_backend-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_backend-v0.2.1/zcash_wallet_backend-0.2.1.lgx) · sha256 `aa78ee7e3aecca62…` |
+| Source | [logos-co/logos-zcash-wallet-backend@8656e94](https://github.com/logos-co/logos-zcash-wallet-backend/tree/8656e94bd42beed2f84ad8e8edd5ff339cee22cb) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-zcash-wallet-backend (tag zcash_wallet_backend-v0.2.1) |
 | Depends on | [`zcash_wallet_core_module`](../zcash_wallet_core_module/README.md) `~0.2.0`, [`zcash_node_module`](../zcash_node_module/README.md) `~0.2.0` |
 | Required by | [`zcash_wallet_cli`](../zcash_wallet_cli/README.md), [`zcash_wallet_ui`](../zcash_wallet_ui/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`zcash_wallet_backend.lidl`](zcash_wallet_backend.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-wallet-backend/blob/d49db93bf6c9379e0cad0b067e8dea930e621519/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/README.md)
 
 ## API at a glance
 
@@ -88,5 +88,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["zcash_wallet_backend"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-zcash-wallet-backend/d49db93bf6c9379e0cad0b067e8dea930e621519#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install zcash_wallet_backend --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-zcash-wallet-backend/8656e94bd42beed2f84ad8e8edd5ff339cee22cb#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install zcash_wallet_backend --version 0.2.1`

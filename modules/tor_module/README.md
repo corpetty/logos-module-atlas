@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [other](../../stacks/other.md) · category `network` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.0** (released 2026-11-28) · all: 0.2.0 |
+| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [tor_module-v0.2.0](https://github.com/logos-co/logos-modules-release/releases/download/tor_module-v0.2.0/tor_module-0.2.0.lgx) · sha256 `dfa209389494297e…` |
-| Source | [logos-co/logos-tor-module@8a2ff25](https://github.com/logos-co/logos-tor-module/tree/8a2ff25e6229293431293d31ed50b3f3bc1dfebc) |
-| Pinned by | logos-co/logos-modules-release@89362e38490d submodules/logos-tor-module (tag tor_module-v0.2.0) |
+| Package | [tor_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/tor_module-v0.2.1/tor_module-0.2.1.lgx) · sha256 `b32f076d3fb7cb35…` |
+| Source | [logos-co/logos-tor-module@9f12105](https://github.com/logos-co/logos-tor-module/tree/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-tor-module (tag tor_module-v0.2.1) |
 | Depends on | — |
 | Required by | [`bitcoin_node_module`](../bitcoin_node_module/README.md), [`monero_node_module`](../monero_node_module/README.md), [`tor_ui`](../tor_ui/README.md), [`zcash_node_module`](../zcash_node_module/README.md), [`zcash_wallet_core_module`](../zcash_wallet_core_module/README.md) |
 | Concurrency | `single` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`tor_module.lidl`](tor_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-tor-module/blob/8a2ff25e6229293431293d31ed50b3f3bc1dfebc/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/other.md](../../stacks/other.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-tor-module/blob/8a2ff25e6229293431293d31ed50b3f3bc1dfebc/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/README.md)
 
 ## API at a glance
 
@@ -46,5 +46,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["tor_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-tor-module/8a2ff25e6229293431293d31ed50b3f3bc1dfebc#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install tor_module --version 0.2.0`
+- Contract from source: `nix build 'github:logos-co/logos-tor-module/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install tor_module --version 0.2.1`

@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-uniswap-backend@d1cc6d152241:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-uniswap-backend/blob/d1cc6d15224192ae1bc96ba47bd0172c335fa3c0/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-uniswap-backend@5e47c11cb9ac:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-uniswap-backend/blob/5e47c11cb9ac873276dcfa1733fac88732f06be2/rust-lib/src/glue.rs
 
 pub trait UniswapBackendModule: Send + Sync + 'static {
     /// The chains a swap can happen on: eth_rpc's enabled, in-scope chains that uniswap_module

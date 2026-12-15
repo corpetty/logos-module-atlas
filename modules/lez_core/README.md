@@ -8,20 +8,20 @@
 | Type | `core` · interface `universal` · c++ |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `blockchain` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.8.0** (released 2026-11-30) · all: 0.8.0, 0.5.1, 0.5.0, 0.4.3, 0.4.2, 0.4.1, 0.4.0 |
+| Catalog version | **0.8.1** (released 2026-12-14) · all: 0.8.1, 0.8.0, 0.5.1, 0.5.0, 0.4.3, 0.4.2, 0.4.1, 0.4.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [lez_core-v0.8.0](https://github.com/logos-co/logos-modules-release/releases/download/lez_core-v0.8.0/lez_core-0.8.0.lgx) · sha256 `978b101d3d10cd42…` |
-| Source | [logos-blockchain/logos-execution-zone-module@bffb708](https://github.com/logos-blockchain/logos-execution-zone-module/tree/bffb7082b15a942055e7f0e0f4f847baa3d37396) |
-| Pinned by | logos-co/logos-modules-release@7477dd6f97bf submodules/logos-execution-zone-module (tag lez_core-v0.8.0) |
+| Package | [lez_core-v0.8.1](https://github.com/logos-co/logos-modules-release/releases/download/lez_core-v0.8.1/lez_core-0.8.1.lgx) · sha256 `fc2278b7d985d4f6…` |
+| Source | [logos-blockchain/logos-execution-zone-module@6f12c25](https://github.com/logos-blockchain/logos-execution-zone-module/tree/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-execution-zone-module (tag lez_core-v0.8.1) |
 | Depends on | — |
 | Required by | [`accounts_ui`](../accounts_ui/README.md), [`amm_module`](../amm_module/README.md), [`amm_ui`](../amm_ui/README.md), [`lez_explorer_ui`](../lez_explorer_ui/README.md), [`lez_wallet_ui`](../lez_wallet_ui/README.md), [`oracle_module`](../oracle_module/README.md), [`token_module`](../token_module/README.md), [`token_ui`](../token_ui/README.md) |
 
 ## Read these first
 
 1. **Contract** — [`lez_core.lidl`](lez_core.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/lez_core_module.h`](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/src/lez_core_module.h). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/lez_core_module.h`](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.h). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-execution-zone-module/blob/bffb7082b15a942055e7f0e0f4f847baa3d37396/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/README.md)
 
 ## API at a glance
 
@@ -83,5 +83,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["lez_core"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-blockchain/logos-execution-zone-module/bffb7082b15a942055e7f0e0f4f847baa3d37396#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install lez_core --version 0.8.0`
+- Contract from source: `nix build 'github:logos-blockchain/logos-execution-zone-module/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install lez_core --version 0.8.1`

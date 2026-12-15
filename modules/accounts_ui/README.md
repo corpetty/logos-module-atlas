@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [platform](../../stacks/platform.md) · category `general` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.4.1** (released 2026-12-01) · all: 0.4.1, 0.4.0, 0.3.0 |
+| Catalog version | **0.4.2** (released 2026-12-14) · all: 0.4.2, 0.4.1, 0.4.0, 0.3.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [accounts_ui-v0.4.1](https://github.com/logos-co/logos-modules-release/releases/download/accounts_ui-v0.4.1/accounts_ui-0.4.1.lgx) · sha256 `6e3a8f1dded4844d…` |
-| Source | [logos-co/logos-accounts-ui@4d51051](https://github.com/logos-co/logos-accounts-ui/tree/4d510512d2701428b251c471d1cf615d0d127cda) |
-| Pinned by | logos-co/logos-modules-release@0b0f51d0606a submodules/logos-accounts-ui (tag accounts_ui-v0.4.1) |
+| Package | [accounts_ui-v0.4.2](https://github.com/logos-co/logos-modules-release/releases/download/accounts_ui-v0.4.2/accounts_ui-0.4.2.lgx) · sha256 `b444ac63df5d26ac…` |
+| Source | [logos-co/logos-accounts-ui@eac75c2](https://github.com/logos-co/logos-accounts-ui/tree/eac75c27b3ac3615dd8dcf2ecf84fb2c8bea0202) |
+| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-accounts-ui (tag accounts_ui-v0.4.2) |
 | Depends on | [`lez_core`](../lez_core/README.md), [`libp2p_module`](../libp2p_module/README.md) |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/AccountsBackend.rep`](https://github.com/logos-co/logos-accounts-ui/blob/4d510512d2701428b251c471d1cf615d0d127cda/src/AccountsBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/AccountsBackend.rep`](https://github.com/logos-co/logos-accounts-ui/blob/eac75c27b3ac3615dd8dcf2ecf84fb2c8bea0202/src/AccountsBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/platform.md](../../stacks/platform.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-accounts-ui/blob/4d510512d2701428b251c471d1cf615d0d127cda/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-accounts-ui/blob/eac75c27b3ac3615dd8dcf2ecf84fb2c8bea0202/README.md)
 
 ## API at a glance
 
@@ -70,5 +70,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-accounts-ui/4d510512d2701428b251c471d1cf615d0d127cda#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install accounts_ui --version 0.4.1`
+- Contract from source: `nix build 'github:logos-co/logos-accounts-ui/eac75c27b3ac3615dd8dcf2ecf84fb2c8bea0202#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install accounts_ui --version 0.4.2`

@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-storage-ui@c6fc695ce5ce:src/StorageBackend.rep
-// https://github.com/logos-co/logos-storage-ui/blob/c6fc695ce5ce320bb32c643cf5915ce85465182d/src/StorageBackend.rep
+// Extracted by logos-module-atlas from logos-co/logos-storage-ui@70fbec5c4e46:src/StorageBackend.rep
+// https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/src/StorageBackend.rep
 
 #include <QVariantList>
 #include <QUrl>

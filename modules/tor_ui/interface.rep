@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-tor-ui@c1b65f365858:src/TorBackend.rep
-// https://github.com/logos-co/logos-tor-ui/blob/c1b65f365858f8ae1d0491755bdf701154a9aa5a/src/TorBackend.rep
+// Extracted by logos-module-atlas from logos-co/logos-tor-ui@16201030318d:src/TorBackend.rep
+// https://github.com/logos-co/logos-tor-ui/blob/16201030318ded491e2a1810103bcdaa1e65ae56/src/TorBackend.rep
 
 #include <QVariantMap>
 
