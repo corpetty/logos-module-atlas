@@ -1,13 +1,13 @@
 # Roadmap vs. what ships in Basecamp 0.4.2
 
-Checked **2026-12-02**, brought up to Basecamp 0.4.1 on 2026-12-04, to Basecamp 0.4.2 on 2026-12-11 and to the catalog of 2026-12-15 on 2026-12-15. This compares the v0.4 testnet scope in
+Checked **2026-12-02**, brought up to Basecamp 0.4.1 on 2026-12-04, to Basecamp 0.4.2 on 2026-12-11 and to the catalog of 2026-12-16 on 2026-12-16. This compares the v0.4 testnet scope in
 [`logos-co/roadmap` `content/testnets/v04.md`](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md)
 (branch `v5` @ `20128da`; the page last changed in `473b8be`, 2026-11-12) with Basecamp 0.4.2 (`12e3506`,
 [release](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2) published 2026-12-11, a week after 0.4.1): its 8 bundled modules
 (`app_manager_ui`, `capability_module`, `intents_module`, `modules_state`, `package_downloader`, `package_manager`,
 `package_manager_ui`, `storage_module`) and the 75 packages in
 [`logos-co/logos-modules-release`](https://github.com/logos-co/logos-modules-release)
-([index](https://github.com/logos-co/logos-modules-release/releases/download/index/index.json), 2026-12-15T00:46Z),
+([index](https://github.com/logos-co/logos-modules-release/releases/download/index/index.json), 2026-12-16T02:22Z),
 82 modules in all. The [v0.4 release notes](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04-release.md)
 (`3ab0b12`, 2026-11-16, written before the release) and the per-track
 [v0.4 deliverable pages](https://github.com/logos-co/roadmap/tree/20128da453d216b822ffc743854d8cc3a65de1af/content/logoscore/roadmap/testnet_v0.4)
@@ -31,8 +31,8 @@ version placeholders.
   allowlisted Qt modules. [§ Basecamp](#basecamp-improvements)
 - **Signed releases resumed on 2026-12-08**, with the new key: `blockchain_ui` 0.4.2 and
   `membership_allocation_module` 0.1.0, then on 2026-12-10 `delivery_module`, `chat_module`, `chat_ui`
-  and `delivery_demo` 0.4.1 and `openmetrics_ui` 0.1.1, on 2026-12-11 30 more and on 2026-12-14 the last
-  38, most of them the same code under a new number. Everything else published from 2026-11-23 until then is unsigned, because releases fell back to
+  and `delivery_demo` 0.4.1 and `openmetrics_ui` 0.1.1, on 2026-12-11 30 more, on 2026-12-14
+  38 and on 2026-12-15 five, most of them the same code under a new number. Everything else published from 2026-11-23 until then is unsigned, because releases fell back to
   GitHub Actions while Jenkins was down ([logos-modules-release#136](https://github.com/logos-co/logos-modules-release/pull/136)).
   [§ Basecamp](#basecamp-improvements)
 - **Basecamp 0.4.2 (2026-12-11) installs a package under a Logos name only if Logos signed it**, and
@@ -76,13 +76,13 @@ version placeholders.
 | LEZ sequencer as a Core module | **Shipped inside `lez_core`**, not as its own package. Whether the public testnet's sequencers run this way is **unverified** | `lez_core` 0.8.1, `lez_explorer_ui` 1.4.2 | [§ LEZ](#lez) |
 | Delivery: Messaging API GA | **Mostly shipped**: `send` returns the hash and fails fast; no Store backfill; GA and the tech-debt target closed. The target architecture is still open, and the module locks an untagged logos-delivery commit, not a release | `delivery_module` 0.4.2 | [§ Delivery](#delivery-ga) |
 | Chat: self-healing groups, fork tools | **Partial**: SDS and fork detection are in libchat, but `chat_module` drops the sync events and never asks to re-add. No Ordering Policy | `chat_module` 0.4.1, `chat_ui` 0.4.1 | [§ Chat](#chat-self-healing-groups) |
-| RLN membership allocation service | **Partial**: the client, the allocator (since 2026-12-08) and a separate Mix registry ship. Whether an allocator serves the testnet is unverified. Proof validation is still off | `rln_module` 0.20.2, `rln_lez_module` 6.3.1, `membership_allocation_client_module` 0.3.4, `membership_allocation_module` 0.1.2 | [§ RLN](#rln-membership-allocation) |
+| RLN membership allocation service | **Partial**: the client, the allocator (since 2026-12-08) and a separate Mix registry ship. Whether an allocator serves the testnet is unverified. Proof validation is still off | `rln_module` 0.20.3, `rln_lez_module` 6.3.2, `membership_allocation_client_module` 0.3.5, `membership_allocation_module` 0.1.3 | [§ RLN](#rln-membership-allocation) |
 | Mix and Delivery as one module | **Partial**: Mix runs inside `delivery_module` and Chat uses it by default. Key rotation is on only for `logos.dev`. Cover traffic is absent (moved to v0.5) | `delivery_module` 0.4.2 | [§ Mix](#mix) |
 | Service Discovery as a Delivery plugin | **Partial**: on by default since `delivery_module` 0.4.2, except on Windows. The simplified API is only on libp2p-module `master` | `libp2p_module` 1.1.2 (optional for Delivery), `delivery_module` 0.4.2 | [§ Service Discovery](#service-discovery) |
 | De-MLS hardening, Oracle network, Zerokit | De-MLS: **shipped** in Chat's libchat. Oracle network: **in its repo, no module**. Zerokit: **released, in no shipped module** | `chat_module` 0.4.1 | [§ Other AnonComms](#other-anoncomms-items) |
-| Storage: naming service | **Shipped** | `storage_module` 3.1.1 (bundled and in the catalog) | [§ Storage](#storage) |
-| Storage: Service Discovery for Mix and DHT-proxy pools | **Shipped**, used only with Mix on, which is off by default | `storage_module` 3.1.1 | [§ Storage](#storage) |
-| Storage: faster downloads over Mix | **Unverified**: code changed, no measurement published | `storage_module` 3.1.1 | [§ Storage](#storage) |
+| Storage: naming service | **Shipped** | `storage_module` 3.1.1 bundled, 3.2.0 in the catalog | [§ Storage](#storage) |
+| Storage: Service Discovery for Mix and DHT-proxy pools | **Shipped**, used only with Mix on, which is off by default | `storage_module` 3.1.1 bundled, 3.2.0 in the catalog | [§ Storage](#storage) |
+| Storage: faster downloads over Mix | **Unverified**: code changed, no measurement published | `storage_module` 3.1.1 bundled, 3.2.0 in the catalog | [§ Storage](#storage) |
 | Not on the v0.4 page: LEZ programs Token, DEX, Oracle | **Shipped, for the legacy LEZ line only**. They exclude the current LEZ wallet (they need `lez_core` 0.4.3, which was re-published signed on 2026-12-14) | `token_module` 0.1.2, `token_ui` 0.1.2, `amm_module` 0.3.2, `amm_ui` 0.3.2, `oracle_module` 0.1.1; v0.4 port open as [lez-programs#494](https://github.com/logos-blockchain/lez-programs/pull/494) | [§ Token, DEX and Oracle](#token-dex-and-oracle-legacy-lez-line) |
 | Not on the v0.4 page: atomic swaps (RFP-003) | **Not in the default catalog.** BTC, ZEC and XMR legs exist in Gateway's own catalog | [gateway-fm/lez-atomic-swaps](https://github.com/gateway-fm/lez-atomic-swaps) | [§ Atomic swaps](#atomic-swaps-rfp-003) |
 
@@ -219,8 +219,8 @@ splits them further. Every logos-basecamp PR below is in `0.3.2...0.4.0` (79 com
     `removeTrustedKey` and `listTrustedKeys` ([contract](modules/package_manager/package_manager.lidl)).
   - A new keyring [starts with the Logos key](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/utils/PublisherKeyring.h#L15-L19).
   - **Nearly all of the catalog is signed now.** Of the 75 packages' latest versions, 72 carry a
-    `signature`, all with the new key (one from 2026-12-08, five from 2026-12-10, 30 from 2026-12-11 and
-    36 from 2026-12-14). `lez_core` 0.4.3, which the DEX pins, was re-published signed on 2026-12-14
+    `signature`, all with the new key (four from 2026-12-10, 30 from 2026-12-11, 33 from 2026-12-14 and
+    five from 2026-12-15). `lez_core` 0.4.3, which the DEX pins, was re-published signed on 2026-12-14
     under the same number. The three unsigned are `liblogos_rln_module`, `liblogos_lez_rln_module` and
     `logos_execution_zone`. [logos-modules-release#136](https://github.com/logos-co/logos-modules-release/pull/136) (merged
     2026-11-23) published unsigned through GitHub Actions while Jenkins was down; every release since
@@ -385,19 +385,24 @@ node does not interoperate with older LEZ networks.
 - **Separate Mix registry: Shipped.** The same preset has its own
   [`mixRegistryId`](https://github.com/logos-co/logos-delivery-module/blob/c35b100c7837d4ba4b4b324097fd28bbe70ac2ca/src/rln_presets.cpp#L73-L75).
   The registries take rates 100 to 600 for relay and 20 to 100 for Mix. `logos.dev` runs with RLN off.
-- **Three new modules on the node's side** (all published 2026-12-01 with Delivery 0.4.0):
-  - `rln_module` 0.20.0: memberships, proofs and checks, on zerokit `rln` 3.0.0
-    ([README](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/README.md)).
-    To provision, it asks the network's allocators first and pays for itself otherwise.
-  - `rln_lez_module` 6.3.0: chain access, registration and the faucet, on LEZ v0.4.1. Its
-    [registries](https://github.com/logos-co/logos-rln-lez-module/blob/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9/rust-lib/networks.json#L1-L27)
-    are `devnet-0.4-relay` and `devnet-0.4-mix` on `testnet.lez.logos.co`.
-  - `membership_allocation_client_module` 0.3.3: **the client only.** It asks an allocator over its own
+- **Three new modules on the node's side** (all first published 2026-12-01 with Delivery 0.4.0; the
+  versions below are of 2026-12-15):
+  - `rln_module` 0.20.3: memberships, proofs and checks, on zerokit `rln` 3.0.0
+    ([README](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/README.md)).
+    To provision, it asks the network's allocators first and pays for itself otherwise, for at most four
+    live memberships per registry since 0.20.3. Since 0.20.3 only `delivery_module` (or the host) may
+    [`start` and `stop` it](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/lib.rs#L645-L652).
+  - `rln_lez_module` 6.3.2: chain access, registration and the faucet, on LEZ v0.4.1. Its
+    [registries](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/rust-lib/networks.json#L1-L27)
+    are `devnet-0.4-relay` and `devnet-0.4-mix` on `testnet.lez.logos.co`. 6.3.2 checks who calls
+    `register_member` and `use_network`, and pays only from its own payer.
+  - `membership_allocation_client_module` 0.3.5: **the client only.** It asks an allocator over its own
     libp2p node, with pluggable `auth_vector` providers
-    ([README](https://github.com/logos-co/logos-membership-allocation-client-module/blob/5f2786e2d62b456ff8dd16f75310601f28b87854/README.md)).
+    ([README](https://github.com/logos-co/logos-membership-allocation-client-module/blob/a03a55c0cf3a23824f6b067ed16d500ea9711889/README.md)).
+  - Read from the source, not run ([stacks/messaging.md](stacks/messaging.md)).
 - **The allocator service: Shipped on 2026-12-08** as `membership_allocation_module` 0.1.0
   ([`677b965`](https://github.com/logos-co/logos-membership-allocation-module/tree/677b965f89172282db289536d63271d75c617f74),
-  [logos-modules-release#156](https://github.com/logos-co/logos-modules-release/pull/156)). `serve` registers memberships for
+  [logos-modules-release#156](https://github.com/logos-co/logos-modules-release/pull/156)), now 0.1.3. `serve` registers memberships for
   nodes that ask, with twelve built-in auth types, and pays from `rln_lez_module`'s wallet
   ([stacks/messaging.md](stacks/messaging.md#membership_allocation_module)). How to run one is written up in
   [logos-docs#659](https://github.com/logos-co/logos-docs/issues/659) (open). Whether a live allocator
@@ -476,11 +481,16 @@ This reverses the last check: **Chat's sends now try Mix first.**
 
 ## Storage
 
-**Partial.** `storage_module` 3.1.1, bundled and in the catalog, builds logos-storage-nim v0.6.0
+**Partial.** `storage_module` 3.1.1, the copy Basecamp 0.4.2 bundles, builds logos-storage-nim v0.6.0
 ([v04.md L67-L69](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md#L67-L69)).
 
 - **Naming service: Shipped.** `namePublish`, `nameStopPublishing`, `nameRefresh`, `nameResolve`
   and `nameResolveKey` ([header](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h#L427-L451)).
+- **The catalog's 3.2.0 (2026-12-15) breaks names across versions.** It builds v0.6.1, which hashes
+  a name key differently ([logos-storage-nim#1615](https://github.com/logos-storage/logos-storage-nim/pull/1615)),
+  so 3.1.1 and 3.2.0 nodes can't resolve each other's names, and the first start of 3.2.0 deletes the
+  names 3.1.1 published, to be published again under new keys. It also adds `nameList` and changes
+  `nameRefresh` to take a signed record ([stacks/storage.md](stacks/storage.md)). Read from the source, not run.
 - **Service Discovery for Mix and DHT proxies: Shipped, with Mix on.** With `mix-enabled`, the node
   [finds Mix relays and proxies through service discovery](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h#L92-L93).
   `mix-enabled` defaults to false.
@@ -636,9 +646,9 @@ to 2026-12-02:
   - logos-delivery, LEZ, logos-blockchain, logos-storage-module and zerokit release lists;
   - lez-programs on `lez-v0.2.x`, `main` and #494;
   - the roadmap's v0.4 scope, release-notes and deliverable pages.
-- **Signatures:** the `signature` field of every version in the 2026-12-15 default index (85 versions
-  carry one: nine from 2026-10-26 to 2026-11-01 with the revoked key, 76 with the new one, from
-  2026-12-08 to 2026-12-14, `lez_core` 0.4.3's re-publication included). What installs on 0.4.2 applies the dependency ranges to the newest matching
+- **Signatures:** the `signature` field of every version in the 2026-12-16 default index (90 versions
+  carry one: nine from 2026-10-26 to 2026-11-01 with the revoked key, 81 with the new one, from
+  2026-12-08 to 2026-12-15, `lez_core` 0.4.3's re-publication included). What installs on 0.4.2 applies the dependency ranges to the newest matching
   version of each package; it was not run.
 - **Code claims:** catalog modules were read at the commits `registry.json` pins, never `HEAD`. For
   repos with no catalog pin, links are permalinks at the commit `HEAD` pointed to on 2026-12-02.

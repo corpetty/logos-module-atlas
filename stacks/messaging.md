@@ -1,12 +1,12 @@
 # Messaging stack
 
 **Pinned at:** delivery_module 0.4.2 (`c35b100`), chat_module 0.4.1 (`164f510`), chat_ui 0.4.1
-(`0399b0d`), delivery_demo 0.4.1 (`1c5099f`), libp2p_module 1.1.2 (`8c21539`), rln_module 0.20.2
-(`e26e189`), rln_lez_module 6.3.1 (`18d66a6`), membership_allocation_client_module 0.3.4 (`5f2786e`),
-membership_allocation_module 0.1.2 (`f1c8cd0`), liblogos_rln_module 0.12.0 (`d9f8b3d`), liblogos_lez_rln_module 5.1.0 (`d9f8b3d`).
+(`0399b0d`), delivery_demo 0.4.1 (`1c5099f`), libp2p_module 1.1.2 (`8c21539`), rln_module 0.20.3
+(`8eea90c`), rln_lez_module 6.3.2 (`6690cc6`), membership_allocation_client_module 0.3.5 (`a03a55c`),
+membership_allocation_module 0.1.3 (`0865ba5`), liblogos_rln_module 0.12.0 (`d9f8b3d`), liblogos_lez_rln_module 5.1.0 (`d9f8b3d`).
 
 Scope: Logos Basecamp 0.4.2 (`12e3506`, 2026-12-11) and its default catalog
-`logos-co/logos-modules-release` (index of 2026-12-15, 2026-12-15T00:46Z). All source facts below were read at the
+`logos-co/logos-modules-release` (index of 2026-12-16, 2026-12-16T02:22Z). All source facts below were read at the
 commits pinned in `registry.json` (`source.commit`); links are commit-pinned. "Unverified" = read in
 code/docs but not exercised at runtime.
 
@@ -49,19 +49,22 @@ other nodes' memberships; an ordinary node does not need it. Proofs are attached
 stack runs on Windows from the catalog, even though several of its modules publish a Windows package.
 
 **On Basecamp 0.4.2 the whole stack installs from the catalog since 2026-12-14.** 0.4.2 installs a
-package under a Logos name only if Logos signed it, dependencies included. The catalog has now
-published the RLN chain signed: `rln_module` 0.20.2, `rln_lez_module` 6.3.1,
-`membership_allocation_client_module` 0.3.4 and `membership_allocation_module` 0.1.2
-([#165](https://github.com/logos-co/logos-modules-release/pull/165), [#167](https://github.com/logos-co/logos-modules-release/pull/167)), then `delivery_module` 0.4.2
+package under a Logos name only if Logos signed it, dependencies included. The catalog published the
+RLN chain signed that day ([#165](https://github.com/logos-co/logos-modules-release/pull/165), [#167](https://github.com/logos-co/logos-modules-release/pull/167)), then `delivery_module` 0.4.2
 ([#173](https://github.com/logos-co/logos-modules-release/pull/173)). A first 0.4.2 that went out
 unsigned through GitHub Actions the same day was unpublished and replaced by the signed one
-([#175](https://github.com/logos-co/logos-modules-release/pull/175)). Every latest release in this
+([#175](https://github.com/logos-co/logos-modules-release/pull/175)). On 2026-12-15 it replaced the four
+RLN modules with audited patch releases, signed with the same key: `rln_module` 0.20.3,
+`rln_lez_module` 6.3.2, `membership_allocation_client_module` 0.3.5 and `membership_allocation_module`
+0.1.3 ([#177](https://github.com/logos-co/logos-modules-release/pull/177); [below](#rln-modules)). Every latest release in this
 stack, and everything it resolves to, is now signed with the current key, so `delivery_module`,
 `chat_module`, `chat_ui`, `delivery_demo`, `libp2p_module` and the allocator all install. Install
 `libp2p_module` with delivery: outside Windows a 0.4.2 node on `logos.test` or `logos.dev` needs it
 to start ([below](#gotchas--open-questions)). Only the superseded `liblogos_rln_module` 0.12.0 and `liblogos_lez_rln_module` 5.1.0 are unsigned, and nothing
-depends on them. On Basecamp 0.4.1 all of them install after the unsigned warning. Read from the index and
-source, **not run**; see [platform.md](platform.md).
+depends on them. On Basecamp 0.4.1 all of them install after the unsigned warning. The new RLN
+releases check who calls them, so they need a host that reports the caller: Basecamp 0.4.0 or later,
+or logosctl 0.3.2 or later (#177). On an older host `rln_module` refuses delivery's `start`. Read
+from the index and source, **not run**; see [platform.md](platform.md).
 
 ## Modules
 
@@ -72,10 +75,10 @@ source, **not run**; see [platform.md](platform.md).
 | [`chat_ui`](../modules/chat_ui/README.md) | ui_qml (C++ backend as core module `chat_ui_backend` + QML, .rep) | Chat app UI | `chat_module >=0.4.0`, `delivery_module >=0.4.0` | 0.4.1 | logos-chat-ui `0399b0d` (v0.4.1) |
 | [`delivery_demo`](../modules/delivery_demo/README.md) | ui_qml (backend as core module `delivery_demo_backend`) | educational playground for every delivery call | `delivery_module`, `rln_module` (unversioned) | 0.4.1 | logos-delivery-demo `1c5099f` (v0.4.1) |
 | [`libp2p_module`](../modules/libp2p_module/README.md) | core / universal | nim-libp2p node: peers, streams, gossipsub, kad DHT, service discovery | none | 1.1.2 | logos-libp2p-module `8c21539` (v1.1.2; 1.1.1's code, released again to be signed) |
-| [`rln_module`](../modules/rln_module/README.md) | core / cdylib (Rust, zerokit) | RLN membership management, provisioning, proof gen/verify, encrypted keystore | `rln_lez_module`, `membership_allocation_client_module` (unversioned) | 0.20.2 | logos-rln-module `e26e189` (0.20.1 was never published) |
-| [`rln_lez_module`](../modules/rln_lez_module/README.md) | core / cdylib (Rust, LEZ `core_ffi`) | RLN registry provider: LEZ chain reads, Register tx, its own wallet | none | 6.3.1 | logos-rln-lez-module `18d66a6` (6.3.0's code, released again to be signed) |
-| [`membership_allocation_client_module`](../modules/membership_allocation_client_module/README.md) | core / cdylib (Rust + nim-libp2p) | asks a membership allocator for an RLN membership over a libp2p node of its own | none | 0.3.4 | logos-membership-allocation-client-module `5f2786e` |
-| [`membership_allocation_module`](../modules/membership_allocation_module/README.md) | core / cdylib (Rust) | the allocator: registers RLN memberships for other nodes and pays for them | `libp2p_module`, `rln_lez_module` (unversioned) | 0.1.2 | logos-membership-allocation-module `f1c8cd0` (0.1.1 was never published) |
+| [`rln_module`](../modules/rln_module/README.md) | core / cdylib (Rust, zerokit) | RLN membership management, provisioning, proof gen/verify, encrypted keystore | `rln_lez_module`, `membership_allocation_client_module` (unversioned) | 0.20.3 | logos-rln-module `8eea90c` (0.20.1 was never published) |
+| [`rln_lez_module`](../modules/rln_lez_module/README.md) | core / cdylib (Rust, LEZ `core_ffi`) | RLN registry provider: LEZ chain reads, Register tx, its own wallet | none | 6.3.2 | logos-rln-lez-module `6690cc6` |
+| [`membership_allocation_client_module`](../modules/membership_allocation_client_module/README.md) | core / cdylib (Rust + nim-libp2p) | asks a membership allocator for an RLN membership over a libp2p node of its own | none | 0.3.5 | logos-membership-allocation-client-module `a03a55c` |
+| [`membership_allocation_module`](../modules/membership_allocation_module/README.md) | core / cdylib (Rust) | the allocator: registers RLN memberships for other nodes and pays for them | `libp2p_module`, `rln_lez_module` (unversioned) | 0.1.3 | logos-membership-allocation-module `0865ba5` (0.1.1 was never published) |
 | [`liblogos_rln_module`](../modules/liblogos_rln_module/README.md) | core / cdylib (Rust, zerokit) | **superseded** by `rln_module`; nothing depends on it | `liblogos_lez_rln_module` | 0.12.0 | logos-rln-modules `d9f8b3d` (`logos-rln-module/`) |
 | [`liblogos_lez_rln_module`](../modules/liblogos_lez_rln_module/README.md) | core / cdylib (Rust, LEZ wallet) | **superseded** by `rln_lez_module`; only `liblogos_rln_module` depends on it | none | 5.1.0 | logos-rln-modules `d9f8b3d` (`logos-lez-rln-module/`) |
 
@@ -342,37 +345,43 @@ What a fresh `logos.test` node does, with the default `manage-backend: true`:
    node with Mix on). `rln_module` hands the registry id's reference (`testnet`) to
    `rln_lez_module.use_network`, which binds its wallet to the built-in network: sequencer
    `https://testnet.lez.logos.co/`, registries `devnet-0.4-relay` and `devnet-0.4-mix`
-   ([networks.json](https://github.com/logos-co/logos-rln-lez-module/blob/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9/rust-lib/networks.json),
-   [README L38-L67](https://github.com/logos-co/logos-rln-lez-module/blob/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9/README.md#L38-L67)).
+   ([networks.json](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/rust-lib/networks.json),
+   [README L38-L67](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/README.md#L38-L67)).
 2. **Allocator first.** For a registry with no `allocator` key, `rln_module` runs one `discover`
    through `membership_allocation_client_module` with auth type `peer-any` (any libp2p peer, once
    per peer and registry), using the six `logos.test` Kademlia bootstrap nodes built into
-   [allocator-networks.json](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/allocator-networks.json),
+   [allocator-networks.json](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/allocator-networks.json),
    and sends a `request` only if an allocator is listed. A grant settles `active` through the
    registry read-back, with no funds and no secret leaving the node. A miss is probed again every
    60 s while the node waits for funds, and once more 60 s in before paying
-   ([rln_module.lidl L488-L564](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/rln_module.lidl#L488-L564)).
+   ([rln_module.lidl L505-L581](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/rln_module.lidl#L505-L581)).
 3. **Otherwise it pays.** The funded fallback registers from `rln_lez_module`'s own payer:
    `rln_lez_module.wallet_status()` → `{payer, payer_public_key, state, network, …}`
-   ([lidl L153-L176](https://github.com/logos-co/logos-rln-lez-module/blob/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9/rust-lib/rln_lez_module.lidl#L153-L176)).
+   ([lidl L166-L189](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/rust-lib/rln_lez_module.lidl#L166-L189)).
    Delivery's run-node.md says to send that account at least 200 000 000 native LEZ testnet and
    expect the membership 1–3 min later; it prices a rate-100 registration at 1 000 000, and the
    price at the preset's rates is not stated (read `get_registry_bounds` → `price_per_unit`)
    ([run-node.md L128-L170](https://github.com/logos-co/logos-delivery-module/blob/c35b100c7837d4ba4b4b324097fd28bbe70ac2ca/docs/pages/run-node.md#L128-L170)).
+   Since 0.20.3 `rln_module` pays only while the registry holds fewer than four live memberships
+   in its keystore, funded ones in flight included; `RLN_MAX_FUNDED_PER_REGISTRY` (0–1024) changes
+   that, and 0 turns paying off ([register.rs L429-L452](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/register.rs#L429-L452),
+   [L560-L573](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/register.rs#L560-L573)).
 4. **Watch it.** `rln_module.get_membership_state(registryId, rlnIdentifier)` reports `unknown`
    with a `provisioning` object (`step`: `delegating` | `waiting_for_wallet` |
    `awaiting_funding` | `registering` | `done` | `refused`, plus `fallback_reason` and, since
    0.20.1, `fallback_code` (`not_found` | `unavailable` | `timeout` | `credential_used` | `refused`)
    when the allocator did not deliver, and `payer`/`payer_public_key`/`required`/`price`/
    `fee_reserve`/`balance` on `awaiting_funding`), then `active` once the node can send
-   ([rln_module.lidl L223-L240](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/rln_module.lidl#L223-L240)).
+   ([rln_module.lidl L226-L243](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/rln_module.lidl#L226-L243)).
 
 Whether any allocator advertises on the `logos.test` DHT today is **unverified**: no pinned
 source names a running one and delivery's e2e suite does not exercise one. Anyone can run one since
 2026-12-08 ([below](#membership_allocation_module)). A host that wants
 another allocator, or none, sets `manage-backend: false` and starts `rln_module` itself with an
 `allocator` block (`null` = funded registration only); `RLN_ALLOCATOR_NETWORKS` replaces the
-built-in bootstrap table for another network. No auth-vector producer module is in the catalog,
+built-in bootstrap table for another network. Since 0.20.3 only `delivery_module`, `rln_module` and
+the host anchor may call `start` and `stop`, so that call must come from the host, not from another
+module ([lib.rs L643-L655](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/lib.rs#L643-L655)). No auth-vector producer module is in the catalog,
 and `peer-any` needs none.
 
 **What 0.20.2 changed.** The catalog went from 0.20.0 to 0.20.2; 0.20.1 (`f12e591`, 2026-12-07) was
@@ -381,19 +390,58 @@ the source and its commit messages, not run:
 
 - A pass asks the allocator for every registry before it waits for funds on any, so a relay
   registration waiting for funds no longer holds up the Mix one
-  ([ensure.rs L299-L335](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/src/ensure.rs#L299-L335)).
+  ([0.20.2's ensure.rs L299-L335](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/src/ensure.rs#L299-L335)).
+  0.20.3 replaced this pass with a machine per registry (below).
 - A record marked failed that turns out `active` or `grace_period` on chain is adopted before
   asking the allocator or paying, and a retry reuses a never-active commitment, so an allocator
   that already registered it answers granted
-  ([L396-L453](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/src/ensure.rs#L396-L453),
-  [register.rs L439-L457](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/src/register.rs#L439-L457)).
+  ([L1118-L1175](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/ensure.rs#L1118-L1175),
+  [register.rs L511-L529](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/register.rs#L511-L529)).
 - An allocator request may take 510 s (was 340 s). An unconfirmed allocation stays pending for the
   poller, and a timeout counts as a miss (`fallback_code` `timeout`) that the 60 s retry asks again
-  ([provider.rs L254](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/src/provider.rs#L254),
-  [ensure.rs L210-L225](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/src/ensure.rs#L210-L225)). Transient failures (a sequencer send
-  error, an unreadable `get_registry_bounds`) are retried on the same schedule instead of ending in
-  `refused`, and a funded registration whose send reply is ambiguous stays pending for the poller
-  instead of failing.
+  ([provider.rs L254](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/provider.rs#L254),
+  [ensure.rs L569-L604](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/ensure.rs#L569-L604)). Transient failures (a sequencer send
+  error, an unreadable `get_registry_bounds`) are retried instead of ending in `refused`, and a
+  funded registration whose send reply is ambiguous stays pending for the poller instead of
+  failing.
+
+**What 0.20.3 changed.** Audit and reliability fixes, published 2026-12-15
+([#177](https://github.com/logos-co/logos-modules-release/pull/177)). Read from the source and its
+commit messages, not run:
+
+- `start` and `stop` check the caller, as above. Anyone else gets a `permanent` error, `caller '…'
+  is not allowed to call start` ([lib.rs L88-L118](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/lib.rs#L88-L118)).
+- `epoch_size_sec` must be an integer from 1 to 86 400 and `max_epoch_gap` from 1 to 128, at the top
+  level and per registry. A bad value fails `start`; before, a bad `max_epoch_gap` or per-registry
+  value fell back to the default. `start` also refuses a new `epoch_size_sec` for a registry whose
+  live membership has already proved at another size
+  ([lib.rs L297-L314](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/lib.rs#L297-L314),
+  [keystore-format.md L96-L106](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/docs/keystore-format.md#L96-L106)).
+- Each registry is provisioned by its own state machine. Asking the allocator, waiting for
+  confirmation and waiting for funds on one registry no longer holds up another
+  ([ensure.rs L958-L1056](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/ensure.rs#L958-L1056)). An unreadable
+  `get_registry_bounds` is retried after 1 s, backing off to 30 s
+  ([L790-L851](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/ensure.rs#L790-L851)); one that cannot succeed fails before a
+  credential is minted ([register.rs L575-L592](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/register.rs#L575-L592)). An
+  allocator reply that is unconfirmed now expires 300 s after it arrives, not up to 810 s after the
+  request ([register.rs L264-L272](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/register.rs#L264-L272)).
+  `get_membership_state` reads the registry before it hides an allocator failure behind a running
+  pass, so a grant that lands late reads `active`
+  ([membership_api.rs L60-L80](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/membership_api.rs#L60-L80)).
+- A cap on paying ([step 3](#how-a-node-gets-an-rln-membership)). `register_membership` and
+  `ensure_membership` still answer any caller, so the cap is what bounds another module's spending;
+  upstream defers limiting paid registration to 0.5
+  ([commit](https://github.com/logos-co/logos-rln-module/commit/14d4b3283395ff88a569f1f66c24e2beb7c5467a)).
+- The first unlock of a new keystore directory sets its password, and every later unlock checks it,
+  even with no credentials stored. Before, any password re-keyed a store that held none
+  ([lidl L129-L139](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/rln_module.lidl#L129-L139)).
+- New `release_message_id(registry_id, rln_identifier_hex, epoch, message_id) -> result` hands back
+  a `message_id` that `generate_proof` reserved and the caller did not use (a cancelled send), so the
+  next proof in the same epoch can take it. Current epoch only; released ids are kept in memory, so
+  a restart never reissues one ([lidl L416-L428](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/rln_module.lidl#L416-L428)).
+  `generate_proof` replies also carry `reservation: {registry_id, rln_identifier, membership_hash,
+  epoch, message_id}`, which the contract does not describe
+  ([proof_api.rs L135-L144](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/src/proof_api.rs#L135-L144)).
 
 ## chat_module and chat_ui
 
@@ -520,26 +568,29 @@ stack) also depends on this module.
 
 ### rln_module
 
-Contract ([rln_module.lidl](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/rln_module.lidl)):
+Contract ([rln_module.lidl](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/rln_module.lidl)):
 every call is scoped by `(registry_id CAIP-10, rln_identifier_hex)`. Two reply dialects: `result`
 methods (`start`, `stop`, `generate_proof[_prehashed]`, `validate_proof[_prehashed]`,
-`get_epoch_quota`, `get_registry_parameters`) vs `tstr` JSON methods with in-band
+`get_epoch_quota`, `release_message_id`, `get_registry_parameters`) vs `tstr` JSON methods with in-band
 `{"error":{class,kind,message}}`; switch on `class` ∈ `not_ready|transient|budget_exhausted|permanent`
-([lidl L14-L41](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/rln_module.lidl#L14-L41)).
+([lidl L14-L41](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/rln_module.lidl#L14-L41)).
 Key methods: `start(config_json{epoch_size_sec REQUIRED, max_epoch_gap?, rate_limit?, provision?,
-allocator?, registries?})` (idempotent; each call sets only the registries it names),
+allocator?, registries?})` (idempotent; each call sets only the registries it names; since 0.20.3
+only `delivery_module`, `rln_module` and the host anchor may call it or `stop`),
 `register_membership(registry_id, rln_identifier_hex, options_json)`,
 `ensure_membership(registry_id, options_json)` (registry-wide provisioning for a `ui_qml` caller),
 `get_membership_state`, `get_epoch_quota(…, timestamp) → {epoch_index, rate_limit, remaining}`,
 `generate_proof`, `validate_proof`, and the `_prehashed` variants that take
-`hash_to_field_le(signal)` instead of the payload; event `membership_state_changed(registry_id,
-rln_identifier, membership_hash, state, previous)`. Its README's spec table calls the registration
-method `register`; the contract's name is `register_membership`.
+`hash_to_field_le(signal)` instead of the payload, `release_message_id` (since 0.20.3, for a
+reserved `message_id` a send did not use; [above](#how-a-node-gets-an-rln-membership)); event
+`membership_state_changed(registry_id, rln_identifier, membership_hash, state, previous)`. Its
+README's spec table calls the registration method `register`; the contract's name is
+`register_membership`.
 The keystore lives in the instance persistence path (`rln_sealed.json`, `rln_allocations.json`,
 `rln_cache.json`), auto-unlocked via `rln_autounlock.secret` by default
 (`LOGOS_RLN_DISABLE_AUTO_UNLOCK=1` opts out, making the operator supply the password); one process
 per keystore; move it, never copy it, or the allocation counters fork and the identity secret can
-leak ([README L143-L199](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/README.md#L143-L199)).
+leak ([README L143-L199](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/README.md#L143-L199)).
 `validate_proof` answers from a locally refreshed valid-root window; a cold window answers
 `not_ready` rather than a false reject.
 
@@ -549,14 +600,36 @@ leak ([README L143-L199](https://github.com/logos-co/logos-rln-module/blob/e26e1
 (fund that `payer`), `use_network(reference)`, `get_native_balance`, `register_member`,
 `get_membership`, `get_registry_bounds` (rate range and `price_per_unit`), `check_registry`
 (`ok|not_deployed|wrong_generation|…`), `get_fee_state`, root and Merkle-proof reads
-([rln_lez_module.lidl](https://github.com/logos-co/logos-rln-lez-module/blob/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9/rust-lib/rln_lez_module.lidl)).
+([rln_lez_module.lidl](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/rust-lib/rln_lez_module.lidl)).
 The wallet is its own, in-process (LEZ `core_ffi`), in `<instance persistence path>/wallet-home`
 unless `LEE_WALLET_HOME_DIR` names one; `LEZ_RLN_SEQUENCER`, `LEZ_RLN_NETWORK`, `LEZ_RLN_PAYER` and
 `LEZ_RLN_PAYER_KEY` configure it. A home is tied to the network it was bound to and to the LEZ
 release that wrote it: a mismatch fails bring-up and is not retried
-([README L38-L67](https://github.com/logos-co/logos-rln-lez-module/blob/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9/README.md#L38-L67)).
+([README L38-L67](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/README.md#L38-L67)).
 Its README still describes `claim_tokens`/`get_token_balance`, which the contract does not
 declare.
+
+6.3.2 adds checks from the same audit. Its contract says "since 6.3.1" for them, but 6.3.1
+(`18d66a6`) has none; read from the source, not run
+([lidl L71-L81](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/rust-lib/rln_lez_module.lidl#L71-L81)):
+
+- `register_member` answers only `rln_module`, `membership_allocation_module` and the host anchor
+  (`unauthorized_caller` otherwise), and pays only from the module's own payer: a non-empty
+  `payer_account_id` that is another account gets `unauthorized_payer`. `use_network` answers only
+  `rln_module` and the host anchor ([lib.rs L465-L501](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/rust-lib/src/lib.rs#L465-L501)).
+- Chain-facing methods check that the config account is the config PDA its registration program
+  derives, and, for a registry in the network table, that its registration program, Merkle program
+  and tree id match the table. A home bound from the table refuses configs the table does not list.
+  `check_registry` reports these as `unexpected_layout` and `network_conflict`
+  ([lidl L229-L242](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/rust-lib/rln_lez_module.lidl#L229-L242)).
+- `LEZ_RLN_ALLOWED_PROGRAMS` (comma-separated registration program ids, each optionally
+  `:<merkle program id>`) restricts the programs further; set but empty or malformed, it refuses
+  everything ([lib.rs L319-L393](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/rust-lib/src/lib.rs#L319-L393)). `LEZ_RLN_MAX_SESSION_REGISTRATIONS`
+  caps the registrations one process submits; unset, there is no cap
+  ([L503-L541](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/rust-lib/src/lib.rs#L503-L541)).
+- A home bound from the table whose sequencer the table has since moved is rewritten to the new
+  address at bring-up instead of failing; a home whose network left the table fails at once
+  ([wallet.rs L698-L733](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/rust-lib/src/wallet.rs#L698-L733)).
 
 ### membership_allocation_client_module
 
@@ -568,60 +641,74 @@ nim-libp2p node (the revision libp2p_module v1.1.1 builds from): listens on 127.
 service discovery as a client, publishes no record, never calls `libp2p_module` and ignores
 `LIBP2P_MODULE_CONFIG`. Its key is `allocation_node.key` (0600) in the module's persistence
 directory, which gives a stable peer id; treat it as a secret
-([README L9-L45](https://github.com/logos-co/logos-membership-allocation-client-module/blob/5f2786e2d62b456ff8dd16f75310601f28b87854/README.md#L9-L45)).
+([README L9-L45](https://github.com/logos-co/logos-membership-allocation-client-module/blob/a03a55c0cf3a23824f6b067ed16d500ea9711889/README.md#L9-L45)).
 Since 0.3.4 a request whose reply fails to arrive after it was written is `unconfirmed` (`reason`
 `timeout` or `read_failed`), since the membership may still land, and the client waits 350 s for an
-allocator's answer ([lib.rs L32-L43](https://github.com/logos-co/logos-membership-allocation-client-module/blob/5f2786e2d62b456ff8dd16f75310601f28b87854/rust-lib/src/lib.rs#L32-L43),
-[client lib.rs L7](https://github.com/logos-co/logos-membership-allocation-crates/blob/d1dfaa0a4bf5edeca75ede8886c6b5b105dd2dde/crates/client/src/lib.rs#L7)).
+allocator's answer ([lib.rs L32-L43](https://github.com/logos-co/logos-membership-allocation-client-module/blob/a03a55c0cf3a23824f6b067ed16d500ea9711889/rust-lib/src/lib.rs#L32-L43),
+[client lib.rs L7](https://github.com/logos-co/logos-membership-allocation-crates/blob/ff72bebfc42d7217a8208ceb7e0d6e753dfb3e30/crates/client/src/lib.rs#L7)).
+Since 0.3.5 its calls to an `authProvider` carry its own name, where 0.3.4 announced `core`, which a
+callee reads as the host ([lib.rs L104-L107](https://github.com/logos-co/logos-membership-allocation-client-module/blob/a03a55c0cf3a23824f6b067ed16d500ea9711889/rust-lib/src/lib.rs#L104-L107),
+[logos-rust-sdk README L188-L191](https://github.com/logos-co/logos-rust-sdk/blob/102f86779b010f5bc2e845cf91bb3583e87dcc0c/README.md#L188-L191)).
 The allocator side is the next module.
 
 ### membership_allocation_module
 
-The allocator, in the catalog since 2026-12-08 (0.1.0; 0.1.2 since 2026-12-14). A host that runs it registers RLN
+The allocator, in the catalog since 2026-12-08 (0.1.0; 0.1.3 since 2026-12-15). A host that runs it registers RLN
 memberships on chain for nodes that ask, and pays for them. Its one method is `serve(args_json)`:
 
 - **What it does.** It mounts `/logos/paymaster/rln-membership/1.0.0` on the host's shared
   `libp2p_module` node, advertises the (registry, auth type) pairs it serves, checks each request and
   registers the commitment through `rln_lez_module.register_member`, one registration at a time
-  ([README](https://github.com/logos-co/logos-membership-allocation-module/blob/f1c8cd0ebd53666995964e1ce499fac0a42daaf4/README.md#L9-L20)). Since 0.1.1 it reads up to 32 requests at once, so a repeat
+  ([README](https://github.com/logos-co/logos-membership-allocation-module/blob/0865ba56520e56b6139c3dd82632d243bbad9d06/README.md#L9-L20)). Since 0.1.1 it reads up to 32 requests at once, so a repeat
   or a refusal is answered while a registration runs
-  ([engine.rs L357-L404](https://github.com/logos-co/logos-membership-allocation-crates/blob/d1dfaa0a4bf5edeca75ede8886c6b5b105dd2dde/crates/service/src/engine.rs#L357-L404),
-  [L651-L655](https://github.com/logos-co/logos-membership-allocation-crates/blob/d1dfaa0a4bf5edeca75ede8886c6b5b105dd2dde/crates/service/src/engine.rs#L651-L655)).
+  ([engine.rs L385-L432](https://github.com/logos-co/logos-membership-allocation-crates/blob/ff72bebfc42d7217a8208ceb7e0d6e753dfb3e30/crates/service/src/engine.rs#L385-L432),
+  [L697-L701](https://github.com/logos-co/logos-membership-allocation-crates/blob/ff72bebfc42d7217a8208ceb7e0d6e753dfb3e30/crates/service/src/engine.rs#L697-L701)). Since 0.1.3 at most `maxQueueDepth`
+  requests (default 4) wait to register; one more is answered `not_submitted` at once and its
+  credential is not spent ([engine.rs L643-L649](https://github.com/logos-co/logos-membership-allocation-crates/blob/ff72bebfc42d7217a8208ceb7e0d6e753dfb3e30/crates/service/src/engine.rs#L643-L649),
+  [L687-L695](https://github.com/logos-co/logos-membership-allocation-crates/blob/ff72bebfc42d7217a8208ceb7e0d6e753dfb3e30/crates/service/src/engine.rs#L687-L695)).
 - **Before `serve`.** Create and start the `libp2p_module` node yourself, with Kademlia and service
   discovery mounted and the `logos.test` bootstrap nodes set. A node without discovery serves
   unadvertised and says so in `advertiseError`. The upstream walkthrough is
   [logos-docs#659](https://github.com/logos-co/logos-docs/issues/659) (open, not run here).
 - **Arguments.** `config` (the default registry's account, required), `registries` (more of them, each
   with an optional `maxRateLimit`), `maxRateLimit` (default 100), `authVerifiers`,
-  `consumedNullifiersPath`, `confirmBudgetSec` (default 150), `advertise`, `advertiseAddrs`. The reply
-  is `{mounted, registries, advertised, …}` or `{error}`
-  ([lib.rs L8-L34](https://github.com/logos-co/logos-membership-allocation-module/blob/f1c8cd0ebd53666995964e1ce499fac0a42daaf4/rust-lib/src/lib.rs#L8-L34)). A requested rate is cut to the registry's cap;
+  `consumedNullifiersPath`, `confirmBudgetSec` (default 150), `maxQueueDepth` (default 4, 1–32, since
+  0.1.3), `advertise`, `advertiseAddrs`. The reply is `{mounted, registries, advertised, …}` or `{error}`
+  ([lib.rs L8-L34](https://github.com/logos-co/logos-membership-allocation-module/blob/0865ba56520e56b6139c3dd82632d243bbad9d06/rust-lib/src/lib.rs#L8-L34), [engine.rs L263-L272](https://github.com/logos-co/logos-membership-allocation-crates/blob/ff72bebfc42d7217a8208ceb7e0d6e753dfb3e30/crates/service/src/engine.rs#L263-L272)). A requested rate is cut to the registry's cap;
   with no rate requested it is 100 or the cap, whichever is lower
-  ([server.rs L167-L179](https://github.com/logos-co/logos-membership-allocation-module/blob/f1c8cd0ebd53666995964e1ce499fac0a42daaf4/rust-lib/src/server.rs#L167-L179)). The `logos.test` relay preset asks
+  ([server.rs L167-L179](https://github.com/logos-co/logos-membership-allocation-module/blob/0865ba56520e56b6139c3dd82632d243bbad9d06/rust-lib/src/server.rs#L167-L179)). The `logos.test` relay preset asks
   for 600, so serve that registry with `maxRateLimit: 600` or nodes get less than they asked for.
 - **Who may ask.** It verifies twelve auth types itself (`eth`, `lez`, `logos`, `keycard` and `peer`
   schemes with `allowlist`, `any`, `attestation` or `pow-claim`), or hands a type to a verifier module.
   **With no `authVerifiers` it is open to everyone.** Delivery nodes ask with `peer-any`, which grants one
   membership per peer id and registry. Peer ids are free, so `peer-any` limits nothing in practice.
 - **Who pays.** Always `rln_lez_module`'s own payer, the account `wallet_status` reports
-  ([server.rs L281-L301](https://github.com/logos-co/logos-membership-allocation-module/blob/f1c8cd0ebd53666995964e1ce499fac0a42daaf4/rust-lib/src/server.rs#L281-L301)). On a host that also runs Delivery, that is
-  the same wallet Delivery's own funded registration spends from.
+  ([server.rs L281-L301](https://github.com/logos-co/logos-membership-allocation-module/blob/0865ba56520e56b6139c3dd82632d243bbad9d06/rust-lib/src/server.rs#L281-L301)). On a host that also runs Delivery, that is
+  the same wallet Delivery's own funded registration spends from. Since `rln_lez_module` 6.3.2 no
+  other payer can be named.
 - **State.** Spent credentials are kept in memory unless `consumedNullifiersPath` names a file, so without
   one a restart lets every peer claim again
-  ([nullifiers.rs](https://github.com/logos-co/logos-membership-allocation-crates/blob/d1dfaa0a4bf5edeca75ede8886c6b5b105dd2dde/crates/service/src/nullifiers.rs#L9-L20)). `serve` is not remembered across
+  ([nullifiers.rs](https://github.com/logos-co/logos-membership-allocation-crates/blob/ff72bebfc42d7217a8208ceb7e0d6e753dfb3e30/crates/service/src/nullifiers.rs#L9-L20)). `serve` is not remembered across
   restarts. Since 0.1.1 a spent credential is tied to the commitment it paid for: asking again for the
   same commitment is answered granted once it is on chain, and for another one refused
-  (`credential_used`) ([server.rs L185-L190](https://github.com/logos-co/logos-membership-allocation-module/blob/f1c8cd0ebd53666995964e1ce499fac0a42daaf4/rust-lib/src/server.rs#L185-L190),
-  [engine.rs L577-L607](https://github.com/logos-co/logos-membership-allocation-crates/blob/d1dfaa0a4bf5edeca75ede8886c6b5b105dd2dde/crates/service/src/engine.rs#L577-L607)). A registration whose
+  (`credential_used`) ([server.rs L185-L190](https://github.com/logos-co/logos-membership-allocation-module/blob/0865ba56520e56b6139c3dd82632d243bbad9d06/rust-lib/src/server.rs#L185-L190),
+  [engine.rs L606-L636](https://github.com/logos-co/logos-membership-allocation-crates/blob/ff72bebfc42d7217a8208ceb7e0d6e753dfb3e30/crates/service/src/engine.rs#L606-L636)). A registration whose
   outcome is unknown keeps the credential spent. Since 0.1.2 a sequencer rejection that comes back
   within 15 s is retried twice (after 3 s and 6 s), and releases the credential when the chain shows
   the commitment absent; a slower one is not sent again but polled until `confirmBudgetSec` runs out
-  ([server.rs L293-L397](https://github.com/logos-co/logos-membership-allocation-module/blob/f1c8cd0ebd53666995964e1ce499fac0a42daaf4/rust-lib/src/server.rs#L293-L397)).
+  ([server.rs L293-L397](https://github.com/logos-co/logos-membership-allocation-module/blob/0865ba56520e56b6139c3dd82632d243bbad9d06/rust-lib/src/server.rs#L293-L397)).
 - **Not gated.** Neither the module nor its engine checks who calls `serve`, and a later call replaces the
   registries, caps and auth rules of the first
-  ([engine.rs L227-L323](https://github.com/logos-co/logos-membership-allocation-crates/blob/d1dfaa0a4bf5edeca75ede8886c6b5b105dd2dde/crates/service/src/engine.rs#L227-L323)). Any module on the host can therefore
+  ([engine.rs L244-L351](https://github.com/logos-co/logos-membership-allocation-crates/blob/ff72bebfc42d7217a8208ceb7e0d6e753dfb3e30/crates/service/src/engine.rs#L244-L351)). Any module on the host can therefore
   turn an allowlisted allocator into an open one. Run it on a host of its own, with only the funds you
-  mean to give away.
+  mean to give away. Since 0.1.3 its calls carry its own name, which `rln_lez_module` 6.3.2 accepts
+  for `register_member`; 0.1.2 announced `core`, as the client did
+  ([lib.rs L78-L83](https://github.com/logos-co/logos-membership-allocation-module/blob/0865ba56520e56b6139c3dd82632d243bbad9d06/rust-lib/src/lib.rs#L78-L83)). The new checks in `rln_module` and
+  `rln_lez_module` admit the host anchor, and a module that announces `core` is read as the host
+  ([logos-rust-sdk README L188-L191](https://github.com/logos-co/logos-rust-sdk/blob/102f86779b010f5bc2e845cf91bb3583e87dcc0c/README.md#L188-L191)), so they stop a module that gives its own
+  name, not one that claims the host's. Upstream defers narrowing host access to 0.5
+  ([commit](https://github.com/logos-co/logos-rln-lez-module/commit/591375a25be4b3a9742a6623cddd1f6c76621aa5)).
+  Read from the source, not run.
 
 ### Superseded: liblogos_rln_module + liblogos_lez_rln_module
 
@@ -725,6 +812,11 @@ migrate to. The contract surface is the same as `rln_module`'s minus `ensure_mem
   `rln-disable-validation`): nodes attach proofs but do not check incoming ones. The rate limit
   binds only senders that run this stack unmodified; relays do not drop over-limit or proof-less
   traffic on RLN grounds (inferred from the preset, unverified at runtime).
+- **An RLN epoch size cannot change under a live membership** (since `rln_module` 0.20.3). A
+  `LOGOS_DELIVERY_RLN_PRESETS` file that gives a registry another `epoch-size-sec` once the node's
+  membership there has made a proof makes `rln_module.start` fail, and `rlnState` goes `Failed`.
+  Wait for that membership to expire, or move the keystore aside
+  ([keystore-format.md L96-L106](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/docs/keystore-format.md#L96-L106)). Read from the source, not run.
 - **Chat may lose a start race to RLN (unverified).** Chat creates a node with Mix on (library
   default `Preferred`) and calls `start()` right after `createNode`, without waiting for
   `rlnState` `Ready`, which rln.md says a Mix node needs. If `start` fails, chat goes `error`

@@ -1,22 +1,29 @@
 # Storage stack
 
-**Pinned at:** storage_module 3.1.1 (`4ec6b55`), storage_ui 3.2.0 (`70fbec5`); Basecamp 0.4.2
-(`12e3506`).
+**Pinned at:** storage_module 3.2.0 (`ecea43a`) in the catalog, with 3.1.1 (`4ec6b55`) bundled;
+storage_ui 3.2.0 (`70fbec5`); Basecamp 0.4.2 (`12e3506`).
 
-Scope: Logos Basecamp 0.4.2 (2026-12-11) and its default catalog, index 2026-12-15
-(2026-12-15T00:46Z). `storage_module` 3.1.1 is **bundled** in Basecamp
+Scope: Logos Basecamp 0.4.2 (2026-12-11) and its default catalog, index 2026-12-16
+(2026-12-16T02:22Z). `storage_module` 3.1.1 is **bundled** in Basecamp
 (flake input `logos-storage-module/v3.1.1`, locked to `4ec6b55`, consumed by the bundled package downloader,
 [basecamp flake.nix L40-L41](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/flake.nix#L40-L41)).
-Since the 2026-12-15 index the default catalog has 3.1.1 (`4ec6b55`) too, so the catalog and the
-bundled copy match. 3.1.1's one change from 3.1.0 is that the first start copies the old data when
+The 2026-12-16 index has 3.2.0 (`ecea43a`, released 2026-12-15, signed by Logos), so the catalog is
+now one version ahead of the bundled copy. A Basecamp 0.4.2 user runs the bundled 3.1.1 until they
+upgrade `storage_module` from the catalog (see [Which copy runs](#which-copy-runs)). 3.2.0 moves to
+libstorage v0.6.1, which hashes names differently, so names don't carry over between the two
+versions. It also adds `nameList()`, makes `nameRefresh` take a signed name record, and cancels a
+download's network search when its setup times out
+([#131](https://github.com/logos-co/logos-storage-module/pull/131); see [Key flows](#key-flows)).
+3.1.1's one change from 3.1.0 is that the first start copies the old data when
 the move to the persistence folder crosses filesystems
 ([#127](https://github.com/logos-co/logos-storage-module/pull/127)). `storage_ui` 3.2.0 comes from the
 catalog; it now runs its backend as the core module `storage_ui_backend` (see
 [storage_ui](#storage_ui)). Since 3.0.2 the module moved its config and data into the host's
 per-instance directory, dropped the compiled-in Mix relay lists for service discovery, added a naming service and
-`nodeConfig()`, and moved libstorage from `v0.5.3` to `v0.6.0` (now through nim-ffi). Sources read at
-the commits in `registry.json`; links are commit-pinned. "Unverified" = read in code/docs, not
-exercised at runtime.
+`nodeConfig()`, and moved libstorage from `v0.5.3` to `v0.6.0` (now through nim-ffi; `v0.6.1` in
+3.2.0). Sources read at the commits in `registry.json` (3.2.0); links are commit-pinned, and a link
+at `4ec6b55` describes the bundled 3.1.1. "Unverified" = read in code/docs, not exercised at
+runtime.
 
 ## Summary
 
@@ -47,13 +54,13 @@ the downloader commit Basecamp 0.4.0 locks).
 
 | module | type / interface | role | depends on | catalog version | pinned source |
 |---|---|---|---|---|---|
-| [`storage_module`](../modules/storage_module/README.md) | core / universal (C++ header codegen; `impl_header: storage_module_plugin.h`) | libstorage node: upload/download by CID, manifests, names, quota, Mix | none (ships `libstorage.{so,dylib,dll}`) | 3.1.1 (also bundled) | logos-storage-module `4ec6b55` (tag v3.1.1) |
+| [`storage_module`](../modules/storage_module/README.md) | core / universal (C++ header codegen; `impl_header: storage_module_plugin.h`) | libstorage node: upload/download by CID, manifests, names, quota, Mix | none (ships `libstorage.{so,dylib,dll}`) | 3.2.0 (3.1.1 bundled) | logos-storage-module `ecea43a` (tag v3.2.0); bundled `4ec6b55` (tag v3.1.1) |
 | [`storage_ui`](../modules/storage_ui/README.md) | ui_qml, `"backend": "module"` (C++ `StorageBackend` as core module `storage_ui_backend` + QML, `.rep`) | file-sharing app: onboarding, upload, fetch manifest or name, download, delete, names | `storage_module` | 3.2.0 | logos-storage-ui `70fbec5` (tag v3.2.0) |
 
 Platforms: darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 for both. Repos carry a
-`CLAUDE.md` ([storage-module](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/CLAUDE.md),
+`CLAUDE.md` ([storage-module](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/CLAUDE.md),
 [storage-ui](https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/CLAUDE.md))
-and Sphinx docs ([docs/index.rst](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/docs/index.rst)).
+and Sphinx docs ([docs/index.rst](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/docs/index.rst)).
 
 `storage_module` is the one module Basecamp 0.4.0 ships that a catalog package may replace from any
 publisher: every other bundled name is reserved for Logos-signed packages. In 0.4.2 that holds only
@@ -61,6 +68,25 @@ where Logos's catalogue doesn't list it; with Logos's catalogue, as in every bui
 only a Logos-signed copy installs
 ([InstallTrust.h L87-L99](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/utils/InstallTrust.h#L87-L99),
 [InstallTrust.cpp L124-L127](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/utils/InstallTrust.cpp#L124-L127)).
+
+### Which copy runs
+
+A Basecamp 0.4.2 user runs the bundled 3.1.1 until they upgrade `storage_module` in Package
+Manager; Basecamp does not install the catalog's 3.2.0 on its own. 3.2.0 is signed by Logos, so
+0.4.2 lets it replace the bundled copy. The upgrade writes 3.2.0 to the user modules directory. The
+embedded 3.1.1 stays, but the package scan keeps the newest version of each name, so 3.2.0 is the one
+used from then on
+([package_manager_lib.cpp L776-L778](https://github.com/logos-co/logos-package-manager/blob/88fd48e985fb566b2dfd50b1a5b69b3264a7125e/src/package_manager_lib.cpp#L776-L778),
+[L841-L844](https://github.com/logos-co/logos-package-manager/blob/88fd48e985fb566b2dfd50b1a5b69b3264a7125e/src/package_manager_lib.cpp#L841-L844);
+see [platform.md](platform.md#install--variant-model)). Installing the Storage app does not pull
+3.2.0: `storage_ui` 3.2.0 declares `"dependencies": ["storage_module"]` with no version range
+([metadata.json L13](https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/metadata.json#L13)),
+so the bundled copy already meets it, and the resolver leaves out a transitive dependency that is
+met on disk. Basecamp's app list also rates an app by its dependencies, so it may mark the
+Storage app as upgradable while 3.1.1 runs
+([AppsModel.cpp L275-L302](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/AppsModel.cpp#L275-L302);
+what that action installs was not traced). 3.2.0 changes no config key or migration, so it reads
+the same `config.json` and block store. Read from the source, not run.
 
 ## Dependency / call direction
 
@@ -70,18 +96,22 @@ graph LR
   basecamp["Basecamp PackageCoordinator"] -->|"startStorage() unless source is http"| downloader
   downloader["package_downloader (bundled)"] -->|"loadConfigOrDefault/init/start; fetches .lgx by logos:<network>:<cid>, HTTPS fallback"| storage_module
   other["your module"] --> storage_module
-  storage_module -->|in-process C FFI (nim-ffi), async callbacks| libstorage[(libstorage v0.6.0)]
+  storage_module -->|in-process C FFI (nim-ffi), async callbacks| libstorage[("libstorage v0.6.1, bundled 3.1.1: v0.6.0")]
   libstorage -->|libp2p TCP listen-port, DHT, Mix| net((logos.test / logos.dev storage network))
   storage_module -. "events storageStart … storageNameResolveKeyDone, JSON string" .-> storage_ui
 ```
 
 ## API (generated contract)
 
-From `nix build github:logos-co/logos-storage-module/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0#lidl`
-([storage_module.lidl](../modules/storage_module/storage_module.lidl));
-doc comments in [storage_module_plugin.h](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h).
-New since 3.0.2: `nodeConfig()`, the six `name*` methods and four `storageName*Done` events. No
-method was removed or changed signature.
+From `nix build github:logos-co/logos-storage-module/ecea43aed02afd33c30b13779d22c5e3d18b3936#lidl`
+([storage_module.lidl](../modules/storage_module/storage_module.lidl), 3.2.0);
+doc comments in [storage_module_plugin.h](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.h).
+New since 3.0.2: `nodeConfig()`, seven name methods (the `name*` ones and `isNameKey`) and four
+`storageName*Done` events.
+New in 3.2.0: `nameList()`, and `nameRefresh(nameKey, record)` replaces `nameRefresh(nameKey)`.
+The bundled 3.1.1 has neither: its `nameRefresh` takes only the name key
+([3.1.1 plugin.h L434-L439](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h#L434-L439)).
+Nothing else was added, removed or changed signature.
 
 | group | methods | sync? |
 |---|---|---|
@@ -92,46 +122,46 @@ method was removed or changed signature.
 | upload | `uploadUrl(filePath, chunkSize: int, advertise: bool)` → sessionId; manual: `uploadInit(filename, chunkSize, advertise)` → sessionId, `uploadChunk(sessionId, chunk: tstr)`, `uploadFinalize(sessionId)` → **CID**, `uploadCancel(sessionId)` | uploadUrl/uploadChunk async |
 | download | `downloadManifest(cid, isPrivate, advertise)`; `downloadToUrl(cid, filePath, local, chunkSize, isPrivate, advertise)` → sessionId (= cid); `downloadChunks(cid, local, chunkSize, isPrivate, advertise)`; `downloadCancel(sessionId)` | async |
 | data mgmt | `exists(cid)` → bool; `fetch(cid, isPrivate, advertise)` (background, **no completion event**); `remove(cid)` → `storageRemoveDone`; `manifests()` → `[{cid, treeCid, datasetSize, blockSize, filename, mimetype}]`; `space()` → `{totalBlocks, quotaMaxBytes, quotaUsedBytes, quotaReservedBytes}`; `getAdvertise(cid)`, `setAdvertise(cid, bool)` | remove async, rest sync |
-| names | `namePublish(label, cid, seqnum: ?int)` → `storageNamePublishDone`; `nameStopPublishing(label)`; `nameRefresh(nameKey)` → `storageNameRefreshDone`; `nameResolve(nameKey)` → `storageNameResolveDone`; `nameResolveKey(peerId, label)` → `storageNameResolveKeyDone`; `isNameKey(key)` → bool | publish/refresh/resolve async; stop/isNameKey sync |
+| names | `namePublish(label, cid, seqnum: ?int)` → `storageNamePublishDone`; `nameStopPublishing(label)`; `nameList()` → `[{label, cid, nameKey}]` (3.2.0); `nameRefresh(nameKey, record)` → `storageNameRefreshDone` (3.1.1: `nameRefresh(nameKey)`); `nameResolve(nameKey)` → `storageNameResolveDone`; `nameResolveKey(peerId, label)` → `storageNameResolveKeyDone`; `isNameKey(key)` → bool | publish/refresh/resolve async; stop/list/isNameKey sync |
 | headless | `importFiles(path)` — `uploadUrl` for each regular file, no return | fire-and-forget |
 
 Return convention: `init`/`start`/`isRunning` return a bare `bool` (no error string, reasons
 only on the module's stderr); everything else `StdLogosResult {success, value, error}`.
 Default `chunkSize` is 65536. `libstorageVersion()` no longer needs a context
-([plugin.h L155-L165](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h#L155-L165),
-[cpp L1239-L1246](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L1239-L1246));
+([plugin.h L155-L165](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.h#L155-L165),
+[cpp L1242-L1249](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L1242-L1249));
 `network()` and `nodeConfig()` fail with "Storage context not initialized." when there is none,
 so they are the way to ask whether a context exists
-([cpp L1255-L1269](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L1255-L1269)).
+([cpp L1258-L1272](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L1258-L1272)).
 
 ## Key flows
 
-**Node lifecycle** ([plugin.h L29-L153](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h#L29-L153)):
+**Node lifecycle** ([plugin.h L29-L153](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.h#L29-L153)):
 1. `cfg = loadConfigOrDefault()`: the saved config migrated to `config-version` 6, or a default.
    Fails with "No persistence directory" outside a host, and with "Invalid configuration: unknown
    network: …" for a network the module has no preset for
-   ([cpp L980-L994](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L980-L994)).
+   ([cpp L983-L997](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L983-L997)).
    It writes nothing.
 2. `init(cfg)`: creates the libstorage context (10 s budget); **once per context** (a second call
    returns `false`). Fills `data-dir` if absent, turns `network` into that network's bootstrap nodes,
    rejects an unknown network, moves pre-v5 data (below), then writes `cfg` to `config.json` in the
    persistence directory
-   ([cpp L996-L1075](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L996-L1075)).
+   ([cpp L999-L1078](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L999-L1078)).
    `init` does not migrate and does not fill `log-file`/`log-format`: pass it what
    `loadConfigOrDefault()` returned.
 3. `start()` → event `storageStart {success, message}`. Already running → succeeds and emits
    immediately; starting/stopping, or no context → returns `false`
-   ([cpp L1077-L1130](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L1077-L1130)).
+   ([cpp L1080-L1133](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L1080-L1133)).
 4. `stop()` → `storageStop {success, message}`. **Starting again after `stop()` is not supported**:
    libp2p cannot restart a `Switch` and "the node comes back broken"
-   ([CLAUDE.md L7-L9](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/CLAUDE.md#L7-L9)).
+   ([CLAUDE.md L7-L9](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/CLAUDE.md#L7-L9)).
    The module does not refuse it: `start()` on a stopped context dispatches. To restart or apply a
    new config: `destroy()` → `init(newCfg)` → `start()`. `destroy()` now stops and closes a running
    node itself; it fails only while starting or stopping
-   ([plugin.h L125-L145](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h#L125-L145)).
+   ([plugin.h L125-L145](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.h#L125-L145)).
    On module unload, `aboutToUnload` stops and destroys the node on its own thread and reports
    asynchronously (the host waits up to 10 s)
-   ([cpp L1187-L1235](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L1187-L1235)).
+   ([cpp L1190-L1238](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L1190-L1238)).
 
 **Upload (file)**: `uploadUrl("/abs/path", 65536, true)` → sessionId; events
 `storageUploadProgress {success, sessionId, bytes, total}` (≤ 1 per percent) then
@@ -150,28 +180,54 @@ blockSize, filename, mimetype} | error}`; then
 sessionId, error?}`. `downloadToUrl` fetches the manifest first and **blocks the caller** until it
 has it (up to 30 s) and the session is set up (up to another 30 s); without a manifest it returns
 "Failed to start download." and emits nothing. Its `local` argument now has no effect
-([plugin.h L336-L356](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h#L336-L356),
-[cpp L1414-L1461](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L1414-L1461)).
+([plugin.h L336-L356](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.h#L336-L356),
+[cpp L1417-L1467](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L1417-L1467)).
+In 3.2.0 a session setup that times out also cancels the network search, which 3.1.1 left running
+([cpp L1431-L1443](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L1431-L1443)).
+With libstorage v0.6.1 one download's search no longer holds up the setup of the others (v0.6.0 set
+them up one at a time), but a second download of the same CID during that search fails at once
+with "Failed to start download."
+([library README L170](https://github.com/logos-storage/logos-storage-nim/blob/4fb2fec27a456101844f5a5dc9e4c37eddcec385/library/README.md#L170);
+code-derived, not run).
 `downloadChunks` instead streams `storageDownloadProgress {chunk: <base64>}` per chunk (not
 throttled); its `local=true` still fails when the CID is not stored locally. `fetch` now waits up to
 30 s for the manifest before it returns, then downloads the blocks in the background.
 
-**Names** ([plugin.h L416-L457](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h#L416-L457)):
+**Names** ([plugin.h L416-L476](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.h#L416-L476)):
 `namePublish(label, cid, seqnum?)` shares a dataset CID under a label; `storageNamePublishDone`
 carries `{success, label, cid, nameKey | error}`. Publishing the same label again points the name
 at a new CID. `seqnum` defaults to the current Unix time; it may not be negative or lower than the
 stored one. The publish succeeds even when the DHT cannot be reached. Others resolve with
 `nameResolve(nameKey)` or `nameResolveKey(peerId, label)` (event `cid` is empty when the DHT has
 no record). `nameStopPublishing(label)` only deletes the record locally: it stays in the DHT until it
-expires. Any node can `nameRefresh(nameKey)` a record. The name calls take no `isPrivate`, so
+expires. `nameList()` (new in 3.2.0) returns the names the node publishes, one
+`{label, cid, nameKey}` per label, synchronously. In 3.2.0 `nameRefresh(nameKey, record)` advertises
+a signed name record, in base64url, that another key may have signed: the doctest makes one with the
+`name_record` tool of logos-storage-nim v0.6.1, without a node, as a CI would. The node neither keeps
+nor republishes it. The refresh fails when the record is not valid for the name key, when the node
+holds a newer one, or when no peer stores it. In the bundled 3.1.1, `nameRefresh(nameKey)` instead
+read the record from the DHT and advertised it again, so any node could refresh any name. The name
+calls take no `isPrivate`, so
 resolution is not requested over Mix (whether libstorage routes it over Mix anyway is
-**unverified**). Doctest: [storage-module-naming.test.yaml](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/doctests/storage-module-naming.test.yaml).
+**unverified**). Doctest: [storage-module-naming.test.yaml](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/doctests/storage-module-naming.test.yaml).
+
+**Name keys changed in 3.2.0.** libstorage v0.6.1 hashes a CBOR map of the public key and the
+label, where v0.6.0 hashed the two one after the other
+([record.nim L199-L213](https://github.com/logos-storage/logos-storage-nim/blob/4fb2fec27a456101844f5a5dc9e4c37eddcec385/storage/naming/record.nim#L199-L213),
+[#1615](https://github.com/logos-storage/logos-storage-nim/pull/1615)). The same peer and label give
+a different name key, and each version's DHT validator refuses a record whose name is not its own
+hash ([v0.6.1 L249-L271](https://github.com/logos-storage/logos-storage-nim/blob/4fb2fec27a456101844f5a5dc9e4c37eddcec385/storage/naming/record.nim#L249-L271),
+[v0.6.0 L240-L255](https://github.com/logos-storage/logos-storage-nim/blob/e614fea314da7502c26bff765eb5a69e4c95e4a6/storage/naming/record.nim#L240-L255)),
+so a 3.1.1 node and a 3.2.0 node cannot resolve each other's names. On its first start 3.2.0 deletes
+the names stored by 3.1.1 and logs a warning to publish each label again, which gives it a new name
+key ([publisher.nim L226-L255](https://github.com/logos-storage/logos-storage-nim/blob/4fb2fec27a456101844f5a5dc9e4c37eddcec385/storage/naming/publisher.nim#L226-L255)).
+Code-derived, not run.
 
 **CIDs**: manifest CID like `zDvZRwzm…` (what you share); `treeCid` like `zDzS…`. A download
 replicates the dataset and (with `advertise=true`) serves it onward. A name key is not a CID;
 `isNameKey(key)` tells them apart without asking the DHT.
 
-All event payloads: one `tstr` holding JSON ([plugin.h L520-L673](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h#L520-L673));
+All event payloads: one `tstr` holding JSON ([plugin.h L539-L692](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.h#L539-L692));
 parse `data[0]`.
 
 ## Events
@@ -197,15 +253,15 @@ package downloader or `storage_ui`. Correlate by `sessionId` / `cid` / `label` /
 ## Configuration & presets
 
 `init` takes a JSON object; every key optional (full example in
-[plugin.h L46-L109](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h#L46-L109);
+[plugin.h L46-L109](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.h#L46-L109);
 names mirror `conf.nim` in logos-storage-nim, the source of truth per CLAUDE.md; `network`,
 `data-dir`, `log-file` and `log-format` are the module's own).
 
 | key | default | notes |
 |---|---|---|
-| `network` | none for `init`; `logos.test` from `loadConfigOrDefault()` | presets `logos.test` and `logos.dev`, six bootstrap SPRs each, compiled in from [network-presets.json](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/network-presets.json); `codex.dev` is gone; an unknown name fails `init`; a non-empty `bootstrap-node` overrides the preset ([index.rst L195-L219](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/docs/index.rst#L195-L219)). `init` without `network` or `bootstrap-node` bootstraps from no one |
+| `network` | none for `init`; `logos.test` from `loadConfigOrDefault()` | presets `logos.test` and `logos.dev`, six bootstrap SPRs each, compiled in from [network-presets.json](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/network-presets.json) (3.2.0 regenerated it: the same nodes, newly signed records); `codex.dev` is gone; an unknown name fails `init`; a non-empty `bootstrap-node` overrides the preset ([index.rst L195-L219](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/docs/index.rst#L195-L219)). `init` without `network` or `bootstrap-node` bootstraps from no one |
 | `bootstrap-node` | `[]` | own network: start the first node without `network` and with `nat: extip:<IP>`, others bootstrap from its `spr()`. `no-bootstrap-node` is gone (dropped by the v4 migration) |
-| `data-dir` | `data` in the persistence directory | filled by `init` and `loadConfigOrDefault` when absent ([cpp L808-L820](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L808-L820)) |
+| `data-dir` | `data` in the persistence directory | filled by `init` and `loadConfigOrDefault` when absent ([cpp L811-L823](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L811-L823)) |
 | `log-file` / `log-format` | `storage.log` in the persistence directory / `none` | set by `loadConfigOrDefault` (v5 migration), not by `init`; the file is emptied on each `init` |
 | `listen-port` | `0` (random) | TCP; also carries peer discovery (no UDP disc port since config v3) |
 | `nat` | `auto` | or `extip:<IP>`; legacy values are dropped on migration |
@@ -216,11 +272,11 @@ names mirror `conf.nim` in logos-storage-nim, the source of truth per CLAUDE.md;
 Mix: with `mix-enabled` true, the node finds the Mix relays and DHT proxies **through service
 discovery**. The compiled-in relay lists are gone, and the v6 migration deletes saved
 `dht-mix-proxy` and `mix-pool-json`
-([cpp L776-L782](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L776-L782),
-[index.rst L324-L352](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/docs/index.rst#L324-L352)).
+([cpp L779-L785](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L779-L785),
+[index.rst L324-L352](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/docs/index.rst#L324-L352)).
 `isPrivate=true` tunnels downloads/DHT lookups over Mix (KB/s speeds); full privacy also needs
 `advertise=false`. Reading of the migration code
-([cpp L678-L782](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L678-L782)):
+([cpp L681-L785](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L681-L785)):
 with nothing saved, `loadConfigOrDefault()` returns `mix-enabled: true`,
 `nat-schedule-interval: "60s"`, `network: "logos.test"`, and `data-dir`/`log-file`/`log-format`
 in the persistence directory (code-derived, unverified at runtime).
@@ -228,11 +284,11 @@ in the persistence directory (code-derived, unverified at runtime).
 ## Persistence
 
 - `<persistence>/config.json`: last successful `init` config, written as compact JSON
-  ([cpp L860-L885](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L860-L885)).
+  ([cpp L863-L888](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L863-L888)).
   `<persistence>/data` (block repository, `repo-kind: fs`) and `<persistence>/storage.log` sit next
   to it.
 - `<persistence>` is the directory the host gives the module instance
-  ([README L133-L152](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/README.md#L133-L152)):
+  ([README L133-L152](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/README.md#L133-L152)):
   Basecamp `~/.local/share/Logos/LogosBasecamp/module_data/storage_module/<id>` on Linux
   (`~/Library/Application Support/Logos/LogosBasecamp/…` on macOS, `%APPDATA%\Logos\LogosBasecamp\…`
   on Windows; `LogosBasecampDev` for a source build; under `--user-dir`/`LOGOS_USER_DIR` if set);
@@ -241,7 +297,7 @@ in the persistence directory (code-derived, unverified at runtime).
 - So Basecamp and `logoscore`/`logosctl` no longer share a config or a block store; every consumer
   inside one host still shares the one node and its `config.json`.
 - **Migration from `~/.logos_storage`** (config versions before 5,
-  [cpp L824-L978](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L824-L978)):
+  [cpp L827-L981](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L827-L981)):
   with no `config.json` in the persistence directory, `loadConfigOrDefault()` reads
   `~/.logos_storage/config.json` and migrates it, pointing `data-dir` at `<persistence>/data` even if the
   old one was custom. The first successful `init` then **renames** the old `data-dir` into
@@ -249,7 +305,7 @@ in the persistence directory (code-derived, unverified at runtime).
   `~/.logos_storage` if it is empty. Since 3.1.1 a rename that fails because the two sit on
   different filesystems falls back to a recursive copy, then deletes the old directory; a copy that
   fails is removed so the next start can retry
-  ([cpp L956-L977](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L956-L977)).
+  ([cpp L959-L980](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L959-L980)).
   Any other failure (or a failed copy) makes `init` return `false`. The first host to run 3.1.0 or
   later takes the data; another host on the same account starts from an empty store (code-derived,
   unverified at runtime).
@@ -330,6 +386,17 @@ onboarding flag now lives only in the view's QML `Settings`, in Basecamp's proce
 The rest of 3.2.0 is layout: every screen and dialog fits a 390 px window, and errors show in the
 design system's toast. Read from the source, not run.
 
+`storage_ui` 3.2.0 works with either `storage_module`. Its dependency has no version range, it builds
+against module 3.1.0's contract
+([flake.nix L13](https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/flake.nix#L13)),
+and of the name calls it uses only `namePublish`, `nameStopPublishing`, `isNameKey` and
+`nameResolve`, which module 3.2.0 left unchanged
+([StorageBackend.cpp L642-L698](https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/src/StorageBackend.cpp#L642-L698)).
+It keeps its own list of published names in the view's `Settings`, because module 3.1.0 could not
+list them ([ManifestTable.qml L35-L70](https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/src/qml/ManifestTable.qml#L35-L70)).
+After an upgrade to module 3.2.0 that list still shows the names and name keys the node has
+deleted (see [Key flows](#key-flows)) until each label is published again (code-derived, not run).
+
 Attach logic ([L72-L127](https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/src/StorageBackend.cpp#L72-L127),
 [L366-L434](https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/src/StorageBackend.cpp#L366-L434)):
 `init()` returning false while `libstorageVersion().success` is true is read as "a node another
@@ -351,7 +418,10 @@ and its view calls `start()` when it opens on a node that is not running
    `storage_module` (the builder resolves a dependency's contract from the same-named input; see
    `stacks/messaging.md` step 2 for the pattern). In Basecamp the module is already present
    (bundled), but under download source `http` Basecamp unloads it unless a loaded dependent holds
-   it; outside Basecamp it must be installed.
+   it; outside Basecamp it must be installed. The bundled copy is 3.1.1 unless the person upgraded
+   it: before calling `nameList()` or `nameRefresh(nameKey, record)`, check `moduleVersion()` (the
+   version in its `metadata.json`) is 3.2.0 or later, and point the `storage_module` flake input at
+   `v3.2.0` so the generated client has the new signatures.
 2. Subscribe before acting: C++ `m_logos->storage_module.on("storageUploadDone", [](const
    QVariantList& d){ auto j = QJsonDocument::fromJson(d[0].toString().toUtf8()).object(); })`
    — same for the other events you need; register once (storage_ui guards with a flag).
@@ -367,7 +437,9 @@ and its view calls `start()` when it opens on a node that is not running
    `storageDownloadDone.sessionId == cid`. Use `exists(cid)` for cache hits (`downloadToUrl`'s
    `local` no longer does anything).
 7. To share something that changes, `namePublish(label, newCid)` and hand out the `nameKey` from
-   `storageNamePublishDone`; readers `nameResolve(nameKey)`.
+   `storageNamePublishDone`; readers `nameResolve(nameKey)`. Readers on the other side of the
+   3.1.1/3.2.0 line can't resolve it, and a node moving to 3.2.0 must publish again and hand out
+   the new key.
 8. Long calls are async by design, and `downloadToUrl`/`fetch` can block up to 30-60 s: do not call
    them on a UI thread or block it on events; hop to your own thread before calling back into the
    module (same rule as delivery).
@@ -379,9 +451,17 @@ and its view calls `start()` when it opens on a node that is not running
   `storage_module` and `storage_ui` 3.1.0, so the Storage app could not be installed there;
   `storage_module` 3.1.1 and `storage_ui` 3.2.0, the versions
   [logos-modules-release#167](https://github.com/logos-co/logos-modules-release/pull/167) pinned on
-  2026-12-10, were published on 2026-12-14 signed with the current Logos key. `storage_ui` 3.2.0 needs
+  2026-12-10, were published on 2026-12-14 signed with the current Logos key. `storage_module` 3.2.0
+  followed on 2026-12-15, signed with the same key. `storage_ui` 3.2.0 needs
   Basecamp 0.4.0 or later (its backend is a core module). The bundled module was never affected.
   Read from the index, **not run**.
+- **Names don't cross 3.1.1 and 3.2.0.** Until everyone upgrades, a name published from a node on
+  the bundled 3.1.1 cannot be resolved from a node on 3.2.0, and the other way round, and upgrading
+  drops the names a node published (see [Key flows](#key-flows)). Package downloads are not affected:
+  the catalog's `logos:` URLs all carry dataset CIDs. The bundled downloader would resolve a name
+  key there first
+  ([storage_fetcher.cpp L346-L361](https://github.com/logos-co/logos-package-downloader-module/blob/7a0131ed98e8128b5ceafd1f86f684fa7a392773/src/storage_fetcher.cpp#L346-L361)),
+  so a catalog that switched to name keys would need every node on one version (code-derived).
 - Shared state: one node per host. Your config is ignored if the downloader already ran `init`;
   your `init` rewrites `config.json` for every consumer in the host.
 - `storage_ui` "Stop" destroys the shared context. The Basecamp 0.4.0 doctest
@@ -408,10 +488,11 @@ and its view calls `start()` when it opens on a node that is not running
   ([L9](https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/docs/ui-guide.md#L9),
   [L50](https://github.com/logos-co/logos-storage-ui/blob/70fbec5c4e466420774840319933a793950c1c89/docs/ui-guide.md#L50));
   config v3 removed the discovery UDP port (`disc-port` dropped on migration,
-  [cpp L712-L717](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.cpp#L712-L717)).
+  [cpp L715-L720](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.cpp#L715-L720)).
   Only TCP `listen-port` matters.
 - A saved `codex.dev` network is erased by the v4 migration, leaving no `network` and no bootstrap
   nodes, so that node joins nothing until reconfigured; the downloader reads the missing
   `network` as `logos.test` (code-derived).
 - Basecamp 0.4.0 and 0.4.1 bundle `logos-storage-module/v3.1.0` (`bded2b2`). 0.4.2 bundles 3.1.1
-  (`4ec6b55`), which the catalog has too since the 2026-12-15 index.
+  (`4ec6b55`), which the catalog had from the 2026-12-15 index. The 2026-12-16 index has 3.2.0
+  (`ecea43a`), so the catalog is now ahead of the bundled copy (see [Which copy runs](#which-copy-runs)).
