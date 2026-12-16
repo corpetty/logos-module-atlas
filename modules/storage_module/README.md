@@ -8,20 +8,20 @@
 | Type | `core` · interface `universal` · c++ |
 | Stack | [storage](../../stacks/storage.md) · category `protocol` |
 | Availability | bundled in Basecamp 0.4.2 (v3.1.1); installable from the default catalog *Logos Official* |
-| Catalog version | **3.1.1** (released 2026-12-14) · all: 3.1.1, 3.1.0, 3.1.0-rc2, 3.1.0-rc1, 3.0.2, 3.0.1, 3.0.0, 3.0.0-rc1, 2.1.3, 2.1.2, 2.1.0, 2.0.1, 2.0.0, 1.2.0, 1.1.0, 1.0.0 |
+| Catalog version | **3.2.0** (released 2026-12-15) · all: 3.2.0, 3.1.1, 3.1.0, 3.1.0-rc2, 3.1.0-rc1, 3.0.2, 3.0.1, 3.0.0, 3.0.0-rc1, 2.1.3, 2.1.2, 2.1.0, 2.0.1, 2.0.0, 1.2.0, 1.1.0, 1.0.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [storage_module-v3.1.1](https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.1/storage_module-3.1.1.lgx) · sha256 `fb806268acd90ee1…` |
-| Source | [logos-co/logos-storage-module@4ec6b55](https://github.com/logos-co/logos-storage-module/tree/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0) |
-| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-storage-module (tag storage_module-v3.1.1) |
+| Package | [storage_module-v3.2.0](https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.2.0/storage_module-3.2.0.lgx) · sha256 `acd6431bb603a7a8…` |
+| Source | [logos-co/logos-storage-module@ecea43a](https://github.com/logos-co/logos-storage-module/tree/ecea43aed02afd33c30b13779d22c5e3d18b3936) |
+| Pinned by | logos-co/logos-modules-release@69e57d1927ed submodules/logos-storage-module (tag storage_module-v3.2.0) |
 | Depends on | — |
 | Required by | [`storage_ui`](../storage_ui/README.md) |
 
 ## Read these first
 
 1. **Contract** — [`storage_module.lidl`](storage_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/storage_module_plugin.h`](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/storage_module_plugin.h`](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.h). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/storage.md](../../stacks/storage.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`CLAUDE.md`](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/CLAUDE.md), [`README.md`](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/README.md), [`docs/api_reference.rst`](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/docs/api_reference.rst), [`docs/index.rst`](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/docs/index.rst), [`docs/logoscore-overview/logoscore.md`](https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/docs/logoscore-overview/logoscore.md)
+4. **Upstream docs** — [`CLAUDE.md`](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/CLAUDE.md), [`README.md`](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/README.md), [`docs/api_reference.rst`](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/docs/api_reference.rst), [`docs/index.rst`](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/docs/index.rst), [`docs/logoscore-overview/logoscore.md`](https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/docs/logoscore-overview/logoscore.md)
 
 ## API at a glance
 
@@ -58,7 +58,8 @@
 | `setAdvertise` | `setAdvertise(cid: tstr, advertise: bool) -> result` | Enable or disable DHT announcements and serving to peers for a dataset. |
 | `namePublish` | `namePublish(label: tstr, cid: tstr, seqnum: ? int) -> result` | Share a dataset CID under a name. |
 | `nameStopPublishing` | `nameStopPublishing(label: tstr) -> result` | Delete the name record of the label locally: the node stops advertising it. |
-| `nameRefresh` | `nameRefresh(nameKey: tstr) -> result` | Read the name record of the name key in the DHT and advertise it again, unchanged, in the background. |
+| `nameList` | `nameList() -> result` | List the names the node publishes. |
+| `nameRefresh` | `nameRefresh(nameKey: tstr, record: tstr) -> result` | Advertise a signed name record of the name key in the DHT, in the background. |
 | `nameResolve` | `nameResolve(nameKey: tstr) -> result` | Get the dataset CID that the name key points to, from the DHT. |
 | `nameResolveKey` | `nameResolveKey(peerId: tstr, label: tstr) -> result` | Get the dataset CID that the peer publishes for the label, from the DHT. |
 | `isNameKey` | `isNameKey(key: tstr) -> result` | Check whether the string is a name key. |
@@ -87,5 +88,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["storage_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-storage-module/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install storage_module --version 3.1.1`
+- Contract from source: `nix build 'github:logos-co/logos-storage-module/ecea43aed02afd33c30b13779d22c5e3d18b3936#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install storage_module --version 3.2.0`

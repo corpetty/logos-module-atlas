@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T01:36:55+00:00",
+  "generatedAt": "2026-12-16T02:28:36+00:00",
   "scope": "Every module the latest Logos Basecamp release makes available: bundled in the app, or installable from its default catalog.",
   "basecamp": {
     "tag": "0.4.2",
@@ -18,7 +18,7 @@
       "name": "logos-modules-official",
       "displayName": "Logos Official",
       "indexUrl": "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json",
-      "indexGeneratedAt": "2026-12-15T00:46:50Z",
+      "indexGeneratedAt": "2026-12-16T02:22:51Z",
       "packageCount": 75
     }
   ],
@@ -13202,17 +13202,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.3.4",
+        "latest": "0.3.5",
         "versions": [
+          "0.3.5",
           "0.3.4",
           "0.3.3"
         ],
-        "releasedAt": "2026-12-14T04:15:52Z",
-        "publisherRef": "membership_allocation_client_module-v0.3.4",
-        "catalogCommit": "6908336198e1b5a36a9180d307eea1b921a0213a",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.4/membership_allocation_client_module-0.3.4.lgx",
-        "sha256": "a8ecdb9de0f84ec7834eda0c99cfb2059be1e8d5547e93d1842e85fdb920cf66",
-        "size": 38191039,
+        "releasedAt": "2026-12-15T18:32:56Z",
+        "publisherRef": "membership_allocation_client_module-v0.3.5",
+        "catalogCommit": "accd64f79d5d97f2de2638b612554e68ed2518ac",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_client_module-v0.3.5/membership_allocation_client_module-0.3.5.lgx",
+        "sha256": "b9774b9f00fdeba6198e48a76735f7b1b7125b62e89aa03840fa2eb11f6982b7",
+        "size": 38192548,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -13221,10 +13222,10 @@
       },
       "source": {
         "repo": "logos-co/logos-membership-allocation-client-module",
-        "commit": "5f2786e2d62b456ff8dd16f75310601f28b87854",
+        "commit": "a03a55c0cf3a23824f6b067ed16d500ea9711889",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@6908336198e1 submodules/logos-membership-allocation-client-module (tag membership_allocation_client_module-v0.3.4)",
-        "url": "https://github.com/logos-co/logos-membership-allocation-client-module/tree/5f2786e2d62b456ff8dd16f75310601f28b87854"
+        "pinnedBy": "logos-co/logos-modules-release@accd64f79d5d submodules/logos-membership-allocation-client-module (tag membership_allocation_client_module-v0.3.5)",
+        "url": "https://github.com/logos-co/logos-membership-allocation-client-module/tree/a03a55c0cf3a23824f6b067ed16d500ea9711889"
       },
       "dependencies": [],
       "requiredBy": [
@@ -13239,13 +13240,13 @@
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-membership-allocation-client-module/blob/5f2786e2d62b456ff8dd16f75310601f28b87854/README.md"
+          "url": "https://github.com/logos-co/logos-membership-allocation-client-module/blob/a03a55c0cf3a23824f6b067ed16d500ea9711889/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "membership_allocation_client_module.lidl",
-        "builtFrom": "5f2786e2d62b456ff8dd16f75310601f28b87854",
+        "builtFrom": "a03a55c0cf3a23824f6b067ed16d500ea9711889",
         "stale": false
       },
       "api": {
@@ -13287,17 +13288,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.1.2",
+        "latest": "0.1.3",
         "versions": [
+          "0.1.3",
           "0.1.2",
           "0.1.0"
         ],
-        "releasedAt": "2026-12-14T04:16:12Z",
-        "publisherRef": "membership_allocation_module-v0.1.2",
-        "catalogCommit": "6908336198e1b5a36a9180d307eea1b921a0213a",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_module-v0.1.2/membership_allocation_module-0.1.2.lgx",
-        "sha256": "e2c72d921b5c23efce6355f99b2abc7be53d09d88d5cd0f5f0daca6817e5a8db",
-        "size": 23255710,
+        "releasedAt": "2026-12-15T18:33:17Z",
+        "publisherRef": "membership_allocation_module-v0.1.3",
+        "catalogCommit": "accd64f79d5d97f2de2638b612554e68ed2518ac",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/membership_allocation_module-v0.1.3/membership_allocation_module-0.1.3.lgx",
+        "sha256": "3fada174e434abf78d76995851de68f7360543de3d01caf84effca5d5cb6bb8b",
+        "size": 23258441,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -13307,10 +13309,10 @@
       },
       "source": {
         "repo": "logos-co/logos-membership-allocation-module",
-        "commit": "f1c8cd0ebd53666995964e1ce499fac0a42daaf4",
+        "commit": "0865ba56520e56b6139c3dd82632d243bbad9d06",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@6908336198e1 submodules/logos-membership-allocation-module (tag membership_allocation_module-v0.1.2)",
-        "url": "https://github.com/logos-co/logos-membership-allocation-module/tree/f1c8cd0ebd53666995964e1ce499fac0a42daaf4"
+        "pinnedBy": "logos-co/logos-modules-release@accd64f79d5d submodules/logos-membership-allocation-module (tag membership_allocation_module-v0.1.3)",
+        "url": "https://github.com/logos-co/logos-membership-allocation-module/tree/0865ba56520e56b6139c3dd82632d243bbad9d06"
       },
       "dependencies": [
         {
@@ -13332,13 +13334,13 @@
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-membership-allocation-module/blob/f1c8cd0ebd53666995964e1ce499fac0a42daaf4/README.md"
+          "url": "https://github.com/logos-co/logos-membership-allocation-module/blob/0865ba56520e56b6139c3dd82632d243bbad9d06/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "membership_allocation_module.lidl",
-        "builtFrom": "f1c8cd0ebd53666995964e1ce499fac0a42daaf4",
+        "builtFrom": "0865ba56520e56b6139c3dd82632d243bbad9d06",
         "stale": false
       },
       "api": {
@@ -13370,17 +13372,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "6.3.1",
+        "latest": "6.3.2",
         "versions": [
+          "6.3.2",
           "6.3.1",
           "6.3.0"
         ],
-        "releasedAt": "2026-12-14T05:03:15Z",
-        "publisherRef": "rln_lez_module-v6.3.1",
-        "catalogCommit": "6908336198e1b5a36a9180d307eea1b921a0213a",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.1/rln_lez_module-6.3.1.lgx",
-        "sha256": "128d15b67fd976e9946f9ebe74b611a100ec8c8a60294c9cfbfabd4f1feb2bf0",
-        "size": 222239076,
+        "releasedAt": "2026-12-15T18:33:50Z",
+        "publisherRef": "rln_lez_module-v6.3.2",
+        "catalogCommit": "accd64f79d5d97f2de2638b612554e68ed2518ac",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/rln_lez_module-v6.3.2/rln_lez_module-6.3.2.lgx",
+        "sha256": "3bf0850150bb54443bdc9920660f651ba930d50c6dcef13ace5b2ae87168b831",
+        "size": 222279452,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -13389,10 +13392,10 @@
       },
       "source": {
         "repo": "logos-co/logos-rln-lez-module",
-        "commit": "18d66a631d82b8f7e74bf90f9b3746ca61fb5af9",
+        "commit": "6690cc604743ae0df5038a48c378556c43105d8d",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@6908336198e1 submodules/logos-rln-lez-module (tag rln_lez_module-v6.3.1)",
-        "url": "https://github.com/logos-co/logos-rln-lez-module/tree/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9"
+        "pinnedBy": "logos-co/logos-modules-release@accd64f79d5d submodules/logos-rln-lez-module (tag rln_lez_module-v6.3.2)",
+        "url": "https://github.com/logos-co/logos-rln-lez-module/tree/6690cc604743ae0df5038a48c378556c43105d8d"
       },
       "dependencies": [],
       "requiredBy": [
@@ -13407,23 +13410,23 @@
       "interfaceSource": {
         "file": "interface.lidl",
         "from": "rust-lib/rln_lez_module.lidl",
-        "url": "https://github.com/logos-co/logos-rln-lez-module/blob/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9/rust-lib/rln_lez_module.lidl",
+        "url": "https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/rust-lib/rln_lez_module.lidl",
         "lang": "lidl"
       },
       "docs": [
         {
           "path": "CLAUDE.md",
-          "url": "https://github.com/logos-co/logos-rln-lez-module/blob/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9/CLAUDE.md"
+          "url": "https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/CLAUDE.md"
         },
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-rln-lez-module/blob/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9/README.md"
+          "url": "https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "rln_lez_module.lidl",
-        "builtFrom": "18d66a631d82b8f7e74bf90f9b3746ca61fb5af9",
+        "builtFrom": "6690cc604743ae0df5038a48c378556c43105d8d",
         "stale": false
       },
       "api": {
@@ -13500,17 +13503,18 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.20.2",
+        "latest": "0.20.3",
         "versions": [
+          "0.20.3",
           "0.20.2",
           "0.20.0"
         ],
-        "releasedAt": "2026-12-14T05:03:37Z",
-        "publisherRef": "rln_module-v0.20.2",
-        "catalogCommit": "6908336198e1b5a36a9180d307eea1b921a0213a",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.2/rln_module-0.20.2.lgx",
-        "sha256": "242f419ea42224c2258facb97bfc013b78fa9d42e6415d0bb17ceb640f336edd",
-        "size": 51612024,
+        "releasedAt": "2026-12-15T18:34:14Z",
+        "publisherRef": "rln_module-v0.20.3",
+        "catalogCommit": "accd64f79d5d97f2de2638b612554e68ed2518ac",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.3/rln_module-0.20.3.lgx",
+        "sha256": "0f944510be2fb4db33793c4b6a797e692f4dfcc88763453716de0f09f93bbcfb",
+        "size": 51718543,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -13520,10 +13524,10 @@
       },
       "source": {
         "repo": "logos-co/logos-rln-module",
-        "commit": "e26e189f7df4c5839c7575087d1b131c46f7df5c",
+        "commit": "8eea90c292f65417793c2db83f72ba3ec49724b9",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@6908336198e1 submodules/logos-rln-module (tag rln_module-v0.20.2)",
-        "url": "https://github.com/logos-co/logos-rln-module/tree/e26e189f7df4c5839c7575087d1b131c46f7df5c"
+        "pinnedBy": "logos-co/logos-modules-release@accd64f79d5d submodules/logos-rln-module (tag rln_module-v0.20.3)",
+        "url": "https://github.com/logos-co/logos-rln-module/tree/8eea90c292f65417793c2db83f72ba3ec49724b9"
       },
       "dependencies": [
         {
@@ -13547,31 +13551,31 @@
       "interfaceSource": {
         "file": "interface.lidl",
         "from": "rust-lib/rln_module.lidl",
-        "url": "https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/rln_module.lidl",
+        "url": "https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/rln_module.lidl",
         "lang": "lidl"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/README.md"
+          "url": "https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/README.md"
         },
         {
           "path": "docs/intents.md",
-          "url": "https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/docs/intents.md"
+          "url": "https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/docs/intents.md"
         },
         {
           "path": "docs/keystore-format.md",
-          "url": "https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/docs/keystore-format.md"
+          "url": "https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/docs/keystore-format.md"
         },
         {
           "path": "docs/wire-binding.md",
-          "url": "https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/docs/wire-binding.md"
+          "url": "https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/docs/wire-binding.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "rln_module.lidl",
-        "builtFrom": "e26e189f7df4c5839c7575087d1b131c46f7df5c",
+        "builtFrom": "8eea90c292f65417793c2db83f72ba3ec49724b9",
         "stale": false
       },
       "api": {
@@ -13645,6 +13649,11 @@
             "name": "get_epoch_quota",
             "signature": "get_epoch_quota(registry_id: tstr, rln_identifier_hex: tstr, timestamp: tstr) -> result",
             "summary": "Spec get_epoch_quota(scope, timestamp): the epoch of the supplied timestamp, the scope's membership rate limit, and the budget still unspent in that epoch \u2014 for consumer-side send scheduling (rolling a metering window\u2026"
+          },
+          {
+            "name": "release_message_id",
+            "signature": "release_message_id(registry_id: tstr, rln_identifier_hex: tstr, epoch: int, message_id: int) -> result",
+            "summary": "Release an unused message_id reserved by generate_proof / generate_proof_prehashed (for example, a cancelled send, failed first dial, or discarded precomputed cover packet) so the next proof in the same epoch can reus\u2026"
           },
           {
             "name": "get_registry_parameters",
@@ -17517,8 +17526,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "3.1.1",
+        "latest": "3.2.0",
         "versions": [
+          "3.2.0",
           "3.1.1",
           "3.1.0",
           "3.1.0-rc2",
@@ -17536,12 +17546,12 @@
           "1.1.0",
           "1.0.0"
         ],
-        "releasedAt": "2026-12-14T05:04:19Z",
-        "publisherRef": "storage_module-v3.1.1",
-        "catalogCommit": "6908336198e1b5a36a9180d307eea1b921a0213a",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.1.1/storage_module-3.1.1.lgx",
-        "sha256": "fb806268acd90ee17a827677119d57076baac1978f14f25c3d41312a9f2fda81",
-        "size": 55014394,
+        "releasedAt": "2026-12-15T08:37:44Z",
+        "publisherRef": "storage_module-v3.2.0",
+        "catalogCommit": "69e57d1927ed441b6dd2cab25a6f3f309c642c4e",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/storage_module-v3.2.0/storage_module-3.2.0.lgx",
+        "sha256": "acd6431bb603a7a823aec3dd0b673b9623534eb7812d76f95c4c22cd5336b108",
+        "size": 55096519,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -17551,10 +17561,10 @@
       },
       "source": {
         "repo": "logos-co/logos-storage-module",
-        "commit": "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0",
+        "commit": "ecea43aed02afd33c30b13779d22c5e3d18b3936",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@6908336198e1 submodules/logos-storage-module (tag storage_module-v3.1.1)",
-        "url": "https://github.com/logos-co/logos-storage-module/tree/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0"
+        "pinnedBy": "logos-co/logos-modules-release@69e57d1927ed submodules/logos-storage-module (tag storage_module-v3.2.0)",
+        "url": "https://github.com/logos-co/logos-storage-module/tree/ecea43aed02afd33c30b13779d22c5e3d18b3936"
       },
       "dependencies": [],
       "requiredBy": [
@@ -17568,35 +17578,35 @@
       "interfaceSource": {
         "file": "interface.h",
         "from": "src/storage_module_plugin.h",
-        "url": "https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h",
+        "url": "https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.h",
         "lang": "h"
       },
       "docs": [
         {
           "path": "CLAUDE.md",
-          "url": "https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/CLAUDE.md"
+          "url": "https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/CLAUDE.md"
         },
         {
           "path": "README.md",
-          "url": "https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/README.md"
+          "url": "https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/README.md"
         },
         {
           "path": "docs/api_reference.rst",
-          "url": "https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/docs/api_reference.rst"
+          "url": "https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/docs/api_reference.rst"
         },
         {
           "path": "docs/index.rst",
-          "url": "https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/docs/index.rst"
+          "url": "https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/docs/index.rst"
         },
         {
           "path": "docs/logoscore-overview/logoscore.md",
-          "url": "https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/docs/logoscore-overview/logoscore.md"
+          "url": "https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/docs/logoscore-overview/logoscore.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "storage_module.lidl",
-        "builtFrom": "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0",
+        "builtFrom": "ecea43aed02afd33c30b13779d22c5e3d18b3936",
         "stale": false
       },
       "api": {
@@ -17757,9 +17767,14 @@
             "summary": "Delete the name record of the label locally: the node stops advertising it."
           },
           {
+            "name": "nameList",
+            "signature": "nameList() -> result",
+            "summary": "List the names the node publishes."
+          },
+          {
             "name": "nameRefresh",
-            "signature": "nameRefresh(nameKey: tstr) -> result",
-            "summary": "Read the name record of the name key in the DHT and advertise it again, unchanged, in the background."
+            "signature": "nameRefresh(nameKey: tstr, record: tstr) -> result",
+            "summary": "Advertise a signed name record of the name key in the DHT, in the background."
           },
           {
             "name": "nameResolve",

@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [messaging](../../stacks/messaging.md) · category `blockchain` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.20.2** (released 2026-12-14) · all: 0.20.2, 0.20.0 |
+| Catalog version | **0.20.3** (released 2026-12-15) · all: 0.20.3, 0.20.2, 0.20.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [rln_module-v0.20.2](https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.2/rln_module-0.20.2.lgx) · sha256 `242f419ea42224c2…` |
-| Source | [logos-co/logos-rln-module@e26e189](https://github.com/logos-co/logos-rln-module/tree/e26e189f7df4c5839c7575087d1b131c46f7df5c) |
-| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-rln-module (tag rln_module-v0.20.2) |
+| Package | [rln_module-v0.20.3](https://github.com/logos-co/logos-modules-release/releases/download/rln_module-v0.20.3/rln_module-0.20.3.lgx) · sha256 `0f944510be2fb4db…` |
+| Source | [logos-co/logos-rln-module@8eea90c](https://github.com/logos-co/logos-rln-module/tree/8eea90c292f65417793c2db83f72ba3ec49724b9) |
+| Pinned by | logos-co/logos-modules-release@accd64f79d5d submodules/logos-rln-module (tag rln_module-v0.20.3) |
 | Depends on | [`rln_lez_module`](../rln_lez_module/README.md), [`membership_allocation_client_module`](../membership_allocation_client_module/README.md) |
 | Required by | [`delivery_demo`](../delivery_demo/README.md), [`delivery_module`](../delivery_module/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`rln_module.lidl`](rln_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`rust-lib/rln_module.lidl`](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/rust-lib/rln_module.lidl). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`rust-lib/rln_module.lidl`](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/rln_module.lidl). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/README.md), [`docs/intents.md`](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/docs/intents.md), [`docs/keystore-format.md`](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/docs/keystore-format.md), [`docs/wire-binding.md`](https://github.com/logos-co/logos-rln-module/blob/e26e189f7df4c5839c7575087d1b131c46f7df5c/docs/wire-binding.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/README.md), [`docs/intents.md`](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/docs/intents.md), [`docs/keystore-format.md`](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/docs/keystore-format.md), [`docs/wire-binding.md`](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/docs/wire-binding.md)
 
 ## API at a glance
 
@@ -42,6 +42,7 @@
 | `generate_proof_prehashed` | `generate_proof_prehashed(registry_id: tstr, rln_identifier_hex: tstr, signal_hash_hex: tstr, timestamp: tstr) -> result` | generate_proof over a PRE-HASHED signal — a wire extension beyond the spec's generate_proof(scope, Bytes signal, …) for consumers that would otherwise copy the whole message payload (hex, 2× its size) across the modul… |
 | `validate_proof_prehashed` | `validate_proof_prehashed(registry_id: tstr, rln_identifier_hex: tstr, signal_hash_hex: tstr, timestamp: tstr, proof_json: tstr) -> result` | validate_proof over a PRE-HASHED signal: signal_hash_hex as in generate_proof_prehashed (the verifier hashes the message it holds and passes the 32-byte x; a proof whose share_x differs is "invalid"). |
 | `get_epoch_quota` | `get_epoch_quota(registry_id: tstr, rln_identifier_hex: tstr, timestamp: tstr) -> result` | Spec get_epoch_quota(scope, timestamp): the epoch of the supplied timestamp, the scope's membership rate limit, and the budget still unspent in that epoch — for consumer-side send scheduling (rolling a metering window… |
+| `release_message_id` | `release_message_id(registry_id: tstr, rln_identifier_hex: tstr, epoch: int, message_id: int) -> result` | Release an unused message_id reserved by generate_proof / generate_proof_prehashed (for example, a cancelled send, failed first dial, or discarded precomputed cover packet) so the next proof in the same epoch can reus… |
 | `get_registry_parameters` | `get_registry_parameters(registry_id: tstr, rln_identifier_hex: tstr) -> result` | Registry parameters read (spec's optional extension): the registry-declared parameters that bound registration, plus the module's configured epoch window — {"epoch_size_sec","max_epoch_gap","max_rate_limit", "min_rate… |
 | `provision_wallet_home` | `provision_wallet_home(options_json: tstr) -> tstr` | Provision a wallet-home under this module's persistence dir. |
 | `unlock_keystore_auto` | `unlock_keystore_auto() -> tstr` | Auto-unlock: module-owned password custody, ALL platforms. |
@@ -56,5 +57,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["rln_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-rln-module/e26e189f7df4c5839c7575087d1b131c46f7df5c#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install rln_module --version 0.20.2`
+- Contract from source: `nix build 'github:logos-co/logos-rln-module/8eea90c292f65417793c2db83f72ba3ec49724b9#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install rln_module --version 0.20.3`
