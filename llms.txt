@@ -38,15 +38,15 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
 - [lez_wallet_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/lez_wallet_ui/README.md): ui_qml 1.4.1 — Execution Zone Wallet UI module for the Logos application
 - [logos_execution_zone](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/logos_execution_zone/README.md): core 1.0.0 — Logos Execution Zone Module for Logos Core
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/logos_execution_zone/logos_execution_zone.lidl
-- [membership_allocation_client_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/membership_allocation_client_module/README.md): core 0.3.4 — RLN membership allocation client: requests a membership from an allocator over a libp2p node of its own, with auth produced by pluggable auth_vector modules
+- [membership_allocation_client_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/membership_allocation_client_module/README.md): core 0.3.5 — RLN membership allocation client: requests a membership from an allocator over a libp2p node of its own, with auth produced by pluggable auth_vector modules
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/membership_allocation_client_module/membership_allocation_client_module.lidl
-- [membership_allocation_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/membership_allocation_module/README.md): core 0.1.2 — RLN membership allocator: serves membership registration requests over libp2p, authenticates them with its built-in auth vectors or a verifier module and registers them through rln_lez_module
+- [membership_allocation_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/membership_allocation_module/README.md): core 0.1.3 — RLN membership allocator: serves membership registration requests over libp2p, authenticates them with its built-in auth vectors or a verifier module and registers them through rln_lez_module
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/membership_allocation_module/membership_allocation_module.lidl
 - [oracle_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/oracle_module/README.md): core 0.1.1 — Universal Logos core module for canonical oracle prices and TWAP feeds
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/oracle_module/oracle_module.lidl
-- [rln_lez_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/rln_lez_module/README.md): core 6.3.1 — RLN registry provider (LEZ chain reads + registration/funding txs)
+- [rln_lez_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/rln_lez_module/README.md): core 6.3.2 — RLN registry provider (LEZ chain reads + registration/funding txs)
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/rln_lez_module/rln_lez_module.lidl
-- [rln_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/rln_module/README.md): core 0.20.2 — Registry-agnostic RLN membership management (RLN-MEMBERSHIP-MANAGEMENT)
+- [rln_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/rln_module/README.md): core 0.20.3 — Registry-agnostic RLN membership management (RLN-MEMBERSHIP-MANAGEMENT)
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/rln_module/rln_module.lidl
 - [token_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/token_module/README.md): core 0.1.2 — Universal Logos core module for LEZ token account reads and transactions
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/token_module/token_module.lidl
@@ -175,6 +175,6 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
 
 ## Modules: Storage
 
-- [storage_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/storage_module/README.md): core 3.1.1 — Storage module
+- [storage_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/storage_module/README.md): core 3.2.0 — Storage module
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/storage_module/storage_module.lidl
 - [storage_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/storage_ui/README.md): ui_qml 3.2.0 — Storage interface for the Logos application

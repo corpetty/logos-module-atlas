@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-storage-module@4ec6b55e89a1:src/storage_module_plugin.h
-// https://github.com/logos-co/logos-storage-module/blob/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0/src/storage_module_plugin.h
+// Extracted by logos-module-atlas from logos-co/logos-storage-module@ecea43aed02a:src/storage_module_plugin.h
+// https://github.com/logos-co/logos-storage-module/blob/ecea43aed02afd33c30b13779d22c5e3d18b3936/src/storage_module_plugin.h
 
 #pragma once
 
@@ -434,12 +434,31 @@ class StorageModuleImpl : public LogosModuleContext {
     /// This method is synchronous: its result says if the delete succeeded.
     StdLogosResult nameStopPublishing(const std::string& label);
 
-    /// Read the name record of the name key in the DHT and advertise it again,
-    /// unchanged, in the background. Any node can refresh any name.
+    /// List the names the node publishes.
+    ///
+    /// Returns StdLogosResult::value as a JSON array on success, one entry per label:
+    /// @code{.json}
+    /// {
+    ///   "label":   string,
+    ///   "cid":     string,
+    ///   "nameKey": string
+    /// }
+    /// @endcode
+    ///
+    /// The method is synchronous.
+    StdLogosResult nameList();
+
+    /// Advertise a signed name record of the name key in the DHT, in the background.
+    /// The node doesn't keep the name record and doesn't republish it.
+    ///
+    /// `record` – the signed name record, in base64url. Another key than the
+    ///    node's key can sign it. The refresh fails when the record is not valid
+    ///    for the name key, when the node holds a newer one, or when the record
+    ///    isn't stored on any peer.
     ///
     /// This method doesn't block: its result only says if the command was sent.
     /// The `storageNameRefreshDone` event carries the outcome.
-    StdLogosResult nameRefresh(const std::string& nameKey);
+    StdLogosResult nameRefresh(const std::string& nameKey, const std::string& record);
 
     /// Get the dataset CID that the name key points to, from the DHT.
     ///

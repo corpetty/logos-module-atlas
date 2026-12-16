@@ -164,14 +164,14 @@
   {
     "name": "membership_allocation_client_module",
     "status": "ok",
-    "commit": "5f2786e2d62b456ff8dd16f75310601f28b87854",
-    "ref": "github:logos-co/logos-membership-allocation-client-module/5f2786e2d62b456ff8dd16f75310601f28b87854#lidl"
+    "commit": "a03a55c0cf3a23824f6b067ed16d500ea9711889",
+    "ref": "github:logos-co/logos-membership-allocation-client-module/a03a55c0cf3a23824f6b067ed16d500ea9711889#lidl"
   },
   {
     "name": "membership_allocation_module",
     "status": "ok",
-    "commit": "f1c8cd0ebd53666995964e1ce499fac0a42daaf4",
-    "ref": "github:logos-co/logos-membership-allocation-module/f1c8cd0ebd53666995964e1ce499fac0a42daaf4#lidl"
+    "commit": "0865ba56520e56b6139c3dd82632d243bbad9d06",
+    "ref": "github:logos-co/logos-membership-allocation-module/0865ba56520e56b6139c3dd82632d243bbad9d06#lidl"
   },
   {
     "name": "modules_state",
@@ -236,14 +236,14 @@
   {
     "name": "rln_lez_module",
     "status": "ok",
-    "commit": "18d66a631d82b8f7e74bf90f9b3746ca61fb5af9",
-    "ref": "github:logos-co/logos-rln-lez-module/18d66a631d82b8f7e74bf90f9b3746ca61fb5af9#lidl"
+    "commit": "6690cc604743ae0df5038a48c378556c43105d8d",
+    "ref": "github:logos-co/logos-rln-lez-module/6690cc604743ae0df5038a48c378556c43105d8d#lidl"
   },
   {
     "name": "rln_module",
     "status": "ok",
-    "commit": "e26e189f7df4c5839c7575087d1b131c46f7df5c",
-    "ref": "github:logos-co/logos-rln-module/e26e189f7df4c5839c7575087d1b131c46f7df5c#lidl"
+    "commit": "8eea90c292f65417793c2db83f72ba3ec49724b9",
+    "ref": "github:logos-co/logos-rln-module/8eea90c292f65417793c2db83f72ba3ec49724b9#lidl"
   },
   {
     "name": "signer_manager_module",
@@ -254,8 +254,8 @@
   {
     "name": "storage_module",
     "status": "ok",
-    "commit": "4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0",
-    "ref": "github:logos-co/logos-storage-module/4ec6b55e89a1156ba2b4cc92a8a3e41ae003f3f0#lidl"
+    "commit": "ecea43aed02afd33c30b13779d22c5e3d18b3936",
+    "ref": "github:logos-co/logos-storage-module/ecea43aed02afd33c30b13779d22c5e3d18b3936#lidl"
   },
   {
     "name": "token_list_module",
