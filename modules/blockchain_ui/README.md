@@ -8,19 +8,19 @@
 | Type | `ui_qml` · qml+c++ |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `blockchain` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.4.3** (released 2026-12-11) · all: 0.4.3, 0.4.2, 0.4.1, 0.4.0, 0.3.5, 0.3.2, 0.3.1, 0.3.0, 0.2.1, 0.2.1-rc.3, 0.2.0, 0.1.3-rc.13, 0.0.999 |
+| Catalog version | **0.4.4** (released 2026-12-17) · all: 0.4.4, 0.4.3, 0.4.2, 0.4.1, 0.4.0, 0.3.5, 0.3.2, 0.3.1, 0.3.0, 0.2.1, 0.2.1-rc.3, 0.2.0, 0.1.3-rc.13, 0.0.999 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [blockchain_ui-v0.4.3](https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.3/blockchain_ui-0.4.3.lgx) · sha256 `ef763b7377cf195b…` |
-| Source | [logos-blockchain/logos-blockchain-ui@98a3710](https://github.com/logos-blockchain/logos-blockchain-ui/tree/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3) |
-| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-blockchain-ui (tag blockchain_ui-v0.4.3) |
+| Package | [blockchain_ui-v0.4.4](https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.4/blockchain_ui-0.4.4.lgx) · sha256 `d9d25757d30c3eee…` |
+| Source | [logos-blockchain/logos-blockchain-ui@d97e77a](https://github.com/logos-blockchain/logos-blockchain-ui/tree/d97e77a1da261eec5730ae6dbe26884628397163) |
+| Pinned by | logos-co/logos-modules-release@60fd5c532211 submodules/logos-blockchain-ui (tag blockchain_ui-v0.4.4) |
 | Depends on | [`blockchain_module`](../blockchain_module/README.md) `~0.4.0` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/BlockchainBackend.rep`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/src/BlockchainBackend.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/BlockchainBackend.rep`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/d97e77a1da261eec5730ae6dbe26884628397163/src/BlockchainBackend.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/d97e77a1da261eec5730ae6dbe26884628397163/README.md)
 
 ## API at a glance
 
@@ -114,6 +114,15 @@
 | `combineState` | `combineState: QVariantMap` | property (read-only) |
 | `watchNoteLimit` | `watchNoteLimit(QString addressHex)` | slot |
 | `combineNotes` | `combineNotes(QString addressHex) -> QVariantMap` | slot |
+| `combineUntilFits` | `combineUntilFits(QString addressHex, QString amountLepta) -> QVariantMap` | slot |
+| `cancelCombine` | `cancelCombine()` | slot |
+| `receiveAddressRequest` | `receiveAddressRequest: QVariantMap` | property (read-only) |
+| `answerReceiveAddress` | `answerReceiveAddress(QString request, QString address) -> bool` | slot |
+| `declineReceiveAddress` | `declineReceiveAddress(QString request)` | slot |
+| `bridgeHandOff` | `bridgeHandOff: QVariantMap` | property (read-only) |
+| `takeBridgeHandOff` | `takeBridgeHandOff(int n)` | slot |
+| `lezAccountAsk` | `lezAccountAsk: QVariantMap` | property (read-only) |
+| `askLezDepositAccount` | `askLezDepositAccount()` | slot |
 | `channelDepositWithNotes` | `channelDepositWithNotes(QString channelIdHex, QStringList inputNoteIdHexes, QString metadataBase58, QString changePublicKeyHex, QStringList fundingPublicKeyHexes, QString maxTxFee, QString optionalTipHex) -> QVariantMap` | slot |
 | `powStartMining` | `powStartMining() -> QVariantMap` | slot |
 | `powStopMining` | `powStopMining() -> QVariantMap` | slot |
@@ -144,5 +153,5 @@
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-blockchain/logos-blockchain-ui/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install blockchain_ui --version 0.4.3`
+- Contract from source: `nix build 'github:logos-blockchain/logos-blockchain-ui/d97e77a1da261eec5730ae6dbe26884628397163#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install blockchain_ui --version 0.4.4`

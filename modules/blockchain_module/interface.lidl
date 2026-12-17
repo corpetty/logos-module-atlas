@@ -1,5 +1,5 @@
-; Extracted by logos-module-atlas from logos-blockchain/logos-blockchain-module@b25d786222be:blockchain_module.lidl
-; https://github.com/logos-blockchain/logos-blockchain-module/blob/b25d786222bec65849fc5f2ed276c5e8791be3f7/blockchain_module.lidl
+; Extracted by logos-module-atlas from logos-blockchain/logos-blockchain-module@b87a91b029fb:blockchain_module.lidl
+; https://github.com/logos-blockchain/logos-blockchain-module/blob/b87a91b029fbb1ad894360a7626336dc345969cb/blockchain_module.lidl
 
 module blockchain_module {
   version "0.0.999"

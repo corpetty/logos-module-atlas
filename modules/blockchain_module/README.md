@@ -8,20 +8,20 @@
 | Type | `core` · interface `universal` · c++ |
 | Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `blockchain` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.4.3** (released 2026-12-11) · all: 0.4.3, 0.4.2, 0.4.0, 0.3.7, 0.3.6, 0.3.4, 0.3.2, 0.3.1, 0.3.0, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.1-rc.3, 0.2.0, 0.1.3-rc.13, 0.0.999 |
+| Catalog version | **0.4.4** (released 2026-12-17) · all: 0.4.4, 0.4.3, 0.4.2, 0.4.0, 0.3.7, 0.3.6, 0.3.4, 0.3.2, 0.3.1, 0.3.0, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.1-rc.3, 0.2.0, 0.1.3-rc.13, 0.0.999 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
-| Package | [blockchain_module-v0.4.3](https://github.com/logos-co/logos-modules-release/releases/download/blockchain_module-v0.4.3/blockchain_module-0.4.3.lgx) · sha256 `382b15ebcc47bf2f…` |
-| Source | [logos-blockchain/logos-blockchain-module@b25d786](https://github.com/logos-blockchain/logos-blockchain-module/tree/b25d786222bec65849fc5f2ed276c5e8791be3f7) |
-| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-blockchain-module (tag blockchain_module-v0.4.3) |
+| Package | [blockchain_module-v0.4.4](https://github.com/logos-co/logos-modules-release/releases/download/blockchain_module-v0.4.4/blockchain_module-0.4.4.lgx) · sha256 `2a5779c8f6f0f565…` |
+| Source | [logos-blockchain/logos-blockchain-module@b87a91b](https://github.com/logos-blockchain/logos-blockchain-module/tree/b87a91b029fbb1ad894360a7626336dc345969cb) |
+| Pinned by | logos-co/logos-modules-release@cb83d63bdf4d submodules/logos-blockchain-module (tag blockchain_module-v0.4.4) |
 | Depends on | — |
 | Required by | [`blockchain_ui`](../blockchain_ui/README.md) |
 
 ## Read these first
 
 1. **Contract** — [`blockchain_module.lidl`](blockchain_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`blockchain_module.lidl`](https://github.com/logos-blockchain/logos-blockchain-module/blob/b25d786222bec65849fc5f2ed276c5e8791be3f7/blockchain_module.lidl). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`blockchain_module.lidl`](https://github.com/logos-blockchain/logos-blockchain-module/blob/b87a91b029fbb1ad894360a7626336dc345969cb/blockchain_module.lidl). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-blockchain-module/blob/b25d786222bec65849fc5f2ed276c5e8791be3f7/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-blockchain/logos-blockchain-module/blob/b87a91b029fbb1ad894360a7626336dc345969cb/README.md)
 
 ## API at a glance
 
@@ -84,5 +84,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["blockchain_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-blockchain/logos-blockchain-module/b25d786222bec65849fc5f2ed276c5e8791be3f7#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install blockchain_module --version 0.4.3`
+- Contract from source: `nix build 'github:logos-blockchain/logos-blockchain-module/b87a91b029fbb1ad894360a7626336dc345969cb#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install blockchain_module --version 0.4.4`
