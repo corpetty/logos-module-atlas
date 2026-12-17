@@ -44,8 +44,8 @@
   {
     "name": "blockchain_module",
     "status": "ok",
-    "commit": "b25d786222bec65849fc5f2ed276c5e8791be3f7",
-    "ref": "github:logos-blockchain/logos-blockchain-module/b25d786222bec65849fc5f2ed276c5e8791be3f7#lidl"
+    "commit": "b87a91b029fbb1ad894360a7626336dc345969cb",
+    "ref": "github:logos-blockchain/logos-blockchain-module/b87a91b029fbb1ad894360a7626336dc345969cb#lidl"
   },
   {
     "name": "capability_module",

@@ -122,7 +122,7 @@ repos and remain under their terms. Each one names its source repo and commit.
 ## Modules
 
 <!-- registry:start -->
-_Generated 2026-12-16 from Basecamp [0.4.2](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-12-16T02:22)._
+_Generated 2026-12-17 from Basecamp [0.4.2](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2) and its default catalog [Logos Official](https://github.com/logos-co/logos-modules-release) (index generated 2026-12-17T12:29)._
 
 ### [Bitcoin wallet](stacks/bitcoin-wallet.md)
 
@@ -142,12 +142,12 @@ _Generated 2026-12-16 from Basecamp [0.4.2](https://github.com/logos-co/logos-ba
 |---|---|---|---|---|---|
 | [`amm_module`](modules/amm_module/README.md) | core | 0.3.2 | catalog | [lidl](modules/amm_module/amm_module.lidl) | Core module for the Logos DEX (AMM) — on-chain pool resolution, swaps, and liquidity. |
 | [`amm_ui`](modules/amm_ui/README.md) | ui_qml | 0.3.2 | catalog | — | Trade tokens and provide liquidity on the Logos DEX. |
-| [`blockchain_module`](modules/blockchain_module/README.md) | core | 0.4.3 | catalog | [lidl](modules/blockchain_module/blockchain_module.lidl) | Logos blockchain node for logos-core |
-| [`blockchain_ui`](modules/blockchain_ui/README.md) | ui_qml | 0.4.3 | catalog | — | Blockchain UI module for the Logos application |
+| [`blockchain_module`](modules/blockchain_module/README.md) | core | 0.4.4 | catalog | [lidl](modules/blockchain_module/blockchain_module.lidl) | Logos blockchain node for logos-core |
+| [`blockchain_ui`](modules/blockchain_ui/README.md) | ui_qml | 0.4.4 | catalog | — | Blockchain UI module for the Logos application |
 | [`lez_core`](modules/lez_core/README.md) | core | 0.8.1 | catalog | [lidl](modules/lez_core/lez_core.lidl) | Logos Execution Zone Core Module for Logos Core |
-| [`lez_explorer_ui`](modules/lez_explorer_ui/README.md) | ui_qml | 1.4.2 | catalog | — | Logos Execution Zone Block Explorer |
+| [`lez_explorer_ui`](modules/lez_explorer_ui/README.md) | ui_qml | 1.4.3 | catalog | — | Archived. The explorer is now part of the LEZ App. |
 | [`lez_indexer_module`](modules/lez_indexer_module/README.md) | core | 1.2.2 | catalog | [lidl](modules/lez_indexer_module/lez_indexer_module.lidl) | Logos Execution Zone Indexer Module for Logos Core |
-| [`lez_wallet_ui`](modules/lez_wallet_ui/README.md) | ui_qml | 1.4.1 | catalog | — | Execution Zone Wallet UI module for the Logos application |
+| [`lez_wallet_ui`](modules/lez_wallet_ui/README.md) | ui_qml | 1.5.0 | catalog | — | The Logos Execution Zone app: wallet, bridge and block explorer |
 | [`logos_execution_zone`](modules/logos_execution_zone/README.md) | core | 1.0.0 | catalog | [lidl](modules/logos_execution_zone/logos_execution_zone.lidl) | Logos Execution Zone Module for Logos Core |
 | [`oracle_module`](modules/oracle_module/README.md) | core | 0.1.1 | catalog | [lidl](modules/oracle_module/oracle_module.lidl) | Universal Logos core module for canonical oracle prices and TWAP feeds |
 | [`token_module`](modules/token_module/README.md) | core | 0.1.2 | catalog | [lidl](modules/token_module/token_module.lidl) | Universal Logos core module for LEZ token account reads and transactions |

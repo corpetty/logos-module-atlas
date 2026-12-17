@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T02:28:36+00:00",
+  "generatedAt": "2026-12-17T13:06:12+00:00",
   "scope": "Every module the latest Logos Basecamp release makes available: bundled in the app, or installable from its default catalog.",
   "basecamp": {
     "tag": "0.4.2",
@@ -18,7 +18,7 @@
       "name": "logos-modules-official",
       "displayName": "Logos Official",
       "indexUrl": "https://github.com/logos-co/logos-modules-release/releases/download/index/index.json",
-      "indexGeneratedAt": "2026-12-16T02:22:51Z",
+      "indexGeneratedAt": "2026-12-17T12:29:26Z",
       "packageCount": 75
     }
   ],
@@ -2372,8 +2372,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.4.3",
+        "latest": "0.4.4",
         "versions": [
+          "0.4.4",
           "0.4.3",
           "0.4.2",
           "0.4.0",
@@ -2392,12 +2393,12 @@
           "0.1.3-rc.13",
           "0.0.999"
         ],
-        "releasedAt": "2026-12-11T12:47:21Z",
-        "publisherRef": "blockchain_module-v0.4.3",
-        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_module-v0.4.3/blockchain_module-0.4.3.lgx",
-        "sha256": "382b15ebcc47bf2f5e31df15e8427e38b70a25d1ca8b614db35797bb728fe0c6",
-        "size": 151161310,
+        "releasedAt": "2026-12-17T12:24:24Z",
+        "publisherRef": "blockchain_module-v0.4.4",
+        "catalogCommit": "cb83d63bdf4d6514a261c79f8bf833e8f5c8b080",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_module-v0.4.4/blockchain_module-0.4.4.lgx",
+        "sha256": "2a5779c8f6f0f565fe6aa036c6013edd1bf487dd4972d24288435fb4a749c338",
+        "size": 151163798,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -2406,10 +2407,10 @@
       },
       "source": {
         "repo": "logos-blockchain/logos-blockchain-module",
-        "commit": "b25d786222bec65849fc5f2ed276c5e8791be3f7",
+        "commit": "b87a91b029fbb1ad894360a7626336dc345969cb",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-blockchain-module (tag blockchain_module-v0.4.3)",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-module/tree/b25d786222bec65849fc5f2ed276c5e8791be3f7"
+        "pinnedBy": "logos-co/logos-modules-release@cb83d63bdf4d submodules/logos-blockchain-module (tag blockchain_module-v0.4.4)",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-module/tree/b87a91b029fbb1ad894360a7626336dc345969cb"
       },
       "dependencies": [],
       "requiredBy": [
@@ -2423,19 +2424,19 @@
       "interfaceSource": {
         "file": "interface.lidl",
         "from": "blockchain_module.lidl",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/b25d786222bec65849fc5f2ed276c5e8791be3f7/blockchain_module.lidl",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/b87a91b029fbb1ad894360a7626336dc345969cb/blockchain_module.lidl",
         "lang": "lidl"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/b25d786222bec65849fc5f2ed276c5e8791be3f7/README.md"
+          "url": "https://github.com/logos-blockchain/logos-blockchain-module/blob/b87a91b029fbb1ad894360a7626336dc345969cb/README.md"
         }
       ],
       "qmlView": null,
       "contract": {
         "file": "blockchain_module.lidl",
-        "builtFrom": "b25d786222bec65849fc5f2ed276c5e8791be3f7",
+        "builtFrom": "b87a91b029fbb1ad894360a7626336dc345969cb",
         "stale": false
       },
       "api": {
@@ -2713,8 +2714,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.4.3",
+        "latest": "0.4.4",
         "versions": [
+          "0.4.4",
           "0.4.3",
           "0.4.2",
           "0.4.1",
@@ -2729,12 +2731,12 @@
           "0.1.3-rc.13",
           "0.0.999"
         ],
-        "releasedAt": "2026-12-11T12:47:39Z",
-        "publisherRef": "blockchain_ui-v0.4.3",
-        "catalogCommit": "28a19141c282829e774a438659c1a24432d301b6",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.3/blockchain_ui-0.4.3.lgx",
-        "sha256": "ef763b7377cf195bbb9b97de33dc4f284769010b00a54f9ce99b1e8044b3004a",
-        "size": 13913977,
+        "releasedAt": "2026-12-17T10:16:55Z",
+        "publisherRef": "blockchain_ui-v0.4.4",
+        "catalogCommit": "60fd5c53221164e227f9775e8a026125de579c54",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/blockchain_ui-v0.4.4/blockchain_ui-0.4.4.lgx",
+        "sha256": "d9d25757d30c3eee2decafcf4c698e3d346a588becc5b0f79c9c25f691327b44",
+        "size": 14175641,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -2743,10 +2745,10 @@
       },
       "source": {
         "repo": "logos-blockchain/logos-blockchain-ui",
-        "commit": "98a371064f8fb7efcb4c3cc81e6454d5825d0ac3",
+        "commit": "d97e77a1da261eec5730ae6dbe26884628397163",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@28a19141c282 submodules/logos-blockchain-ui (tag blockchain_ui-v0.4.3)",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-ui/tree/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3"
+        "pinnedBy": "logos-co/logos-modules-release@60fd5c532211 submodules/logos-blockchain-ui (tag blockchain_ui-v0.4.4)",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-ui/tree/d97e77a1da261eec5730ae6dbe26884628397163"
       },
       "dependencies": [
         {
@@ -2776,13 +2778,13 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/BlockchainBackend.rep",
-        "url": "https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/src/BlockchainBackend.rep",
+        "url": "https://github.com/logos-blockchain/logos-blockchain-ui/blob/d97e77a1da261eec5730ae6dbe26884628397163/src/BlockchainBackend.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/README.md"
+          "url": "https://github.com/logos-blockchain/logos-blockchain-ui/blob/d97e77a1da261eec5730ae6dbe26884628397163/README.md"
         }
       ],
       "qmlView": null,
@@ -3226,6 +3228,51 @@
           {
             "name": "combineNotes",
             "signature": "combineNotes(QString addressHex) -> QVariantMap",
+            "summary": "slot"
+          },
+          {
+            "name": "combineUntilFits",
+            "signature": "combineUntilFits(QString addressHex, QString amountLepta) -> QVariantMap",
+            "summary": "slot"
+          },
+          {
+            "name": "cancelCombine",
+            "signature": "cancelCombine()",
+            "summary": "slot"
+          },
+          {
+            "name": "receiveAddressRequest",
+            "signature": "receiveAddressRequest: QVariantMap",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "answerReceiveAddress",
+            "signature": "answerReceiveAddress(QString request, QString address) -> bool",
+            "summary": "slot"
+          },
+          {
+            "name": "declineReceiveAddress",
+            "signature": "declineReceiveAddress(QString request)",
+            "summary": "slot"
+          },
+          {
+            "name": "bridgeHandOff",
+            "signature": "bridgeHandOff: QVariantMap",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "takeBridgeHandOff",
+            "signature": "takeBridgeHandOff(int n)",
+            "summary": "slot"
+          },
+          {
+            "name": "lezAccountAsk",
+            "signature": "lezAccountAsk: QVariantMap",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "askLezDepositAccount",
+            "signature": "askLezDepositAccount()",
             "summary": "slot"
           },
           {
@@ -3674,8 +3721,8 @@
     },
     {
       "name": "lez_explorer_ui",
-      "displayName": "LEZ Explorer",
-      "description": "Logos Execution Zone Block Explorer",
+      "displayName": "LEZ Explorer (archived)",
+      "description": "Archived. The explorer is now part of the LEZ App.",
       "type": "ui_qml",
       "interface": "universal",
       "language": "qml+c++",
@@ -3689,8 +3736,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "1.4.2",
+        "latest": "1.4.3",
         "versions": [
+          "1.4.3",
           "1.4.2",
           "1.4.1",
           "1.4.0",
@@ -3703,12 +3751,12 @@
           "1.1.0",
           "1.0.0"
         ],
-        "releasedAt": "2026-12-14T07:05:40Z",
-        "publisherRef": "lez_explorer_ui-v1.4.2",
-        "catalogCommit": "6908336198e1b5a36a9180d307eea1b921a0213a",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/lez_explorer_ui-v1.4.2/lez_explorer_ui-1.4.2.lgx",
-        "sha256": "1589a83e02d91ab6483f31c651259ab50ab68c7145d21d8c8283f8f8af2f8625",
-        "size": 15461779,
+        "releasedAt": "2026-12-17T10:16:33Z",
+        "publisherRef": "lez_explorer_ui-v1.4.3",
+        "catalogCommit": "60fd5c53221164e227f9775e8a026125de579c54",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/lez_explorer_ui-v1.4.3/lez_explorer_ui-1.4.3.lgx",
+        "sha256": "dc5794ad26dfdbc916e645fa9220a7f03db1fa7a8f1c8715a2bee3395e7b84cf",
+        "size": 15463353,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
@@ -3718,10 +3766,10 @@
       },
       "source": {
         "repo": "logos-blockchain/lez-explorer-ui",
-        "commit": "10a30c27e9f4201c8091c64351e602f18ba76b76",
+        "commit": "6077cc86916d9c36c9da98c7d5553f194c1bdc1c",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@6908336198e1 submodules/lez-explorer-ui (tag lez_explorer_ui-v1.4.2)",
-        "url": "https://github.com/logos-blockchain/lez-explorer-ui/tree/10a30c27e9f4201c8091c64351e602f18ba76b76"
+        "pinnedBy": "logos-co/logos-modules-release@60fd5c532211 submodules/lez-explorer-ui (tag lez_explorer_ui-v1.4.3)",
+        "url": "https://github.com/logos-blockchain/lez-explorer-ui/tree/6077cc86916d9c36c9da98c7d5553f194c1bdc1c"
       },
       "dependencies": [
         {
@@ -3742,13 +3790,13 @@
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/lez_explorer_ui.rep",
-        "url": "https://github.com/logos-blockchain/lez-explorer-ui/blob/10a30c27e9f4201c8091c64351e602f18ba76b76/src/lez_explorer_ui.rep",
+        "url": "https://github.com/logos-blockchain/lez-explorer-ui/blob/6077cc86916d9c36c9da98c7d5553f194c1bdc1c/src/lez_explorer_ui.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-blockchain/lez-explorer-ui/blob/10a30c27e9f4201c8091c64351e602f18ba76b76/README.md"
+          "url": "https://github.com/logos-blockchain/lez-explorer-ui/blob/6077cc86916d9c36c9da98c7d5553f194c1bdc1c/README.md"
         }
       ],
       "qmlView": null,
@@ -3980,11 +4028,11 @@
     },
     {
       "name": "lez_wallet_ui",
-      "displayName": "LEZ Wallet",
-      "description": "Execution Zone Wallet UI module for the Logos application",
+      "displayName": "LEZ App",
+      "description": "The Logos Execution Zone app: wallet, bridge and block explorer",
       "type": "ui_qml",
       "interface": null,
-      "language": "qml",
+      "language": "qml+c++",
       "category": "wallet",
       "stack": "blockchain-lez",
       "availability": {
@@ -3995,8 +4043,9 @@
       "catalog": {
         "repository": "Logos Official",
         "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "1.4.1",
+        "latest": "1.5.0",
         "versions": [
+          "1.5.0",
           "1.4.1",
           "1.4.0",
           "1.2.2",
@@ -4007,25 +4056,24 @@
           "1.1.0",
           "1.0.0"
         ],
-        "releasedAt": "2026-12-14T06:53:42Z",
-        "publisherRef": "lez_wallet_ui-v1.4.1",
-        "catalogCommit": "6908336198e1b5a36a9180d307eea1b921a0213a",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.4.1/lez_wallet_ui-1.4.1.lgx",
-        "sha256": "68122f02d7cff9255926177c49a604cae6433aa323202dff6568f49a12fe20f0",
-        "size": 15858798,
+        "releasedAt": "2026-12-17T10:17:17Z",
+        "publisherRef": "lez_wallet_ui-v1.5.0",
+        "catalogCommit": "60fd5c53221164e227f9775e8a026125de579c54",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/lez_wallet_ui-v1.5.0/lez_wallet_ui-1.5.0.lgx",
+        "sha256": "a99185856a25f68c6dab4c2f20060adfb6ce924589576f22f03a551fe3240e96",
+        "size": 14181908,
         "variants": [
           "darwin-arm64",
           "linux-amd64",
-          "linux-arm64",
-          "windows-x86_64"
+          "linux-arm64"
         ]
       },
       "source": {
         "repo": "logos-blockchain/logos-execution-zone-wallet-ui",
-        "commit": "1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888",
+        "commit": "1ec8b74cc7328f4ac2d012f21d59fea2a1fcd038",
         "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@6908336198e1 submodules/logos-execution-zone-wallet-ui (tag lez_wallet_ui-v1.4.1)",
-        "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/tree/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888"
+        "pinnedBy": "logos-co/logos-modules-release@60fd5c532211 submodules/logos-execution-zone-wallet-ui (tag lez_wallet_ui-v1.5.0)",
+        "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/tree/1ec8b74cc7328f4ac2d012f21d59fea2a1fcd038"
       },
       "dependencies": [
         {
@@ -4045,19 +4093,26 @@
         {
           "intent": "blockchain.receive_address",
           "cardinality": "single"
+        },
+        {
+          "intent": "basecamp.apps.launch"
+        },
+        {
+          "intent": "blockchain.bridge",
+          "cardinality": "single"
         }
       ],
       "card": "modules/lez_wallet_ui/README.md",
       "interfaceSource": {
         "file": "interface.rep",
         "from": "src/LEZWalletBackend.rep",
-        "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.rep",
+        "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1ec8b74cc7328f4ac2d012f21d59fea2a1fcd038/src/LEZWalletBackend.rep",
         "lang": "rep"
       },
       "docs": [
         {
           "path": "README.md",
-          "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/README.md"
+          "url": "https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1ec8b74cc7328f4ac2d012f21d59fea2a1fcd038/README.md"
         }
       ],
       "qmlView": null,
@@ -4114,6 +4169,11 @@
             "summary": "property (read-only)"
           },
           {
+            "name": "networkKey",
+            "signature": "networkKey: QString",
+            "summary": "property (read-only)"
+          },
+          {
             "name": "depositChannelId",
             "signature": "depositChannelId: QString",
             "summary": "property (read-only)"
@@ -4121,6 +4181,16 @@
           {
             "name": "localhostUrl",
             "signature": "localhostUrl: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "devnetUrl",
+            "signature": "devnetUrl: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "syncProblem",
+            "signature": "syncProblem: int",
             "summary": "property (read-only)"
           },
           {
@@ -4151,6 +4221,11 @@
           {
             "name": "getPublicAccountKey",
             "signature": "getPublicAccountKey(QString accountIdHex) -> QString",
+            "summary": "slot"
+          },
+          {
+            "name": "publicAccountOnChain",
+            "signature": "publicAccountOnChain(QString accountIdHex) -> QString",
             "summary": "slot"
           },
           {
@@ -4200,7 +4275,12 @@
           },
           {
             "name": "createNew",
-            "signature": "createNew(QString password, QString sequencerAddr) -> QString",
+            "signature": "createNew(QString password, QString sequencerAddr, QString depositChannelId) -> QString",
+            "summary": "slot"
+          },
+          {
+            "name": "setDepositChannel",
+            "signature": "setDepositChannel(QString channelIdHex) -> QString",
             "summary": "slot"
           },
           {
@@ -4232,9 +4312,140 @@
             "name": "addLabel",
             "signature": "addLabel(QString label, QString accountIdHex, bool isPublic) -> QString",
             "summary": "slot"
+          },
+          {
+            "name": "explorerNetworkKey",
+            "signature": "explorerNetworkKey: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "explorerSource",
+            "signature": "explorerSource: int",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "explorerChannelId",
+            "signature": "explorerChannelId: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "explorerIndexerUrl",
+            "signature": "explorerIndexerUrl: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "explorerRecentBlocks",
+            "signature": "explorerRecentBlocks: QVariantList",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "explorerChainHeight",
+            "signature": "explorerChainHeight: qlonglong",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "explorerSyncStatus",
+            "signature": "explorerSyncStatus: QVariantMap",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "explorerConfigText",
+            "signature": "explorerConfigText: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "explorerDefaultConfig",
+            "signature": "explorerDefaultConfig: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "explorerApplyConfigJson",
+            "signature": "explorerApplyConfigJson(QString json)",
+            "summary": "slot"
+          },
+          {
+            "name": "explorerResetSequencerCache",
+            "signature": "explorerResetSequencerCache()",
+            "summary": "slot"
+          },
+          {
+            "name": "explorerLoadMoreBlocks",
+            "signature": "explorerLoadMoreBlocks()",
+            "summary": "slot"
+          },
+          {
+            "name": "explorerLoadPage",
+            "signature": "explorerLoadPage(QString key, QString type, QString param)",
+            "summary": "slot"
+          },
+          {
+            "name": "explorerSearch",
+            "signature": "explorerSearch(int ticket, QString query)",
+            "summary": "slot"
+          },
+          {
+            "name": "depositRequest",
+            "signature": "depositRequest: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "depositRequester",
+            "signature": "depositRequester: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "presentDepositRequest",
+            "signature": "presentDepositRequest(QString request) -> QString",
+            "summary": "slot"
+          },
+          {
+            "name": "answerDepositRequest",
+            "signature": "answerDepositRequest(QString request, QString accountIdHex) -> QString",
+            "summary": "slot"
+          },
+          {
+            "name": "declineDepositRequest",
+            "signature": "declineDepositRequest(QString request)",
+            "summary": "slot"
+          },
+          {
+            "name": "askBridge",
+            "signature": "askBridge(QString accountIdHex, QString label)",
+            "summary": "slot"
+          },
+          {
+            "name": "askReceiveAddress",
+            "signature": "askReceiveAddress()",
+            "summary": "slot"
+          },
+          {
+            "name": "askOpenBlockchainApp",
+            "signature": "askOpenBlockchainApp()",
+            "summary": "slot"
+          },
+          {
+            "name": "askOutcomes",
+            "signature": "askOutcomes: QVariantMap",
+            "summary": "property (read-only)"
           }
         ],
-        "events": []
+        "events": [
+          {
+            "name": "explorerPageLoaded",
+            "signature": "explorerPageLoaded(QString key, QString part, QVariant value)",
+            "summary": "signal"
+          },
+          {
+            "name": "explorerSearchAnswered",
+            "signature": "explorerSearchAnswered(int ticket, QString query, QVariantMap results)",
+            "summary": "signal"
+          },
+          {
+            "name": "explorerSettingsAnswered",
+            "signature": "explorerSettingsAnswered(QString action, QString code, qlonglong detail)",
+            "summary": "signal"
+          }
+        ]
       },
       "notes": false
     },

@@ -1,5 +1,8 @@
-// Extracted by logos-module-atlas from logos-blockchain/logos-execution-zone-wallet-ui@1a36bf2e6aae:src/LEZWalletBackend.rep
-// https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.rep
+// Extracted by logos-module-atlas from logos-blockchain/logos-execution-zone-wallet-ui@1ec8b74cc732:src/LEZWalletBackend.rep
+// https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1ec8b74cc7328f4ac2d012f21d59fea2a1fcd038/src/LEZWalletBackend.rep
+
+#include <QVariantList>
+#include <QVariantMap>
 
 class LEZWalletBackend
 {
@@ -14,10 +17,20 @@ class LEZWalletBackend
     PROP(int currentBlockHeight READONLY)
     PROP(QString sequencerAddr READONLY)
     PROP(QString testnetUrl READONLY)
-    // The channel a deposit into this wallet names: metadata.json's lez_testnet.channel_id while
-    // the wallet uses the testnet sequencer, else "" (unknown: not guessed for other sequencers).
+    // The open wallet's network: "testnet" or "devnet" (a preset from metadata.json's
+    // lez_networks, matched by sequencer), "local", "custom" (any other sequencer), or "" with
+    // no wallet open. Views name it in their own words.
+    PROP(QString networkKey READONLY)
+    // The channel a deposit into this wallet names: the preset's channel_id from metadata.json on
+    // testnet and devnet, else the one the person set for this sequencer, else "" (unknown: not
+    // guessed, and bridging in stays off).
     PROP(QString depositChannelId READONLY)
     PROP(QString localhostUrl READONLY)
+    PROP(QString devnetUrl READONLY)
+    // Why the wallet isn't keeping up with the chain, as a code the view words: 0 none,
+    // 1 the sequencer didn't answer (see sequencerAddr), 2 sync stopped making progress at
+    // lastSyncedBlock (the sequencer's blocks don't read as this LEZ version).
+    PROP(int syncProblem READONLY)
 
     SLOT(QString createAccountPublic())
     SLOT(QString createAccountPrivate())
@@ -25,6 +38,10 @@ class LEZWalletBackend
     SLOT(QString getBalance(QString accountIdHex, bool isPublic))
     SLOT(void refreshBalances())
     SLOT(QString getPublicAccountKey(QString accountIdHex))
+    // Whether the chain already has this public account: "yes" when the sequencer returns it,
+    // else "unknown" (never "no": lez_core 0.8.0 answers "" both when the account isn't on chain
+    // and when the sequencer can't be reached).
+    SLOT(QString publicAccountOnChain(QString accountIdHex))
     SLOT(QString getPrivateAccountKeys(QString accountIdHex))
     SLOT(bool syncToBlock(quint64 blockId))
 
@@ -39,7 +56,13 @@ class LEZWalletBackend
 
     SLOT(QString bridgeWithdraw(QString fromHex, QString bedrockAccountPkHex, QString amountStr, QString feeParamsJson, bool dryRun))
 
-    SLOT(QString createNew(QString password, QString sequencerAddr))
+    // depositChannelId: for a sequencer that isn't a preset, the channel its deposits name (64 hex,
+    // or "" to leave bridging in off); ignored for a preset, which has its own.
+    SLOT(QString createNew(QString password, QString sequencerAddr, QString depositChannelId))
+    // Set the deposit channel for the open wallet's sequencer when it isn't a preset (Local,
+    // Custom): 64 hex, or "" to clear it. "" on success, else "preset" (the network's channel
+    // ships with the release), "bad_channel" (not 64 hex) or "no_wallet".
+    SLOT(QString setDepositChannel(QString channelIdHex))
     SLOT(QString openExisting(QString configPath, QString storagePath, QString password))
     // Open the saved wallet: "" when it opened or when it can't be opened at all (then the
     // saved location is forgotten and a notice says why), else the reason to show on the form.
@@ -52,4 +75,100 @@ class LEZWalletBackend
 
     SLOT(bool checkLabelAvailable(QString label))
     SLOT(QString addLabel(QString label, QString accountIdHex, bool isPublic))
+
+    // ---- Explorer (the LEZ app's Explorer tab; logic in explorer/ExplorerService) ----
+    // Nothing here waits: a read is a void slot, answered later by a signal or a PROP.
+    //
+    // Where the Explorer reads from follows the wallet's network (the open wallet's, else the last
+    // one used, else testnet): explorerNetworkKey names it (as networkKey does), explorerSource
+    // says from where: 0 waiting (no network yet), 1 the follower through the Blockchain node on
+    // this computer, 2 the network's indexer (explorerIndexerUrl), 3 unavailable (Local or Custom
+    // without a channel). explorerChannelId is the channel the follower reads: testnet's and
+    // devnet's from metadata.json, the deposit channel set in Settings for Local and Custom.
+    PROP(QString explorerNetworkKey READONLY)
+    PROP(int explorerSource=0 READONLY)
+    PROP(QString explorerChannelId READONLY)
+    PROP(QString explorerIndexerUrl READONLY)
+    // Recent blocks, newest first; the 2 s tip poll prepends, explorerLoadMoreBlocks appends.
+    PROP(QVariantList explorerRecentBlocks READONLY)
+    PROP(qlonglong explorerChainHeight=0 READONLY)
+    // { state, blockId, replayedSlot, targetSlot, startError, node, nodeUrl, nodeChainId }, codes the view words:
+    //   state: 0 waiting, 1 unavailable, 2 starting, 3 syncing (replayedSlot of targetSlot when
+    //     targetSlot > 0), 4 up to date, 5 stalled, 6 stopped, 7 start failed (startError),
+    //     8 error (a status this app can't read, or a state it doesn't know), 9 the indexer
+    //     doesn't answer.
+    //   startError: lez_core's FfiOperationError (1 null pointer, 3 invalid argument,
+    //     4 initialisation: a locked or unwritable store, a bad field or no node, 14 the previous
+    //     start still holds the store), -1 the follower's home couldn't be set up, -2 the saved
+    //     config doesn't parse as this LEZ version's, -3 lez_core didn't answer yet; 0 none.
+    //   node (a follower on the Blockchain app's node only; 0 for a node elsewhere set in Settings),
+    //     from the Blockchain app's blockchain_module: 0 not checked, 1 its node
+    //     runs, 2 its node isn't running, 3 the Blockchain app's module isn't loaded, 4 its node is on
+    //     another network (nodeChainId, compared with the network's chain id from metadata.json),
+    //     5 its node runs but is still catching up: the follower is neither started nor asked
+    //     until it is online, as that would hold lez_core and the wallet's calls with it.
+    PROP(QVariantMap explorerSyncStatus READONLY)
+    // The follower's config JSON in effect, and the default (Settings' "Reset to default").
+    PROP(QString explorerConfigText READONLY)
+    PROP(QString explorerDefaultConfig READONLY)
+
+    // Save the follower's config: answered by explorerSettingsAnswered("save", code, detail).
+    // code: "started" (saved, follower restarted), "saved" (saved; the follower isn't used for
+    // this network), "waits_for_node" (saved; the follower restarts once the Blockchain node is
+    // online, on this network),
+    // "empty", "bad_json" (detail: the offset of the error), "write_failed", "start_failed"
+    // (detail: startError).
+    SLOT(void explorerApplyConfigJson(QString json))
+    // Delete the follower's store: explorerSettingsAnswered("reset_cache", code, detail), code
+    // "restarted", "deleted" (not restarted: the follower isn't used for this network),
+    // "waits_for_node" (nothing deleted: the node isn't online yet), "no_config",
+    // "reset_failed" (detail: lez_core's code), "start_failed" (detail: startError).
+    SLOT(void explorerResetSequencerCache())
+    SLOT(void explorerLoadMoreBlocks())
+    // A page's data, answered by explorerPageLoaded(key, part, value) with the key given here:
+    // type "block" (param: the block id) and "tx" (param: the hash) answer part "value" (a map,
+    // {} when not found); "account" (param: the Base58 id) answers "value" and "txs" (its
+    // newest transactions first). An answer from a source that has since changed isn't sent.
+    SLOT(void explorerLoadPage(QString key, QString type, QString param))
+    // Every lookup the query could be (block number, block or tx hash, account), in parallel:
+    // explorerSearchAnswered(ticket, query, { blocks, transactions, accounts }), once.
+    SLOT(void explorerSearch(int ticket, QString query))
+
+    SIGNAL(explorerPageLoaded(QString key, QString part, QVariant value))
+    SIGNAL(explorerSearchAnswered(int ticket, QString query, QVariantMap results))
+    SIGNAL(explorerSettingsAnswered(QString action, QString code, qlonglong detail))
+
+    // ---- Intents, through intents_module: the backend asks and answers, the view shows ----
+    // A lez.choose_deposit_account request waiting for the person: its id ("" when none waits)
+    // and the asking app. The view shows it once the wallet is open.
+    PROP(QString depositRequest READONLY)
+    PROP(QString depositRequester READONLY)
+    // The view is about to show `request`: "" to show it; "no_channel" when this wallet's network
+    // has no deposit channel, and the request was answered failed (a deposit without one
+    // never arrives here); "replaced" when it isn't the one waiting any more.
+    SLOT(QString presentDepositRequest(QString request))
+    // Answers it with the public account picked: "" when the answer went out, "replaced" when
+    // `request` is not the one waiting any more, "key" when the account's key couldn't be read
+    // and "no_channel" when the network has no deposit channel (the request still waits).
+    SLOT(QString answerDepositRequest(QString request, QString accountIdHex))
+    // The person closed the dialog: answered cancelled.
+    SLOT(void declineDepositRequest(QString request))
+
+    // Asks from the person's click: blockchain.bridge with this public account as the recipient
+    // (L1 -> LEZ; `label`, the account's name, is shown there instead of its id),
+    // blockchain.receive_address for a Logos Blockchain public key (LEZ -> L1), and
+    // basecamp.apps.launch for the Blockchain app. A newer ask of the same intent withdraws the
+    // older one.
+    SLOT(void askBridge(QString accountIdHex, QString label))
+    SLOT(void askReceiveAddress())
+    SLOT(void askOpenBlockchainApp())
+    // What each ask came to: {instance, <intent>: {n, outcome, data}}, the last outcome of each
+    // intent asked. `n` counts that intent's outcomes since this backend started and `instance`
+    // names the backend, so a view connected again shows what ended while it was away, and tells
+    // a backend that came back and counts from 1 again. `outcome`: "ok", an intents_module error
+    // (unavailable, cancelled, timeout, failed, bad_request, not_declared), "no_target"
+    // (askBridge: the account's key or the network's deposit channel isn't known) or "bad_answer"
+    // (the answer isn't what was asked for). `data`, for "ok": the answer, {address (64 lowercase
+    // hex), label} for blockchain.receive_address.
+    PROP(QVariantMap askOutcomes READONLY)
 }
