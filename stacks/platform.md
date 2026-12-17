@@ -43,7 +43,7 @@ package_downloader, `basecamp-installer-common` (`b0b7c42`) and `storage_module`
   installed is not removed. `storage_module` is no longer open to any publisher where Logos's
   catalogue lists it, as it does in every build Logos publishes
   ([InstallTrust.h#L89-L92](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/utils/InstallTrust.h#L89-L92)).
-- **What installs today.** In the 2026-12-16 index, 72 of the 75 packages have a latest release signed
+- **What installs today.** In the 2026-12-17 index, 72 of the 75 packages have a latest release signed
   with the current key, and so does every dependency they resolve to, so by this reading **72** install
   on 0.4.2. The other three are unsigned (`liblogos_rln_module` 0.12.0, `liblogos_lez_rln_module` 5.1.0
   and `logos_execution_zone` 1.0.0), and nothing else depends on them. On 2026-12-11 only 15 did: the
@@ -74,7 +74,7 @@ Of the bundled modules only the two installer apps moved. The rest is in the app
   ([Trust.cpp#L16-L26](https://github.com/logos-co/basecamp-installer-common/blob/2d471bfa94e1f4a82e48cb4f568c627563c8942e/src/Trust.cpp#L16-L26), [#615](https://github.com/logos-co/logos-basecamp/pull/615)). A package signed with the
   revoked key counts as a failed signature: the install dialog marks it invalid and offers only Cancel,
   unless the package is already installed ([Trust.cpp#L436-L472](https://github.com/logos-co/basecamp-installer-common/blob/2d471bfa94e1f4a82e48cb4f568c627563c8942e/src/Trust.cpp#L436-L472)).
-  Nine versions in the catalog (index 2026-12-16T02:22Z) carry the revoked key. On 0.4.1 that blocked a
+  Nine versions in the catalog (index 2026-12-17T12:29Z) carry the revoked key. On 0.4.1 that blocked a
   fresh install of the DEX, token and oracle packages, whose latest
   releases were signed. On 2026-12-04, the day 0.4.1 shipped, the DEX and token were re-released unchanged and unsigned
   (`amm_module`/`amm_ui` 0.3.1, `token_module`/`token_ui` 0.1.1,
@@ -233,11 +233,11 @@ size, sha256, rootHash, manifest, icon?, signature?}`. `manifest` is the package
 (`name, version, type, category, main{variant: file}, dependencies, hashes{root, variants,
 variants/<v>}, manifestVersion, view?, provides?…`).
 
-The 2026-12-16T02:22Z snapshot has 75 packages and 300 versions:
-- 147 versions add `logos:<network>:<cid>` URLs: 143 on `logos.dev` and 130 on `logos.test`.
-- 90 versions carry a `signature`. 81 are by the new Logos key: every version published from
+The 2026-12-17T12:29Z snapshot has 75 packages and 304 versions:
+- 151 versions add `logos:<network>:<cid>` URLs: 147 on `logos.dev` and 134 on `logos.test`.
+- 94 versions carry a `signature`. 85 are by the new Logos key: every version published from
   2026-12-08 on (blockchain_ui 0.4.2, membership_allocation_module 0.1.0, the five of 2026-12-10, the 30
-  of 2026-12-11, the 38 of 2026-12-14 and the five of 2026-12-15), and `lez_core` 0.4.3, re-published signed on 2026-12-14. Nine
+  of 2026-12-11, the 38 of 2026-12-14, the five of 2026-12-15 and the four of 2026-12-17), and `lez_core` 0.4.3, re-published signed on 2026-12-14. Nine
   are by the revoked one: delivery_module 0.3.3, blockchain_module 0.3.4, blockchain_ui 0.3.5, eth_rpc_ui
   0.1.1, token_module and token_ui 0.1.0, oracle_module 0.1.0, and amm_module and amm_ui 0.3.0.
 - 72 packages' latest releases are signed, all with the new key. The other three are unsigned:
@@ -681,14 +681,14 @@ and [security.md#L164-L194](https://github.com/logos-co/logos-intents-module/blo
     `packages.install` / `apps.install` / `apps.search` provided.
   - Basecamp's own requests.
 
-  Since their releases for 0.4.2, 16 catalog apps bind `intents_module` from their backend module
-  (`interface_dependencies: ["intents"]` in the 2026-12-16 index): the EVM, Keycard, Bitcoin, Monero,
-  Zcash and Tor apps, and the token-list, verified-proxy and Uniswap apps. Of the 25 catalog apps only
-  `lez_explorer_ui`, `lez_wallet_ui`, `token_ui` and `amm_ui` have no backend module, and they are on
-  the QML path. So is `blockchain_ui`: it has a backend module, but its view still
-  [asks](https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/src/qml/BlockchainView.qml#L74-L81) for `lez.choose_deposit_account` and [answers](https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/src/qml/BlockchainView.qml#L176-L183)
-  `blockchain.bridge` and `blockchain.receive_address` there. `lez_wallet_ui` provides
-  `lez.choose_deposit_account` and asks for `blockchain.receive_address`, so the two still meet.
+  Since their releases for 0.4.2, 17 catalog apps bind `intents_module` from their backend module
+  (`interface_dependencies: ["intents"]` in the 2026-12-17 index): the EVM, Keycard, Bitcoin, Monero,
+  Zcash and Tor apps, the token-list, verified-proxy and Uniswap apps, and since 2026-12-17 the
+  Blockchain app (0.4.4) and the LEZ App (`lez_wallet_ui` 1.5.0), which ask each other for
+  `lez.choose_deposit_account`, `blockchain.bridge` and `blockchain.receive_address` there. Of the 25
+  catalog apps only `lez_explorer_ui` (archived in 1.4.3), `token_ui` and `amm_ui` have no backend
+  module. No catalog app answers on the QML path any more; the archived explorer still
+  [asks Basecamp's own `basecamp.apps.launch`](https://github.com/logos-blockchain/lez-explorer-ui/blob/6077cc86916d9c36c9da98c7d5553f194c1bdc1c/src/qml/Main.qml#L119) there, to open the LEZ App.
 
 **Open issues the module documents** ([security.md#L196-L215](https://github.com/logos-co/logos-intents-module/blob/76b1901b9dd6d76991ba58c1bdae78708354a8b8/docs/security.md#L196-L215)):
 - The presenter claim rests on startup order. Any `Host` caller that claims first wins, and the
@@ -1144,7 +1144,7 @@ the core module `accounts_ui_backend` (`"backend": "module"`). Only its own view
 
 - **On 0.4.2 only Logos-signed releases install under Logos's names.** Basecamp 0.4.2 installs a package
   under a Logos name only if Logos's current key signed it and every dependency it needs. In the
-  2026-12-16 index that leaves 72 of 75 packages (on 2026-12-11 it was 15). On 0.4.1 the policy is still
+  2026-12-17 index that leaves 72 of 75 packages (on 2026-12-11 it was 15). On 0.4.1 the policy is still
   `warn`, so an unsigned package installs after a warning, while one with a revoked signature does not.
   A third-party package can no longer take a Logos name, which closes the name-squatting gap in
   "Rules key on module names" below for packages Basecamp installs. Integrity rests on HTTPS, GitHub

@@ -1,13 +1,13 @@
 # Roadmap vs. what ships in Basecamp 0.4.2
 
-Checked **2026-12-02**, brought up to Basecamp 0.4.1 on 2026-12-04, to Basecamp 0.4.2 on 2026-12-11 and to the catalog of 2026-12-16 on 2026-12-16. This compares the v0.4 testnet scope in
+Checked **2026-12-02**, brought up to Basecamp 0.4.1 on 2026-12-04, to Basecamp 0.4.2 on 2026-12-11 and to the catalog of 2026-12-17 on 2026-12-17. This compares the v0.4 testnet scope in
 [`logos-co/roadmap` `content/testnets/v04.md`](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04.md)
 (branch `v5` @ `20128da`; the page last changed in `473b8be`, 2026-11-12) with Basecamp 0.4.2 (`12e3506`,
 [release](https://github.com/logos-co/logos-basecamp/releases/tag/0.4.2) published 2026-12-11, a week after 0.4.1): its 8 bundled modules
 (`app_manager_ui`, `capability_module`, `intents_module`, `modules_state`, `package_downloader`, `package_manager`,
 `package_manager_ui`, `storage_module`) and the 75 packages in
 [`logos-co/logos-modules-release`](https://github.com/logos-co/logos-modules-release)
-([index](https://github.com/logos-co/logos-modules-release/releases/download/index/index.json), 2026-12-16T02:22Z),
+([index](https://github.com/logos-co/logos-modules-release/releases/download/index/index.json), 2026-12-17T12:29Z),
 82 modules in all. The [v0.4 release notes](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/testnets/v04-release.md)
 (`3ab0b12`, 2026-11-16, written before the release) and the per-track
 [v0.4 deliverable pages](https://github.com/logos-co/roadmap/tree/20128da453d216b822ffc743854d8cc3a65de1af/content/logoscore/roadmap/testnet_v0.4)
@@ -32,7 +32,7 @@ version placeholders.
 - **Signed releases resumed on 2026-12-08**, with the new key: `blockchain_ui` 0.4.2 and
   `membership_allocation_module` 0.1.0, then on 2026-12-10 `delivery_module`, `chat_module`, `chat_ui`
   and `delivery_demo` 0.4.1 and `openmetrics_ui` 0.1.1, on 2026-12-11 30 more, on 2026-12-14
-  38 and on 2026-12-15 five, most of them the same code under a new number. Everything else published from 2026-11-23 until then is unsigned, because releases fell back to
+  38, on 2026-12-15 five and on 2026-12-17 four, most of them the same code under a new number. Everything else published from 2026-11-23 until then is unsigned, because releases fell back to
   GitHub Actions while Jenkins was down ([logos-modules-release#136](https://github.com/logos-co/logos-modules-release/pull/136)).
   [§ Basecamp](#basecamp-improvements)
 - **Basecamp 0.4.2 (2026-12-11) installs a package under a Logos name only if Logos signed it**, and
@@ -41,10 +41,13 @@ version placeholders.
   by a reading of the index **72 install on 0.4.2 now**. The three left out are unsigned
   (`liblogos_rln_module`, `liblogos_lez_rln_module`, `logos_execution_zone`) and nothing depends on them.
   [§ Basecamp](#basecamp-improvements)
-- **21 of the catalog's 25 apps now run their backend as a core module**, and every app that asks or
-  answers an intent does it through `intents_module`, except the LEZ wallet and explorer, which have no
-  backend, and the Blockchain app, whose view still asks and answers on the QML path. The LEZ wallet and
-  the Blockchain app still meet each other there. [§ Basecamp](#basecamp-improvements)
+- **22 of the catalog's 25 apps now run their backend as a core module**, and since 2026-12-17 every
+  catalog app that asks or answers an intent does it through `intents_module`: the Blockchain app 0.4.4
+  and the LEZ App 1.5.0 moved last. Only the archived LEZ explorer still asks, for Basecamp's own
+  `basecamp.apps.launch`, on the QML path. [§ Basecamp](#basecamp-improvements)
+- **The LEZ explorer is now part of the LEZ App** (2026-12-17): `lez_wallet_ui` 1.5.0 is named "LEZ App"
+  and has an Explorer tab, and `lez_explorer_ui` 1.4.3 is its last release, archived.
+  [§ Other v0.4 pages](#other-v04-deliverable-pages)
 - **The RLN membership allocator joined the catalog** on 2026-12-08, so anyone can run one.
   [§ RLN](#rln-membership-allocation)
 - **Chat now sends through Mix by default**, when the node holds a Mix membership. RLN proof validation
@@ -71,9 +74,9 @@ version placeholders.
 | Basecamp: package signature checks, trusted keys | **Shipped, and enforced for Logos's names since 0.4.2**: a package under a name in Logos's catalogue installs only if Logos's current key signed it. 72 of the 75 latest releases are signed, so 72 packages install on 0.4.2 today; on 0.4.1 unsigned packages install after a warning, and the key behind the older signatures is revoked | `package_manager` 1.0.0 and basecamp-installer-common `b0b7c42`, bundled | [§ Basecamp](#basecamp-improvements) |
 | Basecamp: in-app Basecamp updates | **Absent** | [logos-basecamp#319](https://github.com/logos-co/logos-basecamp/issues/319), [#523](https://github.com/logos-co/logos-basecamp/pull/523), both open | [§ Basecamp](#basecamp-improvements) |
 | Basecamp: prompt to kill modules slow to unload | **Absent**. A UI plugin gets a 10 s grace and is then torn down without a prompt | logos-basecamp #532 | [§ Basecamp](#basecamp-improvements) |
-| Blockchain: eras | **Shipped** in node 0.4.0 | `blockchain_module` 0.4.3, `blockchain_ui` 0.4.3 | [§ Eras](#eras) |
-| LEZ: actors, private fees, atomic deposits | **Shipped** in LEZ v0.4.1. Deposits start on the base layer, through `blockchain_module` | `lez_core` 0.8.1, `lez_wallet_ui` 1.4.1, `blockchain_ui` 0.4.3 | [§ LEZ](#lez) |
-| LEZ sequencer as a Core module | **Shipped inside `lez_core`**, not as its own package. Whether the public testnet's sequencers run this way is **unverified** | `lez_core` 0.8.1, `lez_explorer_ui` 1.4.2 | [§ LEZ](#lez) |
+| Blockchain: eras | **Shipped** in node 0.4.0 | `blockchain_module` 0.4.4, `blockchain_ui` 0.4.4 | [§ Eras](#eras) |
+| LEZ: actors, private fees, atomic deposits | **Shipped** in LEZ v0.4.1. Deposits start on the base layer, through `blockchain_module` | `lez_core` 0.8.1, `lez_wallet_ui` 1.5.0, `blockchain_ui` 0.4.4 | [§ LEZ](#lez) |
+| LEZ sequencer as a Core module | **Shipped inside `lez_core`**, not as its own package. Whether the public testnet's sequencers run this way is **unverified** | `lez_core` 0.8.1, `lez_wallet_ui` 1.5.0 (Explorer tab) | [§ LEZ](#lez) |
 | Delivery: Messaging API GA | **Mostly shipped**: `send` returns the hash and fails fast; no Store backfill; GA and the tech-debt target closed. The target architecture is still open, and the module locks an untagged logos-delivery commit, not a release | `delivery_module` 0.4.2 | [§ Delivery](#delivery-ga) |
 | Chat: self-healing groups, fork tools | **Partial**: SDS and fork detection are in libchat, but `chat_module` drops the sync events and never asks to re-add. No Ordering Policy | `chat_module` 0.4.1, `chat_ui` 0.4.1 | [§ Chat](#chat-self-healing-groups) |
 | RLN membership allocation service | **Partial**: the client, the allocator (since 2026-12-08) and a separate Mix registry ship. Whether an allocator serves the testnet is unverified. Proof validation is still off | `rln_module` 0.20.3, `rln_lez_module` 6.3.2, `membership_allocation_client_module` 0.3.5, `membership_allocation_module` 0.1.3 | [§ RLN](#rln-membership-allocation) |
@@ -219,8 +222,8 @@ splits them further. Every logos-basecamp PR below is in `0.3.2...0.4.0` (79 com
     `removeTrustedKey` and `listTrustedKeys` ([contract](modules/package_manager/package_manager.lidl)).
   - A new keyring [starts with the Logos key](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/utils/PublisherKeyring.h#L15-L19).
   - **Nearly all of the catalog is signed now.** Of the 75 packages' latest versions, 72 carry a
-    `signature`, all with the new key (four from 2026-12-10, 30 from 2026-12-11, 33 from 2026-12-14 and
-    five from 2026-12-15). `lez_core` 0.4.3, which the DEX pins, was re-published signed on 2026-12-14
+    `signature`, all with the new key (four from 2026-12-10, 28 from 2026-12-11, 31 from 2026-12-14, five
+    from 2026-12-15 and four from 2026-12-17). `lez_core` 0.4.3, which the DEX pins, was re-published signed on 2026-12-14
     under the same number. The three unsigned are `liblogos_rln_module`, `liblogos_lez_rln_module` and
     `logos_execution_zone`. [logos-modules-release#136](https://github.com/logos-co/logos-modules-release/pull/136) (merged
     2026-11-23) published unsigned through GitHub Actions while Jenkins was down; every release since
@@ -293,20 +296,23 @@ node does not interoperate with older LEZ networks.
   and [#1035](https://github.com/logos-blockchain/logos-execution-zone/pull/1035). `lez_core` has
   `get_fee_state`, and every send takes `fee_params_json` and `dry_run`
   ([header](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.h#L84-L91)).
-  `lez_wallet_ui` 1.4.0 prices a send with a dry run
-  ([FeeConfirmDialog.qml](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/qml/popups/FeeConfirmDialog.qml#L10-L32)).
+  `lez_wallet_ui` prices a send with a dry run, since 1.5.0 from its backend
+  ([LEZWalletBackend.cpp](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1ec8b74cc7328f4ac2d012f21d59fea2a1fcd038/src/LEZWalletBackend.cpp#L696-L700)).
 - **Atomic deposits:** [LEZ#994](https://github.com/logos-blockchain/logos-execution-zone/pull/994)
   mints a deposit in the block pinned to it, and falls back to finality if the pin's signatures miss.
-  - `lez_core` has only `bridge_withdraw`. A deposit starts in `blockchain_module` (`channel_deposit`),
-    through `blockchain_ui` 0.4.2's
-    [deposit wizard](https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/src/qml/views/ChannelDepositView.qml#L11-L15).
-  - Its LEZ preset is channel [`0404…04`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/98a371064f8fb7efcb4c3cc81e6454d5825d0ac3/metadata.json#L27),
+  - `lez_core` has only `bridge_withdraw`, and LEZ v0.4.1's bridge program refuses withdrawals, so the LEZ
+    App 1.5.0 [greys them out](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1ec8b74cc7328f4ac2d012f21d59fea2a1fcd038/src/qml/views/WithdrawPanel.qml#L34-L38)
+    (read from the source, not run). A deposit starts in `blockchain_module` (`channel_deposit`),
+    through `blockchain_ui`'s
+    [deposit wizard](https://github.com/logos-blockchain/logos-blockchain-ui/blob/d97e77a1da261eec5730ae6dbe26884628397163/src/qml/views/ChannelDepositView.qml#L11-L15).
+  - Its LEZ preset is channel [`0404…04`](https://github.com/logos-blockchain/logos-blockchain-ui/blob/d97e77a1da261eec5730ae6dbe26884628397163/metadata.json#L30),
     while LEZ v0.4.1's `networks/testnet.json` says `0101…01`. Which one the live testnet uses is
     **unverified**.
 - **Sequencer as a Core module: inside `lez_core`.**
   - It has `setup_sequencer`, `start_sequencer`, `stop_sequencer` and `sequencer_is_healthy`
     ([header](https://github.com/logos-blockchain/logos-execution-zone-module/blob/6f12c2528ac9c113fbc40853dcde10f4eb12dbb2/src/lez_core_module.h#L42-L52)),
-    and `lez_explorer_ui` 1.4.1 starts it from its Settings page.
+    and the LEZ App's Explorer tab (1.5.0) [runs it as a follower](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1ec8b74cc7328f4ac2d012f21d59fea2a1fcd038/src/explorer/ExplorerService.cpp#L424-L448)
+    to read the chain, as `lez_explorer_ui` did before it was archived.
   - [LEZ#1170](https://github.com/logos-blockchain/logos-execution-zone/pull/1170) (2026-11-30) adds a
     Docker image that runs it through `logosctl`, and reports a daemon segfault under investigation.
   - Open: [lez_core#80](https://github.com/logos-blockchain/logos-execution-zone-module/issues/80) (a
@@ -502,10 +508,12 @@ This reverses the last check: **Chat's sends now try Mix first.**
 
 Not on the v0.4 page; carried from the last check. **Unchanged packages, wider split.**
 
-- The catalog's `token_module` 0.1.1, `token_ui` 0.1.1, `amm_module` 0.3.1 and `amm_ui` 0.3.1 are built
-  from lez-programs `lez-v0.2.x` @ `42deec6`, which is `543563a` plus version bumps (re-released unsigned on
-  2026-12-04, [#500](https://github.com/logos-blockchain/lez-programs/pull/500)). `oracle_module` 0.1.0 is
-  still built from `543563a`. All declare `lez_core` `"0.4.3"` exactly. `lez_wallet_ui` 1.4.0 and `lez_explorer_ui` 1.4.1 declare `>=0.8.0`. One install
+- The catalog's `token_module` and `token_ui` 0.1.2, `amm_module` and `amm_ui` 0.3.2 and `oracle_module`
+  0.1.1 are all built from lez-programs `lez-v0.2.x` @ `d0db0a2`, which is `543563a` plus version bumps
+  in the five `metadata.json` files, released signed on 2026-12-11 (the DEX) and 2026-12-14
+  ([#506](https://github.com/logos-blockchain/lez-programs/pull/506)). The unsigned re-releases of
+  2026-12-04 ([#500](https://github.com/logos-blockchain/lez-programs/pull/500)) were built from
+  `42deec6`, the same code. All declare `lez_core` `"0.4.3"` exactly. The LEZ App (`lez_wallet_ui` 1.5.0) and the archived `lez_explorer_ui` declare `>=0.8.0`. One install
   cannot satisfy both groups, so liblogos's dependency gate should refuse one of them
   ([guides/compatibility.md](guides/compatibility.md)). This is inferred from the gate's rules, not
   tested in Basecamp.
@@ -602,9 +610,11 @@ name work that `v04.md` does not.
   calls itself early development, with its backend not released
   ([README](https://github.com/logos-co/logos-uplink-app/blob/bb4d4e18f3db1142fd8135cd26333e0c657561be/README.md)).
   It is in no catalog.
-- **"Merge Explorer into the LEZ app": Absent.**
+- **"Merge Explorer into the LEZ app": Shipped on 2026-12-17.**
   [lez_v0.4.md](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/logoscore/roadmap/testnet_v0.4/lez_v0.4.md#L15-L16)
-  asks for it, but `lez_wallet_ui` and `lez_explorer_ui` are still separate packages.
+  asks for it. `lez_wallet_ui` 1.5.0 is now named "LEZ App" and has an Explorer tab, and
+  `lez_explorer_ui` 1.4.3 is the last release of the standalone explorer, which only says it is archived
+  and offers to open the LEZ App ([README](https://github.com/logos-blockchain/lez-explorer-ui/blob/6077cc86916d9c36c9da98c7d5553f194c1bdc1c/README.md#L3)).
 - **EmPoWering analysis and the ASIC-resistant puzzle** are research items with no module surface;
   every box is unchecked ([blockchain_empowering.md](https://github.com/logos-co/roadmap/blob/20128da453d216b822ffc743854d8cc3a65de1af/content/blockchain/roadmap/blockchain_empowering.md#L78-L110)).
   Status **unverified**.
@@ -646,9 +656,9 @@ to 2026-12-02:
   - logos-delivery, LEZ, logos-blockchain, logos-storage-module and zerokit release lists;
   - lez-programs on `lez-v0.2.x`, `main` and #494;
   - the roadmap's v0.4 scope, release-notes and deliverable pages.
-- **Signatures:** the `signature` field of every version in the 2026-12-16 default index (90 versions
-  carry one: nine from 2026-10-26 to 2026-11-01 with the revoked key, 81 with the new one, from
-  2026-12-08 to 2026-12-15, `lez_core` 0.4.3's re-publication included). What installs on 0.4.2 applies the dependency ranges to the newest matching
+- **Signatures:** the `signature` field of every version in the 2026-12-17 default index (94 versions
+  carry one: nine from 2026-10-26 to 2026-11-01 with the revoked key, 85 with the new one, from
+  2026-12-08 to 2026-12-17, `lez_core` 0.4.3's re-publication included). What installs on 0.4.2 applies the dependency ranges to the newest matching
   version of each package; it was not run.
 - **Code claims:** catalog modules were read at the commits `registry.json` pins, never `HEAD`. For
   repos with no catalog pin, links are permalinks at the commit `HEAD` pointed to on 2026-12-02.

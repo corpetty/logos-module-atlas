@@ -573,7 +573,7 @@ which encrypts the storage under it (Argon2id, then AES-256-GCM) and leaves it p
 ([lifecycle.rs L125](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lez/core_ffi/src/wallet/lifecycle.rs#L125),
 [encryption.rs L80-L95](https://github.com/logos-blockchain/logos-execution-zone/blob/347821138182b9daf09b5a8472ef003d959f51b2/lez/wallet/src/storage/encryption.rs#L80-L95)).
 The wallet UI notes the encryption arrived with `lez_core` 0.6
-([LEZWalletBackend.cpp L159](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1a36bf2e6aaef3f2866fd1ee5c3306a2b5db2888/src/LEZWalletBackend.cpp#L159)). `lez_core` still has no roles, no
+([LEZWalletBackend.cpp L203](https://github.com/logos-blockchain/logos-execution-zone-wallet-ui/blob/1ec8b74cc7328f4ac2d012f21d59fea2a1fcd038/src/LEZWalletBackend.cpp#L203)). `lez_core` still has no roles, no
 approval and no per-caller scope: once a wallet is open, any module that can reach it can spend from
 it (`transfer_*`, `send_generic_*`, `bridge_withdraw`). Encryption protects the file, not the open
 wallet.
