@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-zcash-wallet-backend@8656e94bd42b:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-zcash-wallet-backend@510e9c325886:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-zcash-wallet-backend/blob/510e9c325886ced4e531763ae7ddec07d917f5fd/rust-lib/src/glue.rs
 
 pub trait ZcashWalletBackendModule: Send + Sync + 'static {
     /// CUSTODIAN. Replaces both roles: `{ approvers?, custodians? }`. Total, and saved.
@@ -53,8 +53,12 @@ pub trait ZcashWalletBackendModule: Send + Sync + 'static {
     /// CUSTODIAN. The app shows the servers (renewed within 3 minutes) or no longer. With no
     /// wallet open, the active network's servers are checked only while it does.
     fn watch_servers(&self, on: bool) -> String;
-    /// CUSTODIAN. Reads from the local node (zebrad_module) over IPC; sends as set_local_sends says.
+    /// CUSTODIAN. Reads from the local node (zebrad_module or zakurad_module) over IPC; sends as set_local_sends says.
     fn set_local_node(&self, enabled: bool) -> String;
+    /// CUSTODIAN. Selects which local-node module handles local reads (`zebrad_module`, `zakurad_module`, or `""` for auto).
+    fn set_local_node_module(&self, module: String) -> String;
+    /// CUSTODIAN. Lets reads of history a pruned local node dropped go to the public servers (over Tor); off by default.
+    fn set_pruned_fallback(&self, on: bool) -> String;
     /// CUSTODIAN. Where the active network's chain comes from: `public`, `local` or `own`.
     fn set_chain_source(&self, source: String) -> String;
     /// CUSTODIAN. `{ url, tor, label? }`: the user's own server, which then takes every read, and

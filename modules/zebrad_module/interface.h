@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-zebrad-module@adc9bce832ae:src/zebrad_module_impl.h
-// https://github.com/logos-co/logos-zebrad-module/blob/adc9bce832ae11f958fe6dae14357ce3f734a363/src/zebrad_module_impl.h
+// Extracted by logos-module-atlas from logos-co/logos-zebrad-module@f3a086d709fa:src/zebrad_module_impl.h
+// https://github.com/logos-co/logos-zebrad-module/blob/f3a086d709fa672429a5020e4649569d46f63df6/src/zebrad_module_impl.h
 
 #pragma once
 

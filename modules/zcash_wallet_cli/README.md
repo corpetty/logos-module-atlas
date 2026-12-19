@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0 |
+| Catalog version | **0.2.2** (released 2026-12-18) · all: 0.2.2, 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [zcash_wallet_cli-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_cli-v0.2.1/zcash_wallet_cli-0.2.1.lgx) · sha256 `caf52641895a35e5…` |
-| Source | [logos-co/logos-zcash-wallet-cli@07e59da](https://github.com/logos-co/logos-zcash-wallet-cli/tree/07e59da2267ceb96b973464f4fcabe7c65d7b8c0) |
-| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-zcash-wallet-cli (tag zcash_wallet_cli-v0.2.1) |
+| Package | [zcash_wallet_cli-v0.2.2](https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_cli-v0.2.2/zcash_wallet_cli-0.2.2.lgx) · sha256 `0237416145bf3d9f…` |
+| Source | [logos-co/logos-zcash-wallet-cli@415de8a](https://github.com/logos-co/logos-zcash-wallet-cli/tree/415de8a608bfd4efb1370be882f50f716ed467fe) |
+| Pinned by | logos-co/logos-modules-release@5c1d8e532ccc submodules/logos-zcash-wallet-cli (tag zcash_wallet_cli-v0.2.2) |
 | Depends on | [`zcash_wallet_backend`](../zcash_wallet_backend/README.md) `~0.2.0` |
 | Required by | — |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`zcash_wallet_cli.lidl`](zcash_wallet_cli.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-zcash-wallet-cli/blob/07e59da2267ceb96b973464f4fcabe7c65d7b8c0/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-zcash-wallet-cli/blob/415de8a608bfd4efb1370be882f50f716ed467fe/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-wallet-cli/blob/07e59da2267ceb96b973464f4fcabe7c65d7b8c0/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-wallet-cli/blob/415de8a608bfd4efb1370be882f50f716ed467fe/README.md)
 
 ## API at a glance
 
@@ -54,6 +54,8 @@
 | `set_servers` | `set_servers(list_json: tstr) -> tstr` | A JSON array of `{ id, url, operator, label?, enabled, classes? }`; needs the custodian role. |
 | `clear_suspect` | `clear_suspect(server_id: tstr) -> tstr` |  |
 | `set_local_node` | `set_local_node(enabled: bool) -> tstr` | Reads from the local node over IPC, broadcasts over Tor; needs the custodian role. |
+| `set_local_node_module` | `set_local_node_module(module: tstr) -> tstr` | Selects which local-node module to read from (`zebrad_module`, `zakurad_module`, or `""` for auto). |
+| `set_pruned_fallback` | `set_pruned_fallback(on: bool) -> tstr` | Lets reads of history a pruned local node dropped go to the public servers (over Tor); off by default. |
 | `local_node` | `local_node() -> tstr` |  |
 | `set_tor_use` | `set_tor_use(mode: tstr) -> tstr` | What goes through Tor on every network: `all`, `identifying` or `none`. |
 | `tor_use` | `tor_use() -> tstr` |  |
@@ -77,5 +79,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["zcash_wallet_cli"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-zcash-wallet-cli/07e59da2267ceb96b973464f4fcabe7c65d7b8c0#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install zcash_wallet_cli --version 0.2.1`
+- Contract from source: `nix build 'github:logos-co/logos-zcash-wallet-cli/415de8a608bfd4efb1370be882f50f716ed467fe#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install zcash_wallet_cli --version 0.2.2`

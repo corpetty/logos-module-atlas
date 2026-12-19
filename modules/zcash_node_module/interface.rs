@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-zcash-node-module@150c42450eec:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-zcash-node-module@bff0c4b8377b:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-zcash-node-module/blob/bff0c4b8377bd84f527db78b04fa265d0bcd0e15/rust-lib/src/glue.rs
 
 pub trait ZcashNodeModule: Send + Sync + 'static {
     /// `{ ok, network, preset, servers: [{ id, url, operator, label, enabled, classes, source,
@@ -33,6 +33,12 @@ pub trait ZcashNodeModule: Send + Sync + 'static {
     /// Reads from the local node over IPC, sends as set_local_sends says. `{ ok, network,
     /// localNode }`. Backend only.
     fn set_local_node(&self, network: String, enabled: bool) -> String;
+    /// Selects which local-node module handles local reads (`zebrad_module`, `zakurad_module`,
+    /// or empty string for auto). `{ ok, network, localNodeModule }`. Backend only.
+    fn set_local_node_module(&self, network: String, module: String) -> String;
+    /// Lets reads of history a pruned local node dropped go to the public servers (over Tor);
+    /// off by default. `{ ok, network, prunedFallback }`. Backend only.
+    fn set_pruned_fallback(&self, network: String, on: bool) -> String;
     /// `public`, `local` or `own`: the server list, the local node, or the user's own server.
     /// Only public servers follow Use Tor for. `{ ok, network, chainSource }`. Backend only.
     fn set_chain_source(&self, network: String, source: String) -> String;

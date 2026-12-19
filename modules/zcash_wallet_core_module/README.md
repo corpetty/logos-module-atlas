@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0 |
+| Catalog version | **0.2.2** (released 2026-12-18) · all: 0.2.2, 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [zcash_wallet_core_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_core_module-v0.2.1/zcash_wallet_core_module-0.2.1.lgx) · sha256 `6a3ab18b9fda2088…` |
-| Source | [logos-co/logos-zcash-wallet-core-module@b2a0b13](https://github.com/logos-co/logos-zcash-wallet-core-module/tree/b2a0b137425e9f92a75dd6f57b173e819df56cc9) |
-| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-zcash-wallet-core-module (tag zcash_wallet_core_module-v0.2.1) |
+| Package | [zcash_wallet_core_module-v0.2.2](https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_core_module-v0.2.2/zcash_wallet_core_module-0.2.2.lgx) · sha256 `18a1d458b483eac8…` |
+| Source | [logos-co/logos-zcash-wallet-core-module@e35a68b](https://github.com/logos-co/logos-zcash-wallet-core-module/tree/e35a68b61cfcb3f8e554ddde4b84a7e3ab72f6bf) |
+| Pinned by | logos-co/logos-modules-release@5c1d8e532ccc submodules/logos-zcash-wallet-core-module (tag zcash_wallet_core_module-v0.2.2) |
 | Depends on | [`tor_module`](../tor_module/README.md) `~0.2.0` |
 | Required by | [`zcash_wallet_backend`](../zcash_wallet_backend/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`zcash_wallet_core_module.lidl`](zcash_wallet_core_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/e35a68b61cfcb3f8e554ddde4b84a7e3ab72f6bf/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/e35a68b61cfcb3f8e554ddde4b84a7e3ab72f6bf/README.md)
 
 ## API at a glance
 
@@ -57,5 +57,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["zcash_wallet_core_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-zcash-wallet-core-module/b2a0b137425e9f92a75dd6f57b173e819df56cc9#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install zcash_wallet_core_module --version 0.2.1`
+- Contract from source: `nix build 'github:logos-co/logos-zcash-wallet-core-module/e35a68b61cfcb3f8e554ddde4b84a7e3ab72f6bf#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install zcash_wallet_core_module --version 0.2.2`
