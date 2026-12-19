@@ -1,5 +1,5 @@
 module zcash_wallet_cli {
-  version "0.2.1"
+  version "0.2.2"
   depends []
 
   method caller_identity() -> tstr
@@ -28,6 +28,8 @@ module zcash_wallet_cli {
   method set_servers(list_json: tstr) -> tstr description "A JSON array of `{ id, url, operator, label?, enabled, classes? }`; needs the custodian role."
   method clear_suspect(server_id: tstr) -> tstr
   method set_local_node(enabled: bool) -> tstr description "Reads from the local node over IPC, broadcasts over Tor; needs the custodian role."
+  method set_local_node_module(module: tstr) -> tstr description "Selects which local-node module to read from (`zebrad_module`, `zakurad_module`, or `\"\"` for auto)."
+  method set_pruned_fallback(on: bool) -> tstr description "Lets reads of history a pruned local node dropped go to the public servers (over Tor); off by default."
   method local_node() -> tstr
   method set_tor_use(mode: tstr) -> tstr description "What goes through Tor on every network: `all`, `identifying` or `none`. Needs the\ncustodian role, and no wallet open."
   method tor_use() -> tstr

@@ -8,11 +8,11 @@
 | Type | `core` · interface `universal` · c++ |
 | Stack | [zcash-wallet](../../stacks/zcash-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0 |
+| Catalog version | **0.2.2** (released 2026-12-18) · all: 0.2.2, 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [zebrad_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/zebrad_module-v0.2.1/zebrad_module-0.2.1.lgx) · sha256 `98313508725ee6a8…` |
-| Source | [logos-co/logos-zebrad-module@adc9bce](https://github.com/logos-co/logos-zebrad-module/tree/adc9bce832ae11f958fe6dae14357ce3f734a363) |
-| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-zebrad-module (tag zebrad_module-v0.2.1) |
+| Package | [zebrad_module-v0.2.2](https://github.com/logos-co/logos-modules-release/releases/download/zebrad_module-v0.2.2/zebrad_module-0.2.2.lgx) · sha256 `6124b060b4d50c23…` |
+| Source | [logos-co/logos-zebrad-module@f3a086d](https://github.com/logos-co/logos-zebrad-module/tree/f3a086d709fa672429a5020e4649569d46f63df6) |
+| Pinned by | logos-co/logos-modules-release@5c1d8e532ccc submodules/logos-zebrad-module (tag zebrad_module-v0.2.2) |
 | Depends on | — |
 | Required by | [`zebrad_ui`](../zebrad_ui/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`zebrad_module.lidl`](zebrad_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/zebrad_module_impl.h`](https://github.com/logos-co/logos-zebrad-module/blob/adc9bce832ae11f958fe6dae14357ce3f734a363/src/zebrad_module_impl.h). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/zebrad_module_impl.h`](https://github.com/logos-co/logos-zebrad-module/blob/f3a086d709fa672429a5020e4649569d46f63df6/src/zebrad_module_impl.h). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/zcash-wallet.md](../../stacks/zcash-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zebrad-module/blob/adc9bce832ae11f958fe6dae14357ce3f734a363/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zebrad-module/blob/f3a086d709fa672429a5020e4649569d46f63df6/README.md)
 
 ## API at a glance
 
@@ -45,5 +45,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["zebrad_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-zebrad-module/adc9bce832ae11f958fe6dae14357ce3f734a363#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install zebrad_module --version 0.2.1`
+- Contract from source: `nix build 'github:logos-co/logos-zebrad-module/f3a086d709fa672429a5020e4649569d46f63df6#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install zebrad_module --version 0.2.2`

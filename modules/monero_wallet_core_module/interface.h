@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-core-module@b23632c79c40:src/monero_wallet_core_impl.h
-// https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/monero_wallet_core_impl.h
+// Extracted by logos-module-atlas from logos-co/logos-monero-wallet-core-module@77e558aa2fd4:src/monero_wallet_core_impl.h
+// https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/monero_wallet_core_impl.h
 
 #pragma once
 

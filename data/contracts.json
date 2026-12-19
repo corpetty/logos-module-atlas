@@ -32,8 +32,8 @@
   {
     "name": "bitcoin_wallet_core_module",
     "status": "ok",
-    "commit": "d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6",
-    "ref": "github:logos-co/logos-bitcoin-wallet-core-module/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6#lidl"
+    "commit": "89b7861430816ed7f69112b1487cbf6234107785",
+    "ref": "github:logos-co/logos-bitcoin-wallet-core-module/89b7861430816ed7f69112b1487cbf6234107785#lidl"
   },
   {
     "name": "bitcoind_module",
@@ -200,14 +200,14 @@
   {
     "name": "monero_wallet_core_module",
     "status": "ok",
-    "commit": "b23632c79c40070df4516ca94f1c28e4f12b4d98",
-    "ref": "github:logos-co/logos-monero-wallet-core-module/b23632c79c40070df4516ca94f1c28e4f12b4d98#lidl"
+    "commit": "77e558aa2fd4bf34c86038e8a1983c755a46714d",
+    "ref": "github:logos-co/logos-monero-wallet-core-module/77e558aa2fd4bf34c86038e8a1983c755a46714d#lidl"
   },
   {
     "name": "monerod_module",
     "status": "ok",
-    "commit": "ec5bc477d792bb2b913cbc82209d3cd7674acdb2",
-    "ref": "github:logos-co/logos-monerod-module/ec5bc477d792bb2b913cbc82209d3cd7674acdb2#lidl"
+    "commit": "5646de2609d5d179aa9de0f9f12870bc16189d04",
+    "ref": "github:logos-co/logos-monerod-module/5646de2609d5d179aa9de0f9f12870bc16189d04#lidl"
   },
   {
     "name": "openmetrics",
@@ -272,8 +272,8 @@
   {
     "name": "tor_module",
     "status": "ok",
-    "commit": "9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd",
-    "ref": "github:logos-co/logos-tor-module/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd#lidl"
+    "commit": "eeee0752ca82e05fad8eb914454e98ac84fd9964",
+    "ref": "github:logos-co/logos-tor-module/eeee0752ca82e05fad8eb914454e98ac84fd9964#lidl"
   },
   {
     "name": "tx_sender_module",
@@ -300,33 +300,39 @@
     "ref": "github:logos-co/logos-verified-proxy-module/f8afe0b00c16670f211d15300b314fe102579e76#lidl"
   },
   {
+    "name": "zakurad_module",
+    "status": "ok",
+    "commit": "f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9",
+    "ref": "github:logos-co/logos-zakurad-module/f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9#lidl"
+  },
+  {
     "name": "zcash_node_module",
     "status": "ok",
-    "commit": "150c42450eece877a37946f5b58c91fa026ed86c",
-    "ref": "github:logos-co/logos-zcash-node-module/150c42450eece877a37946f5b58c91fa026ed86c#lidl"
+    "commit": "bff0c4b8377bd84f527db78b04fa265d0bcd0e15",
+    "ref": "github:logos-co/logos-zcash-node-module/bff0c4b8377bd84f527db78b04fa265d0bcd0e15#lidl"
   },
   {
     "name": "zcash_wallet_backend",
     "status": "ok",
-    "commit": "8656e94bd42beed2f84ad8e8edd5ff339cee22cb",
-    "ref": "github:logos-co/logos-zcash-wallet-backend/8656e94bd42beed2f84ad8e8edd5ff339cee22cb#lidl"
+    "commit": "510e9c325886ced4e531763ae7ddec07d917f5fd",
+    "ref": "github:logos-co/logos-zcash-wallet-backend/510e9c325886ced4e531763ae7ddec07d917f5fd#lidl"
   },
   {
     "name": "zcash_wallet_cli",
     "status": "ok",
-    "commit": "07e59da2267ceb96b973464f4fcabe7c65d7b8c0",
-    "ref": "github:logos-co/logos-zcash-wallet-cli/07e59da2267ceb96b973464f4fcabe7c65d7b8c0#lidl"
+    "commit": "415de8a608bfd4efb1370be882f50f716ed467fe",
+    "ref": "github:logos-co/logos-zcash-wallet-cli/415de8a608bfd4efb1370be882f50f716ed467fe#lidl"
   },
   {
     "name": "zcash_wallet_core_module",
     "status": "ok",
-    "commit": "b2a0b137425e9f92a75dd6f57b173e819df56cc9",
-    "ref": "github:logos-co/logos-zcash-wallet-core-module/b2a0b137425e9f92a75dd6f57b173e819df56cc9#lidl"
+    "commit": "e35a68b61cfcb3f8e554ddde4b84a7e3ab72f6bf",
+    "ref": "github:logos-co/logos-zcash-wallet-core-module/e35a68b61cfcb3f8e554ddde4b84a7e3ab72f6bf#lidl"
   },
   {
     "name": "zebrad_module",
     "status": "ok",
-    "commit": "adc9bce832ae11f958fe6dae14357ce3f734a363",
-    "ref": "github:logos-co/logos-zebrad-module/adc9bce832ae11f958fe6dae14357ce3f734a363#lidl"
+    "commit": "f3a086d709fa672429a5020e4649569d46f63df6",
+    "ref": "github:logos-co/logos-zebrad-module/f3a086d709fa672429a5020e4649569d46f63df6#lidl"
   }
 ]

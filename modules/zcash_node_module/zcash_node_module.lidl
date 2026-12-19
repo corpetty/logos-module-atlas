@@ -1,5 +1,5 @@
 module zcash_node_module {
-  version "0.2.1"
+  version "0.2.2"
   depends []
 
   method servers(network: tstr) -> tstr description "`{ ok, network, preset, servers: [{ id, url, operator, label, enabled, classes, source,\ndirect }], proxy, proxyRequired, localNode, chainSource, own, localSends,\nlocalSendsFor }`. localSendsFor: the sources localSends applies to; absent, `local` only."
@@ -11,6 +11,8 @@ module zcash_node_module {
   method clear_suspect(network: tstr, server_id: tstr) -> tstr description "`{ ok, network, serverId, cleared }`. Backend only."
   method local_node(network: tstr) -> tstr description "`{ ok, enabled, available, status?, error? }`: whether reads go to the local node, and\nwhether zebrad_module runs it for `network`; `status` is its status()."
   method set_local_node(network: tstr, enabled: bool) -> tstr description "Reads from the local node over IPC, sends as set_local_sends says. `{ ok, network,\nlocalNode }`. Backend only."
+  method set_local_node_module(network: tstr, module: tstr) -> tstr description "Selects which local-node module handles local reads (`zebrad_module`, `zakurad_module`,\nor empty string for auto). `{ ok, network, localNodeModule }`. Backend only."
+  method set_pruned_fallback(network: tstr, on: bool) -> tstr description "Lets reads of history a pruned local node dropped go to the public servers (over Tor);\noff by default. `{ ok, network, prunedFallback }`. Backend only."
   method set_chain_source(network: tstr, source: tstr) -> tstr description "`public`, `local` or `own`: the server list, the local node, or the user's own server.\nOnly public servers follow Use Tor for. `{ ok, network, chainSource }`. Backend only."
   method set_own_server(network: tstr, config_json: tstr) -> tstr description "`{ url, tor, label? }`: the user's own lightwalletd, which then takes every read, and the\nsends as set_local_sends says; an empty url forgets it. `{ ok, network, own, chainSource }`. Backend only."
   method set_local_sends(network: tstr, via: tstr) -> tstr description "With the local node or the user's own server, `servers` (through them, always over Tor) or\n`node` (through the node or that server; no public server is contacted). `{ ok, network, localSends }`. Backend only."

@@ -8,19 +8,19 @@
 | Type | `ui_qml` · interface `universal` · qml+c++ |
 | Stack | [zcash-wallet](../../stacks/zcash-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0 |
+| Catalog version | **0.2.2** (released 2026-12-18) · all: 0.2.2, 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [zcash_wallet_ui-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_ui-v0.2.1/zcash_wallet_ui-0.2.1.lgx) · sha256 `99ccd697707061f6…` |
-| Source | [logos-co/logos-zcash-wallet-ui@2db2e93](https://github.com/logos-co/logos-zcash-wallet-ui/tree/2db2e938ef15832c71dc2631813b87bac076d080) |
-| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-zcash-wallet-ui (tag zcash_wallet_ui-v0.2.1) |
+| Package | [zcash_wallet_ui-v0.2.2](https://github.com/logos-co/logos-modules-release/releases/download/zcash_wallet_ui-v0.2.2/zcash_wallet_ui-0.2.2.lgx) · sha256 `1f7504e3e945b3a2…` |
+| Source | [logos-co/logos-zcash-wallet-ui@be28f14](https://github.com/logos-co/logos-zcash-wallet-ui/tree/be28f14d6c8bd0a94a44ebbe6c8dd294f97fb73e) |
+| Pinned by | logos-co/logos-modules-release@5c1d8e532ccc submodules/logos-zcash-wallet-ui (tag zcash_wallet_ui-v0.2.2) |
 | Depends on | [`zcash_wallet_backend`](../zcash_wallet_backend/README.md) `~0.2.1` |
 | Required by | — |
 
 ## Read these first
 
-1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/zcash_wallet_ui.rep`](https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/src/zcash_wallet_ui.rep). Doc comments here are the API reference.
+1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/zcash_wallet_ui.rep`](https://github.com/logos-co/logos-zcash-wallet-ui/blob/be28f14d6c8bd0a94a44ebbe6c8dd294f97fb73e/src/zcash_wallet_ui.rep). Doc comments here are the API reference.
 2. **Stack overview** — [stacks/zcash-wallet.md](../../stacks/zcash-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/README.md)
+3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-wallet-ui/blob/be28f14d6c8bd0a94a44ebbe6c8dd294f97fb73e/README.md)
 
 ## API at a glance
 
@@ -60,6 +60,7 @@
 | `dismissUnlock` | `dismissUnlock(QString request)` | slot |
 | `askTorManage` | `askTorManage()` | slot |
 | `askNodeConfigure` | `askNodeConfigure(QString network)` | slot |
+| `askZakuraConfigure` | `askZakuraConfigure(QString network)` | slot |
 | `setActiveNetwork` | `setActiveNetwork(QString network)` | slot |
 | `openWallet` | `openWallet(QString name, QString password)` | slot |
 | `createWallet` | `createWallet(QString name, QString password)` | slot |
@@ -91,6 +92,8 @@
 | `setServerEnabled` | `setServerEnabled(QString id, bool enabled) -> QString` | slot |
 | `setServerTor` | `setServerTor(QString id, bool tor) -> QString` | slot |
 | `setLocalNode` | `setLocalNode(bool enabled) -> QString` | slot |
+| `setLocalNodeModule` | `setLocalNodeModule(QString module) -> QString` | slot |
+| `setPrunedFallback` | `setPrunedFallback(bool on) -> QString` | slot |
 | `setChainSource` | `setChainSource(QString source) -> QString` | slot |
 | `setOwnServer` | `setOwnServer(QString address, bool tor) -> QString` | slot |
 | `setLocalSends` | `setLocalSends(QString via) -> QString` | slot |
@@ -109,9 +112,10 @@
 - provides `{'intent': 'zcash.wallet.unlock', 'params': [{'name': 'wallet', 'type': 'string', 'required': True, 'description': "The backend registry's name for the wallet to open"}]}`
 - provides `{'intent': 'zcash.accounts.manage', 'handoff': True}`
 - uses `{'intent': 'zcash.node.configure', 'cardinality': 'single'}`
+- uses `{'intent': 'zcash.zakura.configure', 'cardinality': 'single'}`
 - uses `{'intent': 'tor.manage', 'cardinality': 'single'}`
 
 ## Depend on it / get it
 
-- Contract from source: `nix build 'github:logos-co/logos-zcash-wallet-ui/2db2e938ef15832c71dc2631813b87bac076d080#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install zcash_wallet_ui --version 0.2.1`
+- Contract from source: `nix build 'github:logos-co/logos-zcash-wallet-ui/be28f14d6c8bd0a94a44ebbe6c8dd294f97fb73e#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install zcash_wallet_ui --version 0.2.2`

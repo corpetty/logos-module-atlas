@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-zebrad-ui@2159912f0efb:src/ZebradBackend.rep
-// https://github.com/logos-co/logos-zebrad-ui/blob/2159912f0efb40aabf17051170fe8db5ddc6711a/src/ZebradBackend.rep
+// Extracted by logos-module-atlas from logos-co/logos-zebrad-ui@4b0dbbf4be46:src/ZebradBackend.rep
+// https://github.com/logos-co/logos-zebrad-ui/blob/4b0dbbf4be465ba44548623c626d9ffc2ff501b9/src/ZebradBackend.rep
 
 #include <QVariantMap>
 

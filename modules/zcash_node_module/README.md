@@ -8,11 +8,11 @@
 | Type | `core` · interface `cdylib` · rust |
 | Stack | [zcash-wallet](../../stacks/zcash-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.1** (released 2026-12-14) · all: 0.2.1, 0.2.0 |
+| Catalog version | **0.2.2** (released 2026-12-18) · all: 0.2.2, 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [zcash_node_module-v0.2.1](https://github.com/logos-co/logos-modules-release/releases/download/zcash_node_module-v0.2.1/zcash_node_module-0.2.1.lgx) · sha256 `3ec482ee5812c6a5…` |
-| Source | [logos-co/logos-zcash-node-module@150c424](https://github.com/logos-co/logos-zcash-node-module/tree/150c42450eece877a37946f5b58c91fa026ed86c) |
-| Pinned by | logos-co/logos-modules-release@6908336198e1 submodules/logos-zcash-node-module (tag zcash_node_module-v0.2.1) |
+| Package | [zcash_node_module-v0.2.2](https://github.com/logos-co/logos-modules-release/releases/download/zcash_node_module-v0.2.2/zcash_node_module-0.2.2.lgx) · sha256 `f68a2af45c6d60de…` |
+| Source | [logos-co/logos-zcash-node-module@bff0c4b](https://github.com/logos-co/logos-zcash-node-module/tree/bff0c4b8377bd84f527db78b04fa265d0bcd0e15) |
+| Pinned by | logos-co/logos-modules-release@5c1d8e532ccc submodules/logos-zcash-node-module (tag zcash_node_module-v0.2.2) |
 | Depends on | [`tor_module`](../tor_module/README.md) `~0.2.0` |
 | Required by | [`zcash_wallet_backend`](../zcash_wallet_backend/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`zcash_node_module.lidl`](zcash_node_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/rust-lib/src/glue.rs). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-zcash-node-module/blob/bff0c4b8377bd84f527db78b04fa265d0bcd0e15/rust-lib/src/glue.rs). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/zcash-wallet.md](../../stacks/zcash-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zcash-node-module/blob/bff0c4b8377bd84f527db78b04fa265d0bcd0e15/README.md)
 
 ## API at a glance
 
@@ -37,6 +37,8 @@
 | `clear_suspect` | `clear_suspect(network: tstr, server_id: tstr) -> tstr` | `{ ok, network, serverId, cleared }`. |
 | `local_node` | `local_node(network: tstr) -> tstr` | `{ ok, enabled, available, status?, error? }`: whether reads go to the local node, and whether zebrad_module runs it for `network`; `status` is its status(). |
 | `set_local_node` | `set_local_node(network: tstr, enabled: bool) -> tstr` | Reads from the local node over IPC, sends as set_local_sends says. |
+| `set_local_node_module` | `set_local_node_module(network: tstr, module: tstr) -> tstr` | Selects which local-node module handles local reads (`zebrad_module`, `zakurad_module`, or empty string for auto). |
+| `set_pruned_fallback` | `set_pruned_fallback(network: tstr, on: bool) -> tstr` | Lets reads of history a pruned local node dropped go to the public servers (over Tor); off by default. |
 | `set_chain_source` | `set_chain_source(network: tstr, source: tstr) -> tstr` | `public`, `local` or `own`: the server list, the local node, or the user's own server. |
 | `set_own_server` | `set_own_server(network: tstr, config_json: tstr) -> tstr` | `{ url, tor, label? }`: the user's own lightwalletd, which then takes every read, and the sends as set_local_sends says; an empty url forgets it. |
 | `set_local_sends` | `set_local_sends(network: tstr, via: tstr) -> tstr` | With the local node or the user's own server, `servers` (through them, always over Tor) or `node` (through the node or that server; no public server is contacted). |
@@ -53,5 +55,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["zcash_node_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-zcash-node-module/150c42450eece877a37946f5b58c91fa026ed86c#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install zcash_node_module --version 0.2.1`
+- Contract from source: `nix build 'github:logos-co/logos-zcash-node-module/bff0c4b8377bd84f527db78b04fa265d0bcd0e15#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install zcash_node_module --version 0.2.2`

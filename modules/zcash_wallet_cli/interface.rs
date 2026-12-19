@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-zcash-wallet-cli@07e59da2267c:rust-lib/src/glue.rs
-// https://github.com/logos-co/logos-zcash-wallet-cli/blob/07e59da2267ceb96b973464f4fcabe7c65d7b8c0/rust-lib/src/glue.rs
+// Extracted by logos-module-atlas from logos-co/logos-zcash-wallet-cli@415de8a608bf:rust-lib/src/glue.rs
+// https://github.com/logos-co/logos-zcash-wallet-cli/blob/415de8a608bfd4efb1370be882f50f716ed467fe/rust-lib/src/glue.rs
 
 pub trait ZcashWalletCliModule: Send + Sync + 'static {
     fn caller_identity(&self) -> String;
@@ -31,6 +31,10 @@ pub trait ZcashWalletCliModule: Send + Sync + 'static {
     fn clear_suspect(&self, server_id: String) -> String;
     /// Reads from the local node over IPC, broadcasts over Tor; needs the custodian role.
     fn set_local_node(&self, enabled: bool) -> String;
+    /// Selects which local-node module to read from (`zebrad_module`, `zakurad_module`, or `""` for auto).
+    fn set_local_node_module(&self, module: String) -> String;
+    /// Lets reads of history a pruned local node dropped go to the public servers (over Tor); off by default.
+    fn set_pruned_fallback(&self, on: bool) -> String;
     fn local_node(&self) -> String;
     /// What goes through Tor on every network: `all`, `identifying` or `none`. Needs the
     /// custodian role, and no wallet open.

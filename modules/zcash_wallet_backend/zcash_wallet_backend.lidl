@@ -1,5 +1,5 @@
 module zcash_wallet_backend {
-  version "0.2.1"
+  version "0.2.2"
   depends []
 
   method configure(roles_json: tstr) -> tstr description "CUSTODIAN. Replaces both roles: `{ approvers?, custodians? }`. Total, and saved."
@@ -29,7 +29,9 @@ module zcash_wallet_backend {
   method set_servers(list_json: tstr) -> tstr description "`[{ id, url, operator, label?, enabled?, classes? }]`; the preset becomes `custom`."
   method clear_suspect(server_id: tstr) -> tstr
   method watch_servers(on: bool) -> tstr description "CUSTODIAN. The app shows the servers (renewed within 3 minutes) or no longer. With no\nwallet open, the active network's servers are checked only while it does."
-  method set_local_node(enabled: bool) -> tstr description "CUSTODIAN. Reads from the local node (zebrad_module) over IPC; sends as set_local_sends says."
+  method set_local_node(enabled: bool) -> tstr description "CUSTODIAN. Reads from the local node (zebrad_module or zakurad_module) over IPC; sends as set_local_sends says."
+  method set_local_node_module(module: tstr) -> tstr description "CUSTODIAN. Selects which local-node module handles local reads (`zebrad_module`, `zakurad_module`, or `\"\"` for auto)."
+  method set_pruned_fallback(on: bool) -> tstr description "CUSTODIAN. Lets reads of history a pruned local node dropped go to the public servers (over Tor); off by default."
   method set_chain_source(source: tstr) -> tstr description "CUSTODIAN. Where the active network's chain comes from: `public`, `local` or `own`."
   method set_own_server(config_json: tstr) -> tstr description "CUSTODIAN. `{ url, tor, label? }`: the user's own server, which then takes every read, and\nthe sends as set_local_sends says; an empty url forgets it."
   method set_local_sends(via: tstr) -> tstr description "CUSTODIAN. With your own node, in Logos or a server at an address, sends go through the\nservers over Tor (`servers`) or through your node, with no server contacted (`node`)."

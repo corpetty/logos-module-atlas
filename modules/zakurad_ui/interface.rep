@@ -1,0 +1,26 @@
+// Extracted by logos-module-atlas from logos-co/logos-zakurad-ui@5d0d018ce743:src/ZakuradBackend.rep
+// https://github.com/logos-co/logos-zakurad-ui/blob/5d0d018ce743a1cff8eb6a6d0a72ba0d4db8252e/src/ZakuradBackend.rep
+
+#include <QVariantMap>
+
+// No secret crosses here: the JSON-RPC cookie stays in the node's cache directory. ci.yml checks it.
+class ZakuradBackend
+{
+    PROP(QString state READONLY)            // stopped|starting|running|stopping|failed|unavailable
+    PROP(QString network READONLY)          // the network the view shows and would start
+    PROP(QString networksJson READONLY)     // mainnet and testnet, and regtest when the module offers it
+    PROP(QString statusJson READONLY)       // status(), or the last zakuradStateChanged payload
+    PROP(QString configJson READONLY)       // getConfig(network); "" while a network switch loads
+    PROP(QString pruneResultJson READONLY)  // last pruneState() result summary
+    PROP(QString logText READONLY)
+    PROP(QString lastError READONLY)
+    PROP(bool busy READONLY)                // start, stop, or pruneState in flight
+    PROP(bool saving READONLY)              // a save in flight: one at a time, and the network stays
+
+    SLOT(void selectNetwork(QString network))
+    SLOT(void saveConfig(QString configJson))
+    SLOT(void start())
+    SLOT(void stop())
+    SLOT(void pruneState(bool dryRun))
+    SLOT(void refresh())
+}

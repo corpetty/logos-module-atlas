@@ -1,0 +1,19 @@
+module zakurad_module {
+  version "0.1.0"
+  description "Runs a Zcash node (Zakura) in-process in pruned or archive mode and serves the wallet its embedded CompactTxStreamer gRPC and JSON-RPC services over Logos IPC."
+  category "wallet"
+  depends []
+
+  method configure(network: tstr, config: {tstr: any}) -> result description "Merge `config` into the stored settings for `network` (mainnet|testnet|regtest)."
+  method getConfig(network: tstr) -> {tstr: any} description "Stored settings for `network`, with defaults filled in."
+  method defaultConfig(network: tstr) -> {tstr: any} description "Default settings for `network`; empty for a network this instance does not run."
+  method start(network: tstr) -> result description "Start the node for `network`. Returns once its thread is running."
+  method stop() -> result description "Stop the node and wait for it to shut down."
+  method pruneState(network: tstr, dryRun: bool) -> result description "Run offline pruning (or dry-run preview) on `network`'s state DB while stopped."
+  method status() -> {tstr: any} description "Current status and cached chain/pruning telemetry. Never blocks on the node."
+  method grpc(path: tstr, bodyBase64: tstr) -> tstr description "Call the embedded lightwalletd CompactTxStreamer service in memory (base64 gRPC frame)."
+  method rpc(method: tstr, paramsJson: tstr) -> tstr description "Call Zakura's JSON-RPC in memory."
+  method logTail(lines: int) -> tstr description "Last `lines` lines of the node's log."
+
+  event zakuradStateChanged(payloadJson: tstr) description "Emitted on every lifecycle transition, with the shape of status()."
+}
