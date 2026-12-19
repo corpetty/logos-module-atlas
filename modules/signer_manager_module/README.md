@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Type | `core` · interface `cdylib` · rust |
-| Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
+| Stack | [key-custody](../../stacks/key-custody.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
 | Catalog version | **0.2.2** (released 2026-12-14) · all: 0.2.2, 0.2.1 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
@@ -21,7 +21,7 @@
 
 1. **Contract** — [`signer_manager_module.lidl`](signer_manager_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
 2. **Annotated interface source** — [`interface.rs`](interface.rs), extracted from [`rust-lib/src/glue.rs`](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/glue.rs). Doc comments here are the API reference.
-3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
+3. **Stack overview** — [stacks/key-custody.md](../../stacks/key-custody.md): how this module fits with its neighbours, trust boundaries, flows.
 4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md)
 
 ## API at a glance

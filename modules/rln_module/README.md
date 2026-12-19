@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Type | `core` · interface `cdylib` · rust |
-| Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `blockchain` |
+| Stack | [messaging](../../stacks/messaging.md) · category `blockchain` |
 | Availability | installable from the default catalog *Logos Official* |
 | Catalog version | **0.20.3** (released 2026-12-15) · all: 0.20.3, 0.20.2, 0.20.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
@@ -21,7 +21,7 @@
 
 1. **Contract** — [`rln_module.lidl`](rln_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
 2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`rust-lib/rln_module.lidl`](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/rust-lib/rln_module.lidl). Doc comments here are the API reference.
-3. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
+3. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
 4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/README.md), [`docs/intents.md`](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/docs/intents.md), [`docs/keystore-format.md`](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/docs/keystore-format.md), [`docs/wire-binding.md`](https://github.com/logos-co/logos-rln-module/blob/8eea90c292f65417793c2db83f72ba3ec49724b9/docs/wire-binding.md)
 
 ## API at a glance

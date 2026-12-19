@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Type | `core` · interface `universal` · c++ |
-| Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
+| Stack | [bitcoin-wallet](../../stacks/bitcoin-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
 | Catalog version | **0.2.2** (released 2026-12-11) · all: 0.2.2, 0.2.1 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
@@ -21,7 +21,7 @@
 
 1. **Contract** — [`bitcoind_module.lidl`](bitcoind_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
 2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/bitcoind_module_impl.h`](https://github.com/logos-co/logos-bitcoind-module/blob/b791c5b3c88d327528dc69135bb9b14428f9307a/src/bitcoind_module_impl.h). Doc comments here are the API reference.
-3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
+3. **Stack overview** — [stacks/bitcoin-wallet.md](../../stacks/bitcoin-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
 4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-bitcoind-module/blob/b791c5b3c88d327528dc69135bb9b14428f9307a/README.md)
 
 ## API at a glance

@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Type | `ui_qml` · interface `universal` · qml+c++ |
-| Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
+| Stack | [zcash-wallet](../../stacks/zcash-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
 | Catalog version | **0.2.2** (released 2026-12-18) · all: 0.2.2, 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
@@ -19,7 +19,7 @@
 ## Read these first
 
 1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/ZebradBackend.rep`](https://github.com/logos-co/logos-zebrad-ui/blob/4b0dbbf4be465ba44548623c626d9ffc2ff501b9/src/ZebradBackend.rep). Doc comments here are the API reference.
-2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
+2. **Stack overview** — [stacks/zcash-wallet.md](../../stacks/zcash-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
 3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zebrad-ui/blob/4b0dbbf4be465ba44548623c626d9ffc2ff501b9/README.md)
 
 ## API at a glance

@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Type | `ui_qml` · interface `universal` · qml+c++ |
-| Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
+| Stack | [key-custody](../../stacks/key-custody.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
 | Catalog version | **0.2.1** (released 2026-12-11) · all: 0.2.1, 0.2.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
@@ -19,7 +19,7 @@
 ## Read these first
 
 1. **Annotated interface source** — [`interface.rep`](interface.rep), extracted from [`src/keycard_ui.rep`](https://github.com/logos-co/logos-keycard-ui/blob/49272364d02e5d4730a4a64902f35ffd8d9fe396/src/keycard_ui.rep). Doc comments here are the API reference.
-2. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
+2. **Stack overview** — [stacks/key-custody.md](../../stacks/key-custody.md): how this module fits with its neighbours, trust boundaries, flows.
 3. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-keycard-ui/blob/49272364d02e5d4730a4a64902f35ffd8d9fe396/README.md), [`docs/specs.md`](https://github.com/logos-co/logos-keycard-ui/blob/49272364d02e5d4730a4a64902f35ffd8d9fe396/docs/specs.md), [`docs/adr/0029-keycard-depends-on-signer-manager.md`](https://github.com/logos-co/logos-keycard-ui/blob/49272364d02e5d4730a4a64902f35ffd8d9fe396/docs/adr/0029-keycard-depends-on-signer-manager.md)
 
 ## API at a glance

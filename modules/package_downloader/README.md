@@ -11,7 +11,7 @@
 | Source | [logos-co/logos-package-downloader-module@7a0131e](https://github.com/logos-co/logos-package-downloader-module/tree/7a0131ed98e8128b5ceafd1f86f684fa7a392773) |
 | Pinned by | logos-co/logos-basecamp@0.4.2 flake.lock (logos-package-downloader-module) |
 | Depends on | — |
-| Required by | [`package_manager_ui`](../package_manager_ui/README.md) |
+| Required by | [`app_manager_ui`](../app_manager_ui/README.md), [`package_manager_ui`](../package_manager_ui/README.md) |
 | Concurrency | `multi` |
 
 ## Read these first

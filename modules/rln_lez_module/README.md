@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Type | `core` · interface `cdylib` · rust |
-| Stack | [blockchain-lez](../../stacks/blockchain-lez.md) · category `blockchain` |
+| Stack | [messaging](../../stacks/messaging.md) · category `blockchain` |
 | Availability | installable from the default catalog *Logos Official* |
 | Catalog version | **6.3.2** (released 2026-12-15) · all: 6.3.2, 6.3.1, 6.3.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64 |
@@ -21,7 +21,7 @@
 
 1. **Contract** — [`rln_lez_module.lidl`](rln_lez_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
 2. **Annotated interface source** — [`interface.lidl`](interface.lidl), extracted from [`rust-lib/rln_lez_module.lidl`](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/rust-lib/rln_lez_module.lidl). Doc comments here are the API reference.
-3. **Stack overview** — [stacks/blockchain-lez.md](../../stacks/blockchain-lez.md): how this module fits with its neighbours, trust boundaries, flows.
+3. **Stack overview** — [stacks/messaging.md](../../stacks/messaging.md): how this module fits with its neighbours, trust boundaries, flows.
 4. **Upstream docs** — [`CLAUDE.md`](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/CLAUDE.md), [`README.md`](https://github.com/logos-co/logos-rln-lez-module/blob/6690cc604743ae0df5038a48c378556c43105d8d/README.md)
 
 ## API at a glance

@@ -4,7 +4,7 @@
 export const TOOL_PREFIX = 'mcp__logos-module-atlas__'
 
 // Stacks whose modules hold or request keys; their context also points at key-custody.md.
-const KEY_STACKS = new Set(['evm-wallet', 'monero-wallet'])
+const KEY_STACKS = new Set(['evm-wallet', 'monero-wallet', 'bitcoin-wallet', 'zcash-wallet', 'key-custody'])
 
 // ---------------------------------------------------------------------------
 // Contracts
