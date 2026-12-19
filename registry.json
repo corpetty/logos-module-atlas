@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T12:25:56+00:00",
+  "generatedAt": "2026-12-19T12:26:35+00:00",
   "scope": "Every module the latest Logos Basecamp release makes available: bundled in the app, or installable from its default catalog.",
   "basecamp": {
     "tag": "0.4.2",
@@ -37,7 +37,7 @@
     },
     "zcash-wallet": {
       "title": "Zcash wallet",
-      "summary": "librustzcash light client with sealed keys, a backend coordinator, lightwalletd servers over Tor, and in-process Zebra."
+      "summary": "librustzcash light client with sealed keys, a backend coordinator, lightwalletd servers over Tor, and an in-process node, Zebra or Zakura."
     },
     "key-custody": {
       "title": "Key custody",
@@ -10542,263 +10542,6 @@
       "notes": false
     },
     {
-      "name": "zakurad_module",
-      "displayName": "Zcash Zakura Node (local)",
-      "description": "Runs a Zcash node (Zakura) in-process in pruned or archive mode and serves the wallet its embedded CompactTxStreamer gRPC and JSON-RPC services over Logos IPC.",
-      "type": "core",
-      "interface": "universal",
-      "language": "c++",
-      "category": "wallet",
-      "stack": "evm-wallet",
-      "availability": {
-        "bundledInBasecamp": false,
-        "bundledVersion": null,
-        "inDefaultCatalog": true
-      },
-      "catalog": {
-        "repository": "Logos Official",
-        "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.1.0",
-        "versions": [
-          "0.1.0"
-        ],
-        "releasedAt": "2026-12-18T13:30:26Z",
-        "publisherRef": "zakurad_module-v0.1.0",
-        "catalogCommit": "5c1d8e532ccc7c13999ee81d53902f517ecc6c0a",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/zakurad_module-v0.1.0/zakurad_module-0.1.0.lgx",
-        "sha256": "9b3e61429adc9ec6b376da11d45e2acebe7212b2f183b9dd5583fd9387f6773c",
-        "size": 118106785,
-        "variants": [
-          "darwin-arm64",
-          "linux-amd64",
-          "linux-arm64",
-          "windows-x86_64"
-        ]
-      },
-      "source": {
-        "repo": "logos-co/logos-zakurad-module",
-        "commit": "f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9",
-        "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@5c1d8e532ccc submodules/logos-zakurad-module (tag zakurad_module-v0.1.0)",
-        "url": "https://github.com/logos-co/logos-zakurad-module/tree/f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9"
-      },
-      "dependencies": [],
-      "requiredBy": [
-        "zakurad_ui"
-      ],
-      "concurrency": "multi",
-      "capabilities": [],
-      "provides": [],
-      "uses": [],
-      "card": "modules/zakurad_module/README.md",
-      "interfaceSource": {
-        "file": "interface.h",
-        "from": "src/zakurad_module_impl.h",
-        "url": "https://github.com/logos-co/logos-zakurad-module/blob/f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9/src/zakurad_module_impl.h",
-        "lang": "h"
-      },
-      "docs": [
-        {
-          "path": "README.md",
-          "url": "https://github.com/logos-co/logos-zakurad-module/blob/f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9/README.md"
-        }
-      ],
-      "qmlView": null,
-      "contract": {
-        "file": "zakurad_module.lidl",
-        "builtFrom": "f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9",
-        "stale": false
-      },
-      "api": {
-        "methods": [
-          {
-            "name": "configure",
-            "signature": "configure(network: tstr, config: {tstr: any}) -> result",
-            "summary": "Merge `config` into the stored settings for `network` (mainnet|testnet|regtest)."
-          },
-          {
-            "name": "getConfig",
-            "signature": "getConfig(network: tstr)",
-            "summary": ""
-          },
-          {
-            "name": "defaultConfig",
-            "signature": "defaultConfig(network: tstr)",
-            "summary": ""
-          },
-          {
-            "name": "start",
-            "signature": "start(network: tstr) -> result",
-            "summary": "Start the node for `network`."
-          },
-          {
-            "name": "stop",
-            "signature": "stop() -> result",
-            "summary": "Stop the node and wait for it to shut down."
-          },
-          {
-            "name": "pruneState",
-            "signature": "pruneState(network: tstr, dryRun: bool) -> result",
-            "summary": "Run offline pruning (or dry-run preview) on `network`'s state DB while stopped."
-          },
-          {
-            "name": "status",
-            "signature": "status()",
-            "summary": ""
-          },
-          {
-            "name": "grpc",
-            "signature": "grpc(path: tstr, bodyBase64: tstr) -> tstr",
-            "summary": "Call the embedded lightwalletd CompactTxStreamer service in memory (base64 gRPC frame)."
-          },
-          {
-            "name": "rpc",
-            "signature": "rpc(method: tstr, paramsJson: tstr) -> tstr",
-            "summary": "Call Zakura's JSON-RPC in memory."
-          },
-          {
-            "name": "logTail",
-            "signature": "logTail(lines: int) -> tstr",
-            "summary": "Last `lines` lines of the node's log."
-          }
-        ],
-        "events": [
-          {
-            "name": "zakuradStateChanged",
-            "signature": "zakuradStateChanged(payloadJson: tstr)",
-            "summary": "Emitted on every lifecycle transition, with the shape of status()."
-          }
-        ]
-      },
-      "notes": false
-    },
-    {
-      "name": "zakurad_ui",
-      "displayName": "Zcash Zakura Node",
-      "description": "Run and manage a local Zcash node (Zakura): pruned or archive storage, offline pruning, sync progress, peers, P2P stack, optional TCP listeners, and the node log.",
-      "type": "ui_qml",
-      "interface": "universal",
-      "language": "qml+c++",
-      "category": "wallet",
-      "stack": "evm-wallet",
-      "availability": {
-        "bundledInBasecamp": false,
-        "bundledVersion": null,
-        "inDefaultCatalog": true
-      },
-      "catalog": {
-        "repository": "Logos Official",
-        "catalogRepo": "logos-co/logos-modules-release",
-        "latest": "0.1.0",
-        "versions": [
-          "0.1.0"
-        ],
-        "releasedAt": "2026-12-18T13:30:48Z",
-        "publisherRef": "zakurad_ui-v0.1.0",
-        "catalogCommit": "5c1d8e532ccc7c13999ee81d53902f517ecc6c0a",
-        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/zakurad_ui-v0.1.0/zakurad_ui-0.1.0.lgx",
-        "sha256": "e76c3b34ad567545dd11725edbe082efa593f64bd7e5b998d5c45d4d4a1da194",
-        "size": 14858542,
-        "variants": [
-          "darwin-arm64",
-          "linux-amd64",
-          "linux-arm64",
-          "windows-x86_64"
-        ]
-      },
-      "source": {
-        "repo": "logos-co/logos-zakurad-ui",
-        "commit": "5d0d018ce743a1cff8eb6a6d0a72ba0d4db8252e",
-        "subdir": "",
-        "pinnedBy": "logos-co/logos-modules-release@5c1d8e532ccc submodules/logos-zakurad-ui (tag zakurad_ui-v0.1.0)",
-        "url": "https://github.com/logos-co/logos-zakurad-ui/tree/5d0d018ce743a1cff8eb6a6d0a72ba0d4db8252e"
-      },
-      "dependencies": [
-        {
-          "name": "zakurad_module",
-          "version": "~0.1.0"
-        }
-      ],
-      "requiredBy": [],
-      "concurrency": null,
-      "capabilities": [],
-      "provides": [
-        {
-          "intent": "zcash.zakura.configure",
-          "params": [
-            {
-              "name": "network",
-              "type": "string",
-              "required": false,
-              "description": "mainnet or testnet; the node to show"
-            }
-          ],
-          "handoff": true
-        }
-      ],
-      "uses": [],
-      "card": "modules/zakurad_ui/README.md",
-      "interfaceSource": {
-        "file": "interface.rep",
-        "from": "src/ZakuradBackend.rep",
-        "url": "https://github.com/logos-co/logos-zakurad-ui/blob/5d0d018ce743a1cff8eb6a6d0a72ba0d4db8252e/src/ZakuradBackend.rep",
-        "lang": "rep"
-      },
-      "docs": [
-        {
-          "path": "README.md",
-          "url": "https://github.com/logos-co/logos-zakurad-ui/blob/5d0d018ce743a1cff8eb6a6d0a72ba0d4db8252e/README.md"
-        }
-      ],
-      "qmlView": null,
-      "api": {
-        "methods": [
-          {
-            "name": "logText",
-            "signature": "logText: QString",
-            "summary": "property (read-only)"
-          },
-          {
-            "name": "lastError",
-            "signature": "lastError: QString",
-            "summary": "property (read-only)"
-          },
-          {
-            "name": "selectNetwork",
-            "signature": "selectNetwork(QString network)",
-            "summary": "slot"
-          },
-          {
-            "name": "saveConfig",
-            "signature": "saveConfig(QString configJson)",
-            "summary": "slot"
-          },
-          {
-            "name": "start",
-            "signature": "start()",
-            "summary": "slot"
-          },
-          {
-            "name": "stop",
-            "signature": "stop()",
-            "summary": "slot"
-          },
-          {
-            "name": "pruneState",
-            "signature": "pruneState(bool dryRun)",
-            "summary": "slot"
-          },
-          {
-            "name": "refresh",
-            "signature": "refresh()",
-            "summary": "slot"
-          }
-        ],
-        "events": []
-      },
-      "notes": false
-    },
-    {
       "name": "keycard_module",
       "displayName": null,
       "description": "Keycard signer: the accounts the person offered from a bare Keycard in a smart-card reader, and the hashes the signer manager computes, signed once the card's PIN opens it. Holds no secret but a 3.x card's pairing.",
@@ -18776,6 +18519,263 @@
             "summary": "signal"
           }
         ]
+      },
+      "notes": false
+    },
+    {
+      "name": "zakurad_module",
+      "displayName": "Zcash Zakura Node (local)",
+      "description": "Runs a Zcash node (Zakura) in-process in pruned or archive mode and serves the wallet its embedded CompactTxStreamer gRPC and JSON-RPC services over Logos IPC.",
+      "type": "core",
+      "interface": "universal",
+      "language": "c++",
+      "category": "wallet",
+      "stack": "zcash-wallet",
+      "availability": {
+        "bundledInBasecamp": false,
+        "bundledVersion": null,
+        "inDefaultCatalog": true
+      },
+      "catalog": {
+        "repository": "Logos Official",
+        "catalogRepo": "logos-co/logos-modules-release",
+        "latest": "0.1.0",
+        "versions": [
+          "0.1.0"
+        ],
+        "releasedAt": "2026-12-18T13:30:26Z",
+        "publisherRef": "zakurad_module-v0.1.0",
+        "catalogCommit": "5c1d8e532ccc7c13999ee81d53902f517ecc6c0a",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/zakurad_module-v0.1.0/zakurad_module-0.1.0.lgx",
+        "sha256": "9b3e61429adc9ec6b376da11d45e2acebe7212b2f183b9dd5583fd9387f6773c",
+        "size": 118106785,
+        "variants": [
+          "darwin-arm64",
+          "linux-amd64",
+          "linux-arm64",
+          "windows-x86_64"
+        ]
+      },
+      "source": {
+        "repo": "logos-co/logos-zakurad-module",
+        "commit": "f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9",
+        "subdir": "",
+        "pinnedBy": "logos-co/logos-modules-release@5c1d8e532ccc submodules/logos-zakurad-module (tag zakurad_module-v0.1.0)",
+        "url": "https://github.com/logos-co/logos-zakurad-module/tree/f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9"
+      },
+      "dependencies": [],
+      "requiredBy": [
+        "zakurad_ui"
+      ],
+      "concurrency": "multi",
+      "capabilities": [],
+      "provides": [],
+      "uses": [],
+      "card": "modules/zakurad_module/README.md",
+      "interfaceSource": {
+        "file": "interface.h",
+        "from": "src/zakurad_module_impl.h",
+        "url": "https://github.com/logos-co/logos-zakurad-module/blob/f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9/src/zakurad_module_impl.h",
+        "lang": "h"
+      },
+      "docs": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/logos-co/logos-zakurad-module/blob/f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9/README.md"
+        }
+      ],
+      "qmlView": null,
+      "contract": {
+        "file": "zakurad_module.lidl",
+        "builtFrom": "f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9",
+        "stale": false
+      },
+      "api": {
+        "methods": [
+          {
+            "name": "configure",
+            "signature": "configure(network: tstr, config: {tstr: any}) -> result",
+            "summary": "Merge `config` into the stored settings for `network` (mainnet|testnet|regtest)."
+          },
+          {
+            "name": "getConfig",
+            "signature": "getConfig(network: tstr)",
+            "summary": ""
+          },
+          {
+            "name": "defaultConfig",
+            "signature": "defaultConfig(network: tstr)",
+            "summary": ""
+          },
+          {
+            "name": "start",
+            "signature": "start(network: tstr) -> result",
+            "summary": "Start the node for `network`."
+          },
+          {
+            "name": "stop",
+            "signature": "stop() -> result",
+            "summary": "Stop the node and wait for it to shut down."
+          },
+          {
+            "name": "pruneState",
+            "signature": "pruneState(network: tstr, dryRun: bool) -> result",
+            "summary": "Run offline pruning (or dry-run preview) on `network`'s state DB while stopped."
+          },
+          {
+            "name": "status",
+            "signature": "status()",
+            "summary": ""
+          },
+          {
+            "name": "grpc",
+            "signature": "grpc(path: tstr, bodyBase64: tstr) -> tstr",
+            "summary": "Call the embedded lightwalletd CompactTxStreamer service in memory (base64 gRPC frame)."
+          },
+          {
+            "name": "rpc",
+            "signature": "rpc(method: tstr, paramsJson: tstr) -> tstr",
+            "summary": "Call Zakura's JSON-RPC in memory."
+          },
+          {
+            "name": "logTail",
+            "signature": "logTail(lines: int) -> tstr",
+            "summary": "Last `lines` lines of the node's log."
+          }
+        ],
+        "events": [
+          {
+            "name": "zakuradStateChanged",
+            "signature": "zakuradStateChanged(payloadJson: tstr)",
+            "summary": "Emitted on every lifecycle transition, with the shape of status()."
+          }
+        ]
+      },
+      "notes": false
+    },
+    {
+      "name": "zakurad_ui",
+      "displayName": "Zcash Zakura Node",
+      "description": "Run and manage a local Zcash node (Zakura): pruned or archive storage, offline pruning, sync progress, peers, P2P stack, optional TCP listeners, and the node log.",
+      "type": "ui_qml",
+      "interface": "universal",
+      "language": "qml+c++",
+      "category": "wallet",
+      "stack": "zcash-wallet",
+      "availability": {
+        "bundledInBasecamp": false,
+        "bundledVersion": null,
+        "inDefaultCatalog": true
+      },
+      "catalog": {
+        "repository": "Logos Official",
+        "catalogRepo": "logos-co/logos-modules-release",
+        "latest": "0.1.0",
+        "versions": [
+          "0.1.0"
+        ],
+        "releasedAt": "2026-12-18T13:30:48Z",
+        "publisherRef": "zakurad_ui-v0.1.0",
+        "catalogCommit": "5c1d8e532ccc7c13999ee81d53902f517ecc6c0a",
+        "lgx": "https://github.com/logos-co/logos-modules-release/releases/download/zakurad_ui-v0.1.0/zakurad_ui-0.1.0.lgx",
+        "sha256": "e76c3b34ad567545dd11725edbe082efa593f64bd7e5b998d5c45d4d4a1da194",
+        "size": 14858542,
+        "variants": [
+          "darwin-arm64",
+          "linux-amd64",
+          "linux-arm64",
+          "windows-x86_64"
+        ]
+      },
+      "source": {
+        "repo": "logos-co/logos-zakurad-ui",
+        "commit": "5d0d018ce743a1cff8eb6a6d0a72ba0d4db8252e",
+        "subdir": "",
+        "pinnedBy": "logos-co/logos-modules-release@5c1d8e532ccc submodules/logos-zakurad-ui (tag zakurad_ui-v0.1.0)",
+        "url": "https://github.com/logos-co/logos-zakurad-ui/tree/5d0d018ce743a1cff8eb6a6d0a72ba0d4db8252e"
+      },
+      "dependencies": [
+        {
+          "name": "zakurad_module",
+          "version": "~0.1.0"
+        }
+      ],
+      "requiredBy": [],
+      "concurrency": null,
+      "capabilities": [],
+      "provides": [
+        {
+          "intent": "zcash.zakura.configure",
+          "params": [
+            {
+              "name": "network",
+              "type": "string",
+              "required": false,
+              "description": "mainnet or testnet; the node to show"
+            }
+          ],
+          "handoff": true
+        }
+      ],
+      "uses": [],
+      "card": "modules/zakurad_ui/README.md",
+      "interfaceSource": {
+        "file": "interface.rep",
+        "from": "src/ZakuradBackend.rep",
+        "url": "https://github.com/logos-co/logos-zakurad-ui/blob/5d0d018ce743a1cff8eb6a6d0a72ba0d4db8252e/src/ZakuradBackend.rep",
+        "lang": "rep"
+      },
+      "docs": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/logos-co/logos-zakurad-ui/blob/5d0d018ce743a1cff8eb6a6d0a72ba0d4db8252e/README.md"
+        }
+      ],
+      "qmlView": null,
+      "api": {
+        "methods": [
+          {
+            "name": "logText",
+            "signature": "logText: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "lastError",
+            "signature": "lastError: QString",
+            "summary": "property (read-only)"
+          },
+          {
+            "name": "selectNetwork",
+            "signature": "selectNetwork(QString network)",
+            "summary": "slot"
+          },
+          {
+            "name": "saveConfig",
+            "signature": "saveConfig(QString configJson)",
+            "summary": "slot"
+          },
+          {
+            "name": "start",
+            "signature": "start()",
+            "summary": "slot"
+          },
+          {
+            "name": "stop",
+            "signature": "stop()",
+            "summary": "slot"
+          },
+          {
+            "name": "pruneState",
+            "signature": "pruneState(bool dryRun)",
+            "summary": "slot"
+          },
+          {
+            "name": "refresh",
+            "signature": "refresh()",
+            "summary": "slot"
+          }
+        ],
+        "events": []
       },
       "notes": false
     },

@@ -1,10 +1,19 @@
 # Monero wallet stack
 
-**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11), catalog index 2026-12-15 (2026-12-15T00:46Z); monero_node_module 0.2.1 (`559c917`), monero_wallet_backend 0.2.1 (`96916f1`), monero_wallet_cli 0.2.1 (`2552c9a`), monero_wallet_core_module 0.2.1 (`b23632c`), monero_wallet_ui 0.2.1 (`f7ed5df`), monerod_module 0.2.1 (`ec5bc47`), monerod_ui 0.2.1 (`f7db5f7`).
+**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11), catalog index 2026-12-19 (2026-12-19T10:20Z); monero_node_module 0.2.1 (`559c917`), monero_wallet_backend 0.2.1 (`96916f1`), monero_wallet_cli 0.2.1 (`2552c9a`), monero_wallet_core_module 0.2.2 (`77e558a`), monero_wallet_ui 0.2.1 (`f7ed5df`), monerod_module 0.2.2 (`5646de2`), monerod_ui 0.2.1 (`f7db5f7`).
 
-Seven catalog packages, none bundled in Basecamp 0.4.2, all `0.2.1`, published 2026-12-14 and
-signed with Logos's current key (0.2.0, unsigned, was 2026-11-28; 0.1.1 was 2026-10-07). What
-0.2.1 changed from 0.2.0:
+Seven catalog packages, none bundled in Basecamp 0.4.2, all signed with Logos's current key:
+`monero_wallet_core_module` and `monerod_module` at `0.2.2` (2026-12-18), the other five at `0.2.1`
+(2026-12-14). 0.2.0, unsigned, was 2026-11-28; 0.1.1 was 2026-10-07.
+
+What 0.2.2 changed from 0.2.1: only the bundled Monero, v0.18.5.4 → v0.18.5.5, in the core and
+`monerod_module` (logos-monero-nix [#6](https://github.com/logos-co/logos-monero-nix/pull/6); the
+version bump is in each `metadata.json`, nothing else). Monero's
+[v0.18.5.5](https://github.com/monero-project/monero/releases/tag/v0.18.5.5) is a bug-fix release:
+daemon peer handling, a race when sending over TLS, and a wallet fix for some offline-signed
+transactions. The ranges stay `~0.2.1`, so the 0.2.1 wallet app, backend and node module load it.
+
+What 0.2.1 changed from 0.2.0:
 
 - **Both apps run their backend as a core module** (`"backend": "module"`):
   `monero_wallet_ui_backend` and `monerod_ui_backend`, which only the app's own view and
@@ -47,25 +56,25 @@ listed in §4. The source is the commits in `registry.json`:
 
 | catalog name | repo @ pinned commit |
 |---|---|
-| `monero_wallet_core_module` | [logos-monero-wallet-core-module@b23632c](https://github.com/logos-co/logos-monero-wallet-core-module/tree/b23632c79c40070df4516ca94f1c28e4f12b4d98) |
+| `monero_wallet_core_module` | [logos-monero-wallet-core-module@77e558a](https://github.com/logos-co/logos-monero-wallet-core-module/tree/77e558aa2fd4bf34c86038e8a1983c755a46714d) |
 | `monero_wallet_backend` | [logos-monero-wallet-backend@96916f1](https://github.com/logos-co/logos-monero-wallet-backend/tree/96916f1210685eb53d90bc380dffe19ff4bfa17f) |
 | `monero_node_module` | [logos-monero-node-module@559c917](https://github.com/logos-co/logos-monero-node-module/tree/559c917b58e7021dfcccab671d81e02fe41f8548) |
-| `monerod_module` | [logos-monerod-module@ec5bc47](https://github.com/logos-co/logos-monerod-module/tree/ec5bc477d792bb2b913cbc82209d3cd7674acdb2) |
+| `monerod_module` | [logos-monerod-module@5646de2](https://github.com/logos-co/logos-monerod-module/tree/5646de2609d5d179aa9de0f9f12870bc16189d04) |
 | `monerod_ui` | [logos-monerod-ui@f7db5f7](https://github.com/logos-co/logos-monerod-ui/tree/f7db5f72ea287e6a2cd916e875fa2c849c43e08f) |
 | `monero_wallet_ui` | [logos-monero-wallet-ui@f7ed5df](https://github.com/logos-co/logos-monero-wallet-ui/tree/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2) |
 | `monero_wallet_cli` | [logos-monero-wallet-cli@2552c9a](https://github.com/logos-co/logos-monero-wallet-cli/tree/2552c9a6be53c80f75917844ab701ff76f2badeb) |
-| (dependency, platform stack) | `tor_module` [logos-tor-module@9f12105](https://github.com/logos-co/logos-tor-module/tree/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd) |
-| (build input) | [logos-monero-nix@f8aa903](https://github.com/logos-co/logos-monero-nix/tree/f8aa90321fdd13170c9ab8c493e90839d14c34b4) (pinned by both monerod_module and the wallet core) |
+| (dependency, platform stack) | `tor_module` [logos-tor-module@eeee075](https://github.com/logos-co/logos-tor-module/tree/eeee0752ca82e05fad8eb914454e98ac84fd9964) |
+| (build input) | [logos-monero-nix@52b59bc](https://github.com/logos-co/logos-monero-nix/tree/52b59bc343ac3e2fbf55020254a762fc9fc343e6) (pinned by both monerod_module and the wallet core) |
 
 ## 1. Design in one paragraph
 
 `monero_wallet_core_module` (C++) wraps monero_c, the C ABI of Monero's own `wallet2_api.h`
-(Monero v0.18.5.4 with monero_c `v0.18.5.3-RC1`'s patches, built from source by
+(Monero v0.18.5.5 with monero_c `v0.18.5.3-RC1`'s patches, built from source by
 logos-monero-nix, LGPL-3.0, dynamically linked), and is the only process that holds a wallet
 password, seed or key. It holds **exactly one open wallet per instance**; every long wallet2 call
 (open/create/restore/close/rescan/build/commit/change password) is a **ticket** (`startJob` →
 `jobStatus` → `jobResult` → `ackJob`) served by one worker thread, while reads answer directly
-([README L8-L19](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/README.md#L8-L19)).
+([README L8-L19](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/README.md#L8-L19)).
 `monero_wallet_backend` (Rust) is the coordinator every surface is meant to use: wallet registry,
 sync/balance poller turned into events, history normalisation, and a **build → review →
 broadcast** send state machine, behind a role gate (custodian / approver)
@@ -139,13 +148,13 @@ request API, because wallet2's connections are not plain HTTP requests made over
 **Who holds secrets.** Password: typed into `monero_wallet_ui` (or a CLI `@file`), passed as a
 string argument view → the app's backend `monero_wallet_ui_backend` → `monero_wallet_backend` →
 core, used by wallet2, never stored or cached
-([core impl.h L20-22](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/monero_wallet_core_impl.h#L20-L22)).
+([core impl.h L20-22](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/monero_wallet_core_impl.h#L20-L22)).
 Seed/view key leave only via `revealSeed(password)` / `revealViewKey(password)`, which re-verify
 the password against the `.keys` file
-([wallet_runtime.cpp L1070-1085](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L1070-L1085)).
+([wallet_runtime.cpp L1070-1085](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L1070-L1085)).
 No method returns the spend key. Wallet files are chmod 0600
-([L720-724](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L720-L724))
-in a 0700 dir ([impl.cpp L51-55](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/monero_wallet_core_impl.cpp#L51-L55)).
+([L720-724](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L720-L724))
+in a 0700 dir ([impl.cpp L51-55](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/monero_wallet_core_impl.cpp#L51-L55)).
 0.2.x does not move signing anywhere: no Monero module depends on or calls `signer_manager_module`
 or `keystore_module` at these commits (the keystore appears only in comments, as the model the
 backend's gate mirrors), and the UI README explains
@@ -202,10 +211,10 @@ both roles empty) ([L503-514](https://github.com/logos-co/logos-monero-wallet-ba
 
 **Receipts.** Core tickets return `{jobId:"jN", receipt:<32 hex>}`; the receipt gates only
 `jobStatus/jobResult/ackJob/cancelJob` of that ticket, so a job id seen on the event plane is
-useless alone ([wallet_runtime.cpp L332-392](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L332-L392)).
+useless alone ([wallet_runtime.cpp L332-392](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L332-L392)).
 It does **not** gate wallet operations: `commit_transaction` takes only `txHandle`, which is
 sequential (`tx1`, `tx2`, …) and not bound to the creating ticket
-([L805, L817-863](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L805-L863)).
+([L805, L817-863](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L805-L863)).
 The backend hides core receipts and exposes its own `bN` job ids and `sN` send ids, both readable
 by anyone.
 
@@ -224,7 +233,7 @@ derived allow-list admits the node module's *optional* `monerod_module` is unver
 
 **Network privacy: "Use Tor for".** One setting per network, stored by the node module, chosen in
 the wallet's Node sheet ([node README L22-72](https://github.com/logos-co/logos-monero-node-module/blob/559c917b58e7021dfcccab671d81e02fe41f8548/README.md#L22-L72),
-[core README L33-72](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/README.md#L33-L72),
+[core README L33-72](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/README.md#L33-L72),
 [plan() L378-411](https://github.com/logos-co/logos-monero-node-module/blob/559c917b58e7021dfcccab671d81e02fe41f8548/rust-lib/src/node.rs#L378-L411)):
 
 | `torUse` | wallet2 dials | who learns what |
@@ -246,7 +255,7 @@ otherwise ([socks() L413-427](https://github.com/logos-co/logos-monero-node-modu
 While the built-in Tor is joining, `effective_node` answers `proxy: "tor"`, `torReady: false`, and
 the core opens wallet2 offline with a proxy address that never connects (route `waiting_for_tor`)
 until Tor is ready. Once on Tor, a stopped Tor or a closed SOCKS port leaves wallet2 disconnected;
-nothing switches it back to direct ([tick/moveToTor L480-562](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L480-L562)).
+nothing switches it back to direct ([tick/moveToTor L480-562](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L480-L562)).
 `create_transaction` and `commit_transaction` fail with an error starting `waiting_for_tor:` while
 the route is `catch_up` or `waiting_for_tor`. In `identifying`, a catch-up node that delivers no new
 block for 90 s is dropped (its socket shut) and the catch-up continues over Tor. What is *not*
@@ -256,7 +265,7 @@ one fails (§7).
 
 *Limits on what Tor gives you here* (from reading, not tested):
 - `tor_module`'s SOCKS port takes no authentication, and "streams without credentials can share
-  circuits with each other" ([tor README L84-110](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/README.md#L84-L110)).
+  circuits with each other" ([tor README L84-110](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/README.md#L84-L110)).
   Neither wallet2 nor the node module sends SOCKS credentials (`normalize_proxy` refuses a `user@`),
   nor does monerod's `--tx-proxy`. So the wallet, the node module's checks, monerod's own
   transactions and any other program using the port can share circuits; the per-module circuit
@@ -265,13 +274,13 @@ one fails (§7).
   node ([proxy_cfg](https://github.com/logos-co/logos-monero-node-module/blob/559c917b58e7021dfcccab671d81e02fe41f8548/rust-lib/src/node.rs#L101-L107)),
   and wallet2 connects with its default SSL `autodetect`, which does not verify either (Monero's
   `WalletImpl::doInit` ignores the core's `use_ssl=false`;
-  [wallet.cpp L2579-2582](https://github.com/monero-project/monero/blob/85f036ba7019cd36f08e8a38a27c37ea7b522618/src/wallet/api/wallet.cpp#L2579-L2582),
-  [wallet2.h L1075-1080](https://github.com/monero-project/monero/blob/85f036ba7019cd36f08e8a38a27c37ea7b522618/src/wallet/wallet2.h#L1075-L1080);
+  [wallet.cpp L2579-2582](https://github.com/monero-project/monero/blob/618450bc6b3c9fc87f82156c9b6153f6af00b814/src/wallet/api/wallet.cpp#L2579-L2582),
+  [wallet2.h L1076-1081](https://github.com/monero-project/monero/blob/618450bc6b3c9fc87f82156c9b6153f6af00b814/src/wallet/wallet2.h#L1076-L1081);
   monero_c's patches not checked). TLS hides the traffic from passive observers, not from a
   man in the middle.
 
 *Sending payments with your own node* ([node README L125-149](https://github.com/logos-co/logos-monero-node-module/blob/559c917b58e7021dfcccab671d81e02fe41f8548/README.md#L125-L149),
-[core README L89-122](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/README.md#L89-L122)).
+[core README L89-122](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/README.md#L89-L122)).
 With your own node (local mode or `own`), `localSends` decides the broadcast: `servers` sends it to
 the network's default onion node (on mainnet plowsof's) over Tor; `node` sends it through your node,
 which relays it from your IP, or to Tor peers only when it is the node in Logos running with
@@ -280,7 +289,7 @@ which relays it from your IP, or to Tor peers only when it is the node in Logos 
 falls back to your node, and fails `waiting_for_tor:` while Tor is not ready. Building the
 transaction (decoys) still uses your node. `txProxy` holds a payment in the node's pool, never in
 the clear, until a Tor peer connects; the wallet just sees it pending
-([monerod README L40-132](https://github.com/logos-co/logos-monerod-module/blob/ec5bc477d792bb2b913cbc82209d3cd7674acdb2/README.md#L40-L132)).
+([monerod README L40-132](https://github.com/logos-co/logos-monerod-module/blob/5646de2609d5d179aa9de0f9f12870bc16189d04/README.md#L40-L132)).
 `txProxy` is mainnet-only: monerod knows no Tor seed peers for stagenet or testnet.
 
 **What a malicious (or buggy) loaded module can do today** (default policy, or enforce + it
@@ -289,7 +298,7 @@ declares the module it calls):
   `startJob("commit_transaction", {txHandle})`: spend with no password and no approver; or commit
   the `txHandle` of a preview the user is still reviewing; `close_wallet`; `rescan`. And, for any
   wallet not open, `deleteWallet(name)`: its files are gone for good, with no password asked
-  ([wallet_runtime.cpp L1105-1141](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L1105-L1141)).
+  ([wallet_runtime.cpp L1105-1141](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L1105-L1141)).
 - Via the backend: `configure` itself into approver/custodian (and evict the app's backend), then
   `set_tor_use("none")`, `set_local_sends` or `forget_wallet`, and, as approver, cancel anyone's
   send; occupy the single send slot;
@@ -345,9 +354,9 @@ or as it did before 0.2.0 (`existing: true`, §7).
 
 **Open / close.** `open_wallet(name, password)` (custodian) → job. The registry refuses a wallet
 known to belong to another network; the core then checks wallet2's nettype after decrypting
-([wallet_runtime.cpp L655-662](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L655-L662)).
+([wallet_runtime.cpp L655-662](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L655-L662)).
 The core asks `effective_node` first and picks its route from the answer
-([L610-618](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L610-L618)),
+([L610-618](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L610-L618)),
 then reports `set_wallet_open(network, true)` to the node module, which locks "Use Tor for" and
 `localSends` on every network and that network's node record until the close.
 Refused with "a wallet is already open; close it first" if any wallet is open.
@@ -363,16 +372,16 @@ goes. Refused while that wallet is open, opening or closing, or a lifecycle job 
 answers `{ok, jobId}`, already settled: `job_status` says `done` (kind `forget`, `result: {name,
 removed}`) or `failed`. Only the seed or the keys reach the money again
 ([glue.rs L638-675](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/rust-lib/src/glue.rs#L638-L675),
-[core impl.h L114-119](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/monero_wallet_core_impl.h#L114-L119)).
+[core impl.h L114-119](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/monero_wallet_core_impl.h#L114-L119)).
 
 **Sync & status.** wallet2 auto-refreshes every 2 s after open. `wallet_status()` → core status
 `{state: no_wallet|opening|syncing|ready|closing|failed, wallet, network, address, connected,
 synchronized, walletHeight, daemonHeight?, watchOnly, lastError, libraryVersion, torUse, route:
 direct|catch_up|waiting_for_tor|tor, onTor, waitingForTor, sendsVia?, sendHost?}` + `syncPercent`,
-`activeNetwork`, `meta` ([statusLocked/status L933-970](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L933-L970)).
+`activeNetwork`, `meta` ([statusLocked/status L933-970](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L933-L970)).
 `connected` and `daemonHeight` now come from a probe thread every 3 s: `connected` is "this process
 holds a socket to the node", which on a Tor route is the SOCKS port, not the onion node
-([probeMain L448-475](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L448-L475));
+([probeMain L448-475](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L448-L475));
 `daemonHeight` is absent until read. While a build holds the wallet (~15 s) it answers `busy:true`
 with no `synchronized`/`walletHeight`. Rescan exists only as the core ticket `rescan`; the backend
 does not expose it.
@@ -402,7 +411,7 @@ does not expose it.
    `failed` | `unknown` ("may or may not have reached the network — check Activity"). The core asks
    `effective_node` again at the commit: with `send` in the answer it broadcasts through that public
    node, and its result adds `via: node|public` and `sendHost`
-   ([doCommit/commitThrough L817-904](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L817-L904)).
+   ([doCommit/commitThrough L817-904](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L817-L904)).
    An error starting `public node <host:port>:` or `waiting_for_tor:` means nothing was sent.
 4. `cancel_send(sN)` while `preparing`/`previewed`, by the send's requester or an approver (since
    0.2.1; anyone else gets `not authorized`); a `previewed` send older than **120 s** becomes
@@ -415,7 +424,7 @@ States: `preparing | previewed | committing | sent | failed | cancelled | unknow
 pending, failed, unlockTime, account, paymentId, description, subaddrIndex, coinbase, destinations`.
 `subaddrIndex` is a **comma-joined string** (e.g. `"3"` or `"1,4"`); `destinations` is filled only
 for outgoing transfers ([model.rs L167-201](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/rust-lib/src/model.rs#L167-L201),
-[core L1026-1064](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L1026-L1064)).
+[core L1026-1064](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L1026-L1064)).
 
 **Secrets.** `reveal_seed(password)` → `{ok, seed}` (fails "this wallet has no seed" for key
 restores); `reveal_view_key(password)` → `{ok, viewKey, address}`; `change_password(old, new)` → job.
@@ -495,7 +504,7 @@ expect, `watchOnly`). Then `receive_info(0)` for the primary/subaddresses, or
 `create_subaddress(0, label)` → `{index, address}` to mint one per payment request (ungated).
 `receive_info` now gives up after 750 ms behind a build and answers an empty `address` and list;
 `create_subaddress` still waits for the wallet lock, up to ~15 s behind a build
-([core L984-1012](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L984-L1012)).
+([core L984-1012](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L984-L1012)).
 
 **(b) Build and send.** `prepare_send` → wait for `previewed` (poll `send_status` every ~0.7 s or
 subscribe `send_status_changed`) → somebody with the approver role calls `confirm_send`. Expect
@@ -553,7 +562,7 @@ Core events are camelCase (`walletStateChanged`, `jobFinished`). Keep a polling 
 plugins report subscriptions refused when armed before the registry handshake settles.
 
 **Timeouts.** lp default deadline 20 s. Core reads wait ≤750 ms then answer busy/empty
-([L92-95](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L92-L95));
+([L92-95](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L92-L95));
 build ≈15 s; open against a remote node ≈2.6 s, plus up to 14 s on mainnet's seeded node while
 the node module checks it; first scan minutes (hours over Tor); node RPC timeout 8 s direct, at
 least 15 s over Tor; `tor_module.status()` budget 1 s, asked every 2 s until ready and every 30 s
@@ -620,7 +629,7 @@ While any wallet is open, "Use Tor for" and `localSends` are locked on every net
   (true on mainnet, refused elsewhere: `--tx-proxy=tor,<Tor's SOCKS port>,10`, passed even while
   Tor is down, at `127.0.0.1:9250` when `tor_module` gives no port; the node restarts itself when
   Tor's port moves). RPC always binds `127.0.0.1`; `--no-zmq --check-updates=disabled`; one node
-  at a time ([monerod_settings.cpp L54-132](https://github.com/logos-co/logos-monerod-module/blob/ec5bc477d792bb2b913cbc82209d3cd7674acdb2/src/monerod_settings.cpp#L54-L132)).
+  at a time ([monerod_settings.cpp L54-132](https://github.com/logos-co/logos-monerod-module/blob/5646de2609d5d179aa9de0f9f12870bc16189d04/src/monerod_settings.cpp#L54-L132)).
   `status()` adds `tipAgeSecs` (monerod's `synchronized` stays true with zero peers) and
   `txProxy`, `txProxySocks`, `txProxyPeers`, `txProxyWaiting`, `txProxyReason`, `txProxyRestart`.
 - **Files** (each under that module's instance persistence path, inside Basecamp's
@@ -629,15 +638,15 @@ While any wallet is open, "Use Tor for" and `localSends` are locked on every net
   (registry, never secrets), `settings.json`, optional `roles.json`; node `monero_nodes.json`
   (includes RPC password), `monero_tor.json`, optional `callers.json`; monerod `monerod.json`,
   `chain/`, `monerod-<network>.log`, `unload.log`.
-- **Build:** logos-monero-nix builds Monero v0.18.5.4 (`85f036ba`) with monero_c `v0.18.5.3-RC1`'s 21
-  patches replayed (monero_c has no 5.4 tag; the patches touch none of the changed files) once into
+- **Build:** logos-monero-nix builds Monero v0.18.5.5 (`618450bc`) with monero_c `v0.18.5.3-RC1`'s 21
+  patches replayed with `git am -3` (monero_c has no 5.4 or 5.5 tag) once into
   `libmonero_wallet2_api_c` (wallet) and `libmonerod_c` (daemon, C ABI in
-  [shim/monerod_c.h](https://github.com/logos-co/logos-monero-nix/blob/f8aa90321fdd13170c9ab8c493e90839d14c34b4/shim/monerod_c.h#L31-L46))
-  ([monero-src.nix L1-21](https://github.com/logos-co/logos-monero-nix/blob/f8aa90321fdd13170c9ab8c493e90839d14c34b4/nix/monero-src.nix#L1-L21));
+  [shim/monerod_c.h](https://github.com/logos-co/logos-monero-nix/blob/52b59bc343ac3e2fbf55020254a762fc9fc343e6/shim/monerod_c.h#L31-L46))
+  ([monero-src.nix L1-21](https://github.com/logos-co/logos-monero-nix/blob/52b59bc343ac3e2fbf55020254a762fc9fc343e6/nix/monero-src.nix#L1-L21));
   consensus code is asserted vanilla
-  ([README L1-33](https://github.com/logos-co/logos-monero-nix/blob/f8aa90321fdd13170c9ab8c493e90839d14c34b4/README.md#L1-L33)).
+  ([README L1-33](https://github.com/logos-co/logos-monero-nix/blob/52b59bc343ac3e2fbf55020254a762fc9fc343e6/README.md#L1-L33)).
   The core's `libraryVersion` still reads `0.18.5.3-RC1`: it names the monero_c patch set, not the
-  Monero version. v0.18.5.4 adds the root KSK-2024 DNSSEC trust anchor, needed for the daemon's DNS
+  Monero version. v0.18.5.4 added the root KSK-2024 DNSSEC trust anchor, needed for the daemon's DNS
   checkpoint lookups.
 - **Platforms:** every package ships darwin-arm64, linux-amd64, linux-arm64 and windows-x86_64
   (unchanged from 0.1.1); no Intel macOS package, although logos-monero-nix builds that target.
@@ -682,7 +691,7 @@ While any wallet is open, "Use Tor for" and `localSends` are locked on every net
   ready; nothing is broadcast, and the send must be prepared again (from reading).
 - With `servers`, the payment reaches your node only through the network. wallet2 marks it failed
   and frees its inputs if your node has not seen it 500 s after the send
-  ([core README L120-122](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/README.md#L120-L122)).
+  ([core README L120-122](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/README.md#L120-L122)).
 - With `node` and `txProxy`, a payment the node cannot get to a Tor peer stays in its pool,
   reported as sent and shown pending, for up to 3 days; turning `txProxy` off sends it over the
   clearnet from your IP at the node's next start.
@@ -692,10 +701,10 @@ While any wallet is open, "Use Tor for" and `localSends` are locked on every net
 - From reading (untested): on Tor, the core re-binds only when the node module hands back a
   different onion URL, not a different SOCKS port, so moving `tor_module`'s SOCKS port leaves an
   open wallet disconnected until it is reopened
-  ([tick L480-510](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L480-L510)).
+  ([tick L480-510](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L480-L510)).
   `monerod_module` does follow a moved port.
 - From reading (untested): the core calls `MONERO_Wallet_init` with an empty daemon username and
-  password ([L668](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L668)),
+  password ([L668](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L668)),
   although `effective_node` now returns the stored login and the Node sheet offers one for your own
   node at an address. A node that requires a login answers the node module's checks but probably
   not wallet2.

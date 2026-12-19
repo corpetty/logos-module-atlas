@@ -1,6 +1,6 @@
 # Stack: Platform modules (bundled in Basecamp 0.4.2) + catalog utilities
 
-**Pinned at:** Basecamp 0.4.2 (`12e3506`); accounts_ui 0.4.2 (`eac75c2`), app_manager_ui 1.0.0 (`7433d51`), capability_module 1.0.0 (`0edae0e`), intents_module 0.1.0 (`76b1901`), modules_state 0.1.0 (`726c4b7`), openmetrics 0.1.3 (`f32ba0b`), openmetrics_ui 0.1.1 (`70cf40c`), package_downloader 1.0.0 (`7a0131e`), package_manager 1.0.0 (`a1a5cab`), package_manager_ui 1.0.0 (`11ab473`), tor_module 0.2.1 (`9f12105`), tor_ui 0.2.1 (`1620103`).
+**Pinned at:** Basecamp 0.4.2 (`12e3506`); accounts_ui 0.4.2 (`eac75c2`), app_manager_ui 1.0.0 (`7433d51`), capability_module 1.0.0 (`0edae0e`), intents_module 0.1.0 (`76b1901`), modules_state 0.1.0 (`726c4b7`), openmetrics 0.1.3 (`f32ba0b`), openmetrics_ui 0.1.1 (`70cf40c`), package_downloader 1.0.0 (`7a0131e`), package_manager 1.0.0 (`a1a5cab`), package_manager_ui 1.0.0 (`11ab473`), tor_module 0.2.2 (`eeee075`), tor_ui 0.2.1 (`1620103`).
 
 What every Logos module runs next to. Basecamp 0.4.2 (tag `0.4.2` = `12e3506`, published 2026-12-11)
 bakes eight packages into the app image. This doc covers seven of them, plus five catalog packages.
@@ -43,8 +43,8 @@ package_downloader, `basecamp-installer-common` (`b0b7c42`) and `storage_module`
   installed is not removed. `storage_module` is no longer open to any publisher where Logos's
   catalogue lists it, as it does in every build Logos publishes
   ([InstallTrust.h#L89-L92](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/app/utils/InstallTrust.h#L89-L92)).
-- **What installs today.** In the 2026-12-17 index, 72 of the 75 packages have a latest release signed
-  with the current key, and so does every dependency they resolve to, so by this reading **72** install
+- **What installs today.** In the 2026-12-19 index, 74 of the 77 packages have a latest release signed
+  with the current key, and so does every dependency they resolve to, so by this reading **74** install
   on 0.4.2. The other three are unsigned (`liblogos_rln_module` 0.12.0, `liblogos_lez_rln_module` 5.1.0
   and `logos_execution_zone` 1.0.0), and nothing else depends on them. On 2026-12-11 only 15 did: the
   signed re-releases of the rest, `signer_manager_module` 0.2.2 among them, came on 2026-12-14
@@ -74,7 +74,7 @@ Of the bundled modules only the two installer apps moved. The rest is in the app
   ([Trust.cpp#L16-L26](https://github.com/logos-co/basecamp-installer-common/blob/2d471bfa94e1f4a82e48cb4f568c627563c8942e/src/Trust.cpp#L16-L26), [#615](https://github.com/logos-co/logos-basecamp/pull/615)). A package signed with the
   revoked key counts as a failed signature: the install dialog marks it invalid and offers only Cancel,
   unless the package is already installed ([Trust.cpp#L436-L472](https://github.com/logos-co/basecamp-installer-common/blob/2d471bfa94e1f4a82e48cb4f568c627563c8942e/src/Trust.cpp#L436-L472)).
-  Nine versions in the catalog (index 2026-12-17T12:29Z) carry the revoked key. On 0.4.1 that blocked a
+  Nine versions in the catalog (index 2026-12-19T10:20Z) carry the revoked key. On 0.4.1 that blocked a
   fresh install of the DEX, token and oracle packages, whose latest
   releases were signed. On 2026-12-04, the day 0.4.1 shipped, the DEX and token were re-released unchanged and unsigned
   (`amm_module`/`amm_ui` 0.3.1, `token_module`/`token_ui` 0.1.1,
@@ -153,7 +153,7 @@ them:
 | `openmetrics` | core | OpenMetrics `/metrics` HTTP endpoint scraping listed modules | no | interface dep `metrics_source` | catalog 0.1.3 (`openmetrics-module@f32ba0b`) |
 | `openmetrics_ui` | ui_qml, `"backend": "module"` | "Metrics": finds every module with metrics, runs local Prometheus + Grafana; backend `openmetrics_ui_backend` | no (Grafana `admin`/`admin`) | `openmetrics` | catalog 0.1.1 (`openmetrics-ui@70cf40c`), released 2026-12-10 |
 | `accounts_ui` | ui_qml, `"backend": "module"` | create/import/observe Logos accounts, publish AccountLogs to the LEZ account registry; backend `accounts_ui_backend` | **yes**: scrypt-sealed vault, one file per account | `lez_core`, `libp2p_module` | catalog 0.4.2 (`logos-accounts-ui@eac75c2`); darwin-arm64, linux-amd64, linux-arm64 only |
-| `tor_module` | core (rust cdylib, `concurrency: single`) | Arti in-process: HTTP over IPC per caller, loopback SOCKS port (on by default, 127.0.0.1:9250); management gated to the Tor app's backend, `tor_ui_backend` | no keys (Arti guard state + directory cache only) | — | catalog 0.2.1 (`logos-tor-module@9f12105`) |
+| `tor_module` | core (rust cdylib, `concurrency: single`) | Arti in-process: HTTP over IPC per caller, loopback SOCKS port (on by default, 127.0.0.1:9250); management gated to the Tor app's backend, `tor_ui_backend` | no keys (Arti guard state + directory cache only) | — | catalog 0.2.2 (`logos-tor-module@eeee075`) |
 | `tor_ui` | ui_qml, `"backend": "module"` | Tor app: status, apps using Tor, usage, SOCKS toggle, Reconnect, Forget Tor's data, log; provides `tor.manage` through intents_module; backend `tor_ui_backend` | no | `tor_module ~0.2.1` | catalog 0.2.1 (`logos-tor-ui@1620103`) |
 
 Bundled list: [flake.nix#L268-L277](https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/flake.nix#L268-L277)
@@ -233,11 +233,11 @@ size, sha256, rootHash, manifest, icon?, signature?}`. `manifest` is the package
 (`name, version, type, category, main{variant: file}, dependencies, hashes{root, variants,
 variants/<v>}, manifestVersion, view?, provides?…`).
 
-The 2026-12-17T12:29Z snapshot has 75 packages and 304 versions:
-- 151 versions add `logos:<network>:<cid>` URLs: 147 on `logos.dev` and 134 on `logos.test`.
-- 94 versions carry a `signature`. 85 are by the new Logos key: every version published from
+The 2026-12-19T10:20Z snapshot has 77 packages and 317 versions:
+- 164 versions add `logos:<network>:<cid>` URLs: 160 on `logos.dev` and 147 on `logos.test`.
+- 107 versions carry a `signature`. 98 are by the new Logos key: every version published from
   2026-12-08 on (blockchain_ui 0.4.2, membership_allocation_module 0.1.0, the five of 2026-12-10, the 30
-  of 2026-12-11, the 38 of 2026-12-14, the five of 2026-12-15 and the four of 2026-12-17), and `lez_core` 0.4.3, re-published signed on 2026-12-14. Nine
+  of 2026-12-11, the 38 of 2026-12-14, the five of 2026-12-15, the four of 2026-12-17 and the 13 of 2026-12-18), and `lez_core` 0.4.3, re-published signed on 2026-12-14. Nine
   are by the revoked one: delivery_module 0.3.3, blockchain_module 0.3.4, blockchain_ui 0.3.5, eth_rpc_ui
   0.1.1, token_module and token_ui 0.1.0, oracle_module 0.1.0, and amm_module and amm_ui 0.3.0.
 - 72 packages' latest releases are signed, all with the new key. The other three are unsigned:
@@ -681,11 +681,11 @@ and [security.md#L164-L194](https://github.com/logos-co/logos-intents-module/blo
     `packages.install` / `apps.install` / `apps.search` provided.
   - Basecamp's own requests.
 
-  Since their releases for 0.4.2, 17 catalog apps bind `intents_module` from their backend module
-  (`interface_dependencies: ["intents"]` in the 2026-12-17 index): the EVM, Keycard, Bitcoin, Monero,
-  Zcash and Tor apps, the token-list, verified-proxy and Uniswap apps, and since 2026-12-17 the
-  Blockchain app (0.4.4) and the LEZ App (`lez_wallet_ui` 1.5.0), which ask each other for
-  `lez.choose_deposit_account`, `blockchain.bridge` and `blockchain.receive_address` there. Of the 25
+  Since their releases for 0.4.2, 18 catalog apps bind `intents_module` from their backend module
+  (`interface_dependencies: ["intents"]` in the 2026-12-19 index): the EVM, Keycard, Bitcoin, Monero,
+  Zcash and Tor apps (the Zcash ones joined by the Zakura node app on 2026-12-18), the token-list,
+  verified-proxy and Uniswap apps, and since 2026-12-17 the Blockchain app (0.4.4) and the LEZ App
+  (`lez_wallet_ui` 1.5.0), which ask each other for `lez.choose_deposit_account`, `blockchain.bridge` and `blockchain.receive_address` there. Of the 26
   catalog apps only `lez_explorer_ui` (archived in 1.4.3), `token_ui` and `amm_ui` have no backend
   module. No catalog app answers on the QML path any more; the archived explorer still
   [asks Basecamp's own `basecamp.apps.launch`](https://github.com/logos-blockchain/lez-explorer-ui/blob/6077cc86916d9c36c9da98c7d5553f194c1bdc1c/src/qml/Main.qml#L119) there, to open the LEZ App.
@@ -702,9 +702,13 @@ and [security.md#L164-L194](https://github.com/logos-co/logos-intents-module/blo
 
 ## Tor — `tor_module` + `tor_ui`
 
-`tor_module` 0.2.1 (`9f12105`, catalog, released 2026-12-14; 0.2.0 came on 2026-11-28) runs [Arti](https://gitlab.torproject.org/tpo/core/arti)
-0.47, the Tor Project's Rust Tor, inside its own module process. No module has to ship a Tor, or
-ask the user to run one.
+`tor_module` 0.2.2 (`eeee075`, catalog, released 2026-12-18; 0.2.1 came on 2026-12-14 and 0.2.0 on
+2026-11-28) runs [Arti](https://gitlab.torproject.org/tpo/core/arti) 0.49, the Tor Project's Rust Tor,
+inside its own module process. No module has to ship a Tor, or ask the user to run one.
+- 0.2.2 changes only Arti, 0.47 to 0.49, which brings the rustls-webpki fix for RUSTSEC-2026-0049.
+  Arti 0.49's `saturating-time` 0.6.0 carries the Windows clock fix that 0.2.1 vendored as a patch,
+  so the patch is gone ([#10](https://github.com/logos-co/logos-tor-module/pull/10)). Same builder
+  (`3a64943`), same API.
 - It is a Rust `cdylib`, `concurrency: "single"`, with no dependencies, built for darwin-arm64,
   linux-amd64, linux-arm64 and windows-x86_64.
 - `tor_ui` 0.2.1 (`1620103`, depends on `tor_module ~0.2.1`) is the Tor app that manages it. Its backend
@@ -712,14 +716,14 @@ ask the user to run one.
   0.2.0 admits only `tor_ui`, which 0.2.1's backend no longer calls as.
 - Neither is bundled; both come from the catalog.
 
-**Two ways in** ([README#L10-L51](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/README.md#L10-L51), [L84-L110](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/README.md#L84-L110)):
+**Two ways in** ([README#L10-L51](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/README.md#L10-L51), [L84-L110](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/README.md#L84-L110)):
 - **HTTP over IPC**, for modules.
   - `request(spec, body: bstr)` answers `{ok, request}` at once. The caller then polls
     `response(request)`: `pending`; then once either `done` (with `status, headers, trailers,
     body` (base64), `http2`) or `failed` (with `error`). It may `cancel(request)`.
   - `spec` is `{method, url, headers: [[name, value]], http2, isolation, timeoutMs}`.
   - https goes anywhere; plain http only to `.onion`. Loopback, private and link-local targets are
-    refused ([http.rs#L86-L112](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/http.rs#L86-L112)).
+    refused ([http.rs#L86-L112](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/http.rs#L86-L112)).
   - TLS is checked against the bundled Mozilla roots. `http2: true` forces HTTP/2 (gRPC; h2c to
     onions).
   - Limits: 64 requests in flight per module and 1024 in all; 8 MB request body; 64 MB response;
@@ -731,34 +735,34 @@ ask the user to run one.
   - SOCKS4/4a/5, `CONNECT` only, with names resolved at the exit (use `socks5h`).
   - **On by default** at `127.0.0.1:9250`, clear of 9050/9150. If that port is taken at startup it
     falls back to a free loopback port, so read the port from `status().socks` and never assume
-    9250 ([service.rs#L35-L41](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/service.rs#L35-L41), [L227-L247](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/service.rs#L227-L247)).
+    9250 ([service.rs#L35-L41](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/service.rs#L35-L41), [L227-L247](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/service.rs#L227-L247)).
   - No authentication: any local process can use it.
   - A `settings.json` without `"version": 1` turns it back on once
-    ([L135-L141](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/service.rs#L135-L141)).
+    ([L135-L141](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/service.rs#L135-L141)).
 
-**Isolation** ([tor.rs#L21-L46](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/tor.rs#L21-L46)).
+**Isolation** ([tor.rs#L21-L46](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/tor.rs#L21-L46)).
 Each stream carries an Arti isolation, and only an equal value may share its circuit.
 - **IPC requests** use `App {module, key}`.
   - `module` is the caller name from `logos_rust_sdk::current_caller()`, the RPC caller document,
     not an argument. So two modules never share a circuit, whatever keys they choose.
   - An empty `isolation` gets a random key, so each request gets its own circuit
-    ([http.rs#L220-L232](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/http.rs#L220-L232), [glue.rs#L81-L88](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/glue.rs#L81-L88)).
+    ([http.rs#L220-L232](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/http.rs#L220-L232), [glue.rs#L81-L88](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/glue.rs#L81-L88)).
   - Requests are keyed by owner: another module asking for your request id gets `no such request`
-    ([requests.rs#L63-L75](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/requests.rs#L63-L75)).
+    ([requests.rs#L63-L75](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/requests.rs#L63-L75)).
 - **The SOCKS port** uses `Socks(auth)`: the SOCKS username and password alone
-  (`IsolateSOCKSAuth`, [socks.rs#L63-L75](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/socks.rs#L63-L75)).
+  (`IsolateSOCKSAuth`, [socks.rs#L63-L75](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/socks.rs#L63-L75)).
   The module cannot tell which module or program is on the other end. **Streams without
   credentials may share circuits with each other**, across modules and outside programs alike.
 - **Retries.** A stream an exit fails (resolution, exit policy, timeout, collapse) is retried on a
   fresh circuit, up to 3 tries, and that key stays off the failed circuit for 15 min
-  ([tor.rs#L48-L108](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/tor.rs#L48-L108)).
+  ([tor.rs#L48-L108](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/tor.rs#L48-L108)).
 
 **Lifecycle.**
 - Once loaded, it reads `idle` and makes no connection.
 - The join starts on any module's `request`, any module's `status()` call other than the Tor app backend's, a
   SOCKS client, or a `reconnect`. A failed join retries every 60 s. Once started, Tor runs until
   the module is unloaded
-  ([glue.rs#L147-L162](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/glue.rs#L147-L162), [service.rs#L501-L517](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/service.rs#L501-L517)).
+  ([glue.rs#L147-L162](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/glue.rs#L147-L162), [service.rs#L501-L517](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/service.rs#L501-L517)).
 - `status()` answers `{ok, state, progress, detail, socks, since, joinMs, blockage}`.
   - `state` is `idle | connecting | ready | blocked | failed`.
   - `blockage` is one of `offline, filtering, clock, cantReachTor, directory`, or null. It is in the
@@ -768,11 +772,11 @@ Each stream carries an Arti isolation, and only an equal value may share its cir
 - Upstream's measurements: first join about 14 s and 7 MB; later joins under 1 s from cache;
   40–50 MB RAM.
 
-**Management calls are gated by name** ([gate.rs#L1-L44](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/gate.rs#L1-L44)).
+**Management calls are gated by name** ([gate.rs#L1-L44](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/gate.rs#L1-L44)).
 - `usage()`, `settings()`, `set_socks(enabled, address)`, `log_tail(lines)`, `reconnect()` and
   `forget_data()` answer `{"ok":false,"error":"not authorized"}` to every caller not named
   `tor_ui_backend`, the Tor app's backend. Since 0.2.1 the app's view, `tor_ui`, is refused like any
-  other caller ([gate.rs#L6-L8](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/gate.rs#L6-L8)).
+  other caller ([gate.rs#L6-L8](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/gate.rs#L6-L8)).
 - `<instance>/callers.json` (`{"modules": [...], "allowHost": true}`) can admit more. An unreadable
   or mistyped file admits no one extra.
 - `request`/`response`/`cancel` take any named module; the host (e.g. `logosctl call`) only with
@@ -780,7 +784,7 @@ Each stream carries an Arti isolation, and only an equal value may share its cir
 - This is the module's own check. It does not depend on an access policy.
 - `set_socks` accepts any `IP:PORT`, non-loopback included (the app warns first).
 - `forget_data` deletes `arti/state` (entry guards) and `arti/cache` (directory) between stop and
-  start ([service.rs#L404-L454](https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/service.rs#L404-L454)).
+  start ([service.rs#L404-L454](https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/service.rs#L404-L454)).
 - The log is Arti's INFO-and-up: 500 entries in memory, never on disk, with Arti's address
   scrubbing left on.
 
@@ -816,8 +820,8 @@ It provides intent `tor.manage` (handoff, no params). `bitcoin_wallet_ui`, `mone
 
 **Who uses it** (all hard deps, `~0.2.0`):
 - `zcash_node_module`, `zcash_wallet_core_module`: IPC only. Each gRPC call is one HTTP/2 `request`,
-  with one isolation key per client ([zcash-node README#L110-L118](https://github.com/logos-co/logos-zcash-node-module/blob/150c42450eece877a37946f5b58c91fa026ed86c/README.md#L110-L118),
-  [wallet-core README#L21-L24](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/README.md#L21-L24)).
+  with one isolation key per client ([zcash-node README#L110-L118](https://github.com/logos-co/logos-zcash-node-module/blob/bff0c4b8377bd84f527db78b04fa265d0bcd0e15/README.md#L110-L118),
+  [wallet-core README#L23-L26](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/e35a68b61cfcb3f8e554ddde4b84a7e3ab72f6bf/README.md#L23-L26)).
 - `bitcoin_node_module`: `status()` over IPC for the port (every 2 s until ready, then every 30 s).
   All traffic goes through the SOCKS port with random credentials per isolation, so its streams do
   not share circuits with other SOCKS users ([README#L111-L118](https://github.com/logos-co/logos-bitcoin-node-module/blob/536d20583d465df6e5b67985a5ab98d395a7539c/README.md#L111-L118),
@@ -1144,7 +1148,7 @@ the core module `accounts_ui_backend` (`"backend": "module"`). Only its own view
 
 - **On 0.4.2 only Logos-signed releases install under Logos's names.** Basecamp 0.4.2 installs a package
   under a Logos name only if Logos's current key signed it and every dependency it needs. In the
-  2026-12-17 index that leaves 72 of 75 packages (on 2026-12-11 it was 15). On 0.4.1 the policy is still
+  2026-12-19 index that leaves 74 of 77 packages (on 2026-12-11 it was 15). On 0.4.1 the policy is still
   `warn`, so an unsigned package installs after a warning, while one with a revoked signature does not.
   A third-party package can no longer take a Logos name, which closes the name-squatting gap in
   "Rules key on module names" below for packages Basecamp installs. Integrity rests on HTTPS, GitHub

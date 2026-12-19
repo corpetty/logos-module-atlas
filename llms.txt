@@ -17,7 +17,7 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
 - [EVM wallet](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/stacks/evm-wallet.md): Ethereum/EVM accounts, signing, fees, RPC, tokens, swaps — one keystore, one tx sender, human approval in a signer UI.
 - [Monero wallet](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/stacks/monero-wallet.md): wallet2 (monero_c) in-process, a backend coordinator, remote or in-process monerod.
 - [Bitcoin wallet](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/stacks/bitcoin-wallet.md): BDK watch-only engine signing through the signer manager, a backend coordinator, Kyoto/Electrum/own-node sources over Tor, and in-process Bitcoin Core.
-- [Zcash wallet](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/stacks/zcash-wallet.md): librustzcash light client with sealed keys, a backend coordinator, lightwalletd servers over Tor, and in-process Zebra.
+- [Zcash wallet](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/stacks/zcash-wallet.md): librustzcash light client with sealed keys, a backend coordinator, lightwalletd servers over Tor, and an in-process node, Zebra or Zakura.
 - [Key custody](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/stacks/key-custody.md): Chain-agnostic signing: the signer manager that routes every signature request to an account's signer, and the Keycard signers; how keys are held across wallets.
 - [Blockchain & LEZ](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/stacks/blockchain-lez.md): Logos blockchain node, the Logos Execution Zone (LEZ) client/wallet, indexer, explorer and AMM.
 - [Messaging](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/stacks/messaging.md): Delivery (Waku-style) node, e2e chat, libp2p, and RLN membership/proofs.
@@ -96,9 +96,6 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
 - [verified_proxy_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/verified_proxy_module/README.md): core 0.2.2 — Light-client-verified Ethereum JSON-RPC, wrapping nimbus libverifproxy
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/verified_proxy_module/verified_proxy_module.lidl
 - [verified_proxy_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/verified_proxy_ui/README.md): ui_qml 0.2.1 — Configure and operate the light-client-verified Ethereum proxy
-- [zakurad_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zakurad_module/README.md): core 0.1.0 — Runs a Zcash node (Zakura) in-process in pruned or archive mode and serves the wallet its embedded CompactTxStreamer gRPC and JSON-RPC services over Logos IPC.
-  - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zakurad_module/zakurad_module.lidl
-- [zakurad_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zakurad_ui/README.md): ui_qml 0.1.0 — Run and manage a local Zcash node (Zakura): pruned or archive storage, offline pruning, sync progress, peers, P2P stack, optional TCP listeners, and the node log.
 
 ## Modules: Key custody
 
@@ -178,6 +175,9 @@ Start with AGENTS.md for how to use this repo. registry.json is the machine-read
 
 ## Modules: Zcash wallet
 
+- [zakurad_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zakurad_module/README.md): core 0.1.0 — Runs a Zcash node (Zakura) in-process in pruned or archive mode and serves the wallet its embedded CompactTxStreamer gRPC and JSON-RPC services over Logos IPC.
+  - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zakurad_module/zakurad_module.lidl
+- [zakurad_ui](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zakurad_ui/README.md): ui_qml 0.1.0 — Run and manage a local Zcash node (Zakura): pruned or archive storage, offline pruning, sync progress, peers, P2P stack, optional TCP listeners, and the node log.
 - [zcash_node_module](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zcash_node_module/README.md): core 0.2.2 — Zcash lightwalletd-protocol servers per network: presets, the proxy (the built-in Tor by default), a route table per call class, and live health polled over Tor. Fail-closed: no proxy, no route.
   - contract: https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zcash_node_module/zcash_node_module.lidl
 - [zcash_wallet_backend](https://raw.githubusercontent.com/corpetty/logos-module-atlas/main/modules/zcash_wallet_backend/README.md): core 0.2.2 — Zcash wallet coordinator: roles, engine jobs, events, and server routes. Holds no key material.

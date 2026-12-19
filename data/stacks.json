@@ -3,7 +3,7 @@
     "evm-wallet":     { "title": "EVM wallet",          "summary": "Ethereum/EVM accounts, signing, fees, RPC, tokens, swaps — one keystore, one tx sender, human approval in a signer UI." },
     "monero-wallet":  { "title": "Monero wallet",       "summary": "wallet2 (monero_c) in-process, a backend coordinator, remote or in-process monerod." },
     "bitcoin-wallet": { "title": "Bitcoin wallet",      "summary": "BDK watch-only engine signing through the signer manager, a backend coordinator, Kyoto/Electrum/own-node sources over Tor, and in-process Bitcoin Core." },
-    "zcash-wallet":   { "title": "Zcash wallet",        "summary": "librustzcash light client with sealed keys, a backend coordinator, lightwalletd servers over Tor, and in-process Zebra." },
+    "zcash-wallet":   { "title": "Zcash wallet",        "summary": "librustzcash light client with sealed keys, a backend coordinator, lightwalletd servers over Tor, and an in-process node, Zebra or Zakura." },
     "key-custody":    { "title": "Key custody",         "summary": "Chain-agnostic signing: the signer manager that routes every signature request to an account's signer, and the Keycard signers; how keys are held across wallets." },
     "blockchain-lez": { "title": "Blockchain & LEZ",    "summary": "Logos blockchain node, the Logos Execution Zone (LEZ) client/wallet, indexer, explorer and AMM." },
     "messaging":      { "title": "Messaging",           "summary": "Delivery (Waku-style) node, e2e chat, libp2p, and RLN membership/proofs." },
@@ -32,6 +32,7 @@
 
     "zcash_wallet_core_module": "zcash-wallet", "zcash_wallet_backend": "zcash-wallet",
     "zcash_node_module": "zcash-wallet", "zebrad_module": "zcash-wallet", "zebrad_ui": "zcash-wallet",
+    "zakurad_module": "zcash-wallet", "zakurad_ui": "zcash-wallet",
     "zcash_wallet_ui": "zcash-wallet", "zcash_wallet_cli": "zcash-wallet",
 
     "blockchain_module": "blockchain-lez", "blockchain_ui": "blockchain-lez", "lez_core": "blockchain-lez",

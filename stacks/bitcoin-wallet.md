@@ -1,6 +1,6 @@
 # Bitcoin wallet stack
 
-**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11), catalog index 2026-12-15T00:46Z; bitcoin_node_module 0.2.1 (`536d205`), bitcoin_wallet_backend 0.2.1 (`7de31b9`), bitcoin_wallet_cli 0.2.1 (`6c00ae1`), bitcoin_wallet_core_module 0.2.1 (`d881553`), bitcoin_wallet_ui 0.2.1 (`58d51e9`), bitcoind_module 0.2.2 (`b791c5b`), bitcoind_ui 0.2.1 (`6d45080`).
+**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11), catalog index 2026-12-19T10:20Z; bitcoin_node_module 0.2.1 (`536d205`), bitcoin_wallet_backend 0.2.1 (`7de31b9`), bitcoin_wallet_cli 0.2.1 (`6c00ae1`), bitcoin_wallet_core_module 0.2.2 (`89b7861`), bitcoin_wallet_ui 0.2.1 (`58d51e9`), bitcoind_module 0.2.2 (`b791c5b`), bitcoind_ui 0.2.1 (`6d45080`).
 
 Seven catalog packages, none bundled in Basecamp 0.4.2, all first published to the default catalog
 on 2026-11-28 (no 0.1.x was ever published) and re-released signed on 2026-12-11. Since the
@@ -19,7 +19,7 @@ headless), both in [evm-wallet.md](evm-wallet.md). Network sources reach Tor thr
 
 | catalog name | repo @ pinned commit |
 |---|---|
-| `bitcoin_wallet_core_module` | [logos-bitcoin-wallet-core-module@d881553](https://github.com/logos-co/logos-bitcoin-wallet-core-module/tree/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6) |
+| `bitcoin_wallet_core_module` | [logos-bitcoin-wallet-core-module@89b7861](https://github.com/logos-co/logos-bitcoin-wallet-core-module/tree/89b7861430816ed7f69112b1487cbf6234107785) |
 | `bitcoin_wallet_backend` | [logos-bitcoin-wallet-backend@7de31b9](https://github.com/logos-co/logos-bitcoin-wallet-backend/tree/7de31b9b056ea17c0feaaa08f9b20e92aff5f930) |
 | `bitcoin_node_module` | [logos-bitcoin-node-module@536d205](https://github.com/logos-co/logos-bitcoin-node-module/tree/536d20583d465df6e5b67985a5ab98d395a7539c) |
 | `bitcoind_module` | [logos-bitcoind-module@b791c5b](https://github.com/logos-co/logos-bitcoind-module/tree/b791c5b3c88d327528dc69135bb9b14428f9307a) |
@@ -484,6 +484,11 @@ backend as a core module, ask for or answer intents only through `intents_module
 phone's width; they build with logos-module-builder 0.4.0 (`c1572d8`), the other five with
 `76f0a7e`.
 
+On 2026-12-18 the core alone moved to 0.2.2, signed, on the same builder: a lock-only refresh of the
+`bitcoin` crate from 0.32.102 to 0.32.103
+([#44](https://github.com/logos-co/logos-bitcoin-wallet-core-module/pull/44)), no code change. The
+backend takes the core at `~0.2.0`, so it loads 0.2.2.
+
 On 2026-12-14 the modules at the stack's edge followed, signed (index 2026-12-15):
 `signer_manager_module` 0.2.2, whose default approver and custodian are now the Signer and keys
 apps' backends, and `tor_module` and `tor_ui` 0.2.1, which admit and run the Tor app's backend
@@ -542,27 +547,27 @@ apps' backends, and `tor_module` and `tor_ui` 0.2.1, which admit and run the Tor
 
 ## References (pinned)
 
-[c-readme-open]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L3-L27
-[c-readme-storage]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L28-L35
-[c-readme-birthday]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L40-L58
-[c-readme-authority]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L68-L104
-[c-readme-kyoto-tor]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L204-L233
-[c-readme-kyoto-bcast]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L296-L304
-[c-readme-checks]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L403-L458
-[c-readme-sends]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L460-L492
-[c-readme-api]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L494-L534
-[c-readme-callers]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L545-L548
-[c-readme-spike4]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L977-L992
-[c-readme-notyet]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L1015-L1030
-[c-gate]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/gate.rs#L1-L49
-[c-backend-only]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/engine.rs#L57-L59
-[c-glue-gate]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/glue.rs#L113-L235
-[c-glue-ipc]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/glue.rs#L420-L486
-[c-manager]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/manager.rs#L57-L134
-[c-engine-build]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/engine.rs#L926-L1214
-[c-engine-sign]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/engine.rs#L963-L1073
-[c-preview]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/send.rs#L168-L215
-[c-routes-down]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/routes.rs#L261-L300
+[c-readme-open]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L3-L27
+[c-readme-storage]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L28-L35
+[c-readme-birthday]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L40-L58
+[c-readme-authority]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L68-L104
+[c-readme-kyoto-tor]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L204-L233
+[c-readme-kyoto-bcast]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L296-L304
+[c-readme-checks]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L403-L458
+[c-readme-sends]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L460-L492
+[c-readme-api]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L494-L534
+[c-readme-callers]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L545-L548
+[c-readme-spike4]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L977-L992
+[c-readme-notyet]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L1015-L1030
+[c-gate]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/rust-lib/src/gate.rs#L1-L49
+[c-backend-only]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/rust-lib/src/engine.rs#L57-L59
+[c-glue-gate]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/rust-lib/src/glue.rs#L113-L235
+[c-glue-ipc]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/rust-lib/src/glue.rs#L420-L486
+[c-manager]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/rust-lib/src/manager.rs#L57-L134
+[c-engine-build]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/rust-lib/src/engine.rs#L926-L1214
+[c-engine-sign]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/rust-lib/src/engine.rs#L963-L1073
+[c-preview]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/rust-lib/src/send.rs#L168-L215
+[c-routes-down]: https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/rust-lib/src/routes.rs#L261-L300
 [b-readme-roles]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/README.md#L1-L34
 [b-readme-upgrade]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/README.md#L36-L45
 [b-readme-open]: https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/README.md#L47-L87
@@ -610,7 +615,7 @@ apps' backends, and `tor_module` and `tor_ui` 0.2.1, which admit and run the Tor
 [sm-specs-terms]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/docs/specs.md#L348-L362
 [sm-psbt]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/psbt.rs#L232-L287
 [sm-gate-defaults]: https://github.com/logos-co/logos-signer-manager-module/blob/8ed1bd953ef41e16d28b247d8c9e673267d79412/rust-lib/src/gate.rs#L4-L11
-[tm-gate-app]: https://github.com/logos-co/logos-tor-module/blob/9f12105ee9449cc0b57523c4c92ad8c2f7fc99dd/rust-lib/src/gate.rs#L6-L8
+[tm-gate-app]: https://github.com/logos-co/logos-tor-module/blob/eeee0752ca82e05fad8eb914454e98ac84fd9964/rust-lib/src/gate.rs#L6-L8
 [tu-readme-intents]: https://github.com/logos-co/logos-tor-ui/blob/16201030318ded491e2a1810103bcdaa1e65ae56/README.md#L54-L57
 [su-autoack]: https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/src/evm_signer_ui_backend.cpp#L284-L522
 [bc-policy]: https://github.com/logos-co/logos-basecamp/blob/12e35064e0342d8be94341efe8768a4fcddb9f19/README.md#L439-L482

@@ -1,6 +1,6 @@
 # Key custody across chains
 
-**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11), catalog index of 2026-12-15 (2026-12-15T00:46Z). This stack: signer_manager_module 0.2.2 (`8ed1bd9`), keycard_module 0.2.1 (`b810e62`), keycard_shell_module 0.2.1 (`099d33c`), keycard_ui 0.2.1 (`4927236`). Read for the cross-chain summary: keystore_module 0.2.2 (`9b92401`), tx_sender_module 0.2.1 (`37629bb`), evm_signer_ui 0.2.2 (`56c343b`), evm_signer_cli 0.2.2 (`ade6b0d`), bitcoin_wallet_core_module 0.2.1 (`d881553`), bitcoin_wallet_backend 0.2.1 (`7de31b9`), bitcoin_wallet_ui 0.2.1 (`58d51e9`), zcash_wallet_core_module 0.2.1 (`b2a0b13`), zcash_wallet_backend 0.2.1 (`8656e94`), zcash_wallet_ui 0.2.1 (`2db2e93`), monero_wallet_core_module 0.2.1 (`b23632c`), monero_wallet_backend 0.2.1 (`96916f1`), monero_wallet_ui 0.2.1 (`f7ed5df`), monero_wallet_cli 0.2.1 (`2552c9a`), lez_core 0.8.1 (`6f12c25`).
+**Pinned at:** Basecamp 0.4.2 (`12e3506`, 2026-12-11), catalog index of 2026-12-19 (2026-12-19T10:20Z). This stack: signer_manager_module 0.2.2 (`8ed1bd9`), keycard_module 0.2.1 (`b810e62`), keycard_shell_module 0.2.1 (`099d33c`), keycard_ui 0.2.1 (`4927236`). Read for the cross-chain summary: keystore_module 0.2.2 (`9b92401`), tx_sender_module 0.2.1 (`37629bb`), evm_signer_ui 0.2.2 (`56c343b`), evm_signer_cli 0.2.2 (`ade6b0d`), bitcoin_wallet_core_module 0.2.2 (`89b7861`), bitcoin_wallet_backend 0.2.1 (`7de31b9`), bitcoin_wallet_ui 0.2.1 (`58d51e9`), zcash_wallet_core_module 0.2.2 (`e35a68b`), zcash_wallet_backend 0.2.2 (`510e9c3`), zcash_wallet_ui 0.2.2 (`be28f14`), monero_wallet_core_module 0.2.2 (`77e558a`), monero_wallet_backend 0.2.1 (`96916f1`), monero_wallet_ui 0.2.1 (`f7ed5df`), monero_wallet_cli 0.2.1 (`2552c9a`), lez_core 0.8.1 (`6f12c25`).
 
 Also read: [`logos-signer-interface`](https://github.com/logos-co/logos-signer-interface) at
 `d8cfff8`, the `signer.lidl` and `wallets.lidl` the signer manager is built against (its
@@ -44,7 +44,7 @@ Read from the index, the release notes and the source, **not run**.
   ([gate.rs L6-L12](https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/rust-lib/src/gate.rs#L6-L12)).
   `zcash_wallet_backend` 0.2.1 and `monero_wallet_backend` 0.2.1 give both their roles to
   `zcash_wallet_ui_backend` and `monero_wallet_ui_backend`
-  ([zcash gate.rs L8-L17](https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/gate.rs#L8-L17),
+  ([zcash gate.rs L8-L17](https://github.com/logos-co/logos-zcash-wallet-backend/blob/510e9c325886ced4e531763ae7ddec07d917f5fd/rust-lib/src/gate.rs#L8-L17),
   [monero gate.rs L8-L23](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/rust-lib/src/gate.rs#L8-L23)).
   The Bitcoin, Zcash and Monero backends read a saved `roles.json` that names the app's view as
   naming its backend.
@@ -55,7 +55,7 @@ Read from the index, the release notes and the source, **not run**.
   ([evm_signer_ui specs.md L310-L342](https://github.com/logos-co/logos-evm-signer-ui/blob/56c343b7450051fc89b79f5ad7c1a1abc90e17d1/docs/specs.md#L310-L342)).
   From 0.2.1 the Zcash and Monero apps do the same for their `*.wallet.unlock` and
   `*.accounts.manage`
-  ([zcash_wallet_ui README L90-L103](https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/README.md#L90-L103),
+  ([zcash_wallet_ui README L90-L103](https://github.com/logos-co/logos-zcash-wallet-ui/blob/be28f14d6c8bd0a94a44ebbe6c8dd294f97fb73e/README.md#L90-L103),
   [monero_wallet_ui README L93-L99](https://github.com/logos-co/logos-monero-wallet-ui/blob/f7ed5dfb219c4d66b713c3497c8b4cc1e24b63d2/README.md#L93-L99)).
   See point 5 of [the shared model](#the-shared-model).
 - **Another module can put a Monero send in front of the person.** `monero_wallet_ui` 0.2.1
@@ -454,7 +454,7 @@ The manager and the Monero, Zcash and Bitcoin backends follow one pattern. Learn
    | `signer_manager_module` | anyone | no (memory only) |
    | `keystore_module` | anyone | no |
    | `monero_wallet_backend` | anyone ([glue.rs L527-L532](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/rust-lib/src/glue.rs#L527-L532)) | read from `roles.json` at load |
-   | `zcash_wallet_backend` | the custodian ([glue.rs L519-L533](https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/rust-lib/src/glue.rs#L519-L533)) | yes, `roles.json` |
+   | `zcash_wallet_backend` | the custodian ([glue.rs L523-L537](https://github.com/logos-co/logos-zcash-wallet-backend/blob/510e9c325886ced4e531763ae7ddec07d917f5fd/rust-lib/src/glue.rs#L523-L537)) | yes, `roles.json` |
    | `bitcoin_wallet_backend` | the custodian (one role; there is no approver) | yes, `roles.json` |
 
 3. **The runtime attests the caller, not the arguments.** `logos_rust_sdk::current_caller()` gives
@@ -491,7 +491,7 @@ live on a Keycard or Shell; requesters don't see the difference.
 ### Bitcoin ([bitcoin-wallet.md](bitcoin-wallet.md))
 
 The core is watch-only (BDK) and "never takes a password, phrase or key"
-([README L545-L548](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L545-L548)).
+([README L545-L548](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L545-L548)).
 
 - **Open.** `open_wallet` sends `request_open` to the manager; `status` shows `openHandle`, and the
   wallet app asks for `wallets.unlock { openHandle }` so the person consents in the Signer app.
@@ -501,42 +501,48 @@ The core is watch-only (BDK) and "never takes a password, phrase or key"
   [bitcoin_wallet_ui_backend.cpp L1280-L1283](https://github.com/logos-co/logos-bitcoin-wallet-ui/blob/58d51e910f4c1c4918e926b2bc469e9bbb83ada8/src/bitcoin_wallet_ui_backend.cpp#L1280-L1283)).
   The grant brings the descriptors and the wallet's `seed`; the core then opens its SQLCipher
   database with `data_key({ seed, scope: "wallet/<roster key>" })`
-  ([README L11-L30](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L11-L30)).
+  ([README L11-L30](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L11-L30)).
   A locked seed fails the open. The core's README still names the older `keystore.accounts.open`
   intent here; the app asks for `wallets.unlock`.
 - **Send.** Any named module calls `bitcoin_wallet_backend.request_send`
   ([README L89-L103](https://github.com/logos-co/logos-bitcoin-wallet-backend/blob/7de31b9b056ea17c0feaaa08f9b20e92aff5f930/README.md#L89-L103)).
   The core builds the PSBT and sends `request_approval` with one `psbt` leg and the account xpub
-  ([manager.rs L130-L134](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/rust-lib/src/manager.rs#L130-L134)).
+  ([manager.rs L130-L134](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/rust-lib/src/manager.rs#L130-L134)).
   `send_status` shows `approvalHandle`, which the app's backend passes to `evm.signing.approve`.
   On approval the core copies only the signatures onto the PSBT it built, after checking the unsigned
   transaction is the same, verifies them, finalizes and broadcasts
-  ([README L475-L492](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/d8815535e7c83bd9307c9ff1475f9f3ed91a1cf6/README.md#L475-L492)).
+  ([README L475-L492](https://github.com/logos-co/logos-bitcoin-wallet-core-module/blob/89b7861430816ed7f69112b1487cbf6234107785/README.md#L475-L492)).
   The core's backend-only paths admit only `bitcoin_wallet_backend`.
 
 ### Zcash ([zcash-wallet.md](zcash-wallet.md))
 
 The Zcash wallet **does not use the signer manager** and has no hardware signer. Its only dependency
-is `tor_module` (optional `zebrad_module`). The core holds the keys: a 24-word phrase and a random
-database key, each sealed with age's scrypt recipient under the wallet password, and a SQLCipher
-database ([README L7-L20](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/b2a0b137425e9f92a75dd6f57b173e819df56cc9/README.md#L7-L20)).
+is `tor_module`; the two local nodes, `zebrad_module` and, since 0.2.2, `zakurad_module`, are
+optional. The core holds the keys: a 24-word phrase and a random database key, each sealed with
+age's scrypt recipient under the wallet password, and a SQLCipher database ([README L9-L22](https://github.com/logos-co/logos-zcash-wallet-core-module/blob/e35a68b61cfcb3f8e554ddde4b84a7e3ab72f6bf/README.md#L9-L22)).
 It answers only `zcash_wallet_backend`. Any named module may `prepare_send`; an approver calls
 `approve_send(requestId, password)`, and only then does the core decrypt the phrase, prove, sign and
-broadcast ([backend README L35-L43](https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/README.md#L35-L43)).
+broadcast ([backend README L35-L43](https://github.com/logos-co/logos-zcash-wallet-backend/blob/510e9c325886ced4e531763ae7ddec07d917f5fd/README.md#L35-L43)).
 A preview lives 120 s; one send is open per wallet. From 0.2.1 both roles default to the app's
 backend, `zcash_wallet_ui_backend`, and the view is refused; a saved `roles.json` that names
 `zcash_wallet_ui` is read as naming the backend
-([backend README L9-L11](https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/README.md#L9-L11),
-[L28-L31](https://github.com/logos-co/logos-zcash-wallet-backend/blob/8656e94bd42beed2f84ad8e8edd5ff339cee22cb/README.md#L28-L31)).
+([backend README L9-L11](https://github.com/logos-co/logos-zcash-wallet-backend/blob/510e9c325886ced4e531763ae7ddec07d917f5fd/README.md#L9-L11),
+[L28-L31](https://github.com/logos-co/logos-zcash-wallet-backend/blob/510e9c325886ced4e531763ae7ddec07d917f5fd/README.md#L28-L31)).
 There is still no "review this send" intent, but a running `zcash_wallet_ui` adopts a send another
 module asked for when it isn't already showing one
-([zcash_wallet_ui_backend.cpp L295-L303](https://github.com/logos-co/logos-zcash-wallet-ui/blob/2db2e938ef15832c71dc2631813b87bac076d080/src/zcash_wallet_ui_backend.cpp#L295-L303)).
+([zcash_wallet_ui_backend.cpp L295-L303](https://github.com/logos-co/logos-zcash-wallet-ui/blob/be28f14d6c8bd0a94a44ebbe6c8dd294f97fb73e/src/zcash_wallet_ui_backend.cpp#L295-L303)).
+
+Neither local node, Zebra or Zakura, holds keys. The backend's two new settings in 0.2.2,
+`set_local_node_module` and `set_pruned_fallback`, are custodian-only like the other server
+settings ([gate.rs L160-L178](https://github.com/logos-co/logos-zcash-wallet-backend/blob/510e9c325886ced4e531763ae7ddec07d917f5fd/rust-lib/src/gate.rs#L160-L178)).
+The second is off by default; turned on, the wallet reads history a pruned local node no longer
+has from the public servers ([zcash-wallet.md](zcash-wallet.md) §6).
 
 ### Monero ([monero-wallet.md](monero-wallet.md))
 
 Unchanged in shape at 0.2.1. The core is wallet2 via monero_c, **in-process**; the password reaches
 `openWallet` and is never persisted
-([README L7-L10](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/README.md#L7-L10)).
+([README L7-L10](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/README.md#L7-L10)).
 The backend's review "governs broadcast, not signing": the engine signs when it builds the preview
 ([backend README L17-L18](https://github.com/logos-co/logos-monero-wallet-backend/blob/96916f1210685eb53d90bc380dffe19ff4bfa17f/README.md#L17-L18)).
 From 0.2.1 both roles default to the app's backend, `monero_wallet_ui_backend`, and the view is
@@ -624,11 +630,11 @@ modules**:
 - **Monero:** while a wallet is open, the core's `startJob("create_transaction")` and
   `startJob("commit_transaction", { txHandle })` check no caller and take no password, and
   `txHandle`s are sequential (`tx1`, `tx2`, …;
-  [wallet_runtime.cpp L805](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L805)).
+  [wallet_runtime.cpp L805](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L805)).
   From 0.2.1 the core's `deleteWallet(name)` checks no caller either, so any loaded module can
   delete a wallet that isn't open, its `.keys` file included, though the backend keeps
   `forget_wallet` for the custodian
-  ([wallet_runtime.cpp L1108-L1141](https://github.com/logos-co/logos-monero-wallet-core-module/blob/b23632c79c40070df4516ca94f1c28e4f12b4d98/src/wallet_runtime.cpp#L1108-L1141);
+  ([wallet_runtime.cpp L1108-L1141](https://github.com/logos-co/logos-monero-wallet-core-module/blob/77e558aa2fd4bf34c86038e8a1983c755a46714d/src/wallet_runtime.cpp#L1108-L1141);
   read from the source, not run).
 - **The `*_cli` relays don't check their own callers** (`evm_signer_cli`, `monero_wallet_cli`, read
   at their pins). Once an operator enrols one in a role, anyone can drive it, including

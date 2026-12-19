@@ -177,8 +177,6 @@ _Generated 2026-12-19 from Basecamp [0.4.2](https://github.com/logos-co/logos-ba
 | [`uniswap_ui`](modules/uniswap_ui/README.md) | ui_qml | 0.2.1 | catalog | — | Swap EVM assets on Uniswap. A view over uniswap_backend, which composes the reusable EVM modules. |
 | [`verified_proxy_module`](modules/verified_proxy_module/README.md) | core | 0.2.2 | catalog | [lidl](modules/verified_proxy_module/verified_proxy_module.lidl) | Light-client-verified Ethereum JSON-RPC, wrapping nimbus libverifproxy |
 | [`verified_proxy_ui`](modules/verified_proxy_ui/README.md) | ui_qml | 0.2.1 | catalog | — | Configure and operate the light-client-verified Ethereum proxy |
-| [`zakurad_module`](modules/zakurad_module/README.md) | core | 0.1.0 | catalog | [lidl](modules/zakurad_module/zakurad_module.lidl) | Runs a Zcash node (Zakura) in-process in pruned or archive mode and serves the wallet its embedded CompactTxStreamer gRPC and JSON-RPC se… |
-| [`zakurad_ui`](modules/zakurad_ui/README.md) | ui_qml | 0.1.0 | catalog | — | Run and manage a local Zcash node (Zakura): pruned or archive storage, offline pruning, sync progress, peers, P2P stack, optional TCP lis… |
 
 ### [Key custody](stacks/key-custody.md)
 
@@ -245,6 +243,8 @@ _Generated 2026-12-19 from Basecamp [0.4.2](https://github.com/logos-co/logos-ba
 
 | Module | Type | Version | Where | Contract | Description |
 |---|---|---|---|---|---|
+| [`zakurad_module`](modules/zakurad_module/README.md) | core | 0.1.0 | catalog | [lidl](modules/zakurad_module/zakurad_module.lidl) | Runs a Zcash node (Zakura) in-process in pruned or archive mode and serves the wallet its embedded CompactTxStreamer gRPC and JSON-RPC se… |
+| [`zakurad_ui`](modules/zakurad_ui/README.md) | ui_qml | 0.1.0 | catalog | — | Run and manage a local Zcash node (Zakura): pruned or archive storage, offline pruning, sync progress, peers, P2P stack, optional TCP lis… |
 | [`zcash_node_module`](modules/zcash_node_module/README.md) | core | 0.2.2 | catalog | [lidl](modules/zcash_node_module/zcash_node_module.lidl) | Zcash lightwalletd-protocol servers per network: presets, the proxy (the built-in Tor by default), a route table per call class, and live… |
 | [`zcash_wallet_backend`](modules/zcash_wallet_backend/README.md) | core | 0.2.2 | catalog | [lidl](modules/zcash_wallet_backend/zcash_wallet_backend.lidl) | Zcash wallet coordinator: roles, engine jobs, events, and server routes. Holds no key material. |
 | [`zcash_wallet_cli`](modules/zcash_wallet_cli/README.md) | core | 0.2.2 | catalog | [lidl](modules/zcash_wallet_cli/zcash_wallet_cli.lidl) | Headless Zcash wallet sessions for logosctl: relays to zcash_wallet_backend, takes secrets as @file arguments, and names the configure th… |
