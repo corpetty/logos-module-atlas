@@ -1,5 +1,5 @@
 module zakurad_module {
-  version "0.1.0"
+  version "0.1.1"
   description "Runs a Zcash node (Zakura) in-process in pruned or archive mode and serves the wallet its embedded CompactTxStreamer gRPC and JSON-RPC services over Logos IPC."
   category "wallet"
   depends []

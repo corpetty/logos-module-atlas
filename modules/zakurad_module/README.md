@@ -8,11 +8,11 @@
 | Type | `core` · interface `universal` · c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.1.0** (released 2026-12-18) · all: 0.1.0 |
+| Catalog version | **0.1.1** (released 2026-12-31) · all: 0.1.1, 0.1.0 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [zakurad_module-v0.1.0](https://github.com/logos-co/logos-modules-release/releases/download/zakurad_module-v0.1.0/zakurad_module-0.1.0.lgx) · sha256 `9b3e61429adc9ec6…` |
-| Source | [logos-co/logos-zakurad-module@f7ca14c](https://github.com/logos-co/logos-zakurad-module/tree/f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9) |
-| Pinned by | logos-co/logos-modules-release@5c1d8e532ccc submodules/logos-zakurad-module (tag zakurad_module-v0.1.0) |
+| Package | [zakurad_module-v0.1.1](https://github.com/logos-co/logos-modules-release/releases/download/zakurad_module-v0.1.1/zakurad_module-0.1.1.lgx) · sha256 `7e9163c0e231257f…` |
+| Source | [logos-co/logos-zakurad-module@c0bda65](https://github.com/logos-co/logos-zakurad-module/tree/c0bda65e8bad321920b61acec7eabb1ee187d367) |
+| Pinned by | logos-co/logos-modules-release@e2f1de5505cb submodules/logos-zakurad-module (tag zakurad_module-v0.1.1) |
 | Depends on | — |
 | Required by | [`zakurad_ui`](../zakurad_ui/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`zakurad_module.lidl`](zakurad_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/zakurad_module_impl.h`](https://github.com/logos-co/logos-zakurad-module/blob/f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9/src/zakurad_module_impl.h). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/zakurad_module_impl.h`](https://github.com/logos-co/logos-zakurad-module/blob/c0bda65e8bad321920b61acec7eabb1ee187d367/src/zakurad_module_impl.h). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zakurad-module/blob/f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-zakurad-module/blob/c0bda65e8bad321920b61acec7eabb1ee187d367/README.md)
 
 ## API at a glance
 
@@ -46,5 +46,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["zakurad_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-zakurad-module/f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install zakurad_module --version 0.1.0`
+- Contract from source: `nix build 'github:logos-co/logos-zakurad-module/c0bda65e8bad321920b61acec7eabb1ee187d367#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install zakurad_module --version 0.1.1`

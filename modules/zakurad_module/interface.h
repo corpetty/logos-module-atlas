@@ -1,5 +1,5 @@
-// Extracted by logos-module-atlas from logos-co/logos-zakurad-module@f7ca14c90ede:src/zakurad_module_impl.h
-// https://github.com/logos-co/logos-zakurad-module/blob/f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9/src/zakurad_module_impl.h
+// Extracted by logos-module-atlas from logos-co/logos-zakurad-module@c0bda65e8bad:src/zakurad_module_impl.h
+// https://github.com/logos-co/logos-zakurad-module/blob/c0bda65e8bad321920b61acec7eabb1ee187d367/src/zakurad_module_impl.h
 
 #pragma once
 

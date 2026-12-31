@@ -38,8 +38,8 @@
   {
     "name": "bitcoind_module",
     "status": "ok",
-    "commit": "b791c5b3c88d327528dc69135bb9b14428f9307a",
-    "ref": "github:logos-co/logos-bitcoind-module/b791c5b3c88d327528dc69135bb9b14428f9307a#lidl"
+    "commit": "61308933727af31bc9387c94c3589a716688c6a3",
+    "ref": "github:logos-co/logos-bitcoind-module/61308933727af31bc9387c94c3589a716688c6a3#lidl"
   },
   {
     "name": "blockchain_module",
@@ -296,14 +296,14 @@
   {
     "name": "verified_proxy_module",
     "status": "ok",
-    "commit": "f8afe0b00c16670f211d15300b314fe102579e76",
-    "ref": "github:logos-co/logos-verified-proxy-module/f8afe0b00c16670f211d15300b314fe102579e76#lidl"
+    "commit": "97ef81c48e6b2a8b6324f95e403135e33e1cecee",
+    "ref": "github:logos-co/logos-verified-proxy-module/97ef81c48e6b2a8b6324f95e403135e33e1cecee#lidl"
   },
   {
     "name": "zakurad_module",
     "status": "ok",
-    "commit": "f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9",
-    "ref": "github:logos-co/logos-zakurad-module/f7ca14c90ede6750d4d4a09e3586ffbdf455b6c9#lidl"
+    "commit": "c0bda65e8bad321920b61acec7eabb1ee187d367",
+    "ref": "github:logos-co/logos-zakurad-module/c0bda65e8bad321920b61acec7eabb1ee187d367#lidl"
   },
   {
     "name": "zcash_node_module",
@@ -326,13 +326,13 @@
   {
     "name": "zcash_wallet_core_module",
     "status": "ok",
-    "commit": "e35a68b61cfcb3f8e554ddde4b84a7e3ab72f6bf",
-    "ref": "github:logos-co/logos-zcash-wallet-core-module/e35a68b61cfcb3f8e554ddde4b84a7e3ab72f6bf#lidl"
+    "commit": "802b24d784a1c121448751c272dc5dbdfce6caec",
+    "ref": "github:logos-co/logos-zcash-wallet-core-module/802b24d784a1c121448751c272dc5dbdfce6caec#lidl"
   },
   {
     "name": "zebrad_module",
     "status": "ok",
-    "commit": "f3a086d709fa672429a5020e4649569d46f63df6",
-    "ref": "github:logos-co/logos-zebrad-module/f3a086d709fa672429a5020e4649569d46f63df6#lidl"
+    "commit": "847adfa43dd443476e7ae5efd92971c22bc9e035",
+    "ref": "github:logos-co/logos-zebrad-module/847adfa43dd443476e7ae5efd92971c22bc9e035#lidl"
   }
 ]

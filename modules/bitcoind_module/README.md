@@ -8,11 +8,11 @@
 | Type | `core` · interface `universal` · c++ |
 | Stack | [evm-wallet](../../stacks/evm-wallet.md) · category `wallet` |
 | Availability | installable from the default catalog *Logos Official* |
-| Catalog version | **0.2.2** (released 2026-12-11) · all: 0.2.2, 0.2.1 |
+| Catalog version | **0.2.3** (released 2026-12-31) · all: 0.2.3, 0.2.2, 0.2.1 |
 | Platforms | darwin-arm64, linux-amd64, linux-arm64, windows-x86_64 |
-| Package | [bitcoind_module-v0.2.2](https://github.com/logos-co/logos-modules-release/releases/download/bitcoind_module-v0.2.2/bitcoind_module-0.2.2.lgx) · sha256 `0d389d3c2dff734a…` |
-| Source | [logos-co/logos-bitcoind-module@b791c5b](https://github.com/logos-co/logos-bitcoind-module/tree/b791c5b3c88d327528dc69135bb9b14428f9307a) |
-| Pinned by | logos-co/logos-modules-release@28a19141c282 submodules/logos-bitcoind-module (tag bitcoind_module-v0.2.2) |
+| Package | [bitcoind_module-v0.2.3](https://github.com/logos-co/logos-modules-release/releases/download/bitcoind_module-v0.2.3/bitcoind_module-0.2.3.lgx) · sha256 `d905f617a4e65f8e…` |
+| Source | [logos-co/logos-bitcoind-module@6130893](https://github.com/logos-co/logos-bitcoind-module/tree/61308933727af31bc9387c94c3589a716688c6a3) |
+| Pinned by | logos-co/logos-modules-release@e2f1de5505cb submodules/logos-bitcoind-module (tag bitcoind_module-v0.2.3) |
 | Depends on | — |
 | Required by | [`bitcoind_ui`](../bitcoind_ui/README.md) |
 | Concurrency | `multi` |
@@ -20,9 +20,9 @@
 ## Read these first
 
 1. **Contract** — [`bitcoind_module.lidl`](bitcoind_module.lidl): canonical LIDL, what codegen (C++/Rust/Nim) consumes.
-2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/bitcoind_module_impl.h`](https://github.com/logos-co/logos-bitcoind-module/blob/b791c5b3c88d327528dc69135bb9b14428f9307a/src/bitcoind_module_impl.h). Doc comments here are the API reference.
+2. **Annotated interface source** — [`interface.h`](interface.h), extracted from [`src/bitcoind_module_impl.h`](https://github.com/logos-co/logos-bitcoind-module/blob/61308933727af31bc9387c94c3589a716688c6a3/src/bitcoind_module_impl.h). Doc comments here are the API reference.
 3. **Stack overview** — [stacks/evm-wallet.md](../../stacks/evm-wallet.md): how this module fits with its neighbours, trust boundaries, flows.
-4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-bitcoind-module/blob/b791c5b3c88d327528dc69135bb9b14428f9307a/README.md)
+4. **Upstream docs** — [`README.md`](https://github.com/logos-co/logos-bitcoind-module/blob/61308933727af31bc9387c94c3589a716688c6a3/README.md)
 
 ## API at a glance
 
@@ -46,5 +46,5 @@
 ## Depend on it / get it
 
 - From your module's `metadata.json`: `"dependencies": ["bitcoind_module"]` (see [guides/calling-official-modules.md](../../guides/calling-official-modules.md)).
-- Contract from source: `nix build 'github:logos-co/logos-bitcoind-module/b791c5b3c88d327528dc69135bb9b14428f9307a#lidl' --no-link --print-out-paths`
-- Install: Basecamp → Package Manager, or `logosctl install bitcoind_module --version 0.2.2`
+- Contract from source: `nix build 'github:logos-co/logos-bitcoind-module/61308933727af31bc9387c94c3589a716688c6a3#lidl' --no-link --print-out-paths`
+- Install: Basecamp → Package Manager, or `logosctl install bitcoind_module --version 0.2.3`
